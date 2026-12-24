@@ -766,3 +766,5 @@ export const moodleApi = {
   saveCapability: (key: MoodleCapabilityKey, input: MoodleCapabilityInput) =>
     http.put<MoodleIntegration>(`/api/lms/moodle/capabilities/${key}`, input),
   testCapability: (key: MoodleCapabilityKey) =>
+    http.post<MoodleTestResponse>(`/api/lms/moodle/capabilities/${key}/test`),
+};
