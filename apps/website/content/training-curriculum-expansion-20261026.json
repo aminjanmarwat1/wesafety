@@ -1,0 +1,89 @@
+{
+  "updated": "2026-10-26",
+  "scope": [
+    "food-safety-l3",
+    "hsw-managers",
+    "pha",
+    "machinery",
+    "wellbeing",
+    "leadership",
+    "stress",
+    "fire",
+    "environment",
+    "psm",
+    "first-aid",
+    "height-rescue",
+    "confined-rescue",
+    "scaffolding",
+    "defensive-driving",
+    "emergency-team"
+  ],
+  "sourceStatus": "TST-developed website curriculum expansions authorised in this conversation; not a claim of verbatim reproduction of unseen source documents.",
+  "foodSafetyDuration": "2 days",
+  "courses": {
+    "food-safety-l3": {
+      "modules": 13,
+      "topics": 65
+    },
+    "hsw-managers": {
+      "modules": 3,
+      "topics": 33
+    },
+    "pha": {
+      "modules": 16,
+      "topics": 64
+    },
+    "machinery": {
+      "modules": 5,
+      "topics": 20
+    },
+    "wellbeing": {
+      "modules": 5,
+      "topics": 20
+    },
+    "leadership": {
+      "modules": 5,
+      "topics": 20
+    },
+    "stress": {
+      "modules": 5,
+      "topics": 20
+    },
+    "fire": {
+      "modules": 5,
+      "topics": 20
+    },
+    "environment": {
+      "modules": 5,
+      "topics": 20
+    },
+    "psm": {
+      "modules": 5,
+      "topics": 20
+    },
+    "first-aid": {
+      "modules": 5,
+      "topics": 20
+    },
+    "height-rescue": {
+      "modules": 5,
+      "topics": 20
+    },
+    "confined-rescue": {
+      "modules": 5,
+      "topics": 20
+    },
+    "scaffolding": {
+      "modules": 5,
+      "topics": 20
+    },
+    "defensive-driving": {
+      "modules": 5,
+      "topics": 20
+    },
+    "emergency-team": {
+      "modules": 5,
+      "topics": 20
+    }
+  }
+}

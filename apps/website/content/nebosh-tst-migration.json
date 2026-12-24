@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-22",
+  "scope": [
+    "Course Content",
+    "Length of Study",
+    "Course Exam",
+    "Certified"
+  ],
+  "sources": {
+    "global-1": "https://tst.edu.vn/coursedetail.php?courseid=18",
+    "global-2": "https://tst.edu.vn/coursedetail.php?courseid=24",
+    "global-5": "https://tst.edu.vn/coursedetail.php?courseid=291",
+    "global-7": "https://tst.edu.vn/coursedetail.php?courseid=28",
+    "global-8": "https://tst.edu.vn/coursedetail.php?courseid=30",
+    "global-9": "https://tst.edu.vn/coursedetail.php?courseid=31",
+    "global-10": "https://tst.edu.vn/coursedetail.php?courseid=32",
+    "global-11": "https://tst.edu.vn/coursedetail.php?courseid=133"
+  },
+  "note": "GIC exam unit names and requirements updated to GIC1/GIC2 (2025 specification), using NEBOSH guidance. Other three source fields retained."
+}

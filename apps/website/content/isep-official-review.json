@@ -1,0 +1,27 @@
+{
+  "checked": "2026-10-22",
+  "courses": [
+    "global-isep-foundation",
+    "global-isep-certificate",
+    "global-isep-managers"
+  ],
+  "sourcePages": [
+    "https://www.isepglobal.org/learn/courses/foundation-certificate-in-sustainability-and-environmental-management/",
+    "https://www.isepglobal.org/learn/courses/certificate-in-sustainability-and-environmental-management/",
+    "https://www.isepglobal.org/learn/courses/environmental-sustainability-skills-for-managers/"
+  ],
+  "sourceFiles": [
+    "Foundation Certificate in Sustainability and Environmental Management Course Specification v1.1 (1).pdf",
+    "Certificate in Sustainability and Environmental Management Course Specification v2.1 (1).pdf",
+    "Environmental Sustainability Skills for Managers Course Specification v1.6 (1).pdf"
+  ],
+  "verification": "PDF text encoding did not extract. All pages rendered and OCR-read; key Managers assessment page visually checked; official course pages cross-checked.",
+  "notes": [
+    "40 and 120 GLH exclude assessment and breaks.",
+    "No invented RQF levels, credits or qualification registration numbers.",
+    "Foundation -> Associate only after successful assessment, registration and fees; Certificate -> Practitioner requires competence assessment.",
+    "Managers has 20 question MCQ, 70% pass; no automatic professional grade.",
+    "New course prices zero; existing prices untouched."
+  ],
+  "newCourses": 3
+}

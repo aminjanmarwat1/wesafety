@@ -1,0 +1,16 @@
+{
+  "name": "Concurrent recovery consumption",
+  "reverse": false,
+  "waitedWorkers": 2,
+  "results": [
+    {
+      "status": 200
+    },
+    {
+      "status": 401,
+      "code": "mfa_invalid"
+    }
+  ],
+  "sessionDelta": 1,
+  "boundary": "Exactly one factor consumption creates a session"
+}

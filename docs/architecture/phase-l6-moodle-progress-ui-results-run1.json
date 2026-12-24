@@ -1,0 +1,164 @@
+{
+  "suite": "Stage L6 Moodle progress browser test",
+  "base": "http://127.0.0.1:3448",
+  "ranAt": "2026-12-24T04:37:29.778Z",
+  "passed": 31,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Super Admin analytics has a separate \"Moodle Progress\" tab next to \"Moodle LMS\" and the platform tabs",
+      "result": "PASS",
+      "detail": "Overview,Revenue,Students,Courses,Orders,Affiliates,Sales Agents,Commissions,Moodle LMS,Moodle Progress"
+    },
+    {
+      "name": "section labelled \"Source: Moodle LMS\" and kept separate from TST Platform progress and KPI figures",
+      "result": "PASS",
+      "detail": "Moodle Progress\nSource: Moodle LMS\n\nCourse completion read from the TST LMS, read-only. Kept separate from TST Platform progress and KPI figures; the period and filters of the other tabs don't apply h"
+    },
+    {
+      "name": "the platform period filters are not shown; URL keeps the section (?section=moodle-progress)",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3448/analytics?section=moodle-progress"
+    },
+    {
+      "name": "before set-up: \"Sync now\" disabled with the reason, no progress yet, last successful sync \"never\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "set-up through the platform API: connection, Course enrolment switched on after its test, catalogue, mapping (throwaway DB only)",
+      "result": "PASS",
+      "detail": "200,200,200,200,200,201"
+    },
+    {
+      "name": "the link form offers the platform learners of mapped courses by code and name",
+      "result": "PASS",
+      "detail": "Choose a platform learner… | L6UI-U1 · L6 UI Learner U1 | L6UI-U2 · L6 UI Learner U2 | L6UI-U3 · L6 UI Learner U3"
+    },
+    {
+      "name": "an invalid Moodle user ID is refused in the form",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "two learners linked; each shown \"Not checked yet\" until the next sync",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a Moodle user ID already linked to another learner is refused (409) and explained",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sync now: complete learner shown \"Complete\", Moodle progress 100%, completion date \"Not provided by Moodle\"",
+      "result": "PASS",
+      "detail": "L6UI-U1 L6 UI Learner U1 L6UI-1 NEBOSH IGC (L6 UI test) L6UIENR-U1 Moodle course 301 NEBOSH IGC (Moodle) Complete 100% Not provided by Moodle 24 Dec 2026, 09:36 Moodle reports the course as complete."
+    },
+    {
+      "name": "incomplete learner shown \"Incomplete\" with Moodle progress 35%",
+      "result": "PASS",
+      "detail": "L6UI-U2 L6 UI Learner U2 L6UI-1 NEBOSH IGC (L6 UI test) L6UIENR-U2 Moodle course 301 NEBOSH IGC (Moodle) Incomplete 35% — 24 Dec 2026, 09:36 Moodle reports the course as not yet complete."
+    },
+    {
+      "name": "learner without a Moodle link shown \"Unknown · No Moodle link\", no percentage (never shown as a result)",
+      "result": "PASS",
+      "detail": "L6UI-U3 L6 UI Learner U3 L6UI-1 NEBOSH IGC (L6 UI test) L6UIENR-U3 Moodle course 301 NEBOSH IGC (Moodle) Unknown · No Moodle link Not provided — 24 Dec 2026, 09:36 No Moodle user ID is linked to this "
+    },
+    {
+      "name": "last successful sync shown; both links now \"Verified\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the sync sent only the two read functions to Moodle",
+      "result": "PASS",
+      "detail": "core_user_get_users_by_field,core_enrol_get_users_courses,core_enrol_get_users_courses"
+    },
+    {
+      "name": "status filter \"Complete\" shows only the complete learner",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "name": "Moodle unreachable: the failure is shown, and the learner still shows the previous result (Complete, 100%) with the error",
+      "result": "PASS",
+      "detail": "L6UI-U1 L6 UI Learner U1 L6UI-1 NEBOSH IGC (L6 UI test) L6UIENR-U1 Moodle course 301 NEBOSH IGC (Moodle) Complete 100% Not provided by Moodle 24 Dec 2026, 09:36 Moodle reports the course as complete. Last read failed (24 Dec 2026, 09:36): T"
+    },
+    {
+      "name": "retention set to 90 days by the Super Admin",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "removing a link (confirmed) removes the learner's Moodle progress row",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "access history lists who viewed and synchronised learner progress",
+      "result": "PASS",
+      "detail": "Access history (10)\n24 Dec 2026, 09:36 · Sec Test sa_9f6b51 · Viewed Moodle learner progress (2 rows)\n24 Dec 2026, 09:36 · Sec Test sa_9f6b51 · Removed Moodle learner link #46 and its progress rows\n24"
+    },
+    {
+      "name": "the Stage L3 \"Moodle LMS\" section still opens on its own",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "switching to Overview shows the platform analytics again (filters back, Moodle sections gone)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the Course enrolment capability row mentions the read-only Moodle Progress use (L4/L5 wording kept)",
+      "result": "PASS",
+      "detail": "Course enrolment\n\nMoodle course catalogue, course mapping checks and read-only enrolment inspection (Stage L4), and controlled enrolment of eligible learners who already exist in Moodle (Stage L5): sent only while the separate server enrolment execution switch is on (off by default) and after every "
+    },
+    {
+      "name": "no learner email, Moodle name, username, last access or extra Moodle field in the page or any Moodle API response",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in the page or any Moodle API response",
+      "result": "PASS",
+      "detail": "responses=31"
+    },
+    {
+      "name": "the browser never sent a request to Moodle (all Moodle traffic is server-side)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no write function reached the fake Moodle (no account, enrolment or completion change)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform enrolments and their progress unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales Agent signs in to the sales-agent portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3448/sales-agent/dashboard"
+    },
+    {
+      "name": "Sales Agent opening the Moodle Progress address gets no Moodle Progress tab or learner progress",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3448/sales-agent/dashboard"
+    },
+    {
+      "name": "Sales Agent session: learner progress, sync, retention and links all refused (403)",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "all five capabilities OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

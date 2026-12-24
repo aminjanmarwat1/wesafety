@@ -1,0 +1,7 @@
+﻿{
+    "Checked":  "2026-10-10T22:59:38.5082895+05:00",
+    "ChangedFiles":  [
+                         "tests\\order-concurrency-db.test.php"
+                     ],
+    "Explanation":  "Only action-specific PDO race assertions changed after the source snapshot; syntax and the final guarded six-scenario execution passed. Application code stayed unchanged since the 50-test/type/build verification."
+}

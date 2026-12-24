@@ -1,0 +1,24 @@
+{
+  "hira": {
+    "modules": 5,
+    "topics": 20,
+    "version": "Restored previous two-day programme at user request",
+    "assessment": "Assessment Project submitted within 10 days"
+  },
+  "loto": {
+    "modules": 9,
+    "sourceTopics": 75
+  },
+  "bbs": {
+    "modules": 7,
+    "sourceTopics": 21
+  },
+  "ergo": {
+    "modules": 6,
+    "sourceTopics": 17
+  },
+  "pha": {
+    "modules": 16,
+    "source": "ABI 5011 complete course contents"
+  }
+}

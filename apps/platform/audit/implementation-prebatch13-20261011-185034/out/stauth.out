@@ -1,0 +1,72 @@
+﻿- / → /login | title: Sign In — TST Partner Platform
+- heading: Welcome back | Sign in to your TST Partner account.
+- brand: TST Partner Education Platform TST Partner Education Platform One sign-in for every TST workspace. Use the account you were given and we'll take you straight to your dashboard. Learners Courses, progress and certificates
+- mentions secure page: false | mentions Super Admin: false
+- validation: Please enter a valid email address. / Password is required.
+- super admin at /login: Invalid email or password. | url: /login | sessions: 
+- unknown: Invalid email or password.
+- wrong password: Invalid email or password.
+- pending affiliate: Your affiliate application is still under review. We'll email you once it's approved.
+- Admin / Manager success state: Opening your Admin / Manager dashboard…
+- Admin / Manager → /admin/dashboard | sessions: tst.admin.session
+- Affiliate success state: Opening your Affiliate Partner dashboard…
+- Affiliate → /affiliate/dashboard | sessions: tst.affiliate.session
+- Sales Agent success state: Opening your Sales Agent dashboard…
+- Sales Agent → /sales-agent/dashboard | sessions: tst.salesAgent.session
+- Learner success state: Opening your Learner dashboard…
+- Learner → /student/dashboard | sessions: tst.student.session
+- learner opens /dashboard → /student/dashboard
+- learner opens /users-roles → /student/dashboard
+- learner opens /admin/dashboard → /student/dashboard
+- learner opens /affiliate/dashboard → /student/dashboard
+- learner opens /sales-agent/dashboard → /student/dashboard
+- toast: You don't have access to that page.
+- learner sign out → /login | sessions: ""
+- /dashboard → /login
+- /settings → /login
+- /admin/dashboard → /login
+- /affiliate/dashboard → /login
+- /sales-agent/leads → /login
+- /student/courses → /login
+- /admin/login → /login
+- /affiliate/login → /login
+- /sales-agent/login → /login
+- /student/login → /login
+- title: Restricted Sign In — TST Partner Platform | robots: noindex, nofollow
+- card: Restricted access Super Admin sign in For authorized platform administrators only. Email Address Password Keep me signed in on this device Forgot password? Sign
+- links to /login: 0
+- manager@tstpartner.com at secure page: This sign-in is for the Super Admin only. Use the main sign-in page. | sessions: ""
+- student@example.com at secure page: This sign-in is for the Super Admin only. Use the main sign-in page. | sessions: ""
+- admin@tstpartner.com at secure page: Invalid email or password. | sessions: ""
+- busy: Verifying...
+- super admin → /dashboard | toast: Welcome back, Super Admin. | sessions: tst.superAdmin.session
+- super admin opens /users-roles → /admin/team
+- super admin opens /settings → /settings
+- super admin opens /affiliates → /affiliates
+- super admin opens /student/dashboard → /dashboard
+- super admin sign out → /secure-admin-login | sessions: ""
+- after sign out /dashboard → /login
+- remembered: local:tst.affiliate.session
+- new tab → /affiliate/dashboard
+- 4-mobile-login: overflow 0
+- 5-mobile-secure: overflow 0
+- 6-tablet-login: overflow 0
+- errors: [
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 403 (Forbidden)',
+  'Failed to load resource: the server responded with a status of 403 (Forbidden)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 403 (Forbidden)',
+  'Failed to load resource: the server responded with a status of 403 (Forbidden)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 403 (Forbidden)'
+]

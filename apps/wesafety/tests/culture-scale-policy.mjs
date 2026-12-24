@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fixture from '../lib/tst-example-data.mjs';
+import {needsThreeChoiceUpgrade,upgradeThreeChoiceProject,validThreeChoiceUpgrade} from '../lib/culture-scale-policy.mjs';
+const before=structuredClone(fixture.project),p=structuredClone(before);
+assert(needsThreeChoiceUpgrade(p));assert(upgradeThreeChoiceProject(p,'2026-10-14T06:00:00Z','archive-test'));
+assert.equal(p.cultureInstrument.bank.scale,'agreement-3');assert.deepEqual(p.cultureInstrument.bank.options.map(x=>x[0]),['A','D','N']);assert.equal(p.cultureInstrument.maturity.questions.length,0);
+assert.deepEqual(p.cultureSurveyHistory[0].baseline,before.culture7);assert.deepEqual(p.cultureSurveyHistory[0].instrument,before.cultureInstrument);assert.deepEqual(p.cultureSurveyHistory[0].pulse,before.cultureFollow.pulse);assert(validThreeChoiceUpgrade(before,p));assert.equal(p.culture7.responses.w.length,35);assert(p.culture7.responses.w.every(x=>Object.values(x.answers).every(v=>['A','D','N'].includes(v))));assert(!needsThreeChoiceUpgrade(p));assert(!upgradeThreeChoiceProject(p));
+const real=structuredClone(before);delete real.exampleData;upgradeThreeChoiceProject(real);assert.equal(real.culture7.responses.w.length,0);assert.equal(real.cultureSurveyHistory[0].baseline.responses.w.length,35);
+const bad=structuredClone(p);bad.cultureSurveyHistory[0].baseline.responses.w=[];assert(!validThreeChoiceUpgrade(before,bad));const numeric=structuredClone(p);numeric.culture7.responses.w[0].answers[numeric.cultureInstrument.bank.questions.w[0].id]='5';assert(!validThreeChoiceUpgrade(before,numeric));
+console.log('PASS: three-choice upgrade preserves original scales/responses, generates a separate synthetic cohort, excludes real old responses, is idempotent, and rejects missing archives or recoded answers.');

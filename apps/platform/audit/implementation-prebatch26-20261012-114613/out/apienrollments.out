@@ -1,0 +1,134 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student role → 403
+  ✓ affiliate → 403
+  ✓ sales agent with enrollments.view → 200
+  ✓ admin/manager → 200
+  ✓ write without CSRF → 419
+Permissions in the database
+  ✓ six enrollment permissions, no duplicates
+  ✓ admin defaults
+List, search, filters, sort, pagination
+  ✓ standard response format
+  ✓ first page of 79
+  ✓ stats match MySQL
+  ✓ row shape
+  ✓ no raw columns
+  ✓ default sort: newest enrollment first
+  ✓ search by student learner number
+  ✓ search by student name
+  ✓ search by student email
+  ✓ search by enrollment number
+  ✓ search by course code
+  ✓ search by course title
+  ✓ LIKE wildcard escaped
+  ✓ student filter
+  ✓ course filter (id)
+  ✓ course filter (code)
+  ✓ status filter
+  ✓ intake filter
+  ✓ source filter
+  ✓ completion filter
+  ✓ enrollment date from
+  ✓ enrollment date to
+  ✓ progress range
+  ✓ sort by progress desc
+  ✓ sort by student asc
+  ✓ sort by expected completion (estimated from course duration)
+  ✓ page 2
+  ✓ page clamped, bad per_page/sort ignored
+Options
+  ✓ form options
+  ✓ student search for the picker
+Details
+  ✓ GET /api/enrollments/{id}
+  ✓ student + course details
+  ✓ enrollment fields + its order reference
+  ✓ timeline + activity
+  ✓ lookup by UUID
+  ✓ unknown → 404
+  ✓ malformed id → 404
+Create — validation
+  ✓ required fields
+  ✓ invalid student + course
+  ✓ draft course rejected
+  ✓ inactive course rejected
+  ✓ archived course rejected
+  ✓ archiving the course kept its enrollments
+  ✓ field-level errors
+  ✓ start before enrollment date rejected
+  ✓ expected completion before start rejected
+  ✓ recording a completion needs enrollments.complete
+  ✓ unknown order reference rejected
+  ✓ suspended student can't be enrolled
+Create — success + duplicate protection
+  ✓ created
+  ✓ defaults: active, trainer from course, start = today, estimated end
+  ✓ stored in MySQL with UUID + audit columns
+  ✓ enrollment created logged (actor + target)
+  ✓ duplicate current enrollment rejected
+  ✓ no duplicate row created
+  ✓ pending enrollment by course code, past date, no start yet
+  ✓ record a past completion (no certificate generated)
+  ✓ certificate status reported, not invented
+Order reference (existing orders only)
+  ✓ linked to an existing order; payment status shown
+  ✓ order reference can't be changed
+Update
+  ✓ update
+  ✓ fields saved
+  ✓ update logged
+  ✓ progress update logged separately
+  ✓ no-op update not logged
+  ✓ student / course / UUID protected
+  ✓ progress above 100 rejected
+  ✓ negative progress rejected
+  ✓ wrong types / impossible dates rejected
+  ✓ edit needs enrollments.edit
+Lifecycle
+  ✓ pending → suspended rejected
+  ✓ pending → completed rejected
+  ✓ pending → active (start date set)
+  ✓ activate twice rejected
+  ✓ active → suspended
+  ✓ suspended → completed rejected
+  ✓ progress can still be recorded while suspended
+  ✓ suspended → active (resume)
+  ✓ future completion date rejected
+  ✓ active → completed (progress 100, date kept)
+  ✓ no fake certificate generated
+  ✓ completed → cancelled rejected
+  ✓ completed progress is frozen
+  ✓ cancel needs a reason
+  ✓ active → cancelled with reason
+  ✓ cancelled progress is frozen
+  ✓ after cancelling, the student can enroll in the course again (history kept)
+  ✓ reactivation refused while another current enrollment exists
+  ✓ cancelled → active (reactivation)
+  ✓ can't go back to pending
+  ✓ can't reactivate on an archived course
+  ✓ existing enrollments on an archived course keep working (progress)
+  ✓ enrollments.activated logged
+  ✓ enrollments.suspended logged
+  ✓ enrollments.completed logged
+  ✓ enrollments.cancelled logged
+  ✓ cancellation reason in log metadata
+Permissions (Roles & Permissions)
+  ✓ without enrollments.complete → 403
+  ✓ …also through PUT
+  ✓ without enrollments.cancel → 403
+  ✓ suspend still allowed with enrollments.edit
+Student integration
+  ✓ Student → Enroll still works
+  ✓ …created by the Enrollment service (UUID, enrollments.created log)
+  ✓ …with the same duplicate protection
+  ✓ student profile activity shows the enrollment
+  ✓ student profile reflects enrollment status changes
+  ✓ Enrollments list shows it too (single source)
+Course integration
+  ✓ course details count the new enrollments
+Safety
+  ✓ enrollment logs carry no sensitive data
+  ✓ malformed JSON → clean 400
+  ✓ wrong types → 422, no DB errors
+119 passed, 0 failed

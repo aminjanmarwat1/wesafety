@@ -1,0 +1,258 @@
+{
+  "version": "TST-MAT-ANCHOR-v1",
+  "status": "Experimental TST rubric; not validated organisational maturity or legal compliance",
+  "questions": [
+    {
+      "id": "MA-01",
+      "domain": "knowledge",
+      "text": "Hazard and control understanding",
+      "options": [
+        "People usually learn about hazards after an incident.",
+        "People can name basic hazards and know where to ask for help.",
+        "People explain task hazards and check required controls before work.",
+        "Teams test their understanding when work changes and share lessons across departments.",
+        "Teams continually test and improve hazard knowledge using new evidence and external learning."
+      ]
+    },
+    {
+      "id": "MA-02",
+      "domain": "knowledge",
+      "text": "Understanding occupational health risks",
+      "options": [
+        "Long-term health risks are rarely discussed.",
+        "Basic exposure information is communicated when concerns are raised.",
+        "Relevant exposures and preventive measures are explained before affected work.",
+        "Understanding is checked across roles and updated using exposure and health-monitoring findings.",
+        "Teams anticipate emerging health risks and evaluate whether learning changes exposure-control practice."
+      ]
+    },
+    {
+      "id": "MA-03",
+      "domain": "knowledge",
+      "text": "Checking understanding",
+      "options": [
+        "Understanding is assumed from attendance or instructions issued.",
+        "People can ask questions and receive basic explanations.",
+        "Teach-back or practical demonstrations are used for relevant tasks.",
+        "Results of understanding checks inform supervision, training and work design across teams.",
+        "Checks are continually improved using task outcomes, changing risks and lessons from other organisations."
+      ]
+    },
+    {
+      "id": "MA-04",
+      "domain": "attitudes",
+      "text": "Response to safety concerns",
+      "options": [
+        "Concerns are often ignored until harm occurs.",
+        "People are invited to raise concerns and some receive a response.",
+        "Concerns receive timely, consistent follow-up without blame for speaking up.",
+        "Teams discuss concerns openly and leadership checks the quality of feedback across departments.",
+        "People actively seek challenging views and use them to improve decisions and systems over time."
+      ]
+    },
+    {
+      "id": "MA-05",
+      "domain": "attitudes",
+      "text": "Stopping unsafe work",
+      "options": [
+        "People feel pressure to continue even when a serious control is missing.",
+        "People may ask permission to stop and supervisors sometimes support them.",
+        "People can stop unsafe work and a control review happens before restart.",
+        "Leadership consistently supports stop-work decisions, including under production pressure.",
+        "Teams use stop-work learning to anticipate future conflicts and improve the organisation’s decisions."
+      ]
+    },
+    {
+      "id": "MA-06",
+      "domain": "attitudes",
+      "text": "Learning rather than blame",
+      "options": [
+        "Reviews mainly blame individuals after incidents.",
+        "People are consulted and some system issues are discussed.",
+        "Reviews routinely examine work conditions, supervision and controls as well as individual actions.",
+        "Learning is shared and teams check whether system changes are effective.",
+        "The organisation actively tests its assumptions and learns from success, weak signals and outside experience."
+      ]
+    },
+    {
+      "id": "MA-07",
+      "domain": "beliefs",
+      "text": "Confidence in risk controls",
+      "options": [
+        "People mainly believe accidents are unavoidable or a matter of luck.",
+        "People believe reporting and basic rules can help.",
+        "People expect serious risks to be controlled and know how to question a weak control.",
+        "People trust evidence of control effectiveness and challenge reassuring statistics when necessary.",
+        "Teams continually test confidence against new evidence and anticipate how controls might fail."
+      ]
+    },
+    {
+      "id": "MA-08",
+      "domain": "beliefs",
+      "text": "Trust in reporting",
+      "options": [
+        "People expect negative consequences or no useful response when they report.",
+        "Some people trust the reporting process and participate when encouraged.",
+        "People generally expect fair treatment and clear feedback after reporting.",
+        "Trust is checked across groups and barriers are addressed through joint action.",
+        "People proactively expose uncomfortable information and assess whether trust is sustained over time."
+      ]
+    },
+    {
+      "id": "MA-09",
+      "domain": "beliefs",
+      "text": "Confidence in leadership follow-through",
+      "options": [
+        "Safety commitments are often seen as words without action.",
+        "People can identify some visible leadership actions.",
+        "People see commitments translated into resources, decisions and follow-up.",
+        "Teams can challenge decisions and leadership explains trade-offs and outcomes consistently.",
+        "Leadership credibility is continually tested using workforce feedback and demonstrated long-term decisions."
+      ]
+    },
+    {
+      "id": "MA-10",
+      "domain": "values",
+      "text": "Safety when priorities conflict",
+      "options": [
+        "Production normally wins even when serious controls are missing.",
+        "Safety is discussed and people can raise competing demands.",
+        "Required controls are maintained when cost or schedule pressures arise.",
+        "HSE is built into planning and investment decisions across departments.",
+        "Teams anticipate priority conflicts and continually evaluate whether decisions reflect shared HSE values."
+      ]
+    },
+    {
+      "id": "MA-11",
+      "domain": "values",
+      "text": "Resources for prevention",
+      "options": [
+        "Resources are mainly provided after incidents.",
+        "Basic resources are provided following concerns or requests.",
+        "Preventive resources are planned according to risk and competence needs.",
+        "Resource adequacy is reviewed across the business using leading evidence and worker input.",
+        "Long-term resources adapt to emerging risks and the effectiveness of investment is evaluated over time."
+      ]
+    },
+    {
+      "id": "MA-12",
+      "domain": "values",
+      "text": "Consistency of expectations",
+      "options": [
+        "Safety expectations vary widely and exceptions are unexplained.",
+        "Basic expectations are communicated and discussed.",
+        "Expectations apply consistently to employees, leaders and contractors.",
+        "Teams identify conflicting incentives and align management systems with HSE expectations.",
+        "The organisation continually tests whether its incentives and decisions sustain shared values in changing conditions."
+      ]
+    },
+    {
+      "id": "MA-13",
+      "domain": "individual",
+      "text": "Pre-task control checks",
+      "options": [
+        "People often start work without checking relevant controls.",
+        "People check basic conditions when reminded or asked.",
+        "People consistently verify relevant controls before starting and after changes.",
+        "People question weak checks and improve work arrangements with other teams.",
+        "People anticipate new failure modes and contribute to continual improvement of critical-control assurance."
+      ]
+    },
+    {
+      "id": "MA-14",
+      "domain": "individual",
+      "text": "Response to changing conditions",
+      "options": [
+        "People continue with the usual method despite unfamiliar hazards.",
+        "People sometimes seek help when a change is obvious.",
+        "People stop, seek advice and review controls when conditions change.",
+        "People coordinate change reviews and verify that revised controls work in practice.",
+        "People use changing conditions and weak signals to improve future planning and organisational learning."
+      ]
+    },
+    {
+      "id": "MA-15",
+      "domain": "individual",
+      "text": "Applying learning at work",
+      "options": [
+        "Training has little visible connection to daily work.",
+        "People try to apply learning when supported or reminded.",
+        "People demonstrate relevant safe practices and ask for help outside their competence.",
+        "People reflect on task outcomes and help improve competence development across teams.",
+        "People continually evaluate transfer to work and contribute evidence that improves the organisation’s learning system."
+      ]
+    },
+    {
+      "id": "MA-16",
+      "domain": "group",
+      "text": "Team discussion and briefings",
+      "options": [
+        "Teams mainly discuss safety after incidents.",
+        "Teams hold basic safety discussions and invite questions.",
+        "Teams routinely review task risks, changes and unresolved controls before work.",
+        "Teams coordinate risks across departments and check whether discussions lead to action.",
+        "Teams anticipate future risks and continually improve the quality and effectiveness of collective learning."
+      ]
+    },
+    {
+      "id": "MA-17",
+      "domain": "group",
+      "text": "Handover and coordination",
+      "options": [
+        "Important hazards or temporary limitations are often omitted from handover.",
+        "Teams share basic information when asked.",
+        "Teams consistently communicate changed conditions, unresolved risks and responsible owners.",
+        "Teams verify coordination across shifts, departments and contractors and improve weak interfaces.",
+        "Teams anticipate interface failures and use evidence to continually adapt coordination systems."
+      ]
+    },
+    {
+      "id": "MA-18",
+      "domain": "group",
+      "text": "Worker involvement in improvements",
+      "options": [
+        "Improvements are mostly decided without the people doing the work.",
+        "Workers are consulted and suggest basic improvements.",
+        "Workers take part in risk reviews and relevant changes and receive feedback.",
+        "Worker participation shapes priorities across teams and its effectiveness is reviewed.",
+        "Workers and leaders jointly test improvements, share learning and sustain ownership through organisational change."
+      ]
+    },
+    {
+      "id": "MA-19",
+      "domain": "legal",
+      "text": "Awareness of relevant duties",
+      "options": [
+        "People rarely know which HSE duties or rights apply to their work.",
+        "Basic rights and duties are communicated and people know where to ask.",
+        "Role-relevant duties and rights are explained using practical work examples.",
+        "Understanding is reviewed across roles and gaps inform training and management decisions.",
+        "The organisation continually anticipates changes and checks whether legal-awareness learning changes work practice."
+      ]
+    },
+    {
+      "id": "MA-20",
+      "domain": "legal",
+      "text": "Access to current requirements",
+      "options": [
+        "People rely on memory or outdated instructions.",
+        "People can request basic information from a responsible person.",
+        "People can find current, role-relevant instructions and obtain clarification.",
+        "Updates are coordinated across departments and people’s understanding is checked.",
+        "Teams continually improve access and anticipate how changes affect tasks and interfaces."
+      ]
+    },
+    {
+      "id": "MA-21",
+      "domain": "legal",
+      "text": "Raising questions about requirements",
+      "options": [
+        "People usually remain silent when a requirement is unclear.",
+        "People can raise questions and sometimes receive an explanation.",
+        "Questions receive a clear response from a competent source before affected work proceeds.",
+        "Recurring questions trigger reviews of instructions, training and cross-team coordination.",
+        "Question patterns are used to anticipate future ambiguity and continually improve legal-awareness systems."
+      ]
+    }
+  ]
+}

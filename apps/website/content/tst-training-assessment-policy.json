@@ -1,0 +1,30 @@
+{
+  "scope": "TST Training only; international awarding-body examinations unchanged",
+  "mcqPassPercent": 85,
+  "assignmentPassPercent": 65,
+  "componentRule": "Applies to existing assessment components; does not add an assignment or MCQ to a course that does not use it.",
+  "deadlines": {
+    "hira": "10 days",
+    "investigation": "1 week after taught course",
+    "culture": "2 weeks after taught course",
+    "pha": "3 weeks after course",
+    "hazop": "3 weeks after examinations"
+  },
+  "questionThresholds": {
+    "hsw-managers": "17/20",
+    "bbs": "34/40",
+    "ergo": "26/30",
+    "food-safety-l3": "85/100"
+  },
+  "investigationDuration": "2 days",
+  "assignmentDefinition": "Assignment means the course project, as clarified by the user.",
+  "courseOverrides": {
+    "loto": {
+      "duration": "1 day",
+      "assessment": "Multiple-choice examination",
+      "mcqPassPercent": 80,
+      "assignmentRequired": false,
+      "confirmedByUser": "2026-10-25"
+    }
+  }
+}

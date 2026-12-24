@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {objectiveAction,objectiveSummary} from '../lib/culture-objectives.mjs';
+let p=JSON.parse(fs.readFileSync('public/culture-step3-complete-example.json'));const x=p.cultureGovernanceTools.objectives[1];assert.equal(objectiveSummary(x,10).status,'Incomplete data');assert.equal(objectiveSummary(x,9).actual,84);assert.equal(objectiveSummary({...x,months:[]},9).actual,null);
+const members=[{email:'client.owner@simulation.invalid',role:'client'},{email:'sponsor@simulation.invalid',role:'client'},{email:'consultant@simulation.invalid',role:'consultant'}];const act=(email,role,data)=>objectiveAction(p,{email},role,data,members);
+assert.throws(()=>act('client.owner@simulation.invalid','client',{operation:'toolkit-gov-objective-month',id:x.id,month:9,numerator:1,denominator:0,evidence:'test'}));
+p=act('client.owner@simulation.invalid','client',{operation:'toolkit-gov-objective-month',id:x.id,month:9,numerator:9,denominator:10,evidence:'test'});assert.equal(p.cultureGovernanceTools.objectives[1].months[9].actual,90);assert.equal(p.cultureGovernanceTools.objectives[1].months[9].review,null);
+assert.throws(()=>act('client.owner@simulation.invalid','client',{operation:'toolkit-gov-objective-review',id:x.id,month:9,note:'ok'}));p=act('sponsor@simulation.invalid','client',{operation:'toolkit-gov-objective-review',id:x.id,month:9,note:'Verified source'});assert(p.cultureGovernanceTools.objectives[1].months[9].review);
+const sum=p.cultureGovernanceTools.objectives[0];assert.equal(objectiveSummary(sum,9).actual,8);assert.equal(objectiveSummary(sum,9).target,9);
+console.log('PASS YTD calculation, weighted ratio, missing data, owner update, zero denominator rejection and accountable review.');

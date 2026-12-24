@@ -1,0 +1,130 @@
+﻿System
+  âœ“ health ok
+  âœ“ unknown route 404
+  âœ“ team requires auth
+Auth
+  âœ“ login validation 422
+  âœ“ admin-login rejects non super admin with 403
+  âœ“ common login hides super admin (generic 401)
+  âœ“ wrong password 401
+  âœ“ foreign origin refused
+  âœ“ non-JSON body rejected
+  âœ“ super admin login
+  âœ“ CORS echoes the allowed origin only
+  âœ“ no hash in response
+  âœ“ session + csrf cookies set
+  âœ“ permissions returned
+  âœ“ me
+Team list
+  âœ“ list paginated (26 members)
+  âœ“ summary
+  âœ“ super admin not listed
+  âœ“ search
+  âœ“ role + status filter
+  âœ“ department filter
+  âœ“ sort joined desc
+  âœ“ never-signed-in sorts last
+  âœ“ page 3
+Team create
+  âœ“ field validation
+  âœ“ cannot create super admin
+  âœ“ duplicate email + username
+  âœ“ csrf required
+  âœ“ created
+Team show / update
+  âœ“ show + activity
+  âœ“ bad id 404
+  âœ“ updated
+  âœ“ cannot promote to super admin
+  âœ“ photo stored
+  âœ“ photo served to signed-in user
+  âœ“ role change logged
+Status / password / delete
+  âœ“ new member can sign in
+  âœ“ deactivated
+  âœ“ deactivated member's session ended
+  âœ“ inactive cannot sign in
+  âœ“ activated
+  âœ“ member signed in on a second device
+  âœ“ reset needs a temporary password
+  âœ“ weak temporary password rejected
+  âœ“ reset password
+  âœ“ reset response contains no password
+  âœ“ reset ends existing sessions
+  âœ“ reset logged without the password
+  âœ“ old password stops working
+  âœ“ temp password works + must change
+Forced password change
+  âœ“ me allowed while change required
+  âœ“ /api/departments blocked until password changed
+  âœ“ /api/team blocked until password changed
+  âœ“ /api/roles blocked until password changed
+  âœ“ verify-password blocked too
+  âœ“ confirmation mismatch
+  âœ“ must differ from temporary password
+  âœ“ wrong temporary password
+  âœ“ forced change completed
+  âœ“ no password or hash in response
+  âœ“ current session continues after change
+  âœ“ sales agent cannot open Team API
+  âœ“ forced change logged
+  âœ“ flag cleared on member
+  âœ“ soft deleted
+  âœ“ deleted member hidden
+  âœ“ deleted member signed out
+  âœ“ restored (undo)
+  âœ“ primary super admin cannot be deleted
+  âœ“ super admin cannot be deactivated via Team
+Roles & permissions
+  âœ“ roles list
+  âœ“ default permissions seeded
+  âœ— permissions list 115
+  âœ— role permissions by slug 
+  âœ“ protected role locked
+  âœ“ team perms reserved
+  âœ“ unknown permission rejected
+  âœ“ permissions saved by id
+  âœ“ view implied
+Portals via common login
+  âœ“ admin signs in
+  âœ“ admin/manager cannot use Team API
+  âœ“ affiliate signs in
+  âœ“ affiliate profile
+  âœ“ sales_agent signs in
+  âœ“ student signs in
+  âœ“ pending affiliate message
+  âœ“ support role has no portal yet
+Register + change password
+  âœ“ duplicate email on register
+  âœ“ registered + signed in
+  âœ“ password policy published
+  âœ“ change-password requires authentication
+  âœ“ change-password requires CSRF token
+  âœ“ wrong current password
+  âœ“ weak new password (policy message)
+  âœ“ password mismatch
+  âœ“ confirmation required
+  âœ“ learner signed in on a second device
+  âœ“ password changed
+  âœ“ other sessions signed out after change
+  âœ“ current session stays valid after change
+  âœ“ old password no longer works
+  âœ“ new password works
+Verify password + change for team member (logged)
+  âœ“ verify-password rejects wrong password
+  âœ“ verify-password accepts right password
+  âœ“ manager changes password
+  âœ“ manager changes it again
+  âœ“ password events logged
+  âœ“ log has no passwords
+Change-password brute force
+  âœ“ repeated wrong current passwords are rate-limited
+Session expiry
+  âœ“ idle timeout (2 h) ends session
+  âœ“ remember-me session survives idle period
+  âœ“ expired session refused
+Logout + rate limit
+  âœ“ logout
+  âœ“ session gone after logout
+  âœ“ 6th failed attempt rate-limited
+113 passed, 2 failed

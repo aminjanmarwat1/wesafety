@@ -1,0 +1,356 @@
+[
+  {
+    "publicCourseId": "global-1",
+    "title": "NEBOSH Health and Safety at Work Award (HSA)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-2",
+    "title": "NEBOSH HSE Introduction to Incident Investigation (INV)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-5",
+    "title": "NEBOSH International General Certificate in Occupational Health and Safety (GIC)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-7",
+    "title": "NEBOSH HSE Certificate in Process Safety Management (PSM)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-8",
+    "title": "NEBOSH Certificate in Fire Safety (FSC)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-9",
+    "title": "NEBOSH HSE Certificate in Health and Safety Leadership Excellence (HSL)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-10",
+    "title": "NEBOSH Level 6 International Diploma for Occupational Health and Safety Management Professionals (DI)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-11",
+    "title": "NEBOSH Environmental Management Certificate (EMC)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-20",
+    "title": "IOSH Managing safely",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-22",
+    "title": "Certified Safety Professional® (CSP®)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-23",
+    "title": "Associate Safety Professional® (ASP®)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-25",
+    "title": "Exemplar Global ISO 9001:2026 Quality Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-26",
+    "title": "Exemplar Global ISO 45001:2018 Occupational Health and Safety Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-27",
+    "title": "Exemplar Global ISO 14001:2026 Environmental Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-29",
+    "title": "Exemplar Global ISO/IEC 27001:2022 Information Security Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-33",
+    "title": "Exemplar Global ISO/IEC 20000-1:2018 Information Technology Service Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-34",
+    "title": "Exemplar Global ISO 22301:2019 Business Continuity Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-41",
+    "title": "CQI & IRCA ISO 45001:2018 Occupational Health and Safety Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-42",
+    "title": "CQI & IRCA ISO 14001:2026 Environmental Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-43",
+    "title": "CQI & IRCA ISO 9001:2026 Quality Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-44",
+    "title": "CQI & IRCA ISO 22000:2018 Food Safety Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-45",
+    "title": "CQI & IRCA ISO/IEC 27001:2022 Information Security Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-55",
+    "title": "GWO Basic Safety Training for Offshore",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-56",
+    "title": "GWO Basic Safety Training for Onshore",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-57",
+    "title": "GWO Sea Survival",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-95",
+    "title": "Diploma in Business Sustainability (Dipbusiness)®",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-96",
+    "title": "Diploma in Environmental, Social and Governance (DipESG)®",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-97",
+    "title": "Diploma in Corporate Governance (DipGovernance)®",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-98",
+    "title": "CSRD Reporting (CSRD)®",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-114",
+    "title": "ECSI Standard First Aid, CPR, and AED",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-115",
+    "title": "ECSI Advanced First Aid, CPR, and AED",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-116",
+    "title": "ECSI Basic Life Support (BLS) for the Health Care Provider CPR (Professional)",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-124",
+    "title": "ABE Level 5 Diploma in Business Management and Leadership",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-126",
+    "title": "ABE Level 4 Diploma in Business Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-127",
+    "title": "ABE Level 5 Diploma in Business Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-128",
+    "title": "ABE Level 6 Diploma in Business Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-156",
+    "title": "ABE Level 5 Diploma in Applied Financial Trading",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-qualifi-1",
+    "title": "QUALIFI Level 7 Diploma in Occupational Health and Safety Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-qualifi-2",
+    "title": "QUALIFI Level 7 International Diploma in Occupational Health and Safety Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-qualifi-3",
+    "title": "QUALIFI Level 7 International Diploma in Process Safety Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-4",
+    "title": "OTHM Level 7 Diploma in Project Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-qualifi-5",
+    "title": "QUALIFI Level 6 Diploma in Health and Safety Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-qualifi-6",
+    "title": "QUALIFI Level 5 Extended Diploma in Occupational Health and Safety",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-qualifi-7",
+    "title": "QUALIFI Level 6 Diploma in Occupational Health and Safety Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-8",
+    "title": "OTHM Level 6 Certificate in Occupational Health and Safety",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-9",
+    "title": "OTHM Level 7 Diploma in Environmental and Sustainability Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-10",
+    "title": "OTHM Level 7 Diploma in Occupational Health and Safety Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-11",
+    "title": "OTHM Level 3 Technical Certificate in Occupational Health and Safety",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-12",
+    "title": "OTHM Level 5 Certificate in Health and Safety",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-othm-13",
+    "title": "OTHM Level 6 Diploma in Occupational Health and Safety",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-iosh-certificate-3",
+    "title": "IOSH Level 3 Certificate in Occupational Safety and Health Principles and Practice",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-iosh-diploma-6",
+    "title": "IOSH Level 6 Diploma in Occupational Safety and Health Leadership and Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-abe-leadership-3",
+    "title": "ABE Level 3 Foundation Diploma in Leadership",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-abe-business-3",
+    "title": "ABE Level 3 Diploma in Business Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-isep-foundation",
+    "title": "ISEP Foundation Certificate in Sustainability and Environmental Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-isep-certificate",
+    "title": "ISEP Certificate in Sustainability and Environmental Management",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-isep-managers",
+    "title": "ISEP Environmental Sustainability Skills for Managers",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-exemplar-27701",
+    "title": "Exemplar Global ISO/IEC 27701:2025 Privacy Information Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  },
+  {
+    "publicCourseId": "global-exemplar-42001",
+    "title": "Exemplar Global ISO/IEC 42001:2023 Artificial Intelligence Management System Lead Auditor",
+    "platformCourseId": null,
+    "enrolmentEnabled": false
+  }
+]

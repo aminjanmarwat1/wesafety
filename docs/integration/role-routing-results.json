@@ -1,0 +1,102 @@
+{
+  "ranAt": "2026-11-02T09:59:18.346Z",
+  "pass": 19,
+  "fail": 0,
+  "results": [
+    {
+      "name": "anonymous /dashboard ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "no protected content exposed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lands on /dashboard",
+      "ok": true,
+      "detail": "http://localhost:3000/dashboard#/apps"
+    },
+    {
+      "name": "shows the WeSafety central dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shows GLOBAL SUPER ADMIN and TST KPI Management in the WeSafety rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "old TST sidebar is NOT shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "after refresh still /dashboard with WeSafety",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI deep link survives refresh (#/kpi/analytics)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client-side \"Dashboard\" link from the old shell opens WeSafety",
+      "ok": true,
+      "detail": "http://localhost:3000/dashboard#/apps"
+    },
+    {
+      "name": "no uncaught page errors (SA flow)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "private page also lands on /dashboard with WeSafety",
+      "ok": true,
+      "detail": "http://localhost:3000/dashboard#/apps"
+    },
+    {
+      "name": "opens the existing TST React admin portal (/admin/…)",
+      "ok": true,
+      "detail": "http://localhost:3000/admin/dashboard"
+    },
+    {
+      "name": "is NOT the WeSafety dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "React admin shell with TST modules visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TST Admin typing /dashboard does NOT get the WeSafety shell",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "affiliate portal opens",
+      "ok": true,
+      "detail": "http://localhost:3000/affiliate/dashboard"
+    },
+    {
+      "name": "sales-agent portal opens",
+      "ok": true,
+      "detail": "http://localhost:3000/sales-agent/dashboard"
+    },
+    {
+      "name": "learner portal opens",
+      "ok": true,
+      "detail": "http://localhost:3000/student/dashboard"
+    },
+    {
+      "name": "Super Admin with a wrong password stays on /login with an error",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "checked": "2026-10-22",
+  "courseId": "global-25",
+  "sourceFile": "PCD21-QMS-Certification-Requirements-Edition-4.0-16-September-2026-1(1).pdf",
+  "sources": [
+    "https://exemplarglobal.org/certification/quality-management-system-iso-9001-auditor/",
+    "https://www.iso.org/standard/9001",
+    "https://exemplarglobal.org/consultations/iso-90012026-pcd21-certification-requirements-edition-4/"
+  ],
+  "notes": [
+    "ISO official page verifies ISO 9001:2026 published 16 September 2026.",
+    "Public Exemplar consultation page says final Edition 4 publication follows review; uploaded Edition 4 thresholds and transition deadline explicitly labelled reference and subject to confirmation, not silently asserted as current final rules.",
+    "PCD21 is personnel certification requirements, not an approved training syllabus. Learning themes are TST editorial design.",
+    "Do not claim that five-day completion grants Lead Auditor grade or organisation ISO certification.",
+    "Existing prices and five-day TST catalogue duration preserved.",
+    "2015 course URL retained as redirect to 2026 detail in VI and EN."
+  ],
+  "newCourses": 0
+}

@@ -1,0 +1,18 @@
+{
+  "suite": "Stage 1.3.6 KPI migration (browser, Microsoft Edge)",
+  "base": "http://127.0.0.1:3171",
+  "ranAt": "2026-12-22T19:20:57.653Z",
+  "pass": 0,
+  "fail": 1,
+  "results": [
+    {
+      "section": "A. The Super Admin lands on the WeSafety Central Dashboard",
+      "name": "browser suite completed without an unexpected error",
+      "result": "FAIL",
+      "detail": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3171/login\", waiting until \"networkidle\"\u001b[22m\n\n    at signIn (C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-kpi-migration-browser.cjs:76:13)\n    at async C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-kpi-migration-browser.cjs:88:18"
+    }
+  ],
+  "pageErrors": [],
+  "knownPreexistingPageErrors": [],
+  "chartLibrary": null
+}

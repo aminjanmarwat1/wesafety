@@ -1,0 +1,46 @@
+{
+  "checked": "2026-10-22",
+  "courseIds": [
+    "global-114",
+    "global-116",
+    "global-115"
+  ],
+  "products": {
+    "global-114": {
+      "ISBN": "9781284314663",
+      "edition": "9th",
+      "copyright": "2027"
+    },
+    "global-116": {
+      "ISBN": "9781284329766",
+      "edition": "7th",
+      "copyright": "2027"
+    },
+    "global-115": {
+      "ISBN": "9781284234367",
+      "edition": "8th",
+      "copyright": "2022"
+    }
+  },
+  "sources": [
+    "https://www.ecsinstitute.org/catalog/productdetails/9781284329766",
+    "https://www.ecsinstitute.org/catalog/productdetails/9781284314663",
+    "https://www.ecsinstitute.org/training-programs/training",
+    "https://www.ecsinstitute.org/catalog/productdetails/9781284234367",
+    "https://www.ecsinstitute.org/docs/default-source/ecsi-documents/ecsi-course-matrix.pdf"
+  ],
+  "verification": "Official product overview and Contents tabs read in browser; blended assessment conditions read in primary ECSI training page",
+  "keptSeparate": [
+    "book price and TST tuition",
+    "eLearning knowledge and hands-on skills evaluation",
+    "ECSI completion and AHA credentials"
+  ],
+  "newCourses": 0,
+  "pricing": "unchanged",
+  "advancedSource": "Advanced First Aid, CPR, and AED.docx supplied by TST",
+  "sourceCorrections": [
+    "Advanced Word file gives17\u201321hours and5hours; official ECSI course matrix gives36\u201340hours. Display uses the official matrix as a reference, subject to confirmed delivery.",
+    "Removed NEBOSH template wording and unsubstantiated clinical career eligibility.",
+    "Seven key learning areas only, as requested by the user. No full chapter list displayed."
+  ]
+}

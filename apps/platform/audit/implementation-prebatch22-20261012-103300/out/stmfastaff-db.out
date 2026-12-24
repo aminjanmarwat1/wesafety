@@ -1,0 +1,22 @@
+﻿PASS private Super Admin enrolls its own factor before policy control
+PASS actual policy form persists enforcement with factor reauthentication
+PASS existing mobile staff session reaches dedicated enrollment and logout boundary
+PASS verified setup keeps one-time recovery codes visible until acknowledgement
+PASS saved-code acknowledgement reloads into actual staff workflow without redisplaying secrets
+PASS staff cannot remove required factor through security UI
+PASS verified Super Admin can remove enforcement through the same form
+PASS staff security remains usable after policy removal
+PASS staff setup and recovery fit a 390px viewport
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: no page exceptions during staff policy and enrollment workflows
+    at ok (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/stmfastaff-db.mjs:35:10)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/stmfastaff-db.mjs:175:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+Node.js v22.14.0

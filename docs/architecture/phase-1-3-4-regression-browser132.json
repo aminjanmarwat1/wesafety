@@ -1,0 +1,53 @@
+{
+  "ranAt": "2026-12-20T08:45:28.220Z",
+  "base": "http://127.0.0.1:3137",
+  "pass": 9,
+  "fail": 0,
+  "results": [
+    {
+      "name": "drawer shows \"Roles & access\" with the primary role, portal and permission summary",
+      "result": "PASS",
+      "detail": "Support Primary Portal access Admin portal Permissions 8 across 4 modules Permission summary Add a role… Add role"
+    },
+    {
+      "name": "adding Finance asks for confirmation and names its sensitive permissions",
+      "result": "PASS",
+      "detail": "Add the Finance role? Sec Test support keeps their current roles and also gets 14 permissions from Finance. It applies from their next request. Sensitive: payouts.approve, payouts.process Cancel Add r"
+    },
+    {
+      "name": "Finance appears as an additional role (removable), Support stays primary",
+      "result": "PASS",
+      "detail": "Support Primary Finance Remove Portal access Admin portal Permissions 22 across 11 modules · 2 sensitive Permission summary Add a role… Add role"
+    },
+    {
+      "name": "Support + Finance: the staff sidebar now shows Management AND Financial",
+      "result": "PASS",
+      "detail": "[\"management\",\"financial\",\"analytics\",\"communication\",\"system\"]"
+    },
+    {
+      "name": "…and Payouts opens (no access-denied panel)",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3137/admin/payouts"
+    },
+    {
+      "name": "removing asks for confirmation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Finance is gone; only the primary role remains",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a Sales Agent: the panel explains additional roles aren't available, no role picker",
+      "result": "PASS",
+      "detail": "Sales Agent Primary Portal access Sales Agent portal Permissions 14 across 7 modules · 1 sensitive Permission summary Additional roles can only be added to Admin-portal accounts (Admin, Support, Fina"
+    },
+    {
+      "name": "no JavaScript errors in the Super Admin Team page",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

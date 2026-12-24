@@ -1,0 +1,215 @@
+{
+  "version": "TST-REPORT-MAP-v1",
+  "source": "3. Report Generator.xlsx · Report / Question Map",
+  "status": "Proposed reporting crosswalk; not a validated CultureSAFE scoring map",
+  "areas": [
+    {
+      "id": "A1",
+      "name": "Leadership and Commitment",
+      "dimensions": [
+        {
+          "id": "A1D1",
+          "name": "Management Credibility",
+          "domains": [
+            "beliefs",
+            "values"
+          ],
+          "review": "Check consistency between commitments and decisions; triangulate workforce perceptions with leadership actions."
+        },
+        {
+          "id": "A1D2",
+          "name": "Management Involvement in Routine Day-to-Day HSE Assurance",
+          "domains": [
+            "individual",
+            "group"
+          ],
+          "review": "Check leadership visibility, dialogue and follow-up during normal operations."
+        },
+        {
+          "id": "A1D3",
+          "name": "Management Engagement in Key HSE Initiatives",
+          "domains": [
+            "attitudes",
+            "values",
+            "group"
+          ],
+          "review": "Check leadership participation, resources and ownership in priority improvements."
+        },
+        {
+          "id": "A1D4",
+          "name": "Management Knowledge and Skills with HSE Impact",
+          "domains": [
+            "knowledge",
+            "individual"
+          ],
+          "review": "Check whether leaders understand risk controls and apply this knowledge in decisions."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Governance",
+      "dimensions": [
+        {
+          "id": "A2D1",
+          "name": "Organisational HSE Vision, Roles and Targets",
+          "domains": [
+            "values",
+            "legal"
+          ],
+          "review": "Check vision, accountability, relevant duties and measurable goals."
+        },
+        {
+          "id": "A2D2",
+          "name": "Human Resource Policies with HSE Impact",
+          "domains": [
+            "knowledge",
+            "values",
+            "individual"
+          ],
+          "review": "Check how competence, staffing, induction and promotion support safe work."
+        },
+        {
+          "id": "A2D3",
+          "name": "Operations Policies with HSE Impact",
+          "domains": [
+            "knowledge",
+            "legal",
+            "individual"
+          ],
+          "review": "Check how operational decisions and instructions reflect relevant HSE obligations and controls."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Work Management Systems",
+      "dimensions": [
+        {
+          "id": "A3D1",
+          "name": "Management of Day-to-Day Operations",
+          "domains": [
+            "knowledge",
+            "individual",
+            "group"
+          ],
+          "review": "Check task planning, critical controls, supervision and coordination."
+        },
+        {
+          "id": "A3D2",
+          "name": "Systematic Management of Change",
+          "domains": [
+            "knowledge",
+            "individual",
+            "group"
+          ],
+          "review": "Check risk review, consultation and verification when conditions or work change."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Competent and Learning Organisation",
+      "dimensions": [
+        {
+          "id": "A4D1",
+          "name": "Staff Competency and Training",
+          "domains": [
+            "knowledge",
+            "individual",
+            "legal"
+          ],
+          "review": "Link role requirements to WCMS evidence, development plans and workplace competence checks."
+        },
+        {
+          "id": "A4D2",
+          "name": "Learning from Internal Operating Experience",
+          "domains": [
+            "knowledge",
+            "attitudes",
+            "group"
+          ],
+          "review": "Check learning from incidents, near misses, observations and successful work."
+        },
+        {
+          "id": "A4D3",
+          "name": "Learning from External Case Studies and Organisations",
+          "domains": [
+            "knowledge",
+            "beliefs"
+          ],
+          "review": "Check use and adaptation of relevant external learning."
+        },
+        {
+          "id": "A4D4",
+          "name": "Systematic Knowledge Dissemination",
+          "domains": [
+            "knowledge",
+            "group"
+          ],
+          "review": "Check access to current knowledge and whether learning reaches affected roles and shifts."
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Ownership and Teamwork",
+      "dimensions": [
+        {
+          "id": "A5D1",
+          "name": "Stakeholder Perception of HSE Value and Teamwork",
+          "domains": [
+            "values",
+            "attitudes",
+            "beliefs"
+          ],
+          "review": "Check shared priorities and perceptions of teamwork under competing demands."
+        },
+        {
+          "id": "A5D2",
+          "name": "Stakeholder Ownership of HSE",
+          "domains": [
+            "values",
+            "individual",
+            "group"
+          ],
+          "review": "Check responsibility and follow-through across leadership and workforce roles."
+        },
+        {
+          "id": "A5D3",
+          "name": "Stakeholder Engagement and Empowerment",
+          "domains": [
+            "attitudes",
+            "group"
+          ],
+          "review": "Check consultation, stop-work support and participation in improvements."
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Communication and Reporting",
+      "dimensions": [
+        {
+          "id": "A6D1",
+          "name": "HSE Information Channels",
+          "domains": [
+            "group",
+            "knowledge"
+          ],
+          "review": "Check accessibility, timeliness and coordination of HSE communication."
+        },
+        {
+          "id": "A6D2",
+          "name": "Factors Affecting HSE Reporting",
+          "domains": [
+            "attitudes",
+            "beliefs",
+            "group"
+          ],
+          "review": "Check trust, barriers, fair treatment and feedback after concerns are raised."
+        }
+      ]
+    }
+  ]
+}

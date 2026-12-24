@@ -1,0 +1,73 @@
+﻿Super Admin: All orders from MySQL
+  ✓ server pagination (10 of 79)
+  ✓ every order on the page exists in MySQL
+  ✓ no mock commission actions
+Super Admin: search, filters, pagination (server-side)
+  ✓ search by order number ORD-10001
+  ✓ status = cancelled (4)
+  ✓ payment status = awaiting verification
+  ✓ payment method filter
+  ✓ course filter (10)
+  ✓ date range sent to the API
+  ✓ page 2
+Super Admin: Pending tab — KPIs and Approve (no auto-enroll)
+  ✓ KPIs from MySQL (13 pending)
+  ✓ no invented KPIs
+  ✓ toast
+  ✓ ORD-10001: payment paid, order confirmed
+  ✓ no enrollment created automatically
+  ✓ logged
+Super Admin: Reject a payment with a reason
+  ✓ reason required
+  ✓ PAY-00002-1 failed, order still pending and unpaid
+Super Admin: Inspect → record a payment → approve
+  ✓ dialog shows the ledger from MySQL
+  ✓ pending payment recorded
+  ✓ approved from the dialog → confirmed
+Super Admin: New Order (two courses, paid) → Enroll from the order
+  ✓ client validation
+  ✓ ORD-10080: 2 items at course prices, paid
+  ✗ FAILED: locator.click: Timeout 30000ms exceeded.
+Super Admin: partial refund from the row menu
+  ✓ refund row linked; order partially refunded
+  ✓ Refunded tab shows it with the reason
+Super Admin: cancel an unpaid order
+  ✓ cancelled; its pending payment cancelled too
+  ✓ Cancelled tab shows the reason
+Super Admin: export CSV (real rows)
+  ✓ CSV has all 80 orders
+Super Admin: dashboard quick action opens the real dialog
+  ✓ Create Course Order dialog
+Admin: orders list from MySQL
+  ✓ KPIs + 10 rows of 80
+  ✓ search (in the URL)
+  ✓ status filter
+  ✓ payment status filter
+  ✓ course filter by id
+  ✓ method filter
+  ✓ error state
+  ✓ empty state
+Admin: create a multi-course order (prices from the database)
+  ✓ unit price locked without orders.override_price
+  ✓ ORD-10081 saved (total 66000)
+  ✗ FAILED: locator.click: Timeout 30000ms exceeded.
+Admin: pending payment → reject → record → paid → enroll → complete
+  ✗ FAILED: locator.click: Timeout 30000ms exceeded.
+Admin: refund limit and partial refund
+  ✗ FAILED: locator.click: Timeout 30000ms exceeded.
+Admin: cancel an unpaid order from the list
+  ✓ reason required
+  ✓ ORD-10057 cancelled
+Admin: Quick Actions → Create Order opens the real dialog
+  ✓ dialog open, ?create cleared from the URL
+Admin: permissions hide controls; API still enforces
+  ✓ no Create order button
+  ✓ row menu shows only allowed actions
+  ✓ details page hides Refund / Record payment
+  ✓ API refuses order creation (403)
+Responsive: both order pages at 390px
+  ✓ sa: no horizontal page overflow
+  ✓ admin: no horizontal page overflow
+  ✓ no page errors
+  ✓ no 5xx API responses
+50 passed, 4 failed

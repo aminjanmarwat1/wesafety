@@ -1,0 +1,65 @@
+﻿1. Access
+  ✓ anonymous → 401
+  ✓ learner → 403 on /api/analytics
+  ✓ learner → 403 on /api/analytics/options
+  ✓ learner → 403 on /api/analytics/timeseries
+  ✓ learner → 403 on /api/analytics/overview
+  ✓ sales agent → 403 on /api/analytics
+  ✓ sales agent → 403 on /api/analytics/options
+  ✓ sales agent → 403 on /api/analytics/timeseries
+  ✓ sales agent → 403 on /api/analytics/overview
+  ✓ affiliate → 403 on /api/analytics
+  ✓ affiliate → 403 on /api/analytics/options
+  ✓ affiliate → 403 on /api/analytics/timeseries
+  ✓ affiliate → 403 on /api/analytics/overview
+  ✓ learner → 403 on the staff dashboard
+  ✓ admin (reports.view) → 200 with five headline metrics
+  ✓ options: real courses, affiliates and agents
+2. Periods and comparison
+  ✓ default: last 90 days by week vs the 90 days before
+  ✓ last year comparison and daily buckets for 30 days
+  ✓ no comparison → previous values are null; 12 monthly buckets
+  ✓ 422 for period=custom&from=2026-05-01
+  ✓ 422 for compare=yesterday
+  ✓ 422 for channel=tiktok
+  ✓ today: no NaN / Infinity even with empty buckets
+3. Revenue
+  ✓ net revenue now and before match the payment ledger
+  ✓ average order value = paid ÷ paid orders
+  ✓ refund rate (up is bad)
+  ✓ the weekly series adds up to both totals
+  ✓ channel split adds up to net revenue (each order once)
+4. Students
+  ✓ new students match
+  ✓ growth's running total ends at today's student count
+  ✓ sources add up to new students
+5. Orders
+  ✓ placed and paid orders match
+  ✓ status mix and trend add up to orders placed
+  ✓ real order statuses only
+6. Channel and partner filters
+  ✓ channel=affiliate: affiliate revenue only
+  ✓ … and no agent revenue
+  ✓ agent filter: that agent only
+7. Commissions
+  ✓ commission earned = stored commissions
+  ✓ each bucket: affiliate + agent = total
+  ✓ affiliate share
+  ✓ paid out = paid payouts (not commission)
+8. Time series
+  ✓ day: 30 zero-filled buckets covering the period
+  ✓ week: 5 zero-filled buckets covering the period
+  ✓ month: 2 zero-filled buckets covering the period
+  ✓ revenue series total = ledger net
+  ✓ students series total
+  ✓ unknown metric → 422
+9. Dashboards
+  ✓ admin dashboard KPIs match the tables
+  ✓ orders today and a 7-day trend
+  ✓ pending tasks come from the real queues, each with a link
+  ✓ no invented tickets or mock records
+  ✓ today: hourly buckets from 00:00
+  ✓ widgets the role can't see stay empty
+  ✓ Super Admin overview: 30-day net revenue, 12-month trend, channel shares
+  ✓ admins with reports.view may read it too
+55 passed, 0 failed

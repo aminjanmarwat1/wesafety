@@ -1,0 +1,461 @@
+{
+  "suite": "Stage 1.3.6 KPI migration (browser, Microsoft Edge)",
+  "base": "http://127.0.0.1:3171",
+  "ranAt": "2026-12-22T19:24:35.752Z",
+  "pass": 70,
+  "fail": 4,
+  "results": [
+    {
+      "section": "A. The Super Admin lands on the WeSafety Central Dashboard",
+      "name": "sign-in through the /login form ends on /dashboard",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/dashboard#/apps"
+    },
+    {
+      "section": "A. The Super Admin lands on the WeSafety Central Dashboard",
+      "name": "it is the WeSafety shell (header strip, WeSafety app object), not a React dashboard",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. The Super Admin lands on the WeSafety Central Dashboard",
+      "name": "the first view is WeSafety's own landing (Apps & Services, #/apps), not the ISO dashboard, a KPI page or React",
+      "result": "PASS",
+      "detail": "#/apps"
+    },
+    {
+      "section": "A. The Super Admin lands on the WeSafety Central Dashboard",
+      "name": "header \"TST + WeSafety Central Platform\" link opens that landing (#/apps)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. The Super Admin lands on the WeSafety Central Dashboard",
+      "name": "WeSafety's own navigation rail carries the TST KPI Management app",
+      "result": "PASS",
+      "detail": "Home\nProject Management\nTST KPI Management\nCustomers\nOSHE Training\nIncident Investigation\nISO Audit\nISO Consultant\nApps"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "clicking the rail app opens #/kpi (KPI Overview)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "module sidebar lists the eight required modules in the brief's order",
+      "result": "FAIL",
+      "detail": "KPI Overview | Business Analytics | KPI Reports & Exports | Sales Team Performance | Sales Agents & Targets | Affiliate Performance | Affiliate Management | Employees & Teams | Activity Log"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"KPI Overview\": opens #/kpi, title \"TST KPI Overview\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "TST KPI Overview / KPI Overview / Platform overview · last 30 days, as on the former TST dashboard\nNET REVENUE\nPKR 498,700\nLast 30 days\nTOTAL ORDERS\n9\nLas"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"Business Analytics\": opens #/kpi/analytics, title \"Business Analytics\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "Business Analytics / Business Analytics / Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nDigital Marketing Mastery\nFire Safety & E"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"KPI Reports & Exports\": opens #/kpi/reports, title \"KPI Reports & Exports\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "KPI Reports & Exports / KPI Reports & Exports / Report\nSales\nAffiliates\nCommissions\nPayouts\nLoyalty\nDate\nAll time\nToday\nLast 7 days\nLast 30 days\nThis month\nCustom range"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"Sales Team Performance\": opens #/kpi/sales-team, title \"Sales Team Performance\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "Sales Team Performance / Sales Team Performance / REVENUE\nPKR 55,000\nSales recorded by agents\nTARGET\nPKR 600,000\nCombined target for the period\nTARGET ATTAINMENT\n9.2%\nRev"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"Sales Agents & Targets\": opens #/kpi/sales-agents, title \"Sales Agents & Targets\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "Sales Agents & Targets / Sales Agents & Targets / Search\nStatus\nAll\nActive\nOn leave\nInactive\nRegion\nAll regions\nLahore\nTest\nPeriod\nThis month\nLast month\nLast 90 days\nLast"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"Affiliate Performance\": opens #/kpi/affiliates, title \"Affiliate Performance\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "Affiliate Performance / Affiliate Performance / Affiliate\nAll affiliates\nBilal Media House\nHamid Traders\nKamran Ali\nNadia Rahman\nSafety First Academy\nFrom\nTo\n\n24 Nov 20"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"Employees & Teams\": opens #/kpi/employees, title \"Employees & Teams\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "Employees & Teams / Employees & Teams / Search\nRole\nAll roles\nAdmin / Manager\nSales Agent\nSupport\nFinance\nMarketing\nDepartment\nAll departments\nManagement\nSales\n"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "\"Activity Log\": opens #/kpi/activity, title \"Activity Log\", marked current, live data without an error",
+      "result": "PASS",
+      "detail": "Activity Log / Activity Log / Search\nLog\nAll\nAdmin actions\nFinancial logs\nRange\nToday\nLast 7 days\nLast 30 days\nThis month\nAll time\nType\nAll types\nstud"
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "breadcrumb \"WeSafety Central Platform\" opens the WeSafety landing (#/apps)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "following the breadcrumb shows the WeSafety Apps page, which lists TST KPI Management",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Navigation: WeSafety rail -> KPI app -> module sidebar (8 pages)",
+      "name": "old #/team link still redirects to #/kpi/employees",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Net revenue, Total orders, Active affiliates, Pending payouts = API",
+      "result": "PASS",
+      "detail": "{\"screen\":[\"PKR 498,700\",\"9\",\"4\",\"PKR 0\"],\"api\":[\"PKR 498,700\",\"9\",\"4\",\"PKR 0\"]}"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "revenue and order changes are the server's percentages (or none when there is no comparison)",
+      "result": "PASS",
+      "detail": "/null /null"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Active affiliates hint shows the server's count of approvals this month; Pending payouts the awaiting-review count",
+      "result": "PASS",
+      "detail": "Active now; 0 new approvals this month | Current open requests: 0 awaiting review"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Revenue, last 12 months: 12 rows, every month's net revenue, commission and orders = API",
+      "result": "PASS",
+      "detail": "[[\"Nov 26\",\"PKR 0\",\"PKR 0\",\"0\"],[\"Dec 26\",\"PKR 498,700\",\"PKR 2,750\",\"9\"]]"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Revenue by channel rows = API (share and amount)",
+      "result": "PASS",
+      "detail": "[[\"Direct\",\"89.0%\",\"PKR 443,700\"],[\"Sales agent\",\"11.0%\",\"PKR 55,000\"]]"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Recent orders rows = API (order, amount, commission)",
+      "result": "PASS",
+      "detail": "6 vs 6"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Recent activity rows = API",
+      "result": "PASS",
+      "detail": "6 vs 6"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Affiliate performance (top partners) rows = API",
+      "result": "PASS",
+      "detail": "0 vs 0"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Top courses rows = API",
+      "result": "PASS",
+      "detail": "4 vs 4"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Commission earned by month rows = API",
+      "result": "PASS",
+      "detail": "12 vs 12"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Recent transactions: newest 5 = API",
+      "result": "PASS",
+      "detail": "5 vs 8"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Headline performance cards (5) = API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "Operational snapshot (learners, courses, orders today, pending enrolments) = API",
+      "result": "PASS",
+      "detail": "[\"50\",50]"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "business data is present (the comparison is not all zeros)",
+      "result": "PASS",
+      "detail": "498700"
+    },
+    {
+      "section": "C1. Overview: screen = API (platform overview of the former TST dashboard, headline, snapshot)",
+      "name": "charts: drawn when the charting library loads, otherwise each chart frame says it could not load (no blank frame)",
+      "result": "PASS",
+      "detail": "{\"library\":true,\"canvases\":2,\"drawn\":2,\"notes\":0}"
+    },
+    {
+      "section": "C2. Analytics: screen = API for two sections",
+      "name": "Revenue section metric cards (4) = API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C2. Analytics: screen = API for two sections",
+      "name": "Orders section metric cards (4) = API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C2. Analytics: screen = API for two sections",
+      "name": "Orders by status rows = API",
+      "result": "PASS",
+      "detail": "[[\"Confirmed\",\"9\",\"0\"]]"
+    },
+    {
+      "section": "C3. Reports & exports: screen = API; CSV / Excel / PDF downloads; recent exports",
+      "name": "Sales report KPI cards (6) = API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C3. Reports & exports: screen = API; CSV / Excel / PDF downloads; recent exports",
+      "name": "Report centre: one row per report (5) with the API's headline and secondary figures",
+      "result": "PASS",
+      "detail": "[[\"Sales Report\",\"Net Revenue: PKR 4,680,050\"],[\"Affiliate Report\",\"Referred Revenue: PKR 1,230,100\"],[\"Commission Report\",\"Total Commission: PKR 138,830\"],[\"Payout Report\",\"Total Paid: PKR 0\"],[\"Loyalty Report\",\"Points Issued: 600 pts\"]]"
+    },
+    {
+      "section": "C3. Reports & exports: screen = API; CSV / Excel / PDF downloads; recent exports",
+      "name": "first report table (courses) shows the API's page of rows",
+      "result": "PASS",
+      "detail": "10 vs 10"
+    },
+    {
+      "section": "C3. Reports & exports: screen = API; CSV / Excel / PDF downloads; recent exports",
+      "name": "Export CSV / XLSX / PDF each download a real file (.csv text, .xlsx PK zip, .pdf %PDF)",
+      "result": "PASS",
+      "detail": "[{\"name\":\"sales-report-2026-12-23.csv\",\"size\":11979,\"head\":\"ï»¿\\\"\"},{\"name\":\"sales-report-2026-12-23.xlsx\",\"size\":70621,\"head\":\"PK\\u0003\\u0004\"},{\"name\":\"sales-report-2026-12-23.pdf\",\"size\":59734,\"head\":\"%PDF\"}]"
+    },
+    {
+      "section": "C3. Reports & exports: screen = API; CSV / Excel / PDF downloads; recent exports",
+      "name": "Recent exports now lists the three downloaded files",
+      "result": "PASS",
+      "detail": "[\"sales-report-2026-12-23.pdf\",\"sales-report-2026-12-23.xlsx\",\"sales-report-2026-12-23.csv\",\"sales-report-courses-2026-12-23.xlsx\"]"
+    },
+    {
+      "section": "C3. Reports & exports: screen = API; CSV / Excel / PDF downloads; recent exports",
+      "name": "\"Open report\" in the report centre switches to that report",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C4. Sales team performance: screen = API; change shown only where TST shows it",
+      "name": "all eight team cards = API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C4. Sales team performance: screen = API; change shown only where TST shows it",
+      "name": "no invented \"% change\" on Target, Target attainment, Leads or Conversion",
+      "result": "PASS",
+      "detail": ",,,"
+    },
+    {
+      "section": "C4. Sales team performance: screen = API; change shown only where TST shows it",
+      "name": "pipeline table: leads and expected value per stage = API",
+      "result": "PASS",
+      "detail": "[[\"new\",\"1\",\"PKR 80,000\"],[\"contacted\",\"0\",\"PKR 0\"],[\"interested\",\"0\",\"PKR 0\"],[\"follow up\",\"0\",\"PKR 0\"],[\"qualified\",\"0\",\"PKR 0\"],[\"converted\",\"3\",\"PKR 55,000\"],[\"lost\",\"0\",\"PKR 0\"]]"
+    },
+    {
+      "section": "C4. Sales team performance: screen = API; change shown only where TST shows it",
+      "name": "sales test data present (revenue > 0, target > 0)",
+      "result": "PASS",
+      "detail": "55000/600000"
+    },
+    {
+      "section": "C5. Sales agents & targets: screen = API; commission; target write round trip",
+      "name": "agent rows = API (revenue, attainment, commission earned, rate per agent)",
+      "result": "PASS",
+      "detail": "[[\"Sec Test agent\\nAGT-0088 · agent_65baec@sec-test.invalid\",\"Test\",\"active\",\"4\",\"3\",\"PKR 55,000\",\"Save\",\"36.7%\",\"PKR 2,750\",\"5.0%\"],[\"Ali Raza\\nAGT-0003 · sales@example.com\",\"Lahore\",\"active\",\"0\",\"0\",\"PKR 0\",\"Save\",\"0.0%\",\"PKR 0\",\"5.0%\"]]"
+    },
+    {
+      "section": "C5. Sales agents & targets: screen = API; commission; target write round trip",
+      "name": "sales commission summary = API (earned, pending validation, available, reversed)",
+      "result": "PASS",
+      "detail": "[\"PKR 2,750\",\"PKR 2,750\"]"
+    },
+    {
+      "section": "C5. Sales agents & targets: screen = API; commission; target write round trip",
+      "name": "commission by agent rows = API",
+      "result": "PASS",
+      "detail": "9 vs 9"
+    },
+    {
+      "section": "C5. Sales agents & targets: screen = API; commission; target write round trip",
+      "name": "monthly target saved through the UI (CSRF-protected), re-read from the API, then restored",
+      "result": "PASS",
+      "detail": "150000 -> 151000/151000 -> 150000"
+    },
+    {
+      "section": "C6. Affiliate performance: screen = API; corrected conversion-rate label; funnel",
+      "name": "all eight affiliate cards = API (incl. Leads and Conversions as on the TST page)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C6. Affiliate performance: screen = API; corrected conversion-rate label; funnel",
+      "name": "Conversion rate is described as conversions ÷ sign-ups with the previous rate, no % change of a %",
+      "result": "PASS",
+      "detail": "Conversions ÷ sign-ups · was 0.0%"
+    },
+    {
+      "section": "C6. Affiliate performance: screen = API; corrected conversion-rate label; funnel",
+      "name": "funnel = API counts, each step as a share of the step before",
+      "result": "PASS",
+      "detail": "[[\"Clicks\",\"31\",\"—\"],[\"Leads\",\"23\",\"74.2%\"],[\"Student sign-ups\",\"0\",\"0.0%\"],[\"Paid conversions\",\"0\",\"—\"]]"
+    },
+    {
+      "section": "C6. Affiliate performance: screen = API; corrected conversion-rate label; funnel",
+      "name": "per-period breakdown (revenue, commission) is collapsed by default and has one row per API bucket",
+      "result": "PASS",
+      "detail": "30 vs 30"
+    },
+    {
+      "section": "C7. Employees: screen = API; read-only (no write request, no edit controls)",
+      "name": "Team members, Active, Inactive, Pending = API",
+      "result": "FAIL",
+      "detail": "[\"33\",33]"
+    },
+    {
+      "section": "C7. Employees: screen = API; read-only (no write request, no edit controls)",
+      "name": "employee directory rows = API (name/e-mail, role, status)",
+      "result": "FAIL",
+      "detail": "10 vs 10"
+    },
+    {
+      "section": "C7. Employees: screen = API; read-only (no write request, no edit controls)",
+      "name": "no create / edit / deactivate / delete / reset controls on Employees",
+      "result": "FAIL",
+      "detail": "+ Add team member,Edit,Suspend,Reset password,Delete,Edit,Suspend,Reset password,Delete,Edit,Activate,Reset password,Delete,Edit,Suspend,Reset password,Delete,Edit,Suspend,Reset password,Delete,Edit,Suspend,Reset password,Delete,Edit,Suspend,Reset password,Delete,Edit,Activate,Reset password,Delete,Edit,Suspend,Reset password,Delete,Edit,Suspend,Reset password,Delete"
+    },
+    {
+      "section": "C7. Employees: screen = API; read-only (no write request, no edit controls)",
+      "name": "using the Employees page (load, filter) sent no write request to the API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C8. Activity log: screen = API; category filter; export all (CSV)",
+      "name": "Events, Today, Financial & security, Failed or flagged = API",
+      "result": "PASS",
+      "detail": "[\"154\",154,\"109\",109]"
+    },
+    {
+      "section": "C8. Activity log: screen = API; category filter; export all (CSV)",
+      "name": "activity rows = API (event, record, status)",
+      "result": "PASS",
+      "detail": "20 vs 20"
+    },
+    {
+      "section": "C8. Activity log: screen = API; category filter; export all (CSV)",
+      "name": "\"Financial logs\" filter: the page shows the API's financial figures",
+      "result": "PASS",
+      "detail": "154 vs 154"
+    },
+    {
+      "section": "C8. Activity log: screen = API; category filter; export all (CSV)",
+      "name": "Export all (CSV): same columns as the TST audit log, one line per matching entry",
+      "result": "PASS",
+      "detail": "audit-log-2026-12-22.csv 154 rows vs 154; header Log ID,Actor,Role,Action,Description,Target,IP,Time (PKT),Status"
+    },
+    {
+      "section": "D. The same figures on the old React pages (kept, not retired)",
+      "name": "team size: old React Team page = WeSafety Employees = API",
+      "result": "PASS",
+      "detail": "react 33, module 33, api 33"
+    },
+    {
+      "section": "D. The same figures on the old React pages (kept, not retired)",
+      "name": "events logged (all time): old React Audit Logs = WeSafety Activity Log = API",
+      "result": "PASS",
+      "detail": "react 240, module 240, api 240"
+    },
+    {
+      "section": "E. Narrow screen and keyboard",
+      "name": "390 px wide: the KPI sidebar stacks above the content (one column) and the page still loads",
+      "result": "PASS",
+      "detail": "1 columns"
+    },
+    {
+      "section": "E. Narrow screen and keyboard",
+      "name": "the module sidebar collapses and expands from the keyboard (Enter), with aria-expanded",
+      "result": "PASS",
+      "detail": "1/0"
+    },
+    {
+      "section": "E. Narrow screen and keyboard",
+      "name": "a sidebar link opens its page from the keyboard",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Other roles keep their React portal and cannot open the KPI dashboard",
+      "name": "admin: lands on /admin/dashboard (React), /dashboard#/kpi does not open the WeSafety KPI app, module fetch refused",
+      "result": "PASS",
+      "detail": "/admin/dashboard shell=false module=401 now /login"
+    },
+    {
+      "section": "F. Other roles keep their React portal and cannot open the KPI dashboard",
+      "name": "affiliate: lands on /affiliate/dashboard (React), /dashboard#/kpi does not open the WeSafety KPI app, module fetch refused",
+      "result": "PASS",
+      "detail": "/affiliate/dashboard shell=false module=401 now /login"
+    },
+    {
+      "section": "F. Other roles keep their React portal and cannot open the KPI dashboard",
+      "name": "agent: lands on /sales-agent/dashboard (React), /dashboard#/kpi does not open the WeSafety KPI app, module fetch refused",
+      "result": "PASS",
+      "detail": "/sales-agent/dashboard shell=false module=401 now /login"
+    },
+    {
+      "section": "G. Sign-out from the WeSafety header",
+      "name": "Sign Out lands on /login",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "section": "G. Sign-out from the WeSafety header",
+      "name": "the session is ended on the server",
+      "result": "PASS",
+      "detail": "401"
+    },
+    {
+      "section": "G. Sign-out from the WeSafety header",
+      "name": "the Back button after Sign Out does not reveal the dashboard or KPI data",
+      "result": "PASS",
+      "detail": "{\"path\":\"/login\",\"shell\":false,\"kpi\":false}"
+    },
+    {
+      "section": "G. Sign-out from the WeSafety header",
+      "name": "no uncaught page errors or KPI console errors during the run",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "pageErrors": [],
+  "knownPreexistingPageErrors": [],
+  "chartLibrary": {
+    "library": true,
+    "canvases": 2,
+    "drawn": 2,
+    "notes": 0
+  }
+}

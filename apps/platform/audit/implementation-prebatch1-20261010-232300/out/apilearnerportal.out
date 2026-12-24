@@ -1,0 +1,104 @@
+﻿1. Authentication, roles and CSRF
+  ✓ anonymous → 401 on GET /api/learner/dashboard
+  ✓ anonymous → 401 on GET /api/learner/courses
+  ✓ anonymous → 401 on GET /api/learner/courses/iosh-ws
+  ✓ anonymous → 401 on GET /api/learner/enrollments
+  ✓ anonymous → 401 on GET /api/learner/orders
+  ✓ anonymous → 401 on GET /api/learner/certificates
+  ✓ anonymous → 401 on GET /api/learner/activity
+  ✓ anonymous → 401 on GET /api/learner/profile
+  ✓ Super Admin → 403 (learners only)
+  ✓ Admin → 403 (learners only)
+  ✓ Affiliate → 403 (learners only)
+2. Two learners, real enrollments through the existing modules
+  ✓ Portal Alpha registers
+  ✓ Portal Bravo registers
+  ✓ a write without the CSRF token is refused
+  ✓ staff set a 3-module syllabus on iosh-ws
+  ✓ A enrolled in iosh-ws (ENR-000080, active)
+  ✓ B enrolled in nebosh-igc (ENR-000081) — a course A is not in
+  ✓ A has a pending enrollment in first-aid (with an internal staff note)
+  ✓ B's enrollment suspended by staff with a private reason
+  ✓ …and resumed
+  ✓ B gets a partial refund with a private reason
+3. Dashboard (A)
+  ✓ the signed-in learner's own name and student ID
+  ✓ KPIs from A's enrollments (1 active + 1 pending, nothing completed)
+  ✓ only A's courses — never B's
+  ✓ Continue Learning = the active course
+  ✓ no local learning progress; LMS access summary (integration off → not set up)
+  ✓ featured course: online access not set up (honest)
+  ✓ recent activity (≤ 5)
+  ✓ no progress / helper fields
+4. Ownership: forged ids and query parameters change nothing
+  ✓ dashboard ignores studentId / user_id / enrollment_id in the query
+  ✓ A opening B's course (nebosh-igc) → 404, same as a course that doesn't exist
+  ✓ unknown course → 404
+  ✓ malformed course code → 404 (never reaches SQL as text)
+  ✓ A launching B's course → 404
+  ✓ the retired Mark as Studied endpoint is gone
+  ✓ B sees only their own course
+5. Courses and player
+  ✓ active course: open, 3-module outline, LMS not set up
+  ✓ card progress = the staff-recorded enrollments.progress
+  ✓ pending course: locked with a learner-facing note
+  ✓ certificate offered on completion — nothing invented
+  ✓ no internal columns on course cards
+  ✓ course page: the catalogue outline, with no progress
+  ✓ outline titles, hours and topics are the staff syllabus
+  ✓ course information from the course record
+  ✓ pending course without an outline: locked, no invented content
+  ✓ launching a pending course → 409 with the learner-facing note
+  ✓ no LMS set up → no launch link (nothing invented)
+6. Enrollments
+  ✓ one row per own enrollment (ENR- codes)
+  ✓ enrollment from an order shows its order and payment
+  ✓ a staff-created enrollment has no order / payment (nothing invented)
+  ✓ no staff notes in enrollments
+  ✓ B's enrollment never appears, whatever the query says
+7. Orders
+  ✓ A's own orders only
+  ✓ order totals and links from the order record
+  ✓ payment reference shown, internal payment note never
+  ✓ B's refund: learner wording, not the staff reason
+8. Certificates
+  ✓ no completed course → no certificates (none invented)
+9. Transactions (GET /api/transactions, learner scope)
+  ✓ A's own payments only (1)
+  ✓ forged user filters don't widen the scope
+  ✓ A opening B's payment PMT-000079 → 404
+  ✓ A's export carries no other learner and no staff notes
+10. Activity: learner-safe wording only
+  ✓ own activity with ACT- ids
+  ✓ "Created your account"
+  ✓ "Signed in"
+  ✓ "Order placed"
+  ✓ "Payment confirmed"
+  ✓ "Enrolled in a course"
+  ✓ B's suspension is not in A's feed
+  ✓ no staff notes, reasons, staff names, IPs or other learners
+  ✓ sign-ins show the device only
+  ✓ B sees paused / resumed / refund on their own records
+  ✓ …without the staff's reasons or names
+  ✓ server pagination (pages don't overlap)
+  ✓ page size is clamped to the allowed list
+11. No writes on reads
+  ✓ enrollments, progress, orders, payments, loyalty, notifications, profile and activity unchanged by every GET
+12. Profile
+  ✓ profile from the student record
+  ✓ learning summary from enrollments
+  ✓ sign-in history: device only, no IP
+  ✓ no secrets or staff notes
+  ✓ contact details saved
+  ✓ name, email, student ID and status can't be changed from the portal
+  ✓ B's record untouched
+  ✓ profile update in the learner's activity
+  ✓ saving unchanged details logs nothing
+  ✓ invalid details → 422 with every field error
+  ✓ …and nothing saved
+  ✓ profile update without CSRF refused
+  ✓ non-image photo → 422
+  ✓ photo stored as a file (URL, not the data URL)
+  ✓ photo removed
+  ✓ staff can't use the learner profile endpoint
+91 passed, 0 failed

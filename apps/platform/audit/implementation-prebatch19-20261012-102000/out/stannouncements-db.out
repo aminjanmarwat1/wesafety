@@ -1,0 +1,14 @@
+﻿PASS genuine empty management state
+PASS UI draft saved in database
+PASS learner cannot publish and draft hidden
+PASS UI publication persisted
+PASS unsafe-looking message rendered as plain text
+PASS message cannot inject markup
+PASS recipient mobile layout has no horizontal overflow
+PASS other portal cannot read student audience
+PASS search empty state
+PASS failed request is not empty success
+PASS retry recovers real API data
+PASS UI archive persists and disappears after recipient reload
+PASS no runtime page errors
+13 passed, 0 failed

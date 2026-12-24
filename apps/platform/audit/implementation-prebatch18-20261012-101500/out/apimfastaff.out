@@ -1,0 +1,28 @@
+﻿PASS unenrolled Super Admin cannot enable staff enforcement
+PASS ordinary staff cannot alter the platform MFA policy
+PASS staff policy requires CSRF before factor verification
+PASS staff policy requires current password
+PASS staff policy requires a valid one-time factor
+PASS verified Super Admin enables persisted enforcement
+PASS enforcement is read back from actual storage
+PASS existing unenrolled staff session loses business access
+PASS restricted session can inspect its own authentication state
+PASS restricted session retains own security status
+PASS real status exposes required staff enrollment
+PASS maintenance retains own required-enrollment recovery status
+PASS forced password change precedes mandatory enrollment
+PASS restricted staff can actually complete forced password change
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: password change alone does not bypass enrollment restriction
+    at ok (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfastaff.mjs:31:10)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfastaff.mjs:172:1
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+Node.js v22.14.0

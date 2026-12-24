@@ -1,0 +1,18 @@
+﻿PASS private Super Admin enrolls its own factor before policy control
+PASS actual policy form persists enforcement with factor reauthentication
+PASS existing mobile staff session reaches dedicated enrollment and logout boundary
+PASS verified setup keeps one-time recovery codes visible until acknowledgement
+PASS saved-code acknowledgement reloads into actual staff workflow without redisplaying secrets
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('region', { name: 'Two-factor authentication', exact: true }).getByLabel('Current password', { exact: true })[22m
+    at C:\xampp\htdocs\nexus-tst-loyalty-main\audit\suites\stmfastaff-db.mjs:134:64 {
+  log: [
+    "  - waiting for getByRole('region', { name: 'Two-factor authentication', exact: true }).getByLabel('Current password', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+Node.js v22.14.0

@@ -1,0 +1,29 @@
+﻿1. Super Admin: connection form — key stored encrypted, never shown
+  ✓ masked key shown (last 4), the field is cleared
+  ✓ the API key is nowhere in the page
+  ✓ stored encrypted in MySQL
+  ✓ connection test result recorded
+  ✓ integration switched on
+2. Admin: read-only connection, map a course
+  ✓ connection is read-only for Admins (no key field)
+  ✓ mapping saved
+  ✓ table shows the LMS course and sync status
+3. Enrollment page: LMS status, failure and Retry
+  ✓ paid enrollment sent to the LMS
+  ✓ failure shown with the safe error
+  ✓ Retry → enrolled
+  ✓ the TST enrollment stayed active throughout
+4. Learner: Start Course opens the LMS; setting-up state
+  ✓ course page hands over to the LMS (no local lesson player)
+  ✓ Start Course opens the LMS course URL in a new tab
+  ✓ LMS failure for the next course
+  ✗ FAILED: locator.waitFor: Timeout 30000ms exceeded.
+5. Enrollment sync tab and mobile layout
+  ✓ the failed enrollment is listed with Retry
+  ✓ no horizontal page scroll at 390px
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+19 passed, 1 failed
+FAILED

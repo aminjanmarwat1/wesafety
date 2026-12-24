@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-22",
+  "course_count": 13,
+  "unit_counts": {
+    "global-qualifi-1": 6,
+    "global-qualifi-2": 8,
+    "global-qualifi-3": 4,
+    "global-qualifi-5": 6,
+    "global-qualifi-6": 12,
+    "global-qualifi-7": 4,
+    "global-othm-4": 5,
+    "global-othm-8": 4,
+    "global-othm-9": 9,
+    "global-othm-11": 3,
+    "global-othm-12": 4,
+    "global-othm-13": 7,
+    "global-othm-10": 6
+  },
+  "note": "Environmental Level 7 lists nine available units, with four mandatory and two chosen optional units. Exact registration and syllabus version are confirmed before enrolment."
+}

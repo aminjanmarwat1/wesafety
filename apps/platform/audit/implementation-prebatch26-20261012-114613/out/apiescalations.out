@@ -1,0 +1,19 @@
+﻿PASS anonymous escalation preferences denied
+PASS new Admin has no implicit personal escalation opt-in
+PASS escalation consent requires CSRF
+PASS real API saves explicit owner consent and ignores forged user target
+PASS actual audit event routes opted-in Admin personal review notice
+PASS Super Admin critical alert remains delivered independently
+PASS personal escalation is not broadcast to unrelated owner
+PASS repeated same source/entity/day creates no duplicate personal notice
+PASS notice links to registered activity page and excludes sensitive source metadata
+PASS personal opt-out suppresses new Admin notices
+PASS Admin opt-out does not suppress mandatory Super Admin review
+PASS historical unsupported true values do not activate notices
+PASS Super Admin receives critical review alert even for its own operation
+PASS routine self-notification suppression is retained
+PASS Super Admin preference reports mandatory review policy
+PASS optional escalation mail participates in real scheduling capture
+PASS off then on does not revive pending escalation email
+13 passed, 0 failed
+17 passed, 0 failed

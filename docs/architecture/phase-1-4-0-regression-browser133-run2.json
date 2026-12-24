@@ -1,0 +1,78 @@
+{
+  "ranAt": "2026-12-23T09:23:42.138Z",
+  "base": "http://127.0.0.1:3171",
+  "pass": 13,
+  "fail": 1,
+  "results": [
+    {
+      "name": "Team → Application Access lists the catalogue with status and default roles",
+      "result": "PASS",
+      "detail": "Team Manage team members, roles, permissions, and account status. Add Team Member TOTAL TEAM MEMBERS 7 Excluding Super Admin ACTIVE 6 Can sign in INACTIVE 0 Sign-in disabled PENDING 0 Invited, not signed in yet Team Members 7 Roles & Permis"
+    },
+    {
+      "name": "the account panel shows the Admin portal with access, \"Signs in here\" and the role source",
+      "result": "PASS",
+      "detail": "Admin portal Access Signs in here From the role defaults Revoke Affiliate portal No access Not available for this account's roles Sales Agent portal No access Not available for this account's roles Le"
+    },
+    {
+      "name": "revoking asks for confirmation and warns it closes ALL their access",
+      "result": "PASS",
+      "detail": "Revoke the Admin portal? This is the application Sec Test support signs in to: revoking it closes ALL of their access to the platform, from their next request. Their account, roles and data stay. Canc"
+    },
+    {
+      "name": "…then the panel offers Restore and shows No access",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the member's open Admin portal shows \"You don't have access to this application\" with the reason",
+      "result": "PASS",
+      "detail": "You don't have access to this application You don't have access to the Admin portal. Contact your administrator if you need it. Sign out"
+    },
+    {
+      "name": "…its Sign out ends the session and returns to sign-in",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "name": "signing in again shows the access-denied message and stays on the sign-in page",
+      "result": "FAIL",
+      "detail": "http://127.0.0.1:3171/login?"
+    },
+    {
+      "name": "after Restore the member signs in to the Admin portal again",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/dashboard"
+    },
+    {
+      "name": "deny by default: Marketing without a role default is refused at sign-in",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "name": "…the panel explains why (not granted) and offers Grant",
+      "result": "PASS",
+      "detail": "Admin portal No access Signs in here Not granted (no access by default) Grant Affiliate portal No access Not available for this account's roles Sales Agent portal No access Not available for this acco"
+    },
+    {
+      "name": "…after an individual grant Marketing signs in to the Admin portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/dashboard"
+    },
+    {
+      "name": "the Super Admin's own access shows a reason and no Grant/Revoke buttons",
+      "result": "PASS",
+      "detail": "The Super Admin's application access is protected and can't be changed. Admin portal Access Super Admin — always Affiliate portal Access Super Admin — always Sales Agent portal Access Super Admin — al"
+    },
+    {
+      "name": "no JavaScript errors on the Super Admin pages",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "anonymous /iso/ lands on the sign-in page",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    }
+  ]
+}

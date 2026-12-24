@@ -1,0 +1,866 @@
+{
+  "pass": 172,
+  "fail": 0,
+  "results": [
+    {
+      "name": "home: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/home"
+    },
+    {
+      "name": "home: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "home: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "iso: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/embed/iso-audit"
+    },
+    {
+      "name": "iso: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "iso: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "isoc: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/embed/iso-consultant"
+    },
+    {
+      "name": "isoc: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "isoc: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "ohs-audit: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/ohs-compliance-audit"
+    },
+    {
+      "name": "ohs-audit: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "ohs-audit: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "env-audit: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/env-audit"
+    },
+    {
+      "name": "env-audit: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "env-audit: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "ohse-risk: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/risk-assessment"
+    },
+    {
+      "name": "ohse-risk: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "ohse-risk: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "inc: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/incident"
+    },
+    {
+      "name": "inc: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "inc: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "legal: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/legalrep"
+    },
+    {
+      "name": "legal: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "legal: content starts directly under the toolbar (gap 12px)",
+      "ok": true,
+      "detail": "gap 12"
+    },
+    {
+      "name": "train: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/train"
+    },
+    {
+      "name": "train: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "train: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "ptw: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/ptw"
+    },
+    {
+      "name": "ptw: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "ptw: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "loto: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/loto"
+    },
+    {
+      "name": "loto: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "loto: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "safety-inspection: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/insp"
+    },
+    {
+      "name": "safety-inspection: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "safety-inspection: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "emergency-drills: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/emergency-drills"
+    },
+    {
+      "name": "emergency-drills: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "emergency-drills: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "occupational-health: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/occupational-health"
+    },
+    {
+      "name": "occupational-health: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "occupational-health: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "hse-document-control: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/hse-document-control"
+    },
+    {
+      "name": "hse-document-control: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "hse-document-control: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "cul: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/safety-culture"
+    },
+    {
+      "name": "cul: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "cul: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "obs: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/obs"
+    },
+    {
+      "name": "obs: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "obs: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "gemba: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/gemba"
+    },
+    {
+      "name": "gemba: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "gemba: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "ctr: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/contractor"
+    },
+    {
+      "name": "ctr: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "ctr: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "eng: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/services"
+    },
+    {
+      "name": "eng: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "eng: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "ohse-site: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/ohse-site"
+    },
+    {
+      "name": "ohse-site: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "ohse-site: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "fs-ohs: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/five-star/ohs"
+    },
+    {
+      "name": "fs-ohs: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "fs-ohs: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "fs-well: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/five-star/wb"
+    },
+    {
+      "name": "fs-well: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "fs-well: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "fs-psm: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/five-star/psm"
+    },
+    {
+      "name": "fs-psm: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "fs-psm: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "fs-env: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/five-star/env"
+    },
+    {
+      "name": "fs-env: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "fs-env: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "zero-programme: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/service-app/zero-programme"
+    },
+    {
+      "name": "zero-programme: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "zero-programme: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "clients: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/clients"
+    },
+    {
+      "name": "clients: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "clients: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "kpi: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/kpi"
+    },
+    {
+      "name": "kpi: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "kpi: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "plat-registry: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/apps-registry"
+    },
+    {
+      "name": "plat-registry: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "plat-registry: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "plat-subs: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/subscriptions"
+    },
+    {
+      "name": "plat-subs: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "plat-subs: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "plat-users: opens inside the shell (hash route, no page navigation)",
+      "ok": true,
+      "detail": "#/users-management"
+    },
+    {
+      "name": "plat-users: ONE global header, sidebar present, no duplicate chrome",
+      "ok": true,
+      "detail": "strip=1 side=1 dups="
+    },
+    {
+      "name": "plat-users: content starts directly under the toolbar (gap 16px)",
+      "ok": true,
+      "detail": "gap 16"
+    },
+    {
+      "name": "audit: iframe is loaded with the explicit embedded flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: page brand header removed from the DOM (not just hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: \"Apps & Services\" link bar not created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: local workspace tabs kept",
+      "ok": true,
+      "detail": "WORKSPACE Home Customers My auditor"
+    },
+    {
+      "name": "audit: role switcher kept (moved into the local bar)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: no reserved empty header height (local bar at top 0px)",
+      "ok": true,
+      "detail": "top 0"
+    },
+    {
+      "name": "audit: sidebar highlights this app",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: local tab \"Home\" works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: local tab \"Customers\" works and stays in the frame",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: refresh keeps embedded mode and one header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit: back to Apps & Services",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: iframe is loaded with the explicit embedded flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: page brand header removed from the DOM (not just hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: \"Apps & Services\" link bar not created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: local workspace tabs kept",
+      "ok": true,
+      "detail": "WORKSPACE Home Customers My consultant"
+    },
+    {
+      "name": "consultant: role switcher kept (moved into the local bar)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: no reserved empty header height (local bar at top 0px)",
+      "ok": true,
+      "detail": "top 0"
+    },
+    {
+      "name": "consultant: sidebar highlights this app",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: local tab \"Home\" works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: local tab \"Customers\" works and stays in the frame",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: refresh keeps embedded mode and one header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "consultant: back to Apps & Services",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Apps & Services card for ISO Audit points at the embedded route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Apps & Services card for ISO Consultant points at the embedded route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Apps & Services card for Customers points at the in-shell view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clicking the ISO Audit card opens it embedded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy #/iso-auditor still opens the shell-native ISO view (unchanged), one global header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy #/iso-system-builder still opens the shell-native ISO view (unchanged), one global header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Customers renders the shared directory inside the shell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone ISO Audit: own header + Apps & Services bar + tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone ISO Audit: not in embedded mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone ISO Consultant: own header + Apps & Services bar + tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone ISO Consultant: not in embedded mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded flag is ignored when the page is not framed by the shell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone /customers/ keeps its navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone /learner/?module=training&lang=en#/hv/learn still loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone /learner/?module=safety&lang=en#/hv/safe still loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone /survey.html still loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":784}"
+    },
+    {
+      "name": "1920x1080 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "1920x1080 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":784}"
+    },
+    {
+      "name": "1920x1080 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "1440x900 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":604}"
+    },
+    {
+      "name": "1440x900 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "1440x900 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":604}"
+    },
+    {
+      "name": "1440x900 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "1366x768 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":520}"
+    },
+    {
+      "name": "1366x768 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "1366x768 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":520}"
+    },
+    {
+      "name": "1366x768 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "1024x768 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":520}"
+    },
+    {
+      "name": "1024x768 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "1024x768 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-32,\"frameH\":520}"
+    },
+    {
+      "name": "1024x768 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "834x1112 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":747}"
+    },
+    {
+      "name": "834x1112 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "834x1112 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":747}"
+    },
+    {
+      "name": "834x1112 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "768x1024 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":659}"
+    },
+    {
+      "name": "768x1024 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "768x1024 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":659}"
+    },
+    {
+      "name": "768x1024 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "430x932 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":524}"
+    },
+    {
+      "name": "430x932 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "430x932 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":524}"
+    },
+    {
+      "name": "430x932 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "390x844 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":520}"
+    },
+    {
+      "name": "390x844 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "390x844 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":520}"
+    },
+    {
+      "name": "390x844 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "360x800 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":520}"
+    },
+    {
+      "name": "360x800 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "360x800 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":520}"
+    },
+    {
+      "name": "360x800 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "320x640 #/embed/iso-consultant: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":520}"
+    },
+    {
+      "name": "320x640 #/embed/iso-consultant: app has no horizontal overflow, no duplicate header, local nav + role reachable",
+      "ok": true,
+      "detail": "{\"over\":0,\"hdr\":0,\"nav\":true,\"role\":true}"
+    },
+    {
+      "name": "320x640 #/embed/iso-consultant: frame fits the viewport width",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":-16,\"frameH\":520}"
+    },
+    {
+      "name": "320x640 #/clients: header + toolbar no overflow",
+      "ok": true,
+      "detail": "{\"zoneOverflow\":0,\"page\":0,\"frameRight\":0,\"frameH\":0}"
+    },
+    {
+      "name": "no new page errors (known pre-existing/mock errors excluded)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

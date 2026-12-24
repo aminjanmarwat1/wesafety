@@ -1,0 +1,65 @@
+﻿setup: STU-10483 balance 1470
+Super Admin: loyalty overview from MySQL
+  ✓ KPI: Loyalty Members
+  ✓ KPI: Total Points Issued
+  ✓ KPI: Points Redeemed
+  ✓ KPI: Points Expired
+  ✓ KPI: Active Accounts
+  ✓ members + points issued = SQL
+  ✓ tier distribution
+  ✓ member table columns
+Super Admin: member search + manual adjustment
+  ✓ search → the member with 1,470 points (Silver)
+  ✓ adjustment toast
+  ✓ DB balance 1,500 (computed by the backend)
+Super Admin: points activity + earning rules
+  ✓ type filter (Adjusted)
+  ✓ three real rules (no learner referral points)
+  ✓ new rule version saved (history kept)
+Super Admin: rewards catalogue
+  ✓ one row per reward (first page of 8)
+  ✓ reward created as a draft (DB)
+  ✓ redemption settings from the API
+Learner: own real balance and tier
+  ✓ 1,500 points, Silver member
+  ✓ lifetime 1,500 (50 welcome + 420 purchase + 1,030 added)
+  ✓ ways to earn from the live rules + recent activity
+Learner: redeem a digital and a delivered reward
+  ✓ digital reward auto-approved — real code shown
+  ✓ DB balance 1,200
+  ✓ my redemptions: pending request (cancellable) + completed code
+  ✓ 450 reserved → balance 750
+Learner: points history + ownership
+  ✓ own ledger rows (no staff names)
+  ✓ own redemption endpoint
+  ✓ staff API → 403 (no self-credit)
+  ✓ dashboard shows the real balance
+Super Admin: approve and deliver the redemption
+  ✓ approved (DB)
+  ✓ completed: reserved → redeemed (DB)
+Admin: real data, no restricted actions
+  ✓ overview KPIs from MySQL
+  ✓ no Adjust points button
+  ✓ activity list, no adjust
+  ✓ rules visible, not editable
+  ✓ catalogue visible, no Create reward
+  ✓ redemption menu without approve/reject
+  ✓ API refuses an Admin adjustment (403)
+  ✓ API refuses an Admin rejection (403)
+Sales agent: loyalty unavailable
+  ✓ Sales agent: own loyalty → 403
+  ✓ Sales agent: staff loyalty → 403
+  ✓ Sales agent: /student/loyalty → redirected
+  ✓ Sales agent: /loyalty/points → redirected
+  ✓ Sales agent: /admin/loyalty/points → redirected
+Affiliate: loyalty unavailable
+  ✓ Affiliate: own loyalty → 403
+  ✓ Affiliate: staff loyalty → 403
+  ✓ Affiliate: /student/loyalty → redirected
+  ✓ Affiliate: /loyalty/points → redirected
+  ✓ Affiliate: /admin/loyalty/points → redirected
+  ✓ every loyalty account reconciles after the UI flows
+page errors: none
+api 5xx: none
+  ✓ no page errors / server errors
+50 passed, 0 failed

@@ -1,0 +1,508 @@
+[
+  {
+    "k": "home",
+    "name": "Home",
+    "href": "#/home",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/home",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-home.png"
+  },
+  {
+    "k": "iso",
+    "name": "ISO Audit",
+    "href": "/iso/?workspace=audit",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/iso/?workspace=audit",
+    "globalHeaderPresent": false,
+    "dups": [
+      {
+        "where": "top",
+        "kind": "apps-and-services-bar",
+        "h": 52,
+        "text": "← Apps & ServicesCustomersISO Audit"
+      },
+      {
+        "where": "top",
+        "kind": "header-brand",
+        "h": 76,
+        "text": "WWeSafetyTST · ISO SERVICESINTERACTIVE ProjectManagerAuditorConsultant"
+      }
+    ],
+    "shot": "app-iso.png"
+  },
+  {
+    "k": "isoc",
+    "name": "ISO Consultant",
+    "href": "/iso/?workspace=consultant",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/iso/?workspace=consultant",
+    "globalHeaderPresent": false,
+    "dups": [
+      {
+        "where": "top",
+        "kind": "apps-and-services-bar",
+        "h": 52,
+        "text": "← Apps & ServicesCustomersISO Consultant"
+      },
+      {
+        "where": "top",
+        "kind": "header-brand",
+        "h": 76,
+        "text": "WWeSafetyTST · ISO SERVICESINTERACTIVE ProjectManagerAuditorConsultant"
+      }
+    ],
+    "shot": "app-isoc.png"
+  },
+  {
+    "k": "ohs-audit",
+    "name": "OHS Compliance Audit",
+    "href": "#/ohs-compliance-audit",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/ohs-compliance-audit",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-ohs-audit.png"
+  },
+  {
+    "k": "env-audit",
+    "name": "Environment Compliance Audit",
+    "href": "#/service-app/env-audit",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/env-audit",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-env-audit.png"
+  },
+  {
+    "k": "ohse-risk",
+    "name": "Risk Assessment",
+    "href": "#/risk-assessment",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/risk-assessment",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-ohse-risk.png"
+  },
+  {
+    "k": "inc",
+    "name": "Incident Investigation",
+    "href": "#/incident",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/incident",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-inc.png"
+  },
+  {
+    "k": "legal",
+    "name": "OSHE Compliance Report",
+    "href": "#/legalrep",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/legalrep",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-legal.png"
+  },
+  {
+    "k": "train",
+    "name": "OSHE Training",
+    "href": "#/train",
+    "opensAs": "in-shell route",
+    "frames": 1,
+    "url": "/dashboard#/train",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-train.png"
+  },
+  {
+    "k": "ptw",
+    "name": "Permit to Work",
+    "href": "#/ptw",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/ptw",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-ptw.png"
+  },
+  {
+    "k": "loto",
+    "name": "Lock Out – Tag Out",
+    "href": "#/service-app/loto",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/loto",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-loto.png"
+  },
+  {
+    "k": "safety-inspection",
+    "name": "Safety Inspection",
+    "href": "#/insp",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/insp",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-safety-inspection.png"
+  },
+  {
+    "k": "emergency-drills",
+    "name": "Emergency Preparedness & Drills",
+    "href": "#/service-app/emergency-drills",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/emergency-drills",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-emergency-drills.png"
+  },
+  {
+    "k": "occupational-health",
+    "name": "Occupational Health & Fitness",
+    "href": "#/service-app/occupational-health",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/occupational-health",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-occupational-health.png"
+  },
+  {
+    "k": "hse-document-control",
+    "name": "HSE Document Control",
+    "href": "#/service-app/hse-document-control",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/hse-document-control",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-hse-document-control.png"
+  },
+  {
+    "k": "cul",
+    "name": "Safety Culture Change",
+    "href": "#/safety-culture",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/safety-culture",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-cul.png"
+  },
+  {
+    "k": "obs",
+    "name": "Safety Card Report",
+    "href": "#/obs",
+    "opensAs": "in-shell route",
+    "frames": 1,
+    "url": "/dashboard#/obs",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-obs.png"
+  },
+  {
+    "k": "gemba",
+    "name": "Gemba Walk & Talk",
+    "href": "#/service-app/gemba",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/gemba",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-gemba.png"
+  },
+  {
+    "k": "ctr",
+    "name": "Contractor Management",
+    "href": "#/contractor",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/contractor",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-ctr.png"
+  },
+  {
+    "k": "eng",
+    "name": "Project Management",
+    "href": "#/services",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/services",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-eng.png"
+  },
+  {
+    "k": "ohse-site",
+    "name": "OSHE Site Audit",
+    "href": "#/service-app/ohse-site",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/ohse-site",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-ohse-site.png"
+  },
+  {
+    "k": "fs-ohs",
+    "name": "Five Star Occupational Health and Safety Audit",
+    "href": "#/five-star/ohs",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/five-star/ohs",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-fs-ohs.png"
+  },
+  {
+    "k": "fs-well",
+    "name": "Five Star Wellbeing Audit",
+    "href": "#/five-star/wb",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/five-star/wb",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-fs-well.png"
+  },
+  {
+    "k": "fs-psm",
+    "name": "Five Star Process Safety Management Audit",
+    "href": "#/five-star/psm",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/five-star/psm",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-fs-psm.png"
+  },
+  {
+    "k": "fs-env",
+    "name": "Five Star Environmental Sustainability Audit",
+    "href": "#/five-star/env",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/five-star/env",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-fs-env.png"
+  },
+  {
+    "k": "zero-programme",
+    "name": "ZERO Programme",
+    "href": "#/service-app/zero-programme",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/service-app/zero-programme",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-zero-programme.png"
+  },
+  {
+    "k": "clients",
+    "name": "Customers",
+    "href": "/customers/",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/customers/",
+    "globalHeaderPresent": false,
+    "dups": [
+      {
+        "where": "top",
+        "kind": "nav-brand",
+        "h": 54,
+        "text": "WeSafetyISO ServicesSafety Culture"
+      }
+    ],
+    "shot": "app-clients.png"
+  },
+  {
+    "k": "kpi",
+    "name": "TST KPI Management",
+    "href": "#/kpi",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/kpi",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-kpi.png"
+  },
+  {
+    "k": "plat-registry",
+    "name": "Application Registry",
+    "href": "#/apps-registry",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/apps-registry",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-plat-registry.png"
+  },
+  {
+    "k": "plat-subs",
+    "name": "Subscription Management",
+    "href": "#/subscriptions",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/subscriptions",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-plat-subs.png"
+  },
+  {
+    "k": "plat-users",
+    "name": "Platform Users & RBAC",
+    "href": "#/users-management",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/users-management",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-plat-users.png"
+  },
+  {
+    "k": "legacy-iso-auditor",
+    "name": "Legacy hash #/iso-auditor",
+    "href": "#/iso-auditor",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/iso-auditor",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-legacy-iso-auditor.png"
+  },
+  {
+    "k": "legacy-iso-builder",
+    "name": "Legacy hash #/iso-system-builder",
+    "href": "#/iso-system-builder",
+    "opensAs": "in-shell route",
+    "frames": 0,
+    "url": "/dashboard#/iso-system-builder",
+    "globalHeaderPresent": true,
+    "dups": [],
+    "shot": "app-legacy-iso-builder.png"
+  },
+  {
+    "k": "direct-iso-audit",
+    "name": "Direct /iso/?workspace=audit",
+    "href": "/iso/?workspace=audit",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/iso/?workspace=audit",
+    "globalHeaderPresent": false,
+    "dups": [
+      {
+        "where": "top",
+        "kind": "apps-and-services-bar",
+        "h": 52,
+        "text": "← Apps & ServicesCustomersISO Audit"
+      },
+      {
+        "where": "top",
+        "kind": "header-brand",
+        "h": 76,
+        "text": "WWeSafetyTST · ISO SERVICESINTERACTIVE ProjectManagerAuditorConsultant"
+      }
+    ],
+    "shot": "app-direct-iso-audit.png"
+  },
+  {
+    "k": "direct-iso-consultant",
+    "name": "Direct /iso/?workspace=consultant",
+    "href": "/iso/?workspace=consultant",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/iso/?workspace=consultant",
+    "globalHeaderPresent": false,
+    "dups": [
+      {
+        "where": "top",
+        "kind": "apps-and-services-bar",
+        "h": 52,
+        "text": "← Apps & ServicesCustomersISO Consultant"
+      },
+      {
+        "where": "top",
+        "kind": "header-brand",
+        "h": 76,
+        "text": "WWeSafetyTST · ISO SERVICESINTERACTIVE ProjectManagerAuditorConsultant"
+      }
+    ],
+    "shot": "app-direct-iso-consultant.png"
+  },
+  {
+    "k": "direct-customers",
+    "name": "Direct /customers/",
+    "href": "/customers/",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/customers/",
+    "globalHeaderPresent": false,
+    "dups": [
+      {
+        "where": "top",
+        "kind": "nav-brand",
+        "h": 54,
+        "text": "WeSafetyISO ServicesSafety Culture"
+      }
+    ],
+    "shot": "app-direct-customers.png"
+  },
+  {
+    "k": "direct-learner-training",
+    "name": "Direct /learner/?module=training",
+    "href": "/learner/?module=training&lang=en#/hv/learn",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/learner/?module=training&lang=en#/hv/learn",
+    "globalHeaderPresent": false,
+    "dups": [],
+    "shot": "app-direct-learner-training.png"
+  },
+  {
+    "k": "direct-learner-safety",
+    "name": "Direct /learner/?module=safety",
+    "href": "/learner/?module=safety&lang=en#/hv/safe",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/learner/?module=safety&lang=en#/hv/safe",
+    "globalHeaderPresent": false,
+    "dups": [],
+    "shot": "app-direct-learner-safety.png"
+  },
+  {
+    "k": "direct-v42",
+    "name": "Direct /v42/",
+    "href": "/v42/",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/v42",
+    "globalHeaderPresent": false,
+    "dups": [],
+    "shot": "app-direct-v42.png"
+  },
+  {
+    "k": "direct-survey",
+    "name": "Direct /survey.html",
+    "href": "/survey.html",
+    "opensAs": "STANDALONE PAGE (leaves shell)",
+    "frames": 0,
+    "url": "/survey.html",
+    "globalHeaderPresent": false,
+    "dups": [],
+    "shot": "app-direct-survey.png"
+  }
+]

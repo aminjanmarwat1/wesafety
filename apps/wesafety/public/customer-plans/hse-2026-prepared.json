@@ -1,0 +1,857 @@
+{
+  "id": "PQ-HSE-2026-REV01",
+  "title": "HSE Objectives & Action Plan 2026",
+  "customer": "Phu Quoc Petroleum Operating Company",
+  "year": 2026,
+  "documentCode": "PQ-MS-HSE-PLN-004-U03",
+  "revision": "Rev.01 (filename)",
+  "updated": "22-Dec-25",
+  "sourceFile": "HSE Objective & Action Plan 2026 - Rev.01.docx",
+  "fileHref": "/customer-plans/hse-objective-action-plan-2026-rev01.docx",
+  "sha256": "3e460c94a58a0a97c5306e3db679c9bb89c633749618decb80a2ed2d3c37aaba",
+  "note": "MCM (Management Committee Meeting): The yearly meeting to plan budget which ensures all resources adapt operation, handled by PVN, Partners (PVN, PVEP, MOECO, PTTEP) and PQPOC.",
+  "objectives": [
+    {
+      "number": 1,
+      "title": "No HSE-related legal / regulatory penalties",
+      "excelSheet": "OHS Objectives 2026",
+      "excelRow": 4,
+      "annualTarget": 0,
+      "method": "sum",
+      "unit": "cases"
+    },
+    {
+      "number": 2,
+      "title": "Lost Time Injury = 0 case",
+      "excelSheet": "OHS Objectives 2026",
+      "excelRow": 5,
+      "annualTarget": 0,
+      "method": "sum",
+      "unit": "cases"
+    },
+    {
+      "number": 3,
+      "title": "Total Recordable Incident Rate ≤ 0.3",
+      "excelSheet": "OHS Objectives 2026",
+      "excelRow": 6,
+      "annualTarget": 0.3,
+      "method": "rate",
+      "unit": "rate"
+    },
+    {
+      "number": 4,
+      "title": "Major Environmental Incident = 0 case",
+      "excelSheet": "OHS Objectives 2026",
+      "excelRow": 7,
+      "annualTarget": 0,
+      "method": "sum",
+      "unit": "cases"
+    },
+    {
+      "number": 5,
+      "title": "Offshore Personnel Health: 100% fit to offshore work ",
+      "excelSheet": "OHS Objectives 2026",
+      "excelRow": 8,
+      "annualTarget": 100,
+      "method": "ratio",
+      "unit": "%"
+    },
+    {
+      "number": 6,
+      "title": "Tree planting activity: 5.000 trees ",
+      "excelSheet": "OHS Objectives 2026",
+      "excelRow": 9,
+      "annualTarget": 5000,
+      "method": "sum",
+      "unit": "trees"
+    }
+  ],
+  "groups": [
+    {
+      "row": 9,
+      "title": "Identify HSE aspects and impacts, risks and opportunities, strictly control significant aspects",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "row": 15,
+      "title": "Develop, review and revise relevant documents",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "row": 20,
+      "title": "Implement training, competence and awareness",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "row": 25,
+      "title": "Implement audit, inspection and verification",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "row": 31,
+      "title": "Monitor and public the performance",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "row": 35,
+      "title": "Implement and maintain Emergency Response Preparedness",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "row": 41,
+      "title": "Enhance Culture and improvement",
+      "objectives": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "number": 1,
+      "sourceRow": 3,
+      "sourceNumber": "1",
+      "title": "Maintain the Person-in-Charge (PIC) for evaluation related to HSE legal compliance",
+      "department": "HSE Dept.",
+      "timeline": "Through year",
+      "deliverable": "PIC and Back-up Person",
+      "resources": "PIC & Back-up Person assigned",
+      "group": "",
+      "objectives": [
+        1
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 4
+    },
+    {
+      "number": 2,
+      "sourceRow": 4,
+      "sourceNumber": "2",
+      "title": "Prepare Contract for Provision of Updating HSE Legal Registration Service",
+      "department": "HSE Dept.\nSCM Dept.",
+      "timeline": "Aug",
+      "deliverable": "Signed Contract",
+      "resources": "PIC assigned (in HSE Dept.)\nPropose service budget in 2026 MCM",
+      "group": "",
+      "objectives": [
+        1
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 5
+    },
+    {
+      "number": 3,
+      "sourceRow": 5,
+      "sourceNumber": "3",
+      "title": "Review legal documents (HSE, compliance obligations, risks and opportunities), list out requirements, evaluate compliance, and public HSE Legal Compliance Register to PICs (If any)",
+      "department": "HSE Dept.",
+      "timeline": "Sept",
+      "deliverable": "HSE Legal Compliance Register is publiced\nPICs aware related compliance obligation",
+      "resources": "HSE cooporate with consultants\nMaintain the law database\nHSE Software – Permit & Compliance",
+      "group": "",
+      "objectives": [
+        1
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 6
+    },
+    {
+      "number": 4,
+      "sourceRow": 6,
+      "sourceNumber": "4",
+      "title": "Update and follow up the HSE Legal Compliance regularly and if any change of legal requirements",
+      "department": "HSE Dept.",
+      "timeline": "Per 6 months",
+      "deliverable": "Updated HSE Legal Compliance Register",
+      "resources": "PICs from HSE\nHSE Software – Permit & Compliance",
+      "group": "",
+      "objectives": [
+        1
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 7
+    },
+    {
+      "number": 5,
+      "sourceRow": 7,
+      "sourceNumber": "5",
+      "title": "Do corrective action if not fully compliance",
+      "department": "HSE Dept",
+      "timeline": "Dec",
+      "deliverable": "Corrective action report or action plan",
+      "resources": "PICs from HSE & relevant depts\nHSE Software – HSE Audit Module",
+      "group": "",
+      "objectives": [
+        1
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 8
+    },
+    {
+      "number": 6,
+      "sourceRow": 10,
+      "sourceNumber": "",
+      "title": "Develop HSE Risk and Opportunity Register for Supply Base",
+      "department": "HSE Dept\nSCM Dept",
+      "timeline": "Mar",
+      "deliverable": "HSE Risk Register for Supply Base",
+      "resources": "PICs from HSE & SCM\nHSE Software – Risk Management",
+      "group": "Identify HSE aspects and impacts, risks and opportunities, strictly control significant aspects",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 9
+    },
+    {
+      "number": 7,
+      "sourceRow": 11,
+      "sourceNumber": "",
+      "title": "Develop HSE Risk and Opportunity Register for Drilling activities",
+      "department": "HSE Dept\nDCD Dept",
+      "timeline": "Apr",
+      "deliverable": "HSE Risk Register for Drilling activities",
+      "resources": "PICs from HSE & DCD\nHSE Software – Risk Management",
+      "group": "Identify HSE aspects and impacts, risks and opportunities, strictly control significant aspects",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 10
+    },
+    {
+      "number": 8,
+      "sourceRow": 12,
+      "sourceNumber": "",
+      "title": "Develop HSE Risk and Opportunity Register for Preservation",
+      "department": "HSE Dept\nOPS Dept",
+      "timeline": "Apr",
+      "deliverable": "HSE Risk Register for Preservation activities",
+      "resources": "PICs from HSE & OPS\nHSE Software – Risk Management",
+      "group": "Identify HSE aspects and impacts, risks and opportunities, strictly control significant aspects",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 11
+    },
+    {
+      "number": 9,
+      "sourceRow": 13,
+      "sourceNumber": "",
+      "title": "Update HSE Risk and Opportunity Register for Onshore/Office activities",
+      "department": "HSE Dept\nHRA Dept",
+      "timeline": "May",
+      "deliverable": "HSE Risk Register for Onshore/Office activities",
+      "resources": "PICs from HSE & HRA\nHSE Software – Risk Management",
+      "group": "Identify HSE aspects and impacts, risks and opportunities, strictly control significant aspects",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 12
+    },
+    {
+      "number": 10,
+      "sourceRow": 14,
+      "sourceNumber": "",
+      "title": "Apply and maintain the HSE Observation Card program and follow-up",
+      "department": "All the Company",
+      "timeline": "Through years",
+      "deliverable": "HSE Observation Tracking Register",
+      "resources": "Do internal training (If any)\nPropose award budget in 2026 MCM",
+      "group": "Identify HSE aspects and impacts, risks and opportunities, strictly control significant aspects",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 13
+    },
+    {
+      "number": 11,
+      "sourceRow": 16,
+      "sourceNumber": "",
+      "title": "Develop HSE Documents related to Supply Base",
+      "department": "HSE Dept\nSCM Dept",
+      "timeline": "Feb",
+      "deliverable": "Approved HSE Plan",
+      "resources": "HSE & SCM arrange time to assign PICs to finalize",
+      "group": "Develop, review and revise relevant documents",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 14
+    },
+    {
+      "number": 12,
+      "sourceRow": 17,
+      "sourceNumber": "",
+      "title": "Develop HSE Documents related to Drillings",
+      "department": "HSE Dept\nDCD Dept",
+      "timeline": "Apr",
+      "deliverable": "Approved HSE Plan, ERP, Bridging Document",
+      "resources": "HSE & DCD arrange time to assign PICs to finalize",
+      "group": "Develop, review and revise relevant documents",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 15
+    },
+    {
+      "number": 13,
+      "sourceRow": 18,
+      "sourceNumber": "",
+      "title": "Develop HSE Procedures related to Operations",
+      "department": "HSE Dept\nOPS Dept",
+      "timeline": "Dec",
+      "deliverable": "List of approved HSE Procedures",
+      "resources": "HSE & OPS arrange time to assign PICs to finalize",
+      "group": "Develop, review and revise relevant documents",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 16
+    },
+    {
+      "number": 14,
+      "sourceRow": 19,
+      "sourceNumber": "",
+      "title": "Review and revise other documents / procedures if required",
+      "department": "HSE Dept",
+      "timeline": "Through year",
+      "deliverable": "Approved documents / procedures",
+      "resources": "HSE arrange time to assign PICs to implement",
+      "group": "Develop, review and revise relevant documents",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 17
+    },
+    {
+      "number": 15,
+      "sourceRow": 21,
+      "sourceNumber": "",
+      "title": "Prepare HSE Training Plan for company in 2026",
+      "department": "HSE Dept",
+      "timeline": "Jan",
+      "deliverable": "HSE Training Plan",
+      "resources": "PIC assigned (in HSE Dept.)",
+      "group": "Implement training, competence and awareness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 18
+    },
+    {
+      "number": 16,
+      "sourceRow": 22,
+      "sourceNumber": "",
+      "title": "Review and update HSE Training & Competence Procedure including Training Matrix",
+      "department": "HSE Dept",
+      "timeline": "Mar",
+      "deliverable": "Approved Procedure",
+      "resources": "PIC assigned (in HSE Dept.)",
+      "group": "Implement training, competence and awareness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 19
+    },
+    {
+      "number": 17,
+      "sourceRow": 23,
+      "sourceNumber": "",
+      "title": "Coordinate and organize all HSE training courses required for personnel",
+      "department": "HSE Dept\nHRA Dept",
+      "timeline": "Through year",
+      "deliverable": "HSE Training Tracking Register",
+      "resources": "PICs from HSE & HRA\nPropose service budget in 2026 MCM",
+      "group": "Implement training, competence and awareness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 20
+    },
+    {
+      "number": 18,
+      "sourceRow": 24,
+      "sourceNumber": "",
+      "title": "Conduct HSE Induction for newcomers and visitors",
+      "department": "HSE Dept\nDEV Dept",
+      "timeline": "Through year",
+      "deliverable": "HSE Induction Register",
+      "resources": "PICs from HSE & DEV",
+      "group": "Implement training, competence and awareness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 21
+    },
+    {
+      "number": 19,
+      "sourceRow": 26,
+      "sourceNumber": "",
+      "title": "Conduct HSE Inspection for Fabrication Site, HCM Office and Supply Base",
+      "department": "OHS Team\nRelevant Depts",
+      "timeline": "As plan",
+      "deliverable": "HSE Inspection Reports",
+      "resources": "PICs from OHS Team & Relevant Depts",
+      "group": "Implement audit, inspection and verification",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 22
+    },
+    {
+      "number": 20,
+      "sourceRow": 27,
+      "sourceNumber": "",
+      "title": "Conduct HSE audits and visits for Main Contractors of Project, Drilling, Supply Base and office services.",
+      "department": "HSE Dept\nRelevant Depts",
+      "timeline": "As plan",
+      "deliverable": "HSE Audit Reports",
+      "resources": "PICs from HSE & Relevant Depts",
+      "group": "Implement audit, inspection and verification",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 23
+    },
+    {
+      "number": 21,
+      "sourceRow": 28,
+      "sourceNumber": "",
+      "title": "Conduct Internal Audit for Company HSE MS",
+      "department": "HSE Dept\nISO Committee",
+      "timeline": "June",
+      "deliverable": "Internal Audit Report",
+      "resources": "PICs from HSE & ISO Committee\nHSE cooporate with consultants\nPropose service budget in 2026 MCM",
+      "group": "Implement audit, inspection and verification",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 24
+    },
+    {
+      "number": 22,
+      "sourceRow": 29,
+      "sourceNumber": "",
+      "title": "Conduct Surveillance Periodic Audit for the HSE Management System (HSE MS) by a Third Party",
+      "department": "HSE Dept\nISO Committee",
+      "timeline": "Aug",
+      "deliverable": "Surveillance Periodic Audit Report",
+      "resources": "PICs from HSE & ISO Committee\nPropose service budget in 2026 MCM",
+      "group": "Implement audit, inspection and verification",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 25
+    },
+    {
+      "number": 23,
+      "sourceRow": 30,
+      "sourceNumber": "",
+      "title": "Do the Corrective Action if any Non-Conformity or Observation from Audits",
+      "department": "Relevant Depts",
+      "timeline": "Through years",
+      "deliverable": "Non-Conformity & Corrective Action Report",
+      "resources": "Depend on Non-Conformity & Corrective Action Report",
+      "group": "Implement audit, inspection and verification",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 26
+    },
+    {
+      "number": 24,
+      "sourceRow": 32,
+      "sourceNumber": "",
+      "title": "Monitor and measure HSE Objectives including EPL Penalty, LTI, TRIR & Environment Incident",
+      "department": "HSE Dept",
+      "timeline": "Monthly",
+      "deliverable": "HSE KPIs Statistics",
+      "resources": "HSE team get input/report from other departments to summarize",
+      "group": "Monitor and public the performance",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 27
+    },
+    {
+      "number": 25,
+      "sourceRow": 33,
+      "sourceNumber": "",
+      "title": "Record and report HSE Target / Plan of Project, Drilling, Supply Base and HCM office operations",
+      "department": "HSE Dept\nRelevant Depts",
+      "timeline": "As plan",
+      "deliverable": "HSE Tracking Performance",
+      "resources": "HSE team get input/report from other departments to summarize",
+      "group": "Monitor and public the performance",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 28
+    },
+    {
+      "number": 26,
+      "sourceRow": 34,
+      "sourceNumber": "",
+      "title": "Public documents/ concepts regarding LTI, TRIR, Environment Incident",
+      "department": "HSE Dept",
+      "timeline": "June",
+      "deliverable": "PICs aware related concepts and compliance obligations",
+      "resources": "HSE Induction\nHSE Software – Statistic Data Report",
+      "group": "Monitor and public the performance",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 29
+    },
+    {
+      "number": 27,
+      "sourceRow": 36,
+      "sourceNumber": "",
+      "title": "Revise and update Emergency Response Plan for Company",
+      "department": "HSE Dept",
+      "timeline": "Apr",
+      "deliverable": "Approved ERP",
+      "resources": "HSE arrange time to assign PICs to finalize",
+      "group": "Implement and maintain Emergency Response Preparedness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 30
+    },
+    {
+      "number": 28,
+      "sourceRow": 37,
+      "sourceNumber": "",
+      "title": "Develop Offshore Emergency Response Plans and MEDEVAC procedure for Offshore",
+      "department": "HSE Dept\nOPS Dept",
+      "timeline": "Apr",
+      "deliverable": "Approved Offshore ERP & MEDEVAC Procedure",
+      "resources": "HSE & OPS arrange time to assign PICs to finalize",
+      "group": "Implement and maintain Emergency Response Preparedness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 31
+    },
+    {
+      "number": 29,
+      "sourceRow": 38,
+      "sourceNumber": "",
+      "title": "Prepare Contracts for Provision of MEDEVAC Service & Oil Spill Response & Standby Service",
+      "department": "HSE Dept",
+      "timeline": "Apr",
+      "deliverable": "Signed Contracts",
+      "resources": "PICs from HSE \nPropose service budget in 2026 MCM",
+      "group": "Implement and maintain Emergency Response Preparedness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 32
+    },
+    {
+      "number": 30,
+      "sourceRow": 39,
+      "sourceNumber": "",
+      "title": "Organize & attend the Drill/Exercise for Project, Drilling, Supply Base and HCM office operations",
+      "department": "Relevant Depts",
+      "timeline": "As plan",
+      "deliverable": "Drill/Exercise reports",
+      "resources": "Relevant Depts and HSE to monitor",
+      "group": "Implement and maintain Emergency Response Preparedness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 33
+    },
+    {
+      "number": 31,
+      "sourceRow": 40,
+      "sourceNumber": "",
+      "title": "Maintain/ check Company ECC Room, prepare Company Emergency Duty Roster",
+      "department": "HSE Dept",
+      "timeline": "Weekly",
+      "deliverable": "ECC Check List\nEmergency Duty Roster",
+      "resources": "HSE arrange time to assign PICs to implement",
+      "group": "Implement and maintain Emergency Response Preparedness",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 34
+    },
+    {
+      "number": 32,
+      "sourceRow": 42,
+      "sourceNumber": "",
+      "title": "Conduct HSE campaign to promote safety behaviors, and enhance employee engagement",
+      "department": "HSE Dept & relevant Deps",
+      "timeline": "May",
+      "deliverable": "HSE Campaign Proposal",
+      "resources": "HSE to organize and relevant depts to attend",
+      "group": "Enhance Culture and improvement",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 35
+    },
+    {
+      "number": 33,
+      "sourceRow": 43,
+      "sourceNumber": "",
+      "title": "Conduct Health Talk to raise awareness of staff to improve health",
+      "department": "HSE Dept",
+      "timeline": "May",
+      "deliverable": "Health Talk Presentation",
+      "resources": "HSE to organize and relevant depts to attend",
+      "group": "Enhance Culture and improvement",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 36
+    },
+    {
+      "number": 34,
+      "sourceRow": 44,
+      "sourceNumber": "",
+      "title": "Communicate to ensure Company staff’s behalf to contribute to continual improvement",
+      "department": "HSE Dept & relevant Deps",
+      "timeline": "Through years",
+      "deliverable": "Management review meeting",
+      "resources": "Communication system of the Company",
+      "group": "Enhance Culture and improvement",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 37
+    },
+    {
+      "number": 35,
+      "sourceRow": 45,
+      "sourceNumber": "",
+      "title": "Conduct the Management Review to evaluate the performance and continual improvement",
+      "department": "HSE Dept & HSE Committee",
+      "timeline": "Jan 2027",
+      "deliverable": "Management review meeting MOM",
+      "resources": "HSE Dept to coordinate with HSE Committee",
+      "group": "Enhance Culture and improvement",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 38
+    },
+    {
+      "number": 36,
+      "sourceRow": 46,
+      "sourceNumber": "8",
+      "title": "PPE Purchasing and Provision",
+      "department": "HSE Dept\nSCM Dept",
+      "timeline": "Dec",
+      "deliverable": "Signed Contract",
+      "resources": "PIC assigned (in HSE Dept.)\nPropose service budget in 2026 MCM",
+      "group": "Enhance Culture and improvement",
+      "objectives": [
+        2,
+        3,
+        4
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 39
+    },
+    {
+      "number": 37,
+      "sourceRow": 48,
+      "sourceNumber": "1",
+      "title": "Conduct Pre-employment Health Check for offshore personnel before onboarding",
+      "department": "HSE Dept",
+      "timeline": "Through years",
+      "deliverable": "Pre-employment Health Check Report",
+      "resources": "PIC assigned (in HSE Dept.)\nPropose service budget in 2026 MCM",
+      "group": "",
+      "objectives": [
+        5
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 40
+    },
+    {
+      "number": 38,
+      "sourceRow": 49,
+      "sourceNumber": "2",
+      "title": "Conduct Regular Health Check-up for offshore personnel",
+      "department": "HSE Dept",
+      "timeline": "Through years",
+      "deliverable": "Regular Health Check Report",
+      "resources": "PIC assigned (in HSE Dept.)\nPropose service budget in 2026 MCM",
+      "group": "",
+      "objectives": [
+        5
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 41
+    },
+    {
+      "number": 39,
+      "sourceRow": 50,
+      "sourceNumber": "3",
+      "title": "Conduct Alcohol Testing for personnel before going offshore",
+      "department": "HSE Dept",
+      "timeline": "Through years",
+      "deliverable": "Alcohol Testing Report",
+      "resources": "PIC assigned (in HSE Dept.)\nPropose service budget in 2026 MCM",
+      "group": "",
+      "objectives": [
+        5
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 42
+    },
+    {
+      "number": 40,
+      "sourceRow": 52,
+      "sourceNumber": "1",
+      "title": "Prepare Contract for Provision of Tree Planting Service",
+      "department": "HSE Dept.\nSCM Dept.",
+      "timeline": "Apr",
+      "deliverable": "Signed Contract",
+      "resources": "PIC assigned (in HSE Dept.)\nPropose service budget in 2026 MCM",
+      "group": "",
+      "objectives": [
+        6
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 43
+    },
+    {
+      "number": 41,
+      "sourceRow": 53,
+      "sourceNumber": "2",
+      "title": "Conduct the tree planting",
+      "department": "All the Company",
+      "timeline": "May",
+      "deliverable": "Verification and Acceptance",
+      "resources": "PIC assigned (in HSE Dept.)",
+      "group": "",
+      "objectives": [
+        6
+      ],
+      "excelSheet": "Action Plan",
+      "excelRow": 44
+    }
+  ],
+  "workbookFile": "HSE_Objectives_2026.xlsx",
+  "workbookHref": "/customer-plans/HSE_Objectives_2026.xlsx",
+  "workflow": "Word → Excel master sheet → app"
+}

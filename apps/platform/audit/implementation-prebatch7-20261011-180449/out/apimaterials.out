@@ -1,0 +1,51 @@
+﻿PASS anonymous feed denied
+PASS other recipient portal denied
+PASS affiliate cannot request draft management
+PASS affiliate cannot upload
+PASS upload requires CSRF
+PASS unsafe or mismatched file rejected
+PASS unsafe or mismatched file rejected
+PASS unsafe or mismatched file rejected
+PASS invalid uploads create no asset records
+PASS valid file creates draft metadata
+PASS draft persists
+PASS draft hidden from affiliate
+PASS draft bytes protected
+PASS authorized staff gets exact stored bytes
+PASS download is attachment with defensive headers
+PASS publication succeeds
+PASS published feed and plain description read back
+PASS published recipient gets exact bytes
+PASS other role cannot download known id
+PASS forged management flag cannot bypass publication policy
+PASS archive metadata mutation succeeds without replacing bytes
+PASS archiving withdraws recipient download
+PASS historical bytes retained for staff
+PASS unknown asset returns not found
+PASS PDF accepted as download-only attachment
+PASS real second page read back
+ERROR 1146 (42S02) at line 1: Table 'tst_partner_platform_test.activity_logs' doesn't exist
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+Error: Command failed: C:/xampp/mysql/bin/mysql.exe --protocol=TCP --host=127.0.0.1 --port=3306 --user=root --batch --skip-column-names tst_partner_platform_test -e SELECT COUNT(*) FROM activity_logs WHERE action IN ('materials.created','materials.updated')
+ERROR 1146 (42S02) at line 1: Table 'tst_partner_platform_test.activity_logs' doesn't exist
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at execFileSync (node:child_process:918:15)
+    at sql (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimaterials.mjs:10:3)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimaterials.mjs:184:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    "ERROR 1146 (42S02) at line 1: Table 'tst_partner_platform_test.activity_logs' doesn't exist\r\n"
+  ],
+  pid: 20796,
+  stdout: '',
+  stderr: "ERROR 1146 (42S02) at line 1: Table 'tst_partner_platform_test.activity_logs' doesn't exist\r\n"
+}
+Node.js v22.14.0

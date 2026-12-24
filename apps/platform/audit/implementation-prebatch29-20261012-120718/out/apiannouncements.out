@@ -1,0 +1,24 @@
+﻿PASS anonymous denied
+PASS recipient cannot inspect drafts
+PASS recipient cannot publish
+PASS recipient cannot inspect drafts
+PASS recipient cannot publish
+PASS CSRF required
+PASS invalid title/audience rejected
+PASS admin creates draft with fresh-install grant
+PASS draft persisted
+PASS draft hidden from recipient
+PASS publication confirmed and timestamped
+PASS audience derives from session; forged filters ignored
+PASS plain text persists without invented HTML rendering
+PASS other audience cannot read learner message
+PASS recipient cannot archive
+PASS archive succeeds
+PASS archive removed from feed after reload
+PASS each mutation audited
+PASS forward migration rehearsed
+PASS real paging beyond default limit
+PASS second page distinct
+PASS search filters persisted data
+PASS unknown announcement clean 404
+23 passed, 0 failed

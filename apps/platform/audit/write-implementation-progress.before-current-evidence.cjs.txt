@@ -1,0 +1,62 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+const root = path.resolve(__dirname, "..");
+const file = (name) => path.join(__dirname, name);
+const text = (name) =>
+  fs.existsSync(file(name)) ? fs.readFileSync(file(name), "utf8").replaceAll("\u0000", "") : "";
+const baseline = JSON.parse(text("implementation-baseline-state.json"));
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
+const hash = (name) =>
+  crypto
+    .createHash("sha256")
+    .update(fs.readFileSync(path.join(root, name)))
+    .digest("hex");
+const paths = [
+  ...new Set(git("ls-files", "--cached", "--others", "--exclude-standard").trim().split(/\r?\n/)),
+];
+const original = new Map(baseline.files.map((entry) => [entry.file, entry.sha256]));
+const source = paths.filter(
+  (name) => /^(src\/|api\/|tests\/)/.test(name) && /\.(ts|tsx|php|sql|cjs)$/.test(name),
+);
+const state = {
+  captured: new Date().toISOString(),
+  head: git("rev-parse", "HEAD").trim(),
+  branch: git("branch", "--show-current").trim(),
+  status: git("status", "--short"),
+  source: source.map((name) => ({ file: name, sha256: hash(name) })),
+};
+state.changedSinceImplementationBaseline = state.source
+  .filter((entry) => original.get(entry.file) !== entry.sha256)
+  .map((entry) => entry.file);
+fs.writeFileSync(file("implementation-current-state.json"), JSON.stringify(state, null, 2) + "\n");
+const browserLog = text("implementation-batch5-integration.log");
+const browserPassed = /stannouncements-db\s+PASS/.test(browserLog);
+const browserCount = browserLog.match(/stannouncements-db[^\r\n]*\r?\n(\d+) passed, 0 failed/)?.[1] ?? "uncounted/pending";
+const evidence = `| Check | Current result | Evidence |\n| --- | --- | --- |\n| Unit/component/service | 54 PASS, 0 fail/skip | implementation-batch3-unit.log |\n| TypeScript / build | PASS / PASS | implementation-batch2-types.log; implementation-batch2-build.log |\n| PHP syntax | 157 files, zero failures | implementation-php-syntax.log |\n| Learner API | 91 PASS, 0 fail | implementation-batch1-api.log; preserved prebatch2/out |\n| Security API, corrected contract | 115 PASS, 0 fail | implementation-batch2-api-rerun.log; out/apisecurity.out |\n| Announcements API | 23 PASS, 0 fail | implementation-batch2-api-rerun.log; out/apiannouncements.out |\n| Announcements browser | ${browserPassed ? browserCount + " PASS, 0 fail" : "Pending/inconclusive; inspect current runner log"} | implementation-batch5-integration.log |\n| Focused new-feature lint | PASS | implementation-batch2-focused-lint.log |\n| Whole-tree lint / actual HEAD comparison after batch 1 | 489 errors/14 warnings; zero new; HEAD 497/17 | implementation-batch1-lint-comparison.log |\n| Whitespace | PASS | diff --check executed after announcement changes |\n| Harness-only guards | Five PASS; no DB touched | implementation-runner-localonly-test.log |`;
+const currentEvidence = evidence + `
+| Campaign API | 22 PASS, 0 fail | implementation-batch4-api.log |
+| Maintenance API | 24 PASS, 0 fail | implementation-batch4-api.log |
+| Broader API, original permission-count fixture | 113 PASS, 2 FAIL; corrected local fixture awaiting batch 5 | implementation-batch4-api.log |
+| Maintenance isolated policy | 57 cases PASS | implementation-maintenance-policy.log |
+| Maintenance browser | ${/stmaintenance-db\s+PASS/.test(browserLog) ? "PASS within recorded scenario" : "Pending/inconclusive"} | implementation-batch5-integration.log |`;
+const changed = state.changedSinceImplementationBaseline.map((name) => `- ${name}`).join("\n");
+fs.writeFileSync(
+  file("IMPLEMENTATION_PROGRESS_REPORT.md"),
+  `# Implementation progress report\n\nCurrent snapshot: ${state.captured}; ${state.branch}, ${state.head}. All seven missing features are required for the first release, confirmed by the user on 11 October. This is an ongoing implementation, not a completed release.\n\nCompleted batches: baseline and full source declaration matrix; single-organization trust boundary; certificate endpoint refuses local issuance claims with explicit unavailable response and identity checks; rendered certificate error/retry regression; DataTable client/server-mode filtering fix with original reproduced failure; narrow type/dependency cleanup; announcement draft/publish/archive management, role-specific recipient feeds, plain-text rendering, search/pagination, migration, CSRF/permissions and audit events.\n\n${currentEvidence}\n\nOriginal failures preserved: security suite 114/1 expected an obsolete 200 certificate response; original fixture remains external and the reviewed local override accepts only coded unavailable response with no foreign payload. The first announcement run stopped before suites because of a harness lookup defect; the local-only lookup regression now passes. DataTable original source regression exit 1; corrected exit 0.\n\nFurther implemented batches: owner-scoped affiliate campaigns reuse existing campaigns/link memberships, with real grouped metrics and preserved historical fields; persistent maintenance mode blocks ordinary business APIs and public registration while preserving private Super Admin recovery. API acceptance passed; browser acceptance remains scoped to the current recorded results.
+\nRemaining: finish announcement/maintenance browser acceptance if pending and campaign browser acceptance; marketing materials, 2FA, digests/quiet hours; remaining LMS catalog/sellability/progress/completion authority; full route/control negative cases, exports/payment cap and financial/deployed-worker acceptance; remaining lint. Real providers and staging remain external dependencies. No release feature is excluded.\n\nHistorical results in COMPLETE_APPLICATION_AUDIT.md are not silently promoted to fresh acceptance. Current unique fully passing API suites total 275 passing assertions (91 + 115 + 23 + 22 + 24); the broader API permission-count fixture failed 113/2 and its corrected rerun is pending. Failed attempts are separate evidence. Browser assertions are not unique-control counts.\n\nChanged application/test/migration files since the implementation baseline (pre-existing changes preserved):\n\n${changed}\n\nRunner/report changes additionally include local suite overrides, guarded-batch local lookup, guard regression and implementation reporting scripts. Exact working tree and source hashes: implementation-current-state.json. No commit, push, production migration, scheduler installation, real-provider call or working-database connection. Disposable data directories are retained.\n`,
+);
+const legacy = file("FULL_SYSTEM_TEST_REPORT.pre-implementation-20261010.md");
+if (!fs.existsSync(legacy)) fs.copyFileSync(file("FULL_SYSTEM_TEST_REPORT.md"), legacy);
+fs.writeFileSync(
+  file("FULL_SYSTEM_TEST_REPORT.md"),
+  `# Full system test report — current implementation\n\nSnapshot ${state.captured}; HEAD ${state.head}. Historical report preserved in FULL_SYSTEM_TEST_REPORT.pre-implementation-20261010.md; comprehensive older evidence remains in COMPLETE_APPLICATION_AUDIT.md.\n\n${currentEvidence}\n\nCommands: npm test; node node_modules/typescript/bin/tsc --noEmit -p .; npm run build; PHP -l on every rg-listed api/tests PHP file; node audit/compare-head-lint.cjs; powershell -File audit/run-isolated-audit.ps1 -Suites apilearnerportal,apisecurity -NoVite (one stale security assertion); corrected apiannouncements,apisecurity -NoVite (PASS); stannouncements-db (see live/completed log); test-guarded-batch.ps1 (five pure tests). Unit/type/build/focused-lint/syntax/diff commands exited zero.\n\nAPI/browser batches each initialize fresh temporary MariaDB data directories, refuse occupied port 3306, verify listener ownership and @@datadir/port, and reset only the user-approved tst_partner_platform_test database. Prior proof/out/server logs were copied to implementation-prebatch* and implementation-prebrowser directories before reuse of runner paths. Current proof: isolated-mariadb-proof.json. Test logs explicitly state shutdown. Never connect to C:/xampp/mysql/data. Filesystem upload fixtures remain retained.\n\nPreserved failures: implementation-table-original-failure.log (actual filtered-row bug); implementation-batch1-api.log (114/1 security stale contract); implementation-batch2-api-harness-failure.log (two suites NOT_RUN, local lookup issue). Corrected evidence is separate. No skipped/observational historic suite is converted to current PASS.\n\nNo real LMS/SMTP acceptance, deployed worker acceptance or exhaustive browser-control acceptance is established by these batches. The certificate gate is intentionally unavailable, not provider implementation. Newly introduced announcement controls are covered only by the stated API/browser scenarios. Whole-tree lint comparison must be refreshed after later feature changes; the focused lint check is not a whole-tree PASS.\n\nRelease: NOT_READY_FOR_PRODUCTION. Required missing features and remaining authority/coverage defects remain. See IMPLEMENTATION_PROGRESS_REPORT.md and EXTERNAL_DEPENDENCIES.md.\n`,
+);
+console.log(
+  JSON.stringify({
+    changedFiles: state.changedSinceImplementationBaseline.length,
+    browserPassed,
+    browserCount,
+  }),
+);

@@ -1,0 +1,5032 @@
+{
+  "note": "Disposable test database, not the working database",
+  "plan": {
+    "database": "tst_partner_platform_test",
+    "environment": "testing",
+    "generatedAtUtc": "2026-10-12T20:42:35+00:00",
+    "fingerprint": "seed-fingerprint.json",
+    "appendOnlyTables": [
+      "loyalty_earning_rules",
+      "loyalty_redemptions",
+      "loyalty_transactions",
+      "payout_requests",
+      "payout_transactions",
+      "sales_follow_ups",
+      "sales_lead_activities",
+      "sales_orders",
+      "wallets",
+      "wallet_transactions"
+    ],
+    "summary": {
+      "affiliates": {
+        "soft_remove": 8
+      },
+      "commission_rules": {
+        "hard_delete": 5
+      },
+      "course_categories": {
+        "hard_delete": 6
+      },
+      "course_instructors": {
+        "hard_delete": 7
+      },
+      "courses": {
+        "soft_remove": 5,
+        "hard_delete": 6,
+        "none (conflict with genuine records — review)": 2
+      },
+      "loyalty_rewards": {
+        "hard_delete": 9
+      },
+      "student_groups": {
+        "hard_delete": 9
+      },
+      "students": {
+        "hard_delete": 39,
+        "soft_remove": 7
+      },
+      "users": {
+        "none (needs your review)": 1,
+        "soft_remove": 37,
+        "hard_delete": 42
+      }
+    },
+    "candidates": [
+      {
+        "table": "affiliates",
+        "id": 1,
+        "label": "KAMRAN31",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 4,
+          "affiliates": 1,
+          "commissions": 4,
+          "order_items": 6,
+          "orders": 6,
+          "payments": 6,
+          "referral_clicks": 42,
+          "referrals": 27,
+          "wallet_transactions": 4,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1,
+          "wallet_transactions": 4
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 2,
+        "label": "SAAD26",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliates": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 3,
+        "label": "SAFE18",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 2,
+          "affiliates": 1,
+          "commission_rules": 1,
+          "commissions": 11,
+          "order_items": 11,
+          "orders": 11,
+          "payments": 11,
+          "referral_clicks": 32,
+          "referrals": 21,
+          "wallet_transactions": 11,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1,
+          "wallet_transactions": 11
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 4,
+        "label": "NADIA42",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 2,
+          "affiliates": 1,
+          "commissions": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "referral_clicks": 20,
+          "referrals": 13,
+          "wallet_transactions": 2,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1,
+          "wallet_transactions": 2
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 5,
+        "label": "BILAL55",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 1,
+          "affiliates": 1,
+          "referral_clicks": 15,
+          "referrals": 10,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 6,
+        "label": "ZARA19",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliates": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 7,
+        "label": "HAMID07",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 1,
+          "affiliates": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "affiliates",
+        "id": 8,
+        "label": "FATIMA88",
+        "match": "confirmed",
+        "reasons": [
+          "partner code and account email match the development seed"
+        ],
+        "dependents": {
+          "affiliates": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "commission_rules",
+        "id": 1,
+        "label": "1",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "commission_rules",
+        "id": 2,
+        "label": "2",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "commission_rules",
+        "id": 3,
+        "label": "3",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "commission_rules",
+        "id": 4,
+        "label": "4",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "commission_rules",
+        "id": 5,
+        "label": "5",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_categories",
+        "id": 1,
+        "label": "health-safety",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_categories": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_categories",
+        "id": 2,
+        "label": "environment-quality",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_categories": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_categories",
+        "id": 3,
+        "label": "first-aid-emergency",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_categories": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_categories",
+        "id": 4,
+        "label": "technology",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_categories": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_categories",
+        "id": 5,
+        "label": "design-marketing",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1,
+          "course_categories": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_categories",
+        "id": 6,
+        "label": "business-management",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_categories": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 1,
+        "label": "1",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 2,
+        "label": "2",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 3,
+        "label": "3",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 4,
+        "label": "4",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 5,
+        "label": "5",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 6,
+        "label": "6",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "course_instructors",
+        "id": 7,
+        "label": "7",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "course_instructors": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 1,
+        "label": "nebosh-igc",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1,
+          "commissions": 3,
+          "courses": 1,
+          "enrollments": 11,
+          "order_items": 11,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "courses",
+        "id": 10,
+        "label": "fire-safety",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commissions": 1,
+          "courses": 1,
+          "enrollments": 9,
+          "order_items": 9,
+          "wallet_transactions": 1
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "courses",
+        "id": 11,
+        "label": "iso-14001",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "courses": 1,
+          "enrollments": 7,
+          "order_items": 7,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "courses",
+        "id": 12,
+        "label": "digital-marketing",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "courses": 1,
+          "enrollments": 7,
+          "order_items": 7
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 13,
+        "label": "iso-45001",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "courses": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 2,
+        "label": "iosh-ms",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 1,
+          "courses": 1,
+          "enrollments": 1,
+          "order_items": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 3,
+        "label": "othm-l6",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "courses": 1,
+          "enrollments": 5,
+          "order_items": 5
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 4,
+        "label": "fullstack",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "courses": 1,
+          "enrollments": 7,
+          "order_items": 7,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "courses",
+        "id": 5,
+        "label": "python-ds",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "courses": 1,
+          "enrollments": 5,
+          "order_items": 5
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 6,
+        "label": "graphic-design",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "courses": 1,
+          "enrollments": 9,
+          "order_items": 9,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "courses",
+        "id": 7,
+        "label": "iosh-ws",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commissions": 1,
+          "courses": 1,
+          "enrollments": 11,
+          "order_items": 10,
+          "wallet_transactions": 1
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 1
+        },
+        "historyRows": [],
+        "conflicts": [
+          {
+            "table": "enrollments",
+            "id": "enrollments:80",
+            "via": "student_id → genuine students"
+          }
+        ],
+        "conflictCount": 1,
+        "action": "none (conflict with genuine records — review)"
+      },
+      {
+        "table": "courses",
+        "id": 8,
+        "label": "nebosh-psm",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "courses": 1,
+          "enrollments": 4,
+          "order_items": 4
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "courses",
+        "id": 9,
+        "label": "first-aid",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "commission_rules": 2,
+          "commissions": 3,
+          "courses": 1,
+          "enrollments": 4,
+          "order_items": 4,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [
+          {
+            "table": "commission_rules",
+            "id": "commission_rules:6",
+            "via": "not confirmed demo, would be removed with this record"
+          }
+        ],
+        "conflictCount": 1,
+        "action": "none (conflict with genuine records — review)"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 1,
+        "label": "1",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 2,
+        "label": "2",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 3,
+        "label": "3",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 4,
+        "label": "4",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 5,
+        "label": "5",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 6,
+        "label": "6",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 7,
+        "label": "7",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 8,
+        "label": "8",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "loyalty_rewards",
+        "id": 9,
+        "label": "9",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "loyalty_rewards": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 1,
+        "label": "GRP-1001",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 6,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 2,
+        "label": "GRP-1002",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 5,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 3,
+        "label": "GRP-1003",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 5,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 4,
+        "label": "GRP-1004",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 5,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 5,
+        "label": "GRP-1005",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 6,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 6,
+        "label": "GRP-1006",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 3,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 7,
+        "label": "GRP-1007",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 2,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 8,
+        "label": "GRP-1008",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 2,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "student_groups",
+        "id": 9,
+        "label": "GRP-1009",
+        "match": "confirmed",
+        "reasons": [
+          "all identifying fields match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 3,
+          "student_groups": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 1,
+        "label": "STU-10482",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 10,
+        "label": "STU-10253",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 11,
+        "label": "STU-10254",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 2,
+          "enrollments": 4,
+          "order_items": 4,
+          "orders": 4,
+          "payments": 4,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "wallet_transactions": 2
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 2
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 12,
+        "label": "STU-10255",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 13,
+        "label": "STU-10256",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 14,
+        "label": "STU-10300",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 15,
+        "label": "STU-10301",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 16,
+        "label": "STU-10302",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 17,
+        "label": "STU-10303",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 18,
+        "label": "STU-10304",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 19,
+        "label": "STU-10305",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 2,
+        "label": "STU-10245",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 20,
+        "label": "STU-10306",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 21,
+        "label": "STU-10307",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 1,
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "referrals": 1,
+          "students": 1,
+          "wallet_transactions": 1
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 22,
+        "label": "STU-10308",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 23,
+        "label": "STU-10309",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 24,
+        "label": "STU-10310",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 25,
+        "label": "STU-10311",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 26,
+        "label": "STU-10312",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 27,
+        "label": "STU-10313",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 28,
+        "label": "STU-10314",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 29,
+        "label": "STU-10315",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 3,
+        "label": "STU-10246",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 30,
+        "label": "STU-10316",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 31,
+        "label": "STU-10317",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 2,
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "wallet_transactions": 2
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 2
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 32,
+        "label": "STU-10318",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 33,
+        "label": "STU-10319",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 34,
+        "label": "STU-10320",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 35,
+        "label": "STU-10321",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 36,
+        "label": "STU-10322",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 1,
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "wallet_transactions": 1
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 37,
+        "label": "STU-10323",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 38,
+        "label": "STU-10324",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 39,
+        "label": "STU-10325",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 4,
+        "label": "STU-10247",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 4,
+          "order_items": 4,
+          "orders": 4,
+          "payments": 4,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 40,
+        "label": "STU-10326",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 41,
+        "label": "STU-10327",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "referrals": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 42,
+        "label": "STU-10328",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 43,
+        "label": "STU-10329",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 44,
+        "label": "STU-10330",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 45,
+        "label": "STU-10331",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 46,
+        "label": "STU-10332",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 5,
+        "label": "STU-10248",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 6,
+        "label": "STU-10249",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "commissions": 5,
+          "enrollments": 5,
+          "order_items": 5,
+          "orders": 5,
+          "payments": 5,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "wallet_transactions": 5
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 5
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "students",
+        "id": 7,
+        "label": "STU-10250",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 8,
+        "label": "STU-10251",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "students",
+        "id": 9,
+        "label": "STU-10252",
+        "match": "confirmed",
+        "reasons": [
+          "learner number, email and name match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 10,
+        "label": "support @tstpartner.com",
+        "match": "review",
+        "reasons": [
+          "email matches the seed but name/job title/role differ"
+        ],
+        "action": "none (needs your review)"
+      },
+      {
+        "table": "users",
+        "id": 11,
+        "label": "finance @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 12,
+        "label": "marketing @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 13,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 14,
+        "label": "support @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 15,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 16,
+        "label": "finance @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 17,
+        "label": "admin @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 18,
+        "label": "marketing @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 19,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 2,
+        "label": "admin @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 20,
+        "label": "support @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 21,
+        "label": "finance @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 22,
+        "label": "marketing @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 23,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 24,
+        "label": "admin @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 25,
+        "label": "support @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 26,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 27,
+        "label": "finance @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 28,
+        "label": "marketing @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 29,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 3,
+        "label": "sales_agent @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 30,
+        "label": "support @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 31,
+        "label": "affiliate @safetyfirst.pk",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 2,
+          "affiliates": 1,
+          "commission_rules": 1,
+          "commissions": 11,
+          "order_items": 11,
+          "orders": 11,
+          "payments": 11,
+          "referral_clicks": 32,
+          "referrals": 21,
+          "users": 1,
+          "wallet_transactions": 11,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1,
+          "wallet_transactions": 11
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 32,
+        "label": "affiliate @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 2,
+          "affiliates": 1,
+          "commissions": 2,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "referral_clicks": 20,
+          "referrals": 13,
+          "users": 1,
+          "wallet_transactions": 2,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1,
+          "wallet_transactions": 2
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 33,
+        "label": "affiliate @bilalmedia.pk",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 1,
+          "affiliates": 1,
+          "referral_clicks": 15,
+          "referrals": 10,
+          "users": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 34,
+        "label": "affiliate @zaraconsulting.pk",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliates": 1,
+          "users": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 35,
+        "label": "affiliate @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 1,
+          "affiliates": 1,
+          "users": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 36,
+        "label": "affiliate @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliates": 1,
+          "users": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 37,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 38,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 39,
+        "label": "student @contractor.pk",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 4,
+          "loyalty_accounts": 1,
+          "order_items": 4,
+          "orders": 4,
+          "payments": 4,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 4,
+        "label": "affiliate @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliate_links": 4,
+          "affiliates": 1,
+          "commissions": 4,
+          "order_items": 6,
+          "orders": 6,
+          "payments": 6,
+          "referral_clicks": 42,
+          "referrals": 27,
+          "users": 1,
+          "wallet_transactions": 4,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1,
+          "wallet_transactions": 4
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 40,
+        "label": "student @oilgas.org",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 41,
+        "label": "student @healthsafe.ae",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 5,
+          "enrollments": 5,
+          "loyalty_accounts": 1,
+          "order_items": 5,
+          "orders": 5,
+          "payments": 5,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 5
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 5
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 42,
+        "label": "student @peshawartech.edu",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 43,
+        "label": "student @medicare.pk",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 44,
+        "label": "student @qatarpetro.qa",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 45,
+        "label": "student @multanenergy.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 46,
+        "label": "student @indusmotors.pk",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 2,
+          "enrollments": 4,
+          "loyalty_accounts": 1,
+          "order_items": 4,
+          "orders": 4,
+          "payments": 4,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 2
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 2
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 47,
+        "label": "student @creativehub.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 48,
+        "label": "student @textilepk.org",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 49,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 5,
+        "label": "affiliate @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "affiliates": 1,
+          "users": 1,
+          "wallets": 1
+        },
+        "appendOnlyRows": {
+          "wallets": 1
+        },
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 50,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 51,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 52,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 53,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 54,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 55,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 56,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 1,
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "referrals": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 1
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 1
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 57,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 58,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 59,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 6,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 60,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 61,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 62,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 63,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 64,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 65,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 66,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 2,
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 2
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 2
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 67,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 68,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 69,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 7,
+        "label": "admin @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 70,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 71,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 1,
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 1
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 1
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 72,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 73,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 74,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 75,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 2,
+          "loyalty_accounts": 1,
+          "order_items": 2,
+          "orders": 2,
+          "payments": 2,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 76,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "referrals": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 77,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 78,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "loyalty_accounts": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 79,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 8,
+        "label": "admin @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 80,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "enrollments": 1,
+          "loyalty_accounts": 1,
+          "order_items": 1,
+          "orders": 1,
+          "payments": 1,
+          "students": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": [],
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "hard_delete"
+      },
+      {
+        "table": "users",
+        "id": 81,
+        "label": "student @example.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "commissions": 3,
+          "enrollments": 3,
+          "loyalty_accounts": 1,
+          "order_items": 3,
+          "orders": 3,
+          "payments": 3,
+          "referrals": 1,
+          "student_group_members": 1,
+          "students": 1,
+          "users": 1,
+          "wallet_transactions": 3
+        },
+        "appendOnlyRows": {
+          "wallet_transactions": 3
+        },
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      },
+      {
+        "table": "users",
+        "id": 9,
+        "label": "sales_agent @tstpartner.com",
+        "match": "confirmed",
+        "reasons": [
+          "email, name, job title and role match the development seed"
+        ],
+        "dependents": {
+          "sales_agent_profiles": 1,
+          "users": 1
+        },
+        "appendOnlyRows": [],
+        "historyRows": {
+          "user_activity_logs": 1
+        },
+        "conflicts": [],
+        "conflictCount": 0,
+        "action": "soft_remove"
+      }
+    ],
+    "planHash": "a51b247ffd2c0df1a765505656cc37b574d0411f3c8e708d4a4755c1fd4ab414",
+    "deletionSets": {
+      "users:2": [
+        "users:2"
+      ],
+      "users:27": [
+        "users:27"
+      ],
+      "users:28": [
+        "users:28"
+      ],
+      "users:3": [
+        "users:3",
+        "sales_agent_profiles:3"
+      ],
+      "users:26": [
+        "users:26",
+        "sales_agent_profiles:26"
+      ],
+      "users:6": [
+        "users:6",
+        "loyalty_accounts:1",
+        "students:1"
+      ],
+      "users:37": [
+        "users:37",
+        "loyalty_accounts:2",
+        "students:2",
+        "enrollments:1",
+        "enrollments:2",
+        "enrollments:3",
+        "orders:1",
+        "orders:2",
+        "orders:3",
+        "student_group_members:1",
+        "order_items:1",
+        "payments:1",
+        "order_items:2",
+        "payments:2",
+        "order_items:3",
+        "payments:3"
+      ],
+      "users:38": [
+        "users:38",
+        "loyalty_accounts:3",
+        "students:3",
+        "enrollments:4",
+        "enrollments:5",
+        "orders:4",
+        "orders:5",
+        "student_group_members:2",
+        "order_items:4",
+        "payments:4",
+        "order_items:5",
+        "payments:5"
+      ],
+      "users:39": [
+        "users:39",
+        "loyalty_accounts:4",
+        "students:4",
+        "enrollments:9",
+        "enrollments:6",
+        "enrollments:7",
+        "enrollments:8",
+        "orders:6",
+        "orders:7",
+        "orders:8",
+        "orders:9",
+        "student_group_members:3",
+        "order_items:6",
+        "payments:6",
+        "order_items:7",
+        "payments:7",
+        "order_items:8",
+        "payments:8",
+        "order_items:9",
+        "payments:9"
+      ],
+      "users:40": [
+        "users:40",
+        "loyalty_accounts:5",
+        "students:5",
+        "enrollments:10",
+        "enrollments:11",
+        "orders:10",
+        "orders:11",
+        "student_group_members:4",
+        "order_items:10",
+        "order_items:11",
+        "payments:10",
+        "payments:11"
+      ],
+      "users:42": [
+        "users:42",
+        "loyalty_accounts:7",
+        "students:7",
+        "enrollments:17",
+        "orders:17",
+        "student_group_members:6",
+        "order_items:17",
+        "payments:17"
+      ],
+      "users:43": [
+        "users:43",
+        "loyalty_accounts:8",
+        "students:8",
+        "enrollments:19",
+        "enrollments:18",
+        "orders:18",
+        "orders:19",
+        "student_group_members:7",
+        "order_items:18",
+        "payments:18",
+        "order_items:19",
+        "payments:19"
+      ],
+      "users:44": [
+        "users:44",
+        "loyalty_accounts:9",
+        "students:9",
+        "enrollments:20",
+        "enrollments:21",
+        "enrollments:22",
+        "orders:20",
+        "orders:21",
+        "orders:22",
+        "student_group_members:8",
+        "order_items:20",
+        "order_items:21",
+        "payments:20",
+        "payments:21",
+        "order_items:22"
+      ],
+      "users:45": [
+        "users:45",
+        "loyalty_accounts:10",
+        "students:10",
+        "enrollments:24",
+        "enrollments:25",
+        "enrollments:23",
+        "orders:23",
+        "orders:24",
+        "orders:25",
+        "student_group_members:9",
+        "order_items:23",
+        "payments:22",
+        "order_items:24",
+        "payments:23",
+        "order_items:25",
+        "payments:24"
+      ],
+      "users:47": [
+        "users:47",
+        "loyalty_accounts:12",
+        "students:12",
+        "enrollments:30",
+        "orders:30",
+        "student_group_members:11",
+        "order_items:30",
+        "payments:29"
+      ],
+      "users:48": [
+        "users:48",
+        "loyalty_accounts:13",
+        "students:13",
+        "enrollments:32",
+        "enrollments:31",
+        "enrollments:33",
+        "orders:31",
+        "orders:32",
+        "orders:33",
+        "student_group_members:12",
+        "order_items:31",
+        "payments:30",
+        "order_items:32",
+        "payments:31",
+        "order_items:33"
+      ],
+      "users:49": [
+        "users:49",
+        "loyalty_accounts:14",
+        "students:14",
+        "enrollments:34",
+        "enrollments:35",
+        "orders:34",
+        "orders:35",
+        "student_group_members:13",
+        "order_items:34",
+        "payments:32",
+        "order_items:35",
+        "payments:33"
+      ],
+      "users:50": [
+        "users:50",
+        "loyalty_accounts:15",
+        "students:15",
+        "enrollments:36",
+        "orders:36",
+        "student_group_members:14",
+        "order_items:36",
+        "payments:34"
+      ],
+      "users:52": [
+        "users:52",
+        "loyalty_accounts:17",
+        "students:17",
+        "enrollments:38",
+        "enrollments:39",
+        "enrollments:37",
+        "orders:37",
+        "orders:38",
+        "orders:39",
+        "order_items:37",
+        "payments:35",
+        "order_items:38",
+        "payments:36",
+        "order_items:39",
+        "payments:37"
+      ],
+      "users:53": [
+        "users:53",
+        "loyalty_accounts:18",
+        "students:18",
+        "student_group_members:16"
+      ],
+      "users:54": [
+        "users:54",
+        "loyalty_accounts:19",
+        "students:19",
+        "student_group_members:17"
+      ],
+      "users:55": [
+        "users:55",
+        "loyalty_accounts:20",
+        "students:20",
+        "enrollments:42",
+        "enrollments:40",
+        "enrollments:41",
+        "orders:40",
+        "orders:41",
+        "orders:42",
+        "student_group_members:18",
+        "order_items:40",
+        "payments:38",
+        "order_items:41",
+        "payments:39",
+        "order_items:42",
+        "payments:40"
+      ],
+      "users:57": [
+        "users:57",
+        "loyalty_accounts:22",
+        "students:22",
+        "enrollments:45",
+        "enrollments:46",
+        "enrollments:44",
+        "orders:44",
+        "orders:45",
+        "orders:46",
+        "student_group_members:19",
+        "order_items:44",
+        "payments:42",
+        "order_items:45",
+        "payments:43",
+        "order_items:46",
+        "payments:44"
+      ],
+      "users:58": [
+        "users:58",
+        "loyalty_accounts:23",
+        "students:23",
+        "student_group_members:20"
+      ],
+      "users:59": [
+        "users:59",
+        "loyalty_accounts:24",
+        "students:24",
+        "student_group_members:21"
+      ],
+      "users:60": [
+        "users:60",
+        "loyalty_accounts:25",
+        "students:25",
+        "enrollments:49",
+        "enrollments:47",
+        "enrollments:48",
+        "orders:47",
+        "orders:48",
+        "orders:49",
+        "order_items:47",
+        "payments:45",
+        "order_items:48",
+        "payments:46",
+        "order_items:49",
+        "payments:47"
+      ],
+      "users:62": [
+        "users:62",
+        "loyalty_accounts:27",
+        "students:27",
+        "enrollments:53",
+        "orders:53",
+        "student_group_members:23",
+        "order_items:53",
+        "payments:51"
+      ],
+      "users:63": [
+        "users:63",
+        "loyalty_accounts:28",
+        "students:28",
+        "enrollments:54",
+        "enrollments:55",
+        "enrollments:56",
+        "orders:54",
+        "orders:55",
+        "orders:56",
+        "student_group_members:24",
+        "order_items:54",
+        "payments:52",
+        "order_items:55",
+        "payments:53",
+        "order_items:56",
+        "payments:54"
+      ],
+      "users:64": [
+        "users:64",
+        "loyalty_accounts:29",
+        "students:29"
+      ],
+      "users:65": [
+        "users:65",
+        "loyalty_accounts:30",
+        "students:30",
+        "enrollments:57",
+        "orders:57",
+        "student_group_members:25",
+        "order_items:57",
+        "payments:55"
+      ],
+      "users:67": [
+        "users:67",
+        "loyalty_accounts:32",
+        "students:32",
+        "enrollments:60",
+        "enrollments:61",
+        "enrollments:62",
+        "orders:60",
+        "orders:61",
+        "orders:62",
+        "student_group_members:27",
+        "order_items:60",
+        "payments:58",
+        "order_items:61",
+        "payments:59",
+        "order_items:62",
+        "payments:60"
+      ],
+      "users:68": [
+        "users:68",
+        "loyalty_accounts:33",
+        "students:33",
+        "enrollments:63",
+        "orders:63",
+        "order_items:63",
+        "payments:61"
+      ],
+      "users:69": [
+        "users:69",
+        "loyalty_accounts:34",
+        "students:34",
+        "enrollments:65",
+        "enrollments:64",
+        "orders:64",
+        "orders:65",
+        "student_group_members:28",
+        "order_items:64",
+        "payments:62",
+        "order_items:65",
+        "payments:63"
+      ],
+      "users:70": [
+        "users:70",
+        "loyalty_accounts:35",
+        "students:35",
+        "student_group_members:29"
+      ],
+      "users:72": [
+        "users:72",
+        "loyalty_accounts:37",
+        "students:37"
+      ],
+      "users:73": [
+        "users:73",
+        "loyalty_accounts:38",
+        "students:38",
+        "enrollments:67",
+        "enrollments:68",
+        "enrollments:69",
+        "orders:67",
+        "orders:68",
+        "orders:69",
+        "student_group_members:31",
+        "order_items:67",
+        "payments:65",
+        "order_items:68",
+        "payments:66",
+        "order_items:69",
+        "payments:67"
+      ],
+      "users:74": [
+        "users:74",
+        "loyalty_accounts:39",
+        "students:39",
+        "student_group_members:32"
+      ],
+      "users:75": [
+        "users:75",
+        "loyalty_accounts:40",
+        "students:40",
+        "enrollments:71",
+        "enrollments:70",
+        "orders:70",
+        "orders:71",
+        "student_group_members:33",
+        "order_items:70",
+        "payments:68",
+        "order_items:71",
+        "payments:69"
+      ],
+      "users:77": [
+        "users:77",
+        "loyalty_accounts:42",
+        "students:42",
+        "enrollments:72",
+        "orders:72",
+        "student_group_members:34",
+        "order_items:72",
+        "payments:70"
+      ],
+      "users:78": [
+        "users:78",
+        "loyalty_accounts:43",
+        "students:43",
+        "student_group_members:35"
+      ],
+      "users:79": [
+        "users:79",
+        "loyalty_accounts:44",
+        "students:44",
+        "enrollments:73",
+        "enrollments:74",
+        "enrollments:75",
+        "orders:73",
+        "orders:74",
+        "orders:75",
+        "student_group_members:36",
+        "order_items:73",
+        "payments:71",
+        "order_items:74",
+        "payments:72",
+        "order_items:75",
+        "payments:73"
+      ],
+      "users:80": [
+        "users:80",
+        "loyalty_accounts:45",
+        "students:45",
+        "enrollments:76",
+        "orders:76",
+        "order_items:76",
+        "payments:74"
+      ],
+      "students:1": [
+        "students:1"
+      ],
+      "students:2": [
+        "students:2",
+        "enrollments:1",
+        "enrollments:2",
+        "enrollments:3",
+        "orders:1",
+        "orders:2",
+        "orders:3",
+        "student_group_members:1",
+        "order_items:1",
+        "payments:1",
+        "order_items:2",
+        "payments:2",
+        "order_items:3",
+        "payments:3"
+      ],
+      "students:3": [
+        "students:3",
+        "enrollments:4",
+        "enrollments:5",
+        "orders:4",
+        "orders:5",
+        "student_group_members:2",
+        "order_items:4",
+        "payments:4",
+        "order_items:5",
+        "payments:5"
+      ],
+      "students:4": [
+        "students:4",
+        "enrollments:9",
+        "enrollments:6",
+        "enrollments:7",
+        "enrollments:8",
+        "orders:6",
+        "orders:7",
+        "orders:8",
+        "orders:9",
+        "student_group_members:3",
+        "order_items:6",
+        "payments:6",
+        "order_items:7",
+        "payments:7",
+        "order_items:8",
+        "payments:8",
+        "order_items:9",
+        "payments:9"
+      ],
+      "students:5": [
+        "students:5",
+        "enrollments:10",
+        "enrollments:11",
+        "orders:10",
+        "orders:11",
+        "student_group_members:4",
+        "order_items:10",
+        "order_items:11",
+        "payments:10",
+        "payments:11"
+      ],
+      "students:7": [
+        "students:7",
+        "enrollments:17",
+        "orders:17",
+        "student_group_members:6",
+        "order_items:17",
+        "payments:17"
+      ],
+      "students:8": [
+        "students:8",
+        "enrollments:19",
+        "enrollments:18",
+        "orders:18",
+        "orders:19",
+        "student_group_members:7",
+        "order_items:18",
+        "payments:18",
+        "order_items:19",
+        "payments:19"
+      ],
+      "students:9": [
+        "students:9",
+        "enrollments:20",
+        "enrollments:21",
+        "enrollments:22",
+        "orders:20",
+        "orders:21",
+        "orders:22",
+        "student_group_members:8",
+        "order_items:20",
+        "order_items:21",
+        "payments:20",
+        "payments:21",
+        "order_items:22"
+      ],
+      "students:10": [
+        "students:10",
+        "enrollments:24",
+        "enrollments:25",
+        "enrollments:23",
+        "orders:23",
+        "orders:24",
+        "orders:25",
+        "student_group_members:9",
+        "order_items:23",
+        "payments:22",
+        "order_items:24",
+        "payments:23",
+        "order_items:25",
+        "payments:24"
+      ],
+      "students:12": [
+        "students:12",
+        "enrollments:30",
+        "orders:30",
+        "student_group_members:11",
+        "order_items:30",
+        "payments:29"
+      ],
+      "students:13": [
+        "students:13",
+        "enrollments:32",
+        "enrollments:31",
+        "enrollments:33",
+        "orders:31",
+        "orders:32",
+        "orders:33",
+        "student_group_members:12",
+        "order_items:31",
+        "payments:30",
+        "order_items:32",
+        "payments:31",
+        "order_items:33"
+      ],
+      "students:14": [
+        "students:14",
+        "enrollments:34",
+        "enrollments:35",
+        "orders:34",
+        "orders:35",
+        "student_group_members:13",
+        "order_items:34",
+        "payments:32",
+        "order_items:35",
+        "payments:33"
+      ],
+      "students:15": [
+        "students:15",
+        "enrollments:36",
+        "orders:36",
+        "student_group_members:14",
+        "order_items:36",
+        "payments:34"
+      ],
+      "students:16": [
+        "students:16",
+        "referrals:3",
+        "student_group_members:15"
+      ],
+      "students:17": [
+        "students:17",
+        "enrollments:38",
+        "enrollments:39",
+        "enrollments:37",
+        "orders:37",
+        "orders:38",
+        "orders:39",
+        "order_items:37",
+        "payments:35",
+        "order_items:38",
+        "payments:36",
+        "order_items:39",
+        "payments:37"
+      ],
+      "students:18": [
+        "students:18",
+        "student_group_members:16"
+      ],
+      "students:19": [
+        "students:19",
+        "student_group_members:17"
+      ],
+      "students:20": [
+        "students:20",
+        "enrollments:42",
+        "enrollments:40",
+        "enrollments:41",
+        "orders:40",
+        "orders:41",
+        "orders:42",
+        "student_group_members:18",
+        "order_items:40",
+        "payments:38",
+        "order_items:41",
+        "payments:39",
+        "order_items:42",
+        "payments:40"
+      ],
+      "students:22": [
+        "students:22",
+        "enrollments:45",
+        "enrollments:46",
+        "enrollments:44",
+        "orders:44",
+        "orders:45",
+        "orders:46",
+        "student_group_members:19",
+        "order_items:44",
+        "payments:42",
+        "order_items:45",
+        "payments:43",
+        "order_items:46",
+        "payments:44"
+      ],
+      "students:23": [
+        "students:23",
+        "student_group_members:20"
+      ],
+      "students:24": [
+        "students:24",
+        "student_group_members:21"
+      ],
+      "students:25": [
+        "students:25",
+        "enrollments:49",
+        "enrollments:47",
+        "enrollments:48",
+        "orders:47",
+        "orders:48",
+        "orders:49",
+        "order_items:47",
+        "payments:45",
+        "order_items:48",
+        "payments:46",
+        "order_items:49",
+        "payments:47"
+      ],
+      "students:27": [
+        "students:27",
+        "enrollments:53",
+        "orders:53",
+        "student_group_members:23",
+        "order_items:53",
+        "payments:51"
+      ],
+      "students:28": [
+        "students:28",
+        "enrollments:54",
+        "enrollments:55",
+        "enrollments:56",
+        "orders:54",
+        "orders:55",
+        "orders:56",
+        "student_group_members:24",
+        "order_items:54",
+        "payments:52",
+        "order_items:55",
+        "payments:53",
+        "order_items:56",
+        "payments:54"
+      ],
+      "students:29": [
+        "students:29"
+      ],
+      "students:30": [
+        "students:30",
+        "enrollments:57",
+        "orders:57",
+        "student_group_members:25",
+        "order_items:57",
+        "payments:55"
+      ],
+      "students:32": [
+        "students:32",
+        "enrollments:60",
+        "enrollments:61",
+        "enrollments:62",
+        "orders:60",
+        "orders:61",
+        "orders:62",
+        "student_group_members:27",
+        "order_items:60",
+        "payments:58",
+        "order_items:61",
+        "payments:59",
+        "order_items:62",
+        "payments:60"
+      ],
+      "students:33": [
+        "students:33",
+        "enrollments:63",
+        "orders:63",
+        "order_items:63",
+        "payments:61"
+      ],
+      "students:34": [
+        "students:34",
+        "enrollments:65",
+        "enrollments:64",
+        "orders:64",
+        "orders:65",
+        "student_group_members:28",
+        "order_items:64",
+        "payments:62",
+        "order_items:65",
+        "payments:63"
+      ],
+      "students:35": [
+        "students:35",
+        "student_group_members:29"
+      ],
+      "students:37": [
+        "students:37"
+      ],
+      "students:38": [
+        "students:38",
+        "enrollments:67",
+        "enrollments:68",
+        "enrollments:69",
+        "orders:67",
+        "orders:68",
+        "orders:69",
+        "student_group_members:31",
+        "order_items:67",
+        "payments:65",
+        "order_items:68",
+        "payments:66",
+        "order_items:69",
+        "payments:67"
+      ],
+      "students:39": [
+        "students:39",
+        "student_group_members:32"
+      ],
+      "students:40": [
+        "students:40",
+        "enrollments:71",
+        "enrollments:70",
+        "orders:70",
+        "orders:71",
+        "student_group_members:33",
+        "order_items:70",
+        "payments:68",
+        "order_items:71",
+        "payments:69"
+      ],
+      "students:41": [
+        "students:41",
+        "referrals:8"
+      ],
+      "students:42": [
+        "students:42",
+        "enrollments:72",
+        "orders:72",
+        "student_group_members:34",
+        "order_items:72",
+        "payments:70"
+      ],
+      "students:43": [
+        "students:43",
+        "student_group_members:35"
+      ],
+      "students:44": [
+        "students:44",
+        "enrollments:73",
+        "enrollments:74",
+        "enrollments:75",
+        "orders:73",
+        "orders:74",
+        "orders:75",
+        "student_group_members:36",
+        "order_items:73",
+        "payments:71",
+        "order_items:74",
+        "payments:72",
+        "order_items:75",
+        "payments:73"
+      ],
+      "students:45": [
+        "students:45",
+        "enrollments:76",
+        "orders:76",
+        "order_items:76",
+        "payments:74"
+      ],
+      "courses:2": [
+        "courses:2",
+        "commission_rules:1",
+        "enrollments:28",
+        "order_items:28"
+      ],
+      "courses:3": [
+        "courses:3",
+        "enrollments:11",
+        "enrollments:21",
+        "enrollments:32",
+        "enrollments:38",
+        "enrollments:48",
+        "order_items:11",
+        "order_items:21",
+        "order_items:32",
+        "order_items:38",
+        "order_items:48"
+      ],
+      "courses:5": [
+        "courses:5",
+        "enrollments:8",
+        "enrollments:42",
+        "enrollments:56",
+        "enrollments:62",
+        "enrollments:75",
+        "order_items:8",
+        "order_items:42",
+        "order_items:56",
+        "order_items:62",
+        "order_items:75"
+      ],
+      "courses:8": [
+        "courses:8",
+        "enrollments:22",
+        "enrollments:33",
+        "enrollments:39",
+        "enrollments:49",
+        "order_items:22",
+        "order_items:33",
+        "order_items:39",
+        "order_items:49"
+      ],
+      "courses:12": [
+        "courses:12",
+        "enrollments:7",
+        "enrollments:19",
+        "enrollments:41",
+        "enrollments:55",
+        "enrollments:61",
+        "enrollments:71",
+        "enrollments:74",
+        "order_items:7",
+        "order_items:19",
+        "order_items:41",
+        "order_items:55",
+        "order_items:61",
+        "order_items:71",
+        "order_items:74"
+      ],
+      "courses:13": [
+        "courses:13"
+      ],
+      "course_instructors:1": [
+        "course_instructors:1"
+      ],
+      "course_instructors:2": [
+        "course_instructors:2"
+      ],
+      "course_instructors:3": [
+        "course_instructors:3"
+      ],
+      "course_instructors:4": [
+        "course_instructors:4"
+      ],
+      "course_instructors:5": [
+        "course_instructors:5"
+      ],
+      "course_instructors:6": [
+        "course_instructors:6"
+      ],
+      "course_instructors:7": [
+        "course_instructors:7"
+      ],
+      "course_categories:1": [
+        "course_categories:1"
+      ],
+      "course_categories:2": [
+        "course_categories:2"
+      ],
+      "course_categories:3": [
+        "course_categories:3"
+      ],
+      "course_categories:4": [
+        "course_categories:4"
+      ],
+      "course_categories:5": [
+        "course_categories:5",
+        "commission_rules:3"
+      ],
+      "course_categories:6": [
+        "course_categories:6"
+      ],
+      "student_groups:1": [
+        "student_groups:1",
+        "student_group_members:1",
+        "student_group_members:4",
+        "student_group_members:12",
+        "student_group_members:13",
+        "student_group_members:20",
+        "student_group_members:27"
+      ],
+      "student_groups:2": [
+        "student_groups:2",
+        "student_group_members:2",
+        "student_group_members:7",
+        "student_group_members:14",
+        "student_group_members:21",
+        "student_group_members:34"
+      ],
+      "student_groups:3": [
+        "student_groups:3",
+        "student_group_members:5",
+        "student_group_members:8",
+        "student_group_members:15",
+        "student_group_members:28",
+        "student_group_members:35"
+      ],
+      "student_groups:4": [
+        "student_groups:4",
+        "student_group_members:3",
+        "student_group_members:10",
+        "student_group_members:22",
+        "student_group_members:29",
+        "student_group_members:36"
+      ],
+      "student_groups:5": [
+        "student_groups:5",
+        "student_group_members:6",
+        "student_group_members:9",
+        "student_group_members:11",
+        "student_group_members:16",
+        "student_group_members:23",
+        "student_group_members:30"
+      ],
+      "student_groups:6": [
+        "student_groups:6",
+        "student_group_members:17",
+        "student_group_members:24",
+        "student_group_members:37"
+      ],
+      "student_groups:7": [
+        "student_groups:7",
+        "student_group_members:18",
+        "student_group_members:31"
+      ],
+      "student_groups:8": [
+        "student_groups:8",
+        "student_group_members:25",
+        "student_group_members:32"
+      ],
+      "student_groups:9": [
+        "student_groups:9",
+        "student_group_members:19",
+        "student_group_members:26",
+        "student_group_members:33"
+      ],
+      "commission_rules:1": [
+        "commission_rules:1"
+      ],
+      "commission_rules:2": [
+        "commission_rules:2"
+      ],
+      "commission_rules:3": [
+        "commission_rules:3"
+      ],
+      "commission_rules:4": [
+        "commission_rules:4"
+      ],
+      "commission_rules:5": [
+        "commission_rules:5"
+      ],
+      "loyalty_rewards:1": [
+        "loyalty_rewards:1"
+      ],
+      "loyalty_rewards:2": [
+        "loyalty_rewards:2"
+      ],
+      "loyalty_rewards:3": [
+        "loyalty_rewards:3"
+      ],
+      "loyalty_rewards:4": [
+        "loyalty_rewards:4"
+      ],
+      "loyalty_rewards:5": [
+        "loyalty_rewards:5"
+      ],
+      "loyalty_rewards:6": [
+        "loyalty_rewards:6"
+      ],
+      "loyalty_rewards:7": [
+        "loyalty_rewards:7"
+      ],
+      "loyalty_rewards:8": [
+        "loyalty_rewards:8"
+      ],
+      "loyalty_rewards:9": [
+        "loyalty_rewards:9"
+      ]
+    },
+    "limitations": "Matching uses the fingerprint of the current seeder; records edited after seeding become review items. Soft removal hides records from application lists and sign-in but keeps them, with their ledgers, in the database."
+  },
+  "applyReport": {
+    "database": "tst_partner_platform_test",
+    "planHash": "a51b247ffd2c0df1a765505656cc37b574d0411f3c8e708d4a4755c1fd4ab414",
+    "hardDeletedRows": {
+      "users": 42,
+      "sales_agent_profiles": 2,
+      "loyalty_accounts": 37,
+      "students": 39,
+      "enrollments": 61,
+      "orders": 60,
+      "student_group_members": 37,
+      "order_items": 61,
+      "payments": 58,
+      "referrals": 2,
+      "courses": 6,
+      "commission_rules": 5,
+      "course_instructors": 7,
+      "course_categories": 6,
+      "student_groups": 9,
+      "loyalty_rewards": 9
+    },
+    "softRemoved": 57,
+    "problems": [],
+    "result": "COMMITTED"
+  }
+}

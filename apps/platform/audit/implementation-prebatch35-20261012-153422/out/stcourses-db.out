@@ -1,0 +1,73 @@
+﻿Super Admin: All Courses from the database
+  ✓ KPI: 13 courses, 12 active
+  ✓ first page: 10 rows
+  ✓ server pagination footer
+  ✓ codes + categories from MySQL
+Super Admin: search, filters, sort, pagination (server-side)
+  ✓ search 'IOSH' → 2
+  ✓ status filter → draft course
+  ✓ category filter → 2 technology courses
+  ✓ sort by price asc (cheapest first)
+  ✓ page 2 (3 rows)
+Super Admin: add course (validation, then MySQL)
+  ✓ client validation
+  ✓ duplicate code rejected by the API, shown on the field
+  ✓ success toast
+  ✓ row in MySQL (code, status, duration, price/sale, commission)
+  ✓ back on the list, KPI updated
+Super Admin: edit course (protected code, saved to MySQL)
+  ✓ code shown but not editable
+  ✓ duration loaded from MySQL
+  ✓ update toast
+  ✓ updated in MySQL, other fields kept
+Super Admin: deactivate / activate / archive, delete safety
+  ✓ deactivated in MySQL
+  ✓ activated again
+  ✓ course with enrollments can't be deleted
+  ✓ still in MySQL
+  ✓ archived, enrollments kept
+Super Admin: categories tab (MySQL)
+  ✓ 6 categories from MySQL
+  ✓ duplicate category name rejected
+  ✓ category created in MySQL
+  ✓ category renamed
+  ✓ category deleted, its 3 courses moved
+Super Admin: instructors tab (MySQL)
+  ✓ instructors from MySQL
+  ✓ instructor created in MySQL
+  ✓ assigned instructor can't be removed
+Admin: courses list from MySQL
+  ✓ KPIs from MySQL
+  ✓ 10 rows per page
+  ✓ search by instructor (server)
+  ✓ status filter in URL
+  ✓ error state
+Admin: add course with image (validation, API errors, MySQL)
+  ✓ client validation
+  ✓ duplicate title from the API shown on the field
+  ✓ created toast
+  ✓ row + image path in MySQL
+  ✓ uploaded image served through the API
+Admin: edit, bad image, status actions
+  ✓ edit form loaded from MySQL
+  ✓ disguised file rejected by the API, course still saved
+  ✓ price saved, image unchanged
+  ✓ deactivated
+  ✓ activated
+  ✓ archived
+  ✓ activity from user_activity_logs
+Admin: categories page
+  ✓ 6 categories (after the Super Admin changes)
+  ✓ duplicate name rejected
+Admin: permissions hide actions; API still enforces
+  ✓ no Add course without courses.create
+  ✓ row menu shows only allowed actions
+  ✓ Add Course tab hidden
+Admin: session expiry → sign-in
+  ✓ redirected to /login
+Responsive: Admin + Super Admin lists at 390px
+  ✓ sa: no horizontal page overflow
+  ✓ admin: no horizontal page overflow
+  ✓ no page errors
+  ✓ no 5xx API responses
+58 passed, 0 failed

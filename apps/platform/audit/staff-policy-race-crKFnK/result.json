@@ -1,0 +1,18 @@
+{
+  "reverse": false,
+  "waiters": 2,
+  "results": [
+    {
+      "mode": "enable",
+      "status": 200
+    },
+    {
+      "mode": "remove",
+      "status": 409,
+      "code": "mfa_required_for_staff"
+    }
+  ],
+  "policy": true,
+  "enrolled": true,
+  "verifyingSessionRetained": true
+}

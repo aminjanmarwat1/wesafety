@@ -1,0 +1,10 @@
+﻿{
+    "RunId":  "f488a8c504a1408ea81f60e6831e3ddf",
+    "Database":  "tst_partner_platform_test",
+    "Host":  "127.0.0.1",
+    "Port":  3306,
+    "DataDirectory":  "C:\\Users\\Amin Jan Marwat\\AppData\\Local\\Temp\\tst-audit-mariadb-f488a8c504a1408ea81f60e6831e3ddf\\data",
+    "ProcessId":  10516,
+    "Approval":  "User response in this conversation on 10 October 2026",
+    "VerifiedIdentity":  "C:\\\\Users\\\\Amin Jan Marwat\\\\AppData\\\\Local\\\\Temp\\\\tst-audit-mariadb-f488a8c504a1408ea81f60e6831e3ddf\\\\data\\\\\t3306"
+}

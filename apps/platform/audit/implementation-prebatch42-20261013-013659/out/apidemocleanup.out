@@ -1,0 +1,44 @@
+﻿PASS seed fingerprint recorded from a fresh disposable seed
+PASS fingerprint covers demo staff, students and courses; no owner account and no credentials
+PASS genuine staff member created
+PASS genuine student enrolled in a demo course
+PASS genuine standalone student created
+PASS plan made
+PASS planning wrote nothing
+PASS super admin is never a candidate
+PASS genuine students are not candidates
+PASS genuine staff member is not a candidate
+PASS demo course with a genuine enrollment is held for review
+PASS confirmed demo records get hard-delete or soft-remove actions
+PASS soft removal exactly where append-only history exists; hard delete only without it
+PASS plan exports no emails, names or credentials
+PASS apply without a backup is refused
+PASS apply is refused with APP_ENV=production
+PASS dry run reports and rolls back
+PASS dry run changed nothing
+PASS a stale plan is refused: the database changed after review
+PASS the refused apply changed nothing
+PASS approved plan committed in one transaction
+PASS post-checks passed
+PASS append-only ledgers untouched
+PASS owner Super Admin untouched
+PASS a record that no longer fully matches the seed is kept for review, not removed
+PASS owner Super Admin can still sign in
+PASS a removed demo staff account can no longer sign in
+PASS genuine staff, students and the genuine enrollment are preserved
+PASS every actioned demo student is gone or archived
+PASS student list shows genuine learners only
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: team list shows genuine staff only {"status":200,"keys":["items","pagination","summary"],"team":"{\"items\":[{\"id\":\"b60d380a-8602-496f-adc8-4fb47291354d\",\"name\":\"Ahmed Khan\",\"email\":\"ahmed.khan@tstpartner.com\",\"phone\":\"+92 300 1112233\",\"username\":\"ahmed_khan\",\"role\":\"admin\",\"roleName\":\"Admin / Manager\",\"department\":\"Management\",\"jobTitle\":\"Admin Manager\",\"status\":\"active\",\"photo\":null,\"joinedAt\":\"2025-02-09T20:34:46Z\",\"lastLoginAt\":\"2026-10-12T19:04:46Z\",\"lastActivityAt\":\"2026-10-12T19:29:46Z\",","managerRow":""}
+    at check (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apidemocleanup.mjs:18:10)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apidemocleanup.mjs:172:1
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+Node.js v22.14.0

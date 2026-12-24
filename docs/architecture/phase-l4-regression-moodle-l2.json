@@ -1,0 +1,265 @@
+{
+  "stage": "L2",
+  "suite": "test-moodle-connection-l2",
+  "db": "tst_l4_courses",
+  "ranAt": "2026-12-23T20:13:59.917Z",
+  "pass": 51,
+  "fail": 0,
+  "results": [
+    {
+      "name": "unauthenticated: every Moodle route refused (401)",
+      "result": "PASS",
+      "detail": "401,401,401,401,401"
+    },
+    {
+      "name": "staff Admin: every Moodle route refused (403), including connection and capability tests",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: every Moodle route refused (403), including connection and capability tests",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Super Admin without the CSRF token: connection save and both tests refused (419)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "none of the refused requests reached Moodle",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "valid token: connection test passes; all 8 checks pass",
+      "result": "PASS",
+      "detail": "[[\"reachable\",\"pass\"],[\"webservices\",\"pass\"],[\"token\",\"pass\"],[\"account\",\"pass\"],[\"identity\",\"pass\"],[\"version\",\"pass\"],[\"site_url\",\"pass\"],[\"functions\",\"pass\"]]"
+    },
+    {
+      "name": "request: POST, form-encoded, token only in the body, no query string",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "status connected; token state \"valid\" (the token itself is never returned)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "service account identity shown: ws_platform, Moodle user id 101, not a site administrator",
+      "result": "PASS",
+      "detail": "{\"username\":\"ws_platform\",\"userId\":101,\"isSiteAdmin\":false}"
+    },
+    {
+      "name": "Moodle version verified: 4.5.3, supported, matches the expected 4.5",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "available functions listed from the token's service (4)",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_user_get_users_by_field,core_reportbuilder_list_reports,core_reportbuilder_retrieve_report"
+    },
+    {
+      "name": "site name and Moodle's own address recorded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "last successful connection recorded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the general connection test passes NO capability (each needs its own test)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "missing permissions preview from the connection test: course enrolment lacks its functions",
+      "result": "PASS",
+      "detail": "core_enrol_get_course_enrolment_methods,core_enrol_get_users_courses,core_enrol_get_enrolled_users,enrol_manual_enrol_users"
+    },
+    {
+      "name": "learner lookup test: functions, least privilege and permission probe pass",
+      "result": "PASS",
+      "detail": "Ready: every required function is available, the token is not over-privileged and the permission check passed."
+    },
+    {
+      "name": "lookup probe asks for user id 0 only (no learner data requested)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "after its own test learner lookup CAN be enabled — but stays OFF (not switched on)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "missing permission: KPI reporting probe refused (nopermissions) — fails as \"missing_permission\", names the permission",
+      "result": "PASS",
+      "detail": "The service account lacks a Moodle permission this needs. Moodle said: Sorry, but you do not currently have permissions to do that (View custom reports). [nopermissions]"
+    },
+    {
+      "name": "KPI own token: identity ws_reports and token state shown; cannot be enabled",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "missing API functions: WeSafety reporting lists the report functions missing from the service; probe not run",
+      "result": "PASS",
+      "detail": "core_reportbuilder_list_reports,core_reportbuilder_retrieve_report"
+    },
+    {
+      "name": "course enrolment: probe reads the service account's own courses (user id 103); enrolment is never called",
+      "result": "PASS",
+      "detail": "Ready: every required function is available, the token is not over-privileged and the permission check passed."
+    },
+    {
+      "name": "site administrator token: least privilege fails (\"too_privileged\"); account flagged as administrator",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "contact subscription stays blocked: nothing sent, cannot be enabled",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "invalid / revoked token: status \"auth_failed\", token state \"invalid\", token check fails, message explains revocation",
+      "result": "PASS",
+      "detail": "[\"auth_failed\",\"invalid\",\"Moodle doesn't recognise this token: it is mistyped, was revoked, or was deleted after it expired. Ask the TST LMS administrator for a new token for the service account. [invalidtoken]\"]"
+    },
+    {
+      "name": "logged as failed with errorcode invalidtoken and HTTP 200",
+      "result": "PASS",
+      "detail": "[\"failed\",\"invalidtoken\",\"200\",\"Moodle doesn't recognise this token: it is mistyped, was revoked, or was deleted after it expired. Ask the TST LMS administrator for a new token for the service account. [invalidtoken]\"]"
+    },
+    {
+      "name": "checks after the failing one are skipped; site reachable and web services passed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a capability using the connection token loses its passing test when authentication fails",
+      "result": "PASS",
+      "detail": "{\"at\":\"2026-12-23T20:13:54Z\",\"ok\":false,\"message\":\"Failed because the connection test failed: Moodle doesn't recognise this token: it is mistyped, was revoked, or was deleted after it expired. Ask the TST LMS administrator for a new token for the service account. [invalidtoken]\"}"
+    },
+    {
+      "name": "expired / restricted token (accessexception): token state \"refused\", message names expiry and IP restriction",
+      "result": "PASS",
+      "detail": "Moodle refused this token or function. Moodle doesn't say why; the usual causes are: the token has expired, it is limited to other IP addresses, its external service is disabled, or the function is not in the token's service. [accessexception]"
+    },
+    {
+      "name": "suspended service account: account check fails, token state \"account_blocked\", status \"auth_failed\"",
+      "result": "PASS",
+      "detail": "[\"account\",\"account_blocked\"]"
+    },
+    {
+      "name": "maintenance mode: test fails with a maintenance message",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "web services disabled (HTTP 403, no content): web-services check fails, token \"unverified\"",
+      "result": "PASS",
+      "detail": "Web services or the REST protocol are disabled on the Moodle site (HTTP 403 with no content). A Moodle administrator must enable web services and the REST protocol."
+    },
+    {
+      "name": "unsupported Moodle version (4.3): version check fails",
+      "result": "PASS",
+      "detail": "Moodle reports 4.3.2 (Build: 20231222). Moodle 4.3 is not supported by this integration (needs 4.5 or newer). Ask the TST LMS administrator about upgrading."
+    },
+    {
+      "name": "Moodle 5.0 (security support ended 5 Oct 2026): passes with a version warning",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "expected version 5.0 but Moodle reports 4.5.3: version check fails",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "network timeout: fails at \"reachable\" within LMS_TIMEOUT_SECONDS (2 s)",
+      "result": "PASS",
+      "detail": "2069 ms"
+    },
+    {
+      "name": "TLS failure (self-signed certificate): fails at \"reachable\"; the request never reached the server",
+      "result": "PASS",
+      "detail": "The Moodle site's TLS certificate could not be verified, or the secure connection failed: SSL certificate problem: self-signed certificate Certificate checks are never skipped."
+    },
+    {
+      "name": "redirect: refused and never followed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "non-JSON answer: fails at the web-services check",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "answer over the 2 MB response limit: refused",
+      "result": "PASS",
+      "detail": "No answer from Moodle: The answer was larger than 2000000 bytes."
+    },
+    {
+      "name": "LMS_INTEGRATION_ALLOWED=false: connection and capability tests send nothing",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in any API response (connection, capability, test or error responses)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in any log, health, ledger, audit or settings column (incl. stored checks)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle's debuginfo (which echoed the token) is not stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "tokens stored encrypted (v1: AES-256-GCM)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "service-account names are kept only in the settings, never in logs or health checks",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no email address, name or private key from site info is stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "every test logged with its own operation identifier",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only read-only calls reached the fake Moodle; no account or enrolment function",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_user_get_users_by_field,core_reportbuilder_list_reports,core_enrol_get_users_courses"
+    },
+    {
+      "name": "all five capabilities are still OFF (the suite never switched one on)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "existing GET /api/lms/settings keeps its response shape",
+      "result": "PASS",
+      "detail": "adapterAvailable,baseUrl,configured,enabled,encryptionReady,hasApiKey,keyReadable,lastTest,maskedApiKey,provider,providers,updatedAt"
+    }
+  ]
+}

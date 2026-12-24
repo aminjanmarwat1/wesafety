@@ -1,0 +1,234 @@
+{
+  "ranAt": "2026-12-20T12:13:02.757Z",
+  "pass": 43,
+  "fail": 2,
+  "results": [
+    {
+      "name": "anonymous /dashboard ends on /login",
+      "ok": true,
+      "detail": "http://127.0.0.1:3148/login"
+    },
+    {
+      "name": "anonymous page shows no dashboard content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous /dashboard#/kpi (with forged localStorage) still ends on /login",
+      "ok": true,
+      "detail": "http://127.0.0.1:3148/login#/kpi"
+    },
+    {
+      "name": "Super Admin login via API",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin stays on /dashboard",
+      "ok": true,
+      "detail": "http://127.0.0.1:3148/dashboard#/apps"
+    },
+    {
+      "name": "page revealed only after server verification (header strip present)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "header shows GLOBAL SUPER ADMIN badge",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "Chart.js available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TST KPI app is on the navigation rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"overview\" renders title \"TST KPI Overview\"",
+      "ok": true,
+      "detail": "TST KPI Overview"
+    },
+    {
+      "name": "KPI page \"overview\" loaded live data without an error",
+      "ok": true,
+      "detail": "Platform overview · last 30 days, as on the former TST dashboard\nNET REVENUE\nPKR 498,700\nLast 30 days\nTOTAL ORDERS\n9\nLast 30 days\nACTIVE AFFILIATES\n4\nActive now"
+    },
+    {
+      "name": "KPI page \"overview\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"analytics\" renders title \"Business Analytics\"",
+      "ok": true,
+      "detail": "Business Analytics"
+    },
+    {
+      "name": "KPI page \"analytics\" loaded live data without an error",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nDigital Marketing Mastery\nFire Safety & Emergency Management\nFirst Aid at Work (L"
+    },
+    {
+      "name": "KPI page \"analytics\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"reports\" renders title \"KPI Reports & Exports\"",
+      "ok": true,
+      "detail": "KPI Reports & Exports"
+    },
+    {
+      "name": "KPI page \"reports\" loaded live data without an error",
+      "ok": true,
+      "detail": "Report\nSales\nAffiliates\nCommissions\nPayouts\nLoyalty\nDate\nAll time\nToday\nLast 7 days\nLast 30 days\nThis month\nCustom range\nCourse\nAll courses\nDigital Marketing Ma"
+    },
+    {
+      "name": "KPI page \"reports\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"sales-team\" renders title \"Sales Team Performance\"",
+      "ok": true,
+      "detail": "Sales Team Performance"
+    },
+    {
+      "name": "KPI page \"sales-team\" loaded live data without an error",
+      "ok": true,
+      "detail": "REVENUE\nPKR 55,000\nSales recorded by agents\nTARGET\nPKR 600,000\nCombined target for the period\nTARGET ATTAINMENT\n9.2%\nRevenue ÷ target\nSALES\n3\nClosed sales\nLEADS"
+    },
+    {
+      "name": "KPI page \"sales-team\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"sales-agents\" renders title \"Sales Agents & Targets\"",
+      "ok": true,
+      "detail": "Sales Agents & Targets"
+    },
+    {
+      "name": "KPI page \"sales-agents\" loaded live data without an error",
+      "ok": true,
+      "detail": "Search\nStatus\nAll\nActive\nOn leave\nInactive\nRegion\nAll regions\nLahore\nTest\nPeriod\nThis month\nLast month\nLast 90 days\nLast 12 months\nAll time\nAGENTS\n9\n6 active, 0"
+    },
+    {
+      "name": "KPI page \"sales-agents\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"affiliates\" renders title \"Affiliate Performance\"",
+      "ok": true,
+      "detail": "Affiliate Performance"
+    },
+    {
+      "name": "KPI page \"affiliates\" loaded live data without an error",
+      "ok": true,
+      "detail": "Affiliate\nAll affiliates\nBilal Media House\nHamid Traders\nKamran Ali\nNadia Rahman\nSafety First Academy\nFrom\nTo\n\n21 Nov 2026 – 20 Dec 2026 (compared with the prev"
+    },
+    {
+      "name": "KPI page \"affiliates\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"employees\" renders title \"Employees & Teams\"",
+      "ok": true,
+      "detail": "Employees & Teams"
+    },
+    {
+      "name": "KPI page \"employees\" loaded live data without an error",
+      "ok": true,
+      "detail": "Search\nRole\nAll roles\nAdmin / Manager\nSales Agent\nSupport\nFinance\nMarketing\nDepartment\nAll departments\nManagement\nSales\nCustomer Support\nFinance\nMarketing\nOpera"
+    },
+    {
+      "name": "KPI page \"employees\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"activity\" renders title \"Activity Log\"",
+      "ok": true,
+      "detail": "Activity Log"
+    },
+    {
+      "name": "KPI page \"activity\" loaded live data without an error",
+      "ok": true,
+      "detail": "Search\nLog\nAll\nAdmin actions\nFinancial logs\nRange\nToday\nLast 7 days\nLast 30 days\nThis month\nAll time\nType\nAll types\nstudent\ncourse\norder\nenrollment\naffiliate\nre"
+    },
+    {
+      "name": "KPI page \"activity\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overview renders its charts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy #/team redirects to #/kpi/employees",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar section collapses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar section expands again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: switching type loads the affiliates report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: CSV export downloads a file",
+      "ok": true,
+      "detail": "affiliates-report-2026-12-20.csv"
+    },
+    {
+      "name": "sales target saved through the UI and re-read from the API",
+      "ok": true,
+      "detail": "150000 -> 151000"
+    },
+    {
+      "name": "sales target restored to its original value",
+      "ok": true,
+      "detail": "150000 vs 150000"
+    },
+    {
+      "name": "session revoked server-side from elsewhere",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "open dashboard is sent to /login on the next API call after revocation",
+      "ok": true,
+      "detail": "http://127.0.0.1:3148/login"
+    },
+    {
+      "name": "new tab / refresh with the revoked session cannot open the dashboard",
+      "ok": true,
+      "detail": "http://127.0.0.1:3148/login"
+    },
+    {
+      "name": "browser suite completed without an unexpected error",
+      "ok": false,
+      "detail": "locator.click: Error: strict mode violation: locator('button:has-text(\"Sign Out\")') resolved to 2 elements:\n    1) <button type=\"button\" role=\"menuitem\" class=\"gah-danger\" data-gah-signout=\"\">…</button> aka getByLabel('Account', { exact: true }).locator('button').filter({ hasText: 'Sign Out' })\n    2) <button type=\"button\" data-gah-signout=\"\" aria-label=\"Sign Out\" class=\"gah-btn gah-signout\" title=\"Sign out of the platform\">…</button> aka getByRole('button', { name: 'Sign Out' })\n\nCall log:\n\u001b[2m  - waiting for locator('button:has-text(\"Sign Out\")')\u001b[22m\n\n    at C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-kpi-browser.cjs:165:53"
+    }
+  ],
+  "pageErrors": [],
+  "knownPreexistingPageErrors": []
+}

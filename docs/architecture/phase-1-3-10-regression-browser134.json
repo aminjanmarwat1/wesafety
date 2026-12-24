@@ -1,0 +1,143 @@
+{
+  "ranAt": "2026-12-20T23:27:38.817Z",
+  "base": "http://127.0.0.1:3141",
+  "pass": 27,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Support (before): Students page opens, Students in the menu",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/admin/students"
+    },
+    {
+      "name": "Sales Agent (before): Customers page with Add Customer; Customers in the menu",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/sales-agent/customers"
+    },
+    {
+      "name": "Roles & Permissions lists all 8 roles from the API",
+      "result": "PASS",
+      "detail": "Super Admin Protected 2 Super Admin · Full access to every module. A separate, protected account. Every permission | Admin / Manager 1 Admin portal · Runs day-to-day operations across the platform. Students Courses Enrollments Orders Payments Leads Sales Agents Affiliates Referral links Referrals Ma"
+    },
+    {
+      "name": "Admin matrix shows Announcements and Materials, ticked as stored (no longer dropped)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "…only Admin-portal modules (no Leads / Customers checkboxes); unchecked-by-the-API permissions marked \"not used yet\" and disabled",
+      "result": "PASS",
+      "detail": "25 not used yet"
+    },
+    {
+      "name": "…the save bar says whether the role matches its defaults",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Super Admin: read-only notice \"every permission\", no checkboxes",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Affiliate: read-only notice (no permissions apply to its portal), no checkboxes",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unticking View Students also unticks Edit Students",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "saving asks for confirmation listing what is removed",
+      "result": "PASS",
+      "detail": "Save Support permissions? This applies to all 2 Support accounts from their next request. Removes: students.edit, students.view. Cancel Save permissions"
+    },
+    {
+      "name": "…saved (toast) and stored: Support no longer holds students.view / students.edit",
+      "result": "PASS",
+      "detail": "[\"enrollments.edit\",\"enrollments.view\",\"orders.view\",\"support.create\",\"support.edit\",\"support.view\"]"
+    },
+    {
+      "name": "…listed under Recent changes with the Super Admin as actor",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "…the save bar now says the role is customised",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Support's OPEN portal (no reload): after the API's 403 it shows \"You don't have access to this page\"",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/admin/students?q=zz"
+    },
+    {
+      "name": "…and Students has left its menu",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "direct URL /admin/students after a reload: access-denied page",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/admin/students"
+    },
+    {
+      "name": "…the Support module itself still opens",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/admin/support"
+    },
+    {
+      "name": "Sales Agent matrix: Sales modules only (Leads, Customers; no Students row)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales Agent: View Customers removed (with Create / Edit) and saved",
+      "result": "PASS",
+      "detail": "Save Sales Agent permissions? This applies to all 1 Sales Agent account from their next request. Removes: customers.create, customers.edit, customers.view. Cancel Save permissions"
+    },
+    {
+      "name": "agent's OPEN portal (focus, no reload): Customers page becomes access denied",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/sales-agent/customers"
+    },
+    {
+      "name": "…Customers left the agent menu; Leads stays",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "after a reload: dashboard Quick Actions offer Add Lead but not Add Customer",
+      "result": "PASS",
+      "detail": "Dashboard Track your sales activity, customers and commission performance. Today 7 Days 30 Days This Month Custom Today 0 follow-ups due 0 overdue 0 new leads waiting for a first call TOTAL LEADS 0 vs"
+    },
+    {
+      "name": "…Leads still has Add Lead",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/sales-agent/leads"
+    },
+    {
+      "name": "Restore defaults puts Support and Sales Agent back to their starting permissions",
+      "result": "PASS",
+      "detail": "[\"enrollments.edit\",\"enrollments.view\",\"orders.view\",\"students.edit\",\"students.view\",\"support.create\",\"support.edit\",\"support.view\"]"
+    },
+    {
+      "name": "…the agent has Customers and Add Customer again",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/sales-agent/customers"
+    },
+    {
+      "name": "…Support opens Students again",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3141/admin/students"
+    },
+    {
+      "name": "no JavaScript errors in the Super Admin, Support or Sales Agent pages",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

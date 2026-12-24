@@ -1,0 +1,3 @@
+# Phase 1.1 security: this folder sits under the XAMPP document root (C:/xampp/htdocs) but is
+# not web content (reports, test scripts, audit evidence, backups). Never serve it.
+Require all denied

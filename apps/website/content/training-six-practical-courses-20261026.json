@@ -1,0 +1,26 @@
+{
+  "updated": "2026-10-26",
+  "courses": [
+    "first-aid",
+    "fire",
+    "defensive-driving",
+    "height-rescue",
+    "confined-rescue",
+    "emergency-team"
+  ],
+  "durationHours": 16,
+  "theoryHours": {
+    "first-aid": 6,
+    "fire": 6,
+    "defensive-driving": 6,
+    "height-rescue": 8,
+    "confined-rescue": 8,
+    "emergency-team": 6
+  },
+  "mcqMinutes": 30,
+  "mcqPassPercent": 85,
+  "practicalPass": "All required criteria demonstrated; no critical safety failures",
+  "separateProjectRequired": false,
+  "refresher": "Annual recommendation and earlier after changes or skill gaps",
+  "fees": "unchanged"
+}

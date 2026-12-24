@@ -1,0 +1,628 @@
+{
+  "ranAt": "2026-12-19T12:46:47.099Z",
+  "base": "http://127.0.0.1:3131",
+  "pass": 124,
+  "fail": 0,
+  "results": [
+    {
+      "name": "anonymous GET /dashboard is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /kpi is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /team is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /apps-registry is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /subscriptions is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /users-management is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /wesafety is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /safety-culture is redirected/refused and leaks no shell",
+      "ok": true,
+      "detail": "status 302, 0B"
+    },
+    {
+      "name": "anonymous GET /index.html never returns the shell document",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "anonymous GET /INDEX.HTML never returns the shell document",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "anonymous GET /Index.Html. never returns the shell document",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "anonymous GET /index.html::$DATA never returns the shell document",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "anonymous GET /index.html%20 never returns the shell document",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "anonymous GET /./index.html never returns the shell document",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "anonymous cannot fetch the integration bridge script",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "deep link /dashboard#/kpi (query/hash) is denied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "non-GET to the shell route does not serve it",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/team -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/analytics/overview -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/analytics -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/analytics/timeseries -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/reports/overview -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/sales/dashboard -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/auth/me -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "anonymous GET /api/settings/mail -> 401/403",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "path traversal /iso/..%2f..%2f..%2… does not expose .env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "path traversal /iso/..%5c..%5c..%5… does not expose .env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "path traversal /customers/..%2f..%2f..%2… does not expose .env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "path traversal /customers/..%5c..%5c..%5… does not expose .env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "path traversal /learner/..%2f..%2f..%2… does not expose .env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "path traversal /learner/..%5c..%5c..%5… does not expose .env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "public website still loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "login page still loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed short token: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "malformed short token: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "forged well-formed token: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "forged well-formed token: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "SQL-ish token: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "SQL-ish token: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "empty token: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "empty token: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "expired Super Admin session: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "expired Super Admin session: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "revoked Super Admin session: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "revoked Super Admin session: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "deactivated account with live session row: shell denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "deactivated account with live session row: API denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "student (customer/learner): shell /dashboard denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "student (customer/learner): shell /kpi denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "student (customer/learner): shell /team denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "student (customer/learner): bridge script denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "student (customer/learner): GET /api/team forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "student (customer/learner): GET /api/settings/mail forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "student (customer/learner): GET /api/reports/reconciliation forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate: shell /dashboard denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "affiliate: shell /kpi denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "affiliate: shell /team denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "affiliate: bridge script denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "affiliate: GET /api/team forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate: GET /api/settings/mail forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate: GET /api/reports/reconciliation forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "sales agent: shell /dashboard denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "sales agent: shell /kpi denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "sales agent: shell /team denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "sales agent: bridge script denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "sales agent: GET /api/team forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "sales agent: GET /api/settings/mail forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "sales agent: GET /api/reports/reconciliation forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "staff admin (non-super): shell /dashboard denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "staff admin (non-super): shell /kpi denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "staff admin (non-super): shell /team denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "staff admin (non-super): bridge script denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "staff admin (non-super): GET /api/team forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "staff admin (non-super): GET /api/settings/mail forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "staff admin (non-super): GET /api/reports/reconciliation forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: shell /dashboard denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: shell /kpi denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: shell /team denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: bridge script denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: GET /api/team forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: GET /api/settings/mail forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate with forged super_admin portal: GET /api/reports/reconciliation forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: shell /dashboard denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: shell /kpi denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: shell /team denied",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: bridge script denied",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: GET /api/team forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: GET /api/settings/mail forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "staff admin with forged super_admin portal: GET /api/reports/reconciliation forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "student cannot read employee data (/api/team)",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "affiliate: internal KPI/analytics overview forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "sales agent: internal KPI/analytics overview forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "student: internal KPI/analytics overview forbidden",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "name": "non-super-admin credentials cannot use the Super Admin login",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "Super Admin signs in through /api/auth/admin-login",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "session cookie is HttpOnly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/api/auth/me reports role super_admin",
+      "ok": true,
+      "detail": "\"super_admin\""
+    },
+    {
+      "name": "Super Admin GET /dashboard serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "shell is served with Cache-Control: no-store",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Super Admin GET /kpi serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /team serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /apps-registry serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /subscriptions serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /users-management serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /wesafety serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /safety-culture serves the shell",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin receives the bridge script",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Super Admin GET /api/team -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /api/analytics/overview -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /api/analytics -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /api/reports/overview -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin GET /api/sales-agents -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "logout without the CSRF token is rejected (so the client MUST send it)",
+      "ok": true,
+      "detail": "status 419"
+    },
+    {
+      "name": "session survives a rejected (CSRF-less) logout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "logout with CSRF token succeeds",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "after logout: the SAME cookie no longer opens the dashboard",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "after logout: the SAME cookie no longer opens the API",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "after logout: the SAME cookie no longer fetches the bridge",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "bridge has no hardcoded default Super Admin identity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bridge does not read identity from localStorage/sessionStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bridge does not grant privilege by e-mail address",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bridge contains no password literal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bridge validates the session via /api/auth/me",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bridge sends the CSRF header on logout",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+TST EDUCATION — FICTIONAL WORKFLOW EXAMPLE
+Not an actual company record or site visit.
+
+TST · Workplace observation · sample
+Assessor: TST consultant · sample
+Date: 2026-10-15
+Scope: SYNTHETIC · practical training room, store and exit route
+Reporting period:  — 
+Activity: Practical-class preparation, equipment checks and supervisor interaction
+Sample: Three fictional task preparations; two trainers and one assistant; day shift only
+
+FW26-OBS · 
+Question: Are the agreed controls used during the actual task? Record the observed sample.
+SYNTHETIC: At 09:05 the exit route was clear and training equipment isolated; a loose extension cable crossed a preparation route. These are observed conditions, not a culture-level conclusion.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: How do people respond when conditions change or work becomes unsafe?
+SYNTHETIC: The assistant raised the cable concern. The supervisor paused preparation, rerouted the cable and checked the route before restarting.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: Are critical controls present, effective and checked before exposure?
+SYNTHETIC: Two of three sampled preparations used the pre-class checklist. One assistant omitted the isolation confirmation; the supervisor intervened before equipment use.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: Are control failures escalated and corrected before work continues?
+SYNTHETIC: A changed room layout prompted a task review and a revised cable route. Handover to the next shift was not sampled.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: Do supervisors engage workers in practical safety discussions?
+SYNTHETIC: The trainer invited questions and an assistant challenged the cable route. The concern was acknowledged; the sample is too small to generalise to the whole organisation.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: Are concerns welcomed and acted on during the observed activity?
+SYNTHETIC: The supervisor supported the pause despite the class schedule. The observer did not verify whether earlier reported concerns received feedback.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: Which workplace conditions and risk controls were observed? Record both effective controls and unsafe conditions.
+SYNTHETIC: At 09:05 the exit route was clear and training equipment isolated; a loose extension cable crossed a preparation route. These are observed conditions, not a culture-level conclusion.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: When an unsafe condition was identified, how did people respond and what happened next?
+SYNTHETIC: The assistant raised the cable concern. The supervisor paused preparation, rerouted the cable and checked the route before restarting.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: Were planning, pre-work checks, supervision and handover actually carried out as required?
+SYNTHETIC: Two of three sampled preparations used the pre-class checklist. One assistant omitted the isolation confirmation; the supervisor intervened before equipment use.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: When work or conditions changed, were the risks reviewed and the necessary controls updated?
+SYNTHETIC: A changed room layout prompted a task review and a revised cable route. Handover to the next shift was not sampled.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: How did workers and supervisors communicate about risk, cooperate and challenge unsafe work?
+SYNTHETIC: The trainer invited questions and an assistant challenged the cable route. The concern was acknowledged; the sample is too small to generalise to the whole organisation.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-OBS · 
+Question: How did management respond to concerns and demonstrate safety priorities during actual work?
+SYNTHETIC: The supervisor supported the pause despite the class schedule. The observer did not verify whether earlier reported concerns received feedback.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.

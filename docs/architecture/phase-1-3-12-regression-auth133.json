@@ -1,0 +1,452 @@
+{
+  "ranAt": "2026-12-22T14:59:33.871Z",
+  "base": "http://127.0.0.1:3171",
+  "pass": 74,
+  "fail": 0,
+  "results": [
+    {
+      "section": "Schema, catalogue and defaults",
+      "name": "applications, role_applications and user_applications exist",
+      "result": "PASS",
+      "detail": "[\"applications\",\"role_applications\",\"user_applications\"]"
+    },
+    {
+      "section": "Schema, catalogue and defaults",
+      "name": "7 applications; Customer and ISO are not ready, the rest active",
+      "result": "PASS",
+      "detail": "[{\"slug\":\"admin\",\"status\":\"active\",\"portal\":\"admin\"},{\"slug\":\"affiliate\",\"status\":\"active\",\"portal\":\"affiliate\"},{\"slug\":\"sales_agent\",\"status\":\"active\",\"portal\":\"sales_agent\"},{\"slug\":\"learner\",\"status\":\"active\",\"portal\":\"student\"},{\"slug\":\"wesafety\",\"status\":\"active\",\"portal\":\"super_admin\"},{\"slug\":\"customer\",\"status\":\"not_ready\",\"portal\":null},{\"slug\":\"iso\",\"status\":\"not_ready\",\"portal\":null}]"
+    },
+    {
+      "section": "Schema, catalogue and defaults",
+      "name": "role defaults reproduce today's access (8 roles, one application each)",
+      "result": "PASS",
+      "detail": "[\"super_admin:wesafety\",\"admin:admin\",\"sales_agent:sales_agent\",\"affiliate:affiliate\",\"student:learner\",\"support:admin\",\"finance:admin\",\"marketing:admin\"]"
+    },
+    {
+      "section": "Schema, catalogue and defaults",
+      "name": "one override per (user, application): unique key",
+      "result": "PASS",
+      "detail": "2"
+    },
+    {
+      "section": "Schema, catalogue and defaults",
+      "name": "GET /api/applications (Super Admin): 7 entries with default roles",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "admin: signs in; application admin; applications [admin]; own API /api/students 200",
+      "result": "PASS",
+      "detail": "200 [\"admin\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "support: signs in; application admin; applications [admin]; own API /api/students 200",
+      "result": "PASS",
+      "detail": "200 [\"admin\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "finance: signs in; application admin; applications [admin]; own API /api/payouts 200",
+      "result": "PASS",
+      "detail": "200 [\"admin\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "marketing: signs in; application admin; applications [admin]; own API /api/affiliates 200",
+      "result": "PASS",
+      "detail": "200 [\"admin\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "affiliate: signs in; application affiliate; applications [affiliate]; own API /api/affiliates/me 200",
+      "result": "PASS",
+      "detail": "200 [\"affiliate\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "agent: signs in; application sales_agent; applications [sales_agent]; own API /api/sales/dashboard 200",
+      "result": "PASS",
+      "detail": "200 [\"sales_agent\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "learner: signs in; application learner; applications [learner]; own API /api/learner/dashboard 200",
+      "result": "PASS",
+      "detail": "200 [\"learner\"] 200"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "Super Admin: every application (incl. not-ready ones, for review)",
+      "result": "PASS",
+      "detail": "[\"admin\",\"affiliate\",\"sales_agent\",\"learner\",\"wesafety\",\"customer\",\"iso\"]"
+    },
+    {
+      "section": "Existing access preserved (authorized application access)",
+      "name": "Super Admin: WeSafety dashboard served by the gate",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "revoking the application someone signs in to needs confirmation (409)",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "Super Admin revokes Admin portal for Support -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "existing Support session: module API -> 403 application_access_denied",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "…every other API too (notifications) -> 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "/api/auth/me still answers (so the portal can explain): application admin, applications []",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "new sign-in -> 403 application_access_denied, no session",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "revocation audited with access before and after",
+      "result": "PASS",
+      "detail": "{\"application\":\"admin\",\"before\":{\"access\":true,\"source\":\"role\",\"override\":null},\"after\":{\"access\":false,\"source\":null,\"override\":\"revoke\"}}"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "the revoked user can still sign out (200)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "reset to role defaults -> access back (sign-in 200, Students 200); audited",
+      "result": "PASS",
+      "detail": "status 200/200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "affiliate: revoke affiliate -> own API 403; reset -> 200 again",
+      "result": "PASS",
+      "detail": "200/403/200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "agent: revoke sales_agent -> own API 403; reset -> 200 again",
+      "result": "PASS",
+      "detail": "200/403/200"
+    },
+    {
+      "section": "Revoked access (API enforcement, existing sessions, sign-in)",
+      "name": "learner: revoke learner -> own API 403; reset -> 200 again",
+      "result": "PASS",
+      "detail": "200/403/200"
+    },
+    {
+      "section": "Deny by default: role permissions alone open nothing",
+      "name": "Marketing keeps its permissions but no Admin-portal default: sign-in 403 application_access_denied",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Deny by default: role permissions alone open nothing",
+      "name": "…its live session is refused too (Affiliates 403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Deny by default: role permissions alone open nothing",
+      "name": "…the Super Admin sees why: not_granted",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Deny by default: role permissions alone open nothing",
+      "name": "an individual grant opens it (sign-in 200, source granted, Affiliates 200)",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Deny by default: role permissions alone open nothing",
+      "name": "granting again -> 409 already_granted",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "granting sales_agent to an Admin -> 422 application_unavailable_for_role (a grant never adds a role)",
+      "result": "PASS",
+      "detail": "status 422 application_unavailable_for_role"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "granting affiliate to an Admin -> 422 application_unavailable_for_role (a grant never adds a role)",
+      "result": "PASS",
+      "detail": "status 422 application_unavailable_for_role"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "granting wesafety to an Admin -> 422 application_unavailable_for_role (a grant never adds a role)",
+      "result": "PASS",
+      "detail": "status 422 application_unavailable_for_role"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "granting iso to an Admin -> 422 application_not_ready (a grant never adds a role)",
+      "result": "PASS",
+      "detail": "status 422 application_not_ready"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "granting customer to an Admin -> 422 application_not_ready (a grant never adds a role)",
+      "result": "PASS",
+      "detail": "status 422 application_not_ready"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "the Super Admin's access can't be changed (403 protected_account)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "only the Super Admin can view or change application access (others 403, incl. their own)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "change without the CSRF token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "unknown application -> 404",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "unknown user -> 404",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "invalid access value -> 422",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "reset without an individual setting -> 409 no_override",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "applications claimed in the sign-in request are ignored",
+      "result": "PASS",
+      "detail": "[\"admin\"]"
+    },
+    {
+      "section": "Unauthorized changes and privilege escalation",
+      "name": "grants written straight to the database for WeSafety / ISO open nothing (applications [admin]; dashboard and /iso refused)",
+      "result": "PASS",
+      "detail": "[\"admin\"] 302/403"
+    },
+    {
+      "section": "Application switched off, suspended users",
+      "name": "an inactive application is closed even with an individual grant (API 403, sign-in 403)",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "Application switched off, suspended users",
+      "name": "…the Super Admin is unaffected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Application switched off, suspended users",
+      "name": "…switched back on: the affiliate works again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Application switched off, suspended users",
+      "name": "a suspended account stays locked out even with an application grant (sign-in 403 account_inactive, session 401)",
+      "result": "PASS",
+      "detail": "403/401"
+    },
+    {
+      "section": "Multiple roles",
+      "name": "setup: Support + Finance (Stage 1.3.2)",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "Multiple roles",
+      "name": "Support's own default removed: still allowed through Finance's default (union of role defaults)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Multiple roles",
+      "name": "no role default left -> denied although both roles have permissions",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Multiple roles",
+      "name": "an individual revoke wins over every role default",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Multiple roles",
+      "name": "…reset: Support + Finance work again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /iso/ -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /v42/ -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /customers/ -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /learner/ -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /ISO/index.html -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /V42/index.html -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /Learner/ -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "anonymous /customers/index.html -> sign-in redirect (302 /login), nothing served",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Admin /iso/ -> 403 \"no access\" page",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Admin /v42/ -> 403 \"no access\" page",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Admin /customers/ -> 403 \"no access\" page",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Admin /learner/ -> 403 \"no access\" page",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Super Admin /iso/ -> 200 (review)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Super Admin /v42/index.html -> 200 (review)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Super Admin /customers/ -> 200 (review)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "Super Admin /learner/ -> 200 (review)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Direct URLs (proxy)",
+      "name": "staff /dashboard (WeSafety) still refused",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "Login and logout",
+      "name": "sign-in and sign-out unchanged for an account with access",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Login and logout",
+      "name": "a session created before this change keeps working (application admin)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Leak check",
+      "name": "no API response contained a password hash, token hash or internal error text",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ]
+}

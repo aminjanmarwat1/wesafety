@@ -1,0 +1,122 @@
+﻿1. Authentication / authorization
+  ✓ anonymous → 401 on /api/loyalty/stats
+  ✓ anonymous → 401 on /api/me/loyalty
+  ✓ learner → 403 on the staff member list
+  ✓ affiliate → 403 on the staff member list
+  ✓ sales agent → 403 on the staff member list
+  ✓ affiliate has no loyalty account (403)
+  ✓ sales agent has no loyalty account (403)
+  ✓ staff have no own loyalty account (403)
+  ✓ admin: view only (no adjust/create/edit/delete/redemptions)
+  ✓ super admin: all actions, four tiers, no limits
+  ✓ admin holds loyalty.view only
+  ✓ 6 loyalty permissions, 112 in total (Sales added leads.assign + sales_payouts.request)
+2. Account + welcome bonus
+  ✓ self-registration: account opened with the 50-point welcome bonus
+  ✓ welcome ledger row with deterministic reference
+  ✓ welcome hook repeated → nothing posted twice
+  ✓ own account: balance, tier, next tier, 8 active rewards
+  ✓ everything locked at 50 points
+  ✓ own history
+  ✓ seeded learner: real empty account (no fake points)
+3. Order reward (server-side, idempotent)
+  ✓ paid order → floor(42,000 / 100 × 1) = 420 points
+  ✓ one earn row, reference order_reward:{order uuid}
+  ✓ hook repeated twice → no duplicate points
+  ✓ database refuses a duplicate reference (unique key)
+  ✓ order points created no commission / wallet / payout records (unattributed learner)
+4. Reversal on refund (history kept)
+  ✓ partial refund PKR 12,000
+  ✓ net PKR 30,000 → 300 points: 120 taken back
+  ✓ original earn kept + separate reversal row
+  ✓ repeat after refund → nothing new
+  ✓ full refund → the rest taken back (welcome bonus kept)
+5. Completion reward
+  ✓ completed enrollment recorded
+  ✓ completion → 100 points (course has no own points: rule value)
+  ✓ completion hook repeated → once
+  ✓ course with its own loyalty points → those points (40)
+6. Manual adjustments
+  ✓ admin can't adjust (403)
+  ✓ missing CSRF → refused
+  ✓ reason from the list + note required
+  ✓ super admin adds 2,000 → balance 2,190, tier Silver (balance computed by the backend)
+  ✓ same key → duplicate, posted once
+  ✓ can't remove more than the balance (never negative)
+  ✓ removed points don't lower lifetime / tier
+  ✓ adjustments activity-logged
+  ✓ admin with loyalty.adjust: over the 1,000 limit → 422
+7. Redemptions
+  ✓ tier gate (Gold reward for a Silver member)
+  ✓ digital ≤ 500 points → auto-approved, code issued, 300 redeemed (cost from the catalogue)
+  ✓ physical → pending, 450 reserved
+  ✓ same key → same redemption, no double spend
+  ✓ admin can't approve redemptions (403)
+  ✓ can't deliver before approval
+  ✓ approve physical → approved (still reserved)
+  ✓ delivered → completed, reserved → redeemed
+  ✓ a completed redemption can't be rejected
+  ✓ reject needs a reason
+  ✓ reject → 450 returned (separate ledger row)
+  ✓ redeemed + returned rows kept
+  ✓ third request this month accepted (rejected ones don't count)
+  ✓ monthly limit (3 per month)
+  ✓ another learner can't cancel it (404)
+  ✓ …or see it (404)
+  ✓ own pending request cancelled → points back
+  ✓ limit per member (guide limited to 1, already delivered)
+  ✓ minimum balance before redeeming
+  ✓ insufficient points → 422
+  ✓ unknown reward → 422
+8. Concurrency — parallel redemptions never overspend
+  ✓ balance 1,000
+  ✓ 3 parallel requests (1,000 + 650 + 650) on 1,000 points: exactly one succeeds
+9. Earning rules (versioned)
+  ✓ admin can't change rules
+  ✓ 0.1 steps + a note required
+  ✓ new version in force from now (old one kept)
+  ✓ rule history can't be edited
+  ✓ next order earns at the new rate (50 welcome + 300)
+  ✓ paused welcome rule → no bonus
+  ✓ three rules (no learner referral points — referrals are affiliate-only)
+10. Rewards catalogue + settings
+  ✓ admin can't create rewards
+  ✓ validation (duplicate name, description, category, points)
+  ✓ super admin creates a reward (no price limit)
+  ✓ activate
+  ✓ only drafts can be deleted
+  ✓ never-redeemed draft deleted
+  ✓ a redeemed reward can't be deleted
+  ✓ catalogue list with redemption counts
+  ✓ settings validated
+  ✓ settings saved
+11. Expiry (24 months without activity)
+  ✓ inactive balance expired (immutable expired row; lifetime/tier kept)
+  ✓ running it again expires nothing twice
+12. Staff views
+  ✓ member list (admin view)
+  ✓ tier filter
+  ✓ member detail: activity, redemptions, reconciles
+  ✓ activity filters (member + type)
+  ✓ adjustments show who made them
+  ✓ learner sees their adjustments without staff names
+  ✓ overview from the ledger
+  ✓ redemption list + status counts
+  ✓ redemption detail (admin: no actions)
+13. Immutability + rollback
+  ✓ ledger rows can't be updated
+  ✓ ledger rows can't be deleted
+  ✓ redemptions can't be deleted
+  ✓ a redemption's points can't change
+  ✓ balance can't go negative (CHECK)
+  ✓ ledger insert fails → 5xx without internals
+  ✓ redemption + ledger + balance all rolled back
+14. Reconciliation
+  ✓ every account reconciles
+  ✓ reconciliation endpoint clean
+  ✓ tampered balance → detected (not repaired)
+  ✓ restored → reconciles
+15. Financial isolation
+  ✓ commissions, wallets and payouts unchanged by every loyalty operation
+  ✓ only programme sources in the ledger
+106 passed, 0 failed

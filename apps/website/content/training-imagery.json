@@ -1,0 +1,113 @@
+{
+  "style": "Realistic practical HSE training photography; no overlaid text; course-specific activity.",
+  "assets": [
+    {
+      "id": "hsw-managers",
+      "brief": "A manager and two employees discuss a task-specific health and safety concern during a respectful morning briefing at a clean factory floor; manager listening, employees participating, safety glasses and appropriate PPE.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-1bd3b618-1e61-4c72-8a89-aee1f5d4f587.png",
+      "asset": "dist/assets/services/training-hsw-managers-photo.webp"
+    },
+    {
+      "id": "opex-process",
+      "brief": "Operations and maintenance engineers compare a production process flow on a clipboard beside a modern chemical processing plant from a safe designated observation area, discussing a bottleneck and reliable safe operation.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-26642532-6cc8-41e7-8244-5e78de9e6680.png",
+      "asset": "dist/assets/services/training-opex-process-photo.webp"
+    },
+    {
+      "id": "hazop",
+      "brief": "A multidisciplinary HAZOP study team reviews a large piping and instrumentation drawing around a table in a process plant meeting room; lead facilitator tracing a pipe on the drawing, engineer recording actions, process plant visible through glass.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-ea92de60-ef10-4a20-be9f-65fb90e58d7c.png",
+      "asset": "dist/assets/services/training-hazop-photo.webp"
+    },
+    {
+      "id": "spill",
+      "brief": "Trained chemical spill responders wearing appropriate chemical splash goggles, protective gloves and coveralls use absorbent socks and pads to contain a small simulated spill around a sealed drum in a bunded industrial training area; no exposure or dangerous rushing.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-907927d5-683d-4c9d-a2d6-9919bc90caef.png",
+      "asset": "dist/assets/services/training-spill-photo.webp"
+    },
+    {
+      "id": "loto",
+      "brief": "Qualified maintenance technician demonstrates lockout tagout on an isolated machine electrical disconnect, clearly visible personal red padlocks and tags, technician holding a verification checklist, second technician observing, cabinet closed and no exposed live conductors.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-62f8e1fb-8c23-4494-b22f-5b9e69d0137b.png",
+      "asset": "dist/assets/services/training-loto-photo.webp"
+    },
+    {
+      "id": "bbs",
+      "brief": "A safety observer gives constructive feedback to a worker at a tidy production workstation after watching a task; respectful side-by-side conversation, observer holding a simple observation checklist, guarded machinery, natural body language.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-3a885a45-c95a-4fbc-92a5-804fff25ad19.png",
+      "asset": "dist/assets/services/training-bbs-photo.webp"
+    },
+    {
+      "id": "ergo",
+      "brief": "An ergonomics specialist helps a warehouse worker adjust a height-adjustable packing workstation, neutral posture, lift assist device supporting a box, practical ergonomic assessment, visible checklist, no heavy lifting by hand.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-86fb0aaf-423f-4c0f-9940-6dccfe54cba1.png",
+      "asset": "dist/assets/services/training-ergo-photo.webp"
+    },
+    {
+      "id": "machinery",
+      "brief": "Machinery safety engineer and maintenance specialist assess an industrial robot cell from outside an interlocked perimeter guard, engineer checking a documented safeguarding assessment and emergency stop, appropriate safety glasses and high visibility clothing.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-b7b1847a-3767-45cd-8290-885cb4a605bf.png",
+      "asset": "dist/assets/services/training-machinery-photo.webp"
+    },
+    {
+      "id": "culture",
+      "brief": "A diverse group of workers, supervisors and a leader jointly review employee safety concerns in an inclusive facilitated workshop on a factory site; open participation, handwritten-style blank sticky notes, no legible text, attentive listening and practical improvement discussion.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-d0d13015-2b8b-42f5-a6b2-c440edecb66a.png",
+      "asset": "dist/assets/services/training-culture-photo.webp"
+    },
+    {
+      "id": "investigation",
+      "brief": "Two incident investigators document a safely cordoned-off simulated workplace incident scene with a tipped empty trolley, taking photographs and notes, no injuries or distressed people; evidence markers, clipboard timeline, calm systematic fact gathering.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-d7cf8554-d95f-45bd-b09c-1e40475b890e.png",
+      "asset": "dist/assets/services/training-investigation-photo.webp"
+    },
+    {
+      "id": "wellbeing",
+      "brief": "Employees take part in a small supportive wellbeing session in a bright workplace break area with an occupational wellbeing facilitator, calm inclusive conversation and healthy work practices, realistic office setting, no medical diagnosis imagery.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-0a59617a-3f2f-48a4-b009-a7231e62ef5f.png",
+      "asset": "dist/assets/services/training-wellbeing-photo.webp"
+    },
+    {
+      "id": "leadership",
+      "brief": "A senior leader in appropriate factory PPE conducts a safety walk and talk, listening directly to a frontline employee while reviewing a simple action notebook; visible factory context, engaged worker explaining a concern, leadership accountability.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-2807ca4f-6a49-4abb-8e8e-84bdf129c757.png",
+      "asset": "dist/assets/services/training-leadership-photo.webp"
+    },
+    {
+      "id": "stress",
+      "brief": "A manager and employee have a confidential supportive discussion about workload in a quiet office meeting room, jointly reviewing a realistic weekly task planner on a desk, empathetic listening, dignified professional setting, no dramatic distress.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-16ac2f91-6e94-491c-8329-7c64d088a9a5.png",
+      "asset": "dist/assets/services/training-stress-photo.webp"
+    },
+    {
+      "id": "fire",
+      "brief": "A trained fire safety instructor supervises a worker practising an extinguisher on a small controlled fire in a dedicated outdoor fire-training rig, correct safe distance, clear escape path, protective gloves and appropriate training PPE, no large uncontrolled flames.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-c10c6bfc-25b9-48b4-8913-98540932f12a.png",
+      "asset": "dist/assets/services/training-fire-photo.webp"
+    },
+    {
+      "id": "pha",
+      "brief": "Process safety engineers jointly analyse a process hazard scenario using a tabletop physical schematic and barrier cards in a petrochemical plant control room, risk assessment worksheet in foreground and industrial plant visible beyond glass, no futuristic graphics.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-bdab37f1-b5c2-4942-9f86-e016cd1575d0.png",
+      "asset": "dist/assets/services/training-pha-photo.webp"
+    },
+    {
+      "id": "environment",
+      "brief": "An environmental manager and plant technician check waste segregation and a contained water sampling point at an industrial facility, clipboard with environmental monitoring sheets, labelled bins without readable text, practical environmental management work.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-dd8a3c59-0c9e-4ac0-a5b0-a8f10505db35.png",
+      "asset": "dist/assets/services/training-environment-photo.webp"
+    },
+    {
+      "id": "psm",
+      "brief": "Process safety management team reviews the integrity and operating condition of pressure equipment from a safe walkway in a refinery, process engineer with inspection records, instrumentation and valves visible, appropriate hard hats safety glasses flame-resistant clothing.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-c6f16cd8-3953-43c6-855e-14bcf813181f.png",
+      "asset": "dist/assets/services/training-psm-photo.webp"
+    },
+    {
+      "id": "project",
+      "brief": "Construction project manager and site safety specialist coordinate a safe work plan with contractor supervisor over a site drawing at a designated briefing area, construction cranes and scaffolding safely in background, all wearing hard hats high visibility vests safety boots.",
+      "source": "/workspace/scratch/a6001627e74e/generated_images/exec-24710902-6633-476d-bcaf-21bf424ec56a.png",
+      "asset": "dist/assets/services/training-project-photo.webp"
+    }
+  ]
+}

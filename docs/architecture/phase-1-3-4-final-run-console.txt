@@ -1,0 +1,135 @@
+Stage 1.3.4 permission-management suite against http://127.0.0.1:3137
+
+Central catalogue (definitions in one place, served by the API)
+  PASS  GET /api/permissions/catalogue (Super Admin) -> 200, every stored permission described once
+  PASS  Announcements and Materials are in the catalogue (the old browser list dropped them on save)
+  PASS  Team and Roles are flagged reserved (Super Admin only)
+  PASS  each permission carries scope, sensitive, enforced and requires
+  PASS  portal scope: students.view admin only; leads.create sales only; orders.create both
+  PASS  sensitive flags: payouts.approve and students.delete yes, students.edit no
+  PASS  the catalogue is Super Admin only: Admin -> 403
+  PASS  GET /api/permissions keeps its shape and adds the catalogue flags (known, enforced, scope)
+
+Super Admin views permissions per role
+  PASS  GET /api/roles -> all 8 roles with permissions, version, applicable list and manageable flag
+  PASS  each role lists exactly its stored permissions
+  PASS  Admin holds the Announcements and Materials permissions it was seeded with
+  PASS  Super Admin role: read-only (protected), every permission
+  PASS  Affiliate and Student: read-only, nothing applies (their portals scope records themselves)
+  PASS  Admin, Support, Finance, Marketing and Sales Agent are manageable
+  PASS  applicable lists follow the portal: Sales Agent has leads.create, not students.view; Support the reverse
+  PASS  no role but the Super Admin can be given team.* or roles.*
+  PASS  defaults are shown for Restore defaults (Support: 8)
+
+Grant and revoke one permission: effective at once, audited
+  PASS  Support starts without wallets.view: Wallets API 403 forbidden
+  PASS  Super Admin grants wallets.view to Support -> 200, listed
+  PASS  the SAME Support session (no new sign-in) opens Wallets -> 200
+  PASS  /api/auth/me now lists wallets.view
+  PASS  grant audited: actor, role target, permission, added
+  PASS  granting it again -> 409 already_granted
+  PASS  Super Admin revokes wallets.view -> 200
+  PASS  the same session is refused at once -> 403 forbidden
+  PASS  revoke audited with removed list
+  PASS  revoking what the role lacks -> 409 not_granted
+  PASS  GET /api/roles/support/history: newest first, actor named, added/removed
+  PASS  history is Super Admin only: Admin -> 403
+
+Dependencies and sensitive permissions
+  PASS  granting payments.create also grants the payments.view it needs
+  PASS  revoking payments.view while payments.create depends on it -> 409 permission_required
+  PASS  …unwinds in order: payments.create then payments.view -> 200
+  PASS  sensitive grant (payouts.approve) without confirmation -> 409 confirmation_required, nothing stored
+  PASS  …with confirm: true -> 200 (payouts.view added with it), audited as sensitive
+  PASS  Support can now list payouts (live) -> 200
+  PASS  …revoked again: payouts 403
+
+Full save (PUT): version check, confirmation, audit
+  PASS  saving an unchanged list -> 200, no audit row
+  PASS  save with the current version: +transactions.view −support.create -> 200
+  PASS  audited: roles.permissions_updated with added, removed and version before/after
+  PASS  the change is live: Transactions 200 for Support
+  PASS  a save based on the old version -> 409 permissions_changed, nothing changed
+  PASS  adding a sensitive permission without confirm -> 409 confirmation_required
+  PASS  a View is added for what needs it (payments.create -> payments.view)
+  PASS  restore the original list -> 200, identical to the start
+  PASS  a malformed list -> 422
+
+Refusals: privilege escalation and invalid changes
+  PASS  Admin: GET /api/roles, POST grant and PUT save -> 403 (Super Admin only)
+  PASS  Support: GET /api/roles, POST grant and PUT save -> 403 (Super Admin only)
+  PASS  Sales Agent: GET /api/roles, POST grant and PUT save -> 403 (Super Admin only)
+  PASS  Super Admin without the CSRF token -> 419
+  PASS  Super Admin role: grant / revoke / save -> 403 protected_role
+  PASS  team.view / roles.edit to another role -> 422 reserved_permission
+  PASS  outside the role's portal -> 422 permission_not_applicable (students.view to Sales Agent, leads.create to Support, anything to Affiliate / Student, bulk too)
+  PASS  unknown permission -> 404 / 422 unknown_permission
+  PASS  unknown role -> 404
+  PASS  own role: a Super Admin who holds Support can't change it -> 403 own_role (grant, revoke, save)
+  PASS  …and the role shows read-only with the reason
+  PASS  …released: the role is manageable again
+  PASS  no refused request changed anything
+
+Backend enforcement: stored grants outside the portal stay inert
+  PASS  students.view stored for Sales Agent (bypassing the API): /api/students still 403
+  PASS  …not in the agent's effective permissions
+  PASS  …the Super Admin sees it as ineffective
+  PASS  …and can remove it (revoking is always allowed) -> 200
+  PASS  team.view / roles.edit stored for Admin: /api/team 403, not effective
+  PASS  payouts.view stored for Affiliate: not effective, /api/payouts 403
+  PASS  client-sent permission/role values are ignored (Support DELETE student -> 403)
+
+Super Admin keeps unrestricted authority
+  PASS  with every Super Admin role_permissions row deleted: still every permission and every module
+  PASS  staff never inherit it: Admin /me has no team.* / roles.*
+
+Multiple roles: permissions aggregate; a revoke on one role keeps the other
+  PASS  Support + Finance: effective = union of both roles
+  PASS  Wallets (Finance) and Students (Support) both 200
+  PASS  wallets.view granted to Support, revoked from Finance: still 200 through Support
+  PASS  …a Finance-only account loses it -> 403
+  PASS  …revoked from both -> 403
+  PASS  …granted back to Finance -> 200 for both accounts
+  PASS  Finance role disabled: Support + Finance keeps only Support's permissions (Wallets 403, Students 200)
+  PASS  …a Finance-only account gets nothing (Wallets refused)
+  PASS  …a permission granted to the disabled role takes no effect while it is disabled
+  PASS  …re-enabled: Wallets 200 again
+  PASS  additional role removed: Support back to its own permissions
+
+Suspended users
+  PASS  a suspended Support account's live session -> 401, whatever its role grants
+  PASS  granting its role more does not revive it (401) and it can't sign in
+
+Application access stays separate from permissions
+  PASS  a permission grant changes no application: role_applications and /me applications unchanged
+  PASS  Admin portal revoked for the user: the granted permission opens nothing (403 application_access_denied)
+  PASS  …application reset: Wallets 200 again
+
+Sales Agent portal: role permissions enforced live
+  PASS  agent POST /api/sales/customers with an empty form -> 422 (allowed, form invalid)
+  PASS  customers.create revoked from Sales Agent: the same session -> 403 forbidden
+  PASS  …Customers list still 200 (customers.view kept)
+  PASS  …granted back -> 422 again
+
+Existing sign-in and portal access unchanged
+  PASS  admin: signs in (200), own module /api/students 200
+  PASS  support: signs in (200), own module /api/students 200
+  PASS  finance: signs in (200), own module /api/payouts 200
+  PASS  marketing: signs in (200), own module /api/affiliates 200
+  PASS  affiliate: signs in (200), own module /api/affiliates/me 200
+  PASS  agent: signs in (200), own module /api/sales/dashboard 200
+  PASS  a session created before this change keeps working
+
+Static consistency: code and catalogue agree
+  PASS  every permission the PHP code checks exists in the catalogue
+  PASS  …and none of them is flagged "not used yet"
+  PASS  every permission flagged enforced is checked somewhere in the PHP code
+  PASS  every permission name in the React code exists in the catalogue
+  PASS  the browser no longer defines the permission list (no PERMISSION_MODULES / DEFAULT_PERMISSIONS)
+
+Clean-up and leak check
+  PASS  every role's permissions are back to the starting list
+  PASS  every role is active again
+  PASS  no API response contained a password hash, token hash or internal error text
+
+102 passed, 0 failed, 102 checks

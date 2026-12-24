@@ -1,0 +1,13 @@
+{
+  "name": "tst-platform-full",
+  "version": "1.0.0",
+  "description": "TST Platform full workspace with unified port 3000 entrypoint",
+  "private": true,
+  "scripts": {
+    "dev": "node start-dev.cjs",
+    "start": "node start-dev.cjs",
+    "build:website": "node apps/website/build-seo.cjs",
+    "test:platform": "bun --cwd apps/platform test",
+    "typecheck:platform": "tsc --noEmit --project apps/platform/tsconfig.json"
+  }
+}

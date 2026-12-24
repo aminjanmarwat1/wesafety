@@ -1,0 +1,132 @@
+{
+  "captured": "2026-10-11T18:57:04.513Z",
+  "boundary": "Latest completed result per current suite; partial failed runs and historical audit assertions are not added.",
+  "results": [
+    {
+      "suite": "apilearnerportal",
+      "status": "PASS",
+      "passed": 91,
+      "failed": 0,
+      "evidence": "implementation-batch1-api.log"
+    },
+    {
+      "suite": "apisecurity",
+      "status": "PASS",
+      "passed": 115,
+      "failed": 0,
+      "evidence": "implementation-batch9-api.log"
+    },
+    {
+      "suite": "apiannouncements",
+      "status": "PASS",
+      "passed": 23,
+      "failed": 0,
+      "evidence": "implementation-batch6-api.log"
+    },
+    {
+      "suite": "apicampaigns",
+      "status": "PASS",
+      "passed": 22,
+      "failed": 0,
+      "evidence": "implementation-batch4-api.log"
+    },
+    {
+      "suite": "apimaintenance",
+      "status": "PASS",
+      "passed": 24,
+      "failed": 0,
+      "evidence": "implementation-batch4-api.log"
+    },
+    {
+      "suite": "apitest",
+      "status": "PASS",
+      "passed": 115,
+      "failed": 0,
+      "evidence": "implementation-batch9-api.log"
+    },
+    {
+      "suite": "apimaterials",
+      "status": "PASS",
+      "passed": 28,
+      "failed": 0,
+      "evidence": "implementation-batch7-integration.log"
+    },
+    {
+      "suite": "apimfa",
+      "status": "PASS",
+      "passed": 45,
+      "failed": 0,
+      "evidence": "implementation-batch12-integration.log"
+    },
+    {
+      "suite": "apisettings",
+      "status": "PASS",
+      "passed": 94,
+      "failed": 0,
+      "evidence": "implementation-batch10-api.log"
+    },
+    {
+      "suite": "apischedule",
+      "status": "PASS",
+      "passed": 32,
+      "failed": 0,
+      "evidence": "implementation-batch15-integration.log"
+    },
+    {
+      "suite": "apimail",
+      "status": "PASS",
+      "passed": 86,
+      "failed": 0,
+      "evidence": "implementation-batch14-api.log"
+    },
+    {
+      "suite": "apinotifications",
+      "status": "FAIL",
+      "passed": 95,
+      "failed": 1,
+      "evidence": "implementation-batch14-api.log"
+    },
+    {
+      "suite": "stannouncements-db",
+      "status": "PASS",
+      "passed": 13,
+      "failed": 0,
+      "evidence": "implementation-batch5-integration.log"
+    },
+    {
+      "suite": "stmaterials-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch7-integration.log"
+    },
+    {
+      "suite": "stcampaigns-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch7-integration.log"
+    },
+    {
+      "suite": "stmaintenance-db",
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "evidence": "implementation-batch7-integration.log"
+    },
+    {
+      "suite": "stmfa-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch13-browser.log"
+    },
+    {
+      "suite": "stschedule-db",
+      "status": "PENDING",
+      "passed": null,
+      "failed": null,
+      "evidence": "No completed current scenario"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "pass": 23,
+  "fail": 0,
+  "results": [
+    {
+      "name": "anonymous GET /dashboard is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /dashboard?embedded=1 is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /wesafety is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /apps-registry is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /subscriptions is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /users-management is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /kpi is redirected to /login (no shell served)",
+      "ok": true,
+      "detail": "{\"status\":302,\"loc\":\"/login\",\"len\":0}"
+    },
+    {
+      "name": "anonymous GET /wesafety-platform-integrated.js is refused (401), script not served",
+      "ok": true,
+      "detail": "{\"status\":401,\"loc\":null,\"len\":23}"
+    },
+    {
+      "name": "anonymous GET /tst-kpi-module.js is refused (401), script not served",
+      "ok": true,
+      "detail": "{\"status\":401,\"loc\":null,\"len\":23}"
+    },
+    {
+      "name": "anonymous /api/auth/me is 401",
+      "ok": true,
+      "detail": "{\"status\":401,\"loc\":null,\"len\":82}"
+    },
+    {
+      "name": "forged tst_session cookie is refused",
+      "ok": true,
+      "detail": "status 302"
+    },
+    {
+      "name": "/dashboard with forged localStorage identity ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "  no shell, no embedded frame, no platform header in the DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/dashboard#/embed/iso-audit with forged localStorage identity ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login#/embed/iso-audit"
+    },
+    {
+      "name": "  no shell, no embedded frame, no platform header in the DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/dashboard#/embed/iso-consultant with forged localStorage identity ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login#/embed/iso-consultant"
+    },
+    {
+      "name": "  no shell, no embedded frame, no platform header in the DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/dashboard#/clients with forged localStorage identity ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login#/clients"
+    },
+    {
+      "name": "  no shell, no embedded frame, no platform header in the DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/dashboard#/apps with forged localStorage identity ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login#/apps"
+    },
+    {
+      "name": "  no shell, no embedded frame, no platform header in the DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded=1 yields the same status as without it (flag grants/denies nothing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous /customers/ gets no customer data from the API (every /api call refused)",
+      "ok": true,
+      "detail": "/api/customers 404; /api/customers 404"
+    }
+  ],
+  "info": [
+    {
+      "url": "/iso/?workspace=audit",
+      "status": 200,
+      "finalUrl": "/iso/?workspace=audit",
+      "api": [
+        "/api/customers 404"
+      ],
+      "text": "← Apps & Services Customers ISO Audit W WeSafety TST · ISO SERVICES INTERACTIVE Project Manager Auditor Consultant Customer WORKSPACE Home Customers Audit proje"
+    },
+    {
+      "url": "/iso/?workspace=audit&embedded=1",
+      "status": 200,
+      "finalUrl": "/iso/?workspace=audit&embedded=1",
+      "api": [
+        "/api/customers 404"
+      ],
+      "text": "← Apps & Services Customers ISO Audit W WeSafety TST · ISO SERVICES INTERACTIVE Project Manager Auditor Consultant Customer WORKSPACE Home Customers My auditor "
+    },
+    {
+      "url": "/customers/",
+      "status": 200,
+      "finalUrl": "/customers/",
+      "api": [
+        "/api/customers 404"
+      ],
+      "text": "WeSafety ISO Services Safety Culture TST SERVICE DELIVERY Customers One customer profile. Multiple sites and service projects. + Create customer Customer reques"
+    },
+    {
+      "url": "/customers/?embedded=1",
+      "status": 200,
+      "finalUrl": "/customers/?embedded=1",
+      "api": [
+        "/api/customers 404"
+      ],
+      "text": "WeSafety ISO Services Safety Culture TST SERVICE DELIVERY Customers One customer profile. Multiple sites and service projects. + Create customer Customer reques"
+    }
+  ]
+}

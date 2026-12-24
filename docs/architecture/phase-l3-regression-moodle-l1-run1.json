@@ -1,0 +1,295 @@
+{
+  "stage": "L1",
+  "suite": "test-moodle-foundation-l1",
+  "db": "tst_l3_reporting",
+  "ranAt": "2026-12-23T16:51:35.619Z",
+  "pass": 56,
+  "fail": 1,
+  "results": [
+    {
+      "name": "unauthenticated: GET /api/lms/moodle refused (401)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "setup: the staff Admin session is valid (GET /api/lms/overview 200)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "staff Admin: every Moodle route refused (403)",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: every Moodle route refused (403)",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Super Admin: a change without the CSRF token is refused (419)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "defaults: exactly the five capabilities, every one OFF",
+      "result": "PASS",
+      "detail": "[[\"contact_subscription\",false],[\"learner_lookup\",false],[\"course_enrolment\",false],[\"kpi_reporting\",false],[\"wesafety_reporting\",false]]"
+    },
+    {
+      "name": "defaults: migration 033 stored every switch as 0",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "defaults: connection \"not_configured\"; this server allows LMS traffic, the other does not",
+      "result": "FAIL",
+      "detail": ""
+    },
+    {
+      "name": "validation: a site address with a query string is refused (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "validation: a token with spaces is refused (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "save connection: 200; the response never contains the token, only a mask with the last 4 characters",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "storage: the token is encrypted at rest (v1: AES-256-GCM), never in clear text",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "nothing was sent to Moodle by saving settings",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "LMS_INTEGRATION_ALLOWED=false: the test sends NOTHING to Moodle",
+      "result": "PASS",
+      "detail": "\"The server does not allow LMS traffic (LMS_INTEGRATION_ALLOWED is off), so nothing was sent to Moodle.\""
+    },
+    {
+      "name": "LMS_INTEGRATION_ALLOWED=false: a capability cannot be enabled (422)",
+      "result": "PASS",
+      "detail": "422"
+    },
+    {
+      "name": "before any test: enabling refused (422, \"successful connection test first\")",
+      "result": "PASS",
+      "detail": "Run a successful connection test for this capability first."
+    },
+    {
+      "name": "connection test against the fake Moodle passes and reports the release",
+      "result": "PASS",
+      "detail": "\"Connected to Fake TST LMS (Moodle 5.0.2 (Build: 20250811)). 2 warnings.\""
+    },
+    {
+      "name": "the test request: POST, form-encoded, token in the body, no query string",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "status: connected, version matches 5.0, last successful connection recorded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capabilities re-evaluated: lookup passes; KPI lists missing report functions; subscription not testable",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "nothing is enabled by a test alone",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "enable: a non-boolean value is refused (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "explicit enable after a passing test: learner lookup ON",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "enable refused for KPI reporting (its test failed) and contact subscription (blocked)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "switches are independent: only learner lookup is on",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "switch off works at any time",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "own capability token saved: masked, never returned",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "KPI reporting test with its own token passes",
+      "result": "PASS",
+      "detail": "Ready: every required function is available, the token is not over-privileged and the permission check passed."
+    },
+    {
+      "name": "KPI reporting can now be enabled",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a token that can also create Moodle accounts fails the test (excess function) and cannot be enabled",
+      "result": "PASS",
+      "detail": "{\"at\":\"2026-12-23T16:51:22Z\",\"ok\":false,\"message\":\"This token can also call core_user_create_users, which this capability must not have. Ask the TST LMS administrator for a service without them.\"}"
+    },
+    {
+      "name": "changing the connection token switches off the capabilities that use it (learner lookup) and clears their test",
+      "result": "PASS",
+      "detail": "[false,true]"
+    },
+    {
+      "name": "invalid token (Moodle error in an HTTP 200 answer): test fails, logged with errorcode invalidtoken",
+      "result": "PASS",
+      "detail": "[\"failed\",\"invalidtoken\",\"200\",\"Moodle doesn't recognise this token: it is mistyped, was revoked, or was deleted after it expired. Ask the TST LMS administrator for a new token for the service account. [invalidtoken]\"]"
+    },
+    {
+      "name": "the debuginfo Moodle sent (it echoed the token) is not stored",
+      "result": "PASS",
+      "detail": "Moodle doesn't recognise this token: it is mistyped, was revoked, or was deleted after it expired. Ask the TST LMS administrator for a new token for the service account. [invalidtoken]"
+    },
+    {
+      "name": "after a failed test the lookup capability cannot be enabled",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "error summary counts the failure and shows the Moodle error code",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "timeout: the test gives up after LMS_TIMEOUT_SECONDS (2 s) and fails safely",
+      "result": "PASS",
+      "detail": "2089 ms: Moodle did not answer in time. No answer from Moodle: Operation timed out after 2012 milliseconds with 0 bytes received"
+    },
+    {
+      "name": "timeout recorded as a failed health check",
+      "result": "PASS",
+      "detail": "[\"0\",\"Moodle did not answer in time. No answer from Moodle: Operation timed out after 2012 milliseconds with 0 bytes received\"]"
+    },
+    {
+      "name": "changing the site address switched off every capability, including those with their own token",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "health job with LMS traffic not allowed: nothing checked, nothing sent",
+      "result": "PASS",
+      "detail": "LMS traffic is not allowed on this server (LMS_INTEGRATION_ALLOWED is off). Nothing checked."
+    },
+    {
+      "name": "health job re-tests the enabled capability (KPI reporting) with its own token",
+      "result": "PASS",
+      "detail": "kpi_reporting: ok — Ready: every required function is available, the token is not over-privileged and the permission check passed."
+    },
+    {
+      "name": "a health check is recorded for the capability",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "health job: a capability whose check fails (timeout) is switched off automatically",
+      "result": "PASS",
+      "detail": "kpi_reporting: FAILED — Moodle did not answer in time. No answer from Moodle: Operation timed out after 2017 milliseconds with 0 bytes received"
+    },
+    {
+      "name": "ledger: a repeated operation key is not sent twice (duplicate prevented, stored result returned)",
+      "result": "PASS",
+      "detail": "[\"succeeded\",\"duplicate\",1]"
+    },
+    {
+      "name": "ledger: the deterministic key is the same for the same subject and different for another",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ledger: a definite failure can be retried; attempts are counted",
+      "result": "PASS",
+      "detail": "[\"failed\",\"succeeded\",{\"status\":\"succeeded\",\"attempts\":2}]"
+    },
+    {
+      "name": "ledger: an ambiguous write becomes \"unknown\" and is NOT resent without confirmation",
+      "result": "PASS",
+      "detail": "[\"unknown\",\"unknown\"]"
+    },
+    {
+      "name": "ledger: after staff confirmation the unknown write may be retried",
+      "result": "PASS",
+      "detail": "succeeded"
+    },
+    {
+      "name": "ledger: a second worker cannot claim an operation that is in progress",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ledger: a stale interrupted WRITE is parked as unknown (never resent); a stale READ is reclaimed",
+      "result": "PASS",
+      "detail": "[{\"claimed\":false,\"outcome\":\"unknown\",\"attempts\":1,\"resultRef\":null},{\"claimed\":true,\"outcome\":\"retry\",\"attempts\":2,\"resultRef\":null}]"
+    },
+    {
+      "name": "ledger: ledger rows hold record codes and hashes only (no emails)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "every Moodle test call is logged with its own operation identifier",
+      "result": "PASS",
+      "detail": "[\"19\",\"19\"]"
+    },
+    {
+      "name": "retention: sync log > 365 days deleted, 300 days kept; health > 90 days deleted, 80 days kept; unfinished operations kept",
+      "result": "PASS",
+      "detail": "[\"l1_recent\",\"recent\",\"l1ret:unknown\"] Deleted 1 sync-log rows, 1 health checks, 1 finished operations, 0 Moodle reporting syncs."
+    },
+    {
+      "name": "no token in any log, health, ledger, audit or settings column (only last 4 characters)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no email address in the LMS sync log, health checks or ledger",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only read-only calls reached the fake Moodle (site info and permission probes); no account or enrolment function",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_user_get_users_by_field,core_reportbuilder_list_reports"
+    },
+    {
+      "name": "existing GET /api/lms/settings keeps its response shape",
+      "result": "PASS",
+      "detail": "adapterAvailable,baseUrl,configured,enabled,encryptionReady,hasApiKey,keyReadable,lastTest,maskedApiKey,provider,providers,updatedAt"
+    },
+    {
+      "name": "existing GET /api/lms/overview still answers 200",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

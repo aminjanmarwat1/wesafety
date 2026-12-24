@@ -1,0 +1,41 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A2 · Managers interview
+Date: 2026-10-12
+Scope: SYNTHETIC · training centre · Managers · three fictional interviewees
+
+SYNTHETIC EXAMPLE ONLY. No actual staff were interviewed.
+Question: Describe a recent example of how these practices operate.
+Response: The fictional team described routine involvement, clear responsibilities and feedback after concerns.
+Probe: What happened under time pressure, and who can corroborate this?
+Response: The fictional supervisor described escalation and a documented follow-up.
+Scenario 3 verification points simulated in this note:
+A2D1-K96: WSH performance is part of stakeholder and department appraisals.
+A2D1-K99: Stakeholders are expected to participate actively in WSH Committees and enhancement initiatives.
+A2D1-K102: Management is ultimately responsible for WSH assurance.
+A2D1-K105: Functional teams are empowered with the authority to propose, review and implement WSH enhancement initiatives.
+A2D1-K108: Management is ultimately responsible for WSH assurance.
+A2D1-K111: Functional teams are empowered with the authority to propose, review and implement WSH enhancement initiatives.
+A2D1-K114: Management fosters a climate that encourages communication and teamwork.
+A2D1-K117: Stakeholders are required to report unsafe actions and/ or near misses.
+A2D2-K129: Manpower resources are adequate to meet the requirements of both business operations and WSH assurance.
+A2D2-K132: Contractors are required to participate in WSH initiatives such as WSH meetings and training programmes.
+A2D2-K135: WSH performance recognition balances incentives/ rewards for good WSH performance with a just/ fair disciplinary process for dealing with safety violations.
+A2D2-K138: Health and physical ability are assessed periodically to determine fitness for duty.
+A2D2-K141: Training programme is benchmarked against industry standards.
+A2D3-K156: Budget for WSH training and supervision is benchmarked against industry leaders.
+A2D3-K159: WSH KPIs are reviewed by management at regular intervals followed by appropriate and timely actions for improvement.
+A2D3-K162: Risk assessments and/ or hazard & operability studies are used to develop contingency plans and actions.
+A2D3-K165: Managers encourage stakeholders to voice their WSH concerns and challenge and/ or report unsafe acts.
+A2D3-K168: To raise awareness and promote WSH, internal campaigns and competitions with incentives are organized regularly and led by management.
+A2D3-K171: WSH performance of stakeholders is monitored and assessed, and feedback is given on how performance could be improved.
+A2D3-K174: An anonymous/ amnesty WSH incident reporting system is implemented to gather information and learn from adverse workplace events.
+A2D3-K177: The effectiveness of the WSH reporting system is reviewed regularly and enhancements made.
+A2D3-K180: A work scheduling system is used to ensure that tasks performed in adjacent work areas are co-ordinated to avoid potential conflicts.
+A2D3-K183: Refresher training is conducted for infrequently performed tasks prior to execution.
+A2D3-K186: Incidents, near misses and accidents are investigated by management to uncover root causes and contributing factors so that enhancements can be made and lessons shared with all stakeholders.
+A2D3-K189: Management response after an incident focuses on addressing the cause of the incident rather than the assignment of blame.
+A2D3-K192: Manpower planning accounts for contingencies to address abnormal operating conditions, periods of high workload and/ or staff movement.
+A2D3-K195: Proposed changes to work plans, equipment and processes must be reviewed by a technically competent management committee to validate the underlying assumptions, operability and potential WSH impact.
+Contradictions: Improvement is needed to demonstrate consistent preventive and organisation-wide practice at higher scenarios.

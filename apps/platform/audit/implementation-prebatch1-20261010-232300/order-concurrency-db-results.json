@@ -1,0 +1,91 @@
+{
+    "target": "tst_partner_platform_test@127.0.0.1:3306",
+    "passed": 6,
+    "failed": 0,
+    "results": [
+        {
+            "opponent": "fail",
+            "reverseLaunch": false,
+            "statuses": [
+                200,
+                422
+            ],
+            "persisted": {
+                "order_status": "pending",
+                "amount_paid": "0.00",
+                "total": "185000.00",
+                "payment_status": "failed"
+            }
+        },
+        {
+            "opponent": "fail",
+            "reverseLaunch": true,
+            "statuses": [
+                200,
+                422
+            ],
+            "persisted": {
+                "order_status": "pending",
+                "amount_paid": "0.00",
+                "total": "185000.00",
+                "payment_status": "failed"
+            }
+        },
+        {
+            "opponent": "cancel",
+            "reverseLaunch": false,
+            "statuses": [
+                200,
+                422
+            ],
+            "persisted": {
+                "order_status": "confirmed",
+                "amount_paid": "185000.00",
+                "total": "185000.00",
+                "payment_status": "paid"
+            }
+        },
+        {
+            "opponent": "cancel",
+            "reverseLaunch": true,
+            "statuses": [
+                200,
+                422
+            ],
+            "persisted": {
+                "order_status": "pending",
+                "amount_paid": "0.00",
+                "total": "185000.00",
+                "payment_status": "cancelled"
+            }
+        },
+        {
+            "opponent": "order-cancel",
+            "reverseLaunch": false,
+            "statuses": [
+                200,
+                422
+            ],
+            "persisted": {
+                "order_status": "confirmed",
+                "amount_paid": "185000.00",
+                "total": "185000.00",
+                "payment_status": "paid"
+            }
+        },
+        {
+            "opponent": "order-cancel",
+            "reverseLaunch": true,
+            "statuses": [
+                200,
+                422
+            ],
+            "persisted": {
+                "order_status": "confirmed",
+                "amount_paid": "185000.00",
+                "total": "185000.00",
+                "payment_status": "paid"
+            }
+        }
+    ]
+}

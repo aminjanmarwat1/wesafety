@@ -1,0 +1,183 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student → 403 on staff affiliate list
+  ✓ sales agent → 403 on staff affiliate list
+  ✓ affiliate → 403 on staff affiliate list
+  ✓ admin with affiliates.view → 200
+  ✓ write without CSRF token → 419
+  ✓ staff → /affiliates/me 403
+  ✓ student → affiliate links 403
+  ✓ student → referrals 403
+  ✓ sales agent can't approve
+  ✓ admin without affiliates.delete can't deactivate
+List: search, filters, sorting, pagination
+  ✓ pagination
+  ✓ status counts match the database
+  ✓ no password hash / raw payout account in list
+  ✓ search by email
+  ✓ search by code
+  ✓ search by name
+  ✓ SQL in search is just text
+  ✓ status filter
+  ✓ type filter
+  ✓ sort by name asc
+  ✓ sort by revenue desc
+  ✓ list revenue = paid attributed orders (SQL)
+  ✓ joined-date filter
+Details
+  ✓ show by id / partner code with links, referrals, orders
+  ✓ attributed orders carry REF ids
+  ✓ staff fields + permissions
+  ✓ unknown affiliate → 404
+  ✓ affiliate can't open another affiliate's record
+Create (staff onboarding)
+  ✓ field-level validation
+  ✓ admin can't configure a rate above 15%
+  ✓ Super Admin creates an active affiliate
+  ✓ payout account masked in the response
+  ✓ users row: role affiliate, must change password, hashed
+  ✓ default link created
+  ✓ creation logged
+  ✓ no password in the log
+  ✓ new affiliate signs in with the temporary password
+  ✓ pending affiliate gets no link yet
+Update
+  ✓ code and status can't be edited
+  ✓ profile updated; blank account keeps the saved one
+  ✓ log names fields, never the account
+  ✓ wallet number validated
+Status transitions
+  ✓ pending can't be suspended
+  ✓ reject needs a reason
+  ✓ pending affiliate can't sign in
+  ✓ approve → active with default link
+  ✓ approved affiliate signs in
+  ✓ suspend with reason
+  ✓ suspended affiliate still sees their account
+  ✓ suspended affiliate's link doesn't attribute
+  ✓ suspended affiliate can't create links
+  ✓ activate suspended
+  ✓ deactivate (Super Admin)
+  ✓ deactivation signs the affiliate out
+  ✓ inactive affiliate can't sign in
+  ✓ re-activate inactive
+  ✓ reject pending
+  ✓ rejected affiliate can't sign in
+  ✓ affiliates.approved logged
+  ✓ affiliates.suspended logged
+  ✓ affiliates.activated logged
+  ✓ affiliates.deactivated logged
+  ✓ affiliates.rejected logged
+Public application
+  ✓ application validation
+  ✓ application created as pending
+  ✓ role/status/rate from the request are ignored
+  ✓ applicant can't sign in before approval
+  ✓ duplicate application email
+  ✓ application logged
+Own profile (/me)
+  ✓ own profile (no staff notes, real commission summary)
+  ✓ protected fields rejected
+  ✓ own city + payout updated (masked)
+  ✓ rate untouched
+Referral links
+  ✓ affiliate sees only own links
+  ✓ relative paths (no hard-coded domain)
+  ✓ create link (non-sequential code)
+  ✓ link creation logged
+  ✓ custom code can't clash with a partner code
+  ✓ custom code can't clash with a link code
+  ✓ invalid code / landing
+  ✓ custom code accepted (upper-cased)
+  ✓ code is immutable
+  ✓ edit name + landing
+  ✓ turn off
+  ✓ disabled link doesn't track
+  ✓ turn on
+  ✓ default link can't be turned off
+  ✓ another affiliate can't view the link (404)
+  ✓ another affiliate can't edit the link (404)
+  ✓ another affiliate can't turn off the link (404)
+  ✓ link unchanged by the other affiliate
+  ✓ staff must name the affiliate
+  ✓ staff create for an affiliate
+  ✓ no new links for a suspended affiliate
+  ✓ staff list filtered by affiliate
+Click tracking
+  ✓ unknown code → invalid, no cookie
+  ✓ AFF-KMRFB1 (disabled link / non-active affiliate) doesn't track
+  ✓ AFF-BLM055 (disabled link / non-active affiliate) doesn't track
+  ✓ AFF-HMD007 (disabled link / non-active affiliate) doesn't track
+  ✓ ZARA19 (disabled link / non-active affiliate) doesn't track
+  ✓ lookup: valid code, nothing private
+  ✓ lookup: suspended affiliate invalid
+  ✓ valid click: counted, HttpOnly visitor cookie
+  ✓ stores hashes + same-site landing only
+  ✓ raw visitor id / IP never stored
+  ✓ clicked referral opened (30-day window)
+  ✓ repeat click de-duplicated (one click, one referral)
+  ✓ same affiliate, other link → same referral, latest link
+  ✓ partner code tracks through the default link
+  ✓ affiliate clicking own link isn't counted
+  ✓ cookie-less flood capped at 20 counted clicks per network per day
+  ✓ cross-site tracking request refused (CORS)
+Registration attribution
+  ✓ learner registers after clicking (cookie only)
+  ✓ attributed from the cookie
+  ✓ student source = affiliate
+  ✓ attribution logged
+  ✓ code-only registration attributed (source code)
+  ✓ code on the form beats an older cookie; the other referral expires
+  ✓ self-referral (affiliate's phone) rejected, account still created
+  ✓ self-referral logged
+  ✓ unknown code → registered without attribution
+  ✓ duplicate registration refused, no referral created
+  ✓ database allows one live referral per learner
+Login attribution
+  ✓ existing learner attributed on sign-in
+  ✓ a later click never overwrites a live attribution
+Order attribution
+  ✓ student options show the learner's attribution
+  ✓ affiliateId from the browser refused
+  ✓ source 'affiliate' needs a real referral
+  ✓ order attributed server-side (source forced to affiliate)
+  ✓ referral → qualified, attribution logged
+  ✓ attributed order's source is locked
+  ✓ attribution can't be changed on an order
+  ✓ order paid
+  ✓ paid order → converted (logged)
+  ✓ second learner's order → qualified
+  ✓ cancelled order isn't a conversion; it keeps its attribution history
+  ✓ cancelled order not counted in conversions
+Historical attribution vs affiliate status / referral review
+  ✓ new order while affiliate suspended → not attributed
+  ✓ existing order keeps its attribution
+  ✓ affiliate reactivated
+  ✓ affiliate can't review referrals
+  ✓ reject needs a reason
+  ✓ staff rejects a referral
+  ✓ rejected referral's revenue no longer counts for the affiliate
+  ✓ order history untouched by rejection
+  ✓ no new attribution from a rejected referral
+  ✓ restore re-derives the stage (converted)
+  ✓ review logged
+Referrals: scoping and listing
+  ✓ affiliate sees own referrals, without learner emails
+  ✓ another affiliate's referral → 404
+  ✓ own referral detail with timeline
+  ✓ pending = registered + qualified
+  ✓ learners filter hides anonymous clicks
+  ✓ search by learner number
+  ✓ affiliate filter
+  ✓ stage counts match the database
+Performance
+  ✓ own performance = SQL revenue, real commission summary
+  ✓ own clicks = SQL
+  ✓ staff performance for one affiliate matches
+  ✓ staff analytics: leaderboard + series
+  ✓ affiliate can't open staff analytics
+No money movement
+  ✓ no payouts created
+  ✓ every affiliate (incl. new ones) has one wallet, in step with its commissions
+  ✓ no passwords in affiliate logs
+165 passed, 0 failed

@@ -1,0 +1,683 @@
+{
+  "stage": "1.3.11",
+  "suite": "enquiry notifications",
+  "run": "35210e",
+  "at": "2026-12-21T07:34:37.558Z",
+  "pass": 111,
+  "fail": 0,
+  "observations": [
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "existing behaviour: a 450 (temporary) refusal at RCPT is classed as a permanent \"recipient\" failure and not retried",
+      "detail": "failed / recipient after 1 attempt(s)"
+    }
+  ],
+  "results": [
+    {
+      "section": "A. Setup: isolated servers, fake SMTP, fixture accounts",
+      "name": "every account that can be notified has a reserved .invalid address (no real mailbox anywhere)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Setup: isolated servers, fake SMTP, fixture accounts",
+      "name": "six local PHP test servers are up (APP_ENV=testing, one test database)",
+      "result": "PASS",
+      "detail": "[true,true,true,true,true,true]"
+    },
+    {
+      "section": "A. Setup: isolated servers, fake SMTP, fixture accounts",
+      "name": "email delivery points at the fake SMTP server on 127.0.0.1 only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Setup: isolated servers, fake SMTP, fixture accounts",
+      "name": "Super Admins, Admin, sales agents and affiliate test accounts sign in",
+      "result": "PASS",
+      "detail": "{\"sa\":200,\"sa2\":200,\"sapk\":200,\"admin\":200,\"agent\":200,\"agent2\":200,\"agent3\":200,\"affiliate\":200}"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "the website enquiry is accepted exactly as before (202) and stored unassigned",
+      "result": "PASS",
+      "detail": "202 {\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "in-app: one \"New website enquiry\" notification per active Super Admin (5), nobody else",
+      "result": "PASS",
+      "detail": "5/5"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "it sits in the Partner Network tab and opens the enquiry: /enquiries?enquiry=<id>",
+      "result": "PASS",
+      "detail": "/enquiries?enquiry=13c91f31-58aa-4693-89fa-0a9186084d27"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "the notification says what and where only: number, type, office",
+      "result": "PASS",
+      "detail": "ENQ-00065 · Course registration / quotation · Vietnam. Waiting to be assigned."
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "queue: one pending email per Super Admin (template enquiry_received, key n:<user>:enquiry:<id>:received, 5 attempts allowed)",
+      "result": "PASS",
+      "detail": "5"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "queued subject: number, type and office",
+      "result": "PASS",
+      "detail": "New website enquiry ENQ-00065: Course registration / quotation (Vietnam)"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "queued parameters are platform data only, with the recipient rule (Super Admin) for the send-time re-check",
+      "result": "PASS",
+      "detail": "{\"number\":\"ENQ-00065\",\"type\":\"quotation\",\"market\":\"vn\",\"currency\":\"VND\",\"receivedAt\":\"2026-12-21 07:32:37\",\"lead\":\"\",\"actor\":\"\",\"path\":\"/enquiries?enquiry=13c91f31-58aa-4693-89fa-0a9186084d27\",\"name\":"
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "audit event enquiries.received recorded, without the visitor's IP address or browser",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "no visitor data in the notifications, queued emails or audit event (name, email, phone, organisation, course, message, link)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "admin: no notification and no email about the new enquiry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "agent: no notification and no email about the new enquiry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. New website enquiry: notifications and email queue",
+      "name": "affiliate: no notification and no email about the new enquiry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "send-mail.php delivers them (exit 0)",
+      "result": "PASS",
+      "detail": "Sent 5, retrying 0, failed 0, skipped 0, quiet-hour deferred 0, ambiguous 0."
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "each row: sent, 1 attempt, sent_at and Message-ID recorded, parameters wiped after sending",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "one message per Super Admin, each to that Super Admin's own address",
+      "result": "PASS",
+      "detail": "owner@p1311n-test.invalid,sa_90be14@sec-test.invalid,sa2_35210e@sec-test.invalid,sa3_35210e@sec-test.invalid,sapk_35210e@sec-test.invalid"
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "the Message-ID of every message matches the delivery log and is unique",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "email content: subject, greeting, number, type, office, currency, local time and a link to the enquiry on the platform",
+      "result": "PASS",
+      "detail": "New website enquiry\r\n===================\r\n\r\nHello Sec,\r\n\r\nA new enquiry arrived from the website and is waiting to be assigned to a sales agent.\r\n\r\nEnquiry: ENQ-00065\r\nType: Course registration / quotation\r\nTST office: Vietnam\r\nCurrency: VND\r\nReceived: 21 Dec 2026, 14:32 (Vietnam time)\r\n\r\nOpen the enquiry: https://portal.tst-test.invalid/enquiries?enquiry=13c91f31-58aa-4693-89fa-0a9186084d27\r\n\r\nFo"
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "from the configured sender address",
+      "result": "PASS",
+      "detail": "TST Test <no-reply@tst-test.invalid>"
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "no visitor data in any delivered email (subject, text or HTML)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "the only link in the email points at the platform address (no other host)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Delivery through the existing mail worker (fake SMTP)",
+      "name": "running the worker again sends nothing twice",
+      "result": "PASS",
+      "detail": "Sent 0, retrying 0, failed 0, skipped 0, quiet-hour deferred 0, ambiguous 0."
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "Super Admin assigns it (200): it becomes the agent's new CRM lead",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "in-app: exactly one notification, to the assigned agent only, in the Leads tab",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "it opens the agent's own lead (/sales-agent/leads?lead=LD-…), never the Super Admin enquiry page",
+      "result": "PASS",
+      "detail": "/sales-agent/leads?lead=LD-00013"
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "the agent's email switch (\"Transactional emails\") is off by default: in-app only, no email queued",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "no visitor data in the agent's notification",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "agent with email on: one email queued (enquiry_assigned), carrying the rule \"owns lead LD-…\"",
+      "result": "PASS",
+      "detail": "1"
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "delivered: \"Website enquiry ENQ-… assigned to you as lead LD-…\", names the Super Admin who assigned it, opens the lead",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00067 assigned to you as lead LD-00014"
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "the agent email holds no contact details: it says they are on the lead in the platform",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "a second enquiry from the same contact, linked to that lead: the agent is told it was added to their lead (enquiry_linked)",
+      "result": "PASS",
+      "detail": "200 1 1"
+    },
+    {
+      "section": "D. Assignment: the sales agent",
+      "name": "delivered: \"Website enquiry ENQ-… added to your lead LD-…\"",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00068 added to your lead LD-00014"
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "closed by a Super Admin: every other Super Admin of the team is told; the one who closed it is not",
+      "result": "PASS",
+      "detail": "200 1,121,122,123"
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "the notification names who closed it; no agent or other staff is told",
+      "result": "PASS",
+      "detail": "ENQ-00069 was closed by Sec Test sa."
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "the staff member's closing reason is not copied into notifications or emails",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "one enquiry_closed email per notified Super Admin, none to the person who closed it",
+      "result": "PASS",
+      "detail": "4"
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "delivered: \"Website enquiry ENQ-… was closed\", naming who closed it",
+      "result": "PASS",
+      "detail": "4"
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "closing it again is refused (422) and nobody is notified twice",
+      "result": "PASS",
+      "detail": "422"
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "reopened by another Super Admin: everyone else in the team is told (including the one who closed it), with a warning",
+      "result": "PASS",
+      "detail": "200 ENQ-00069 was reopened by Sec Test sa2 and is waiting to be assigned."
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "one enquiry_reopened email per notified Super Admin",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "closed again later: reported again (one notification per status change)",
+      "result": "PASS",
+      "detail": "8"
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "marking an enquiry as spam notifies nobody and sends nothing",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Closing and reopening",
+      "name": "closing and reopening never notify a sales agent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "451 from the mail server: the email stays queued for a retry (attempt 1, reason \"rejected\"); the others are sent",
+      "result": "PASS",
+      "detail": "pending 1 rejected Sent 4, retrying 1, failed 0, skipped 0, quiet-hour deferred 0, ambiguous 0."
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "backoff between attempts grows: about 1, 5, 15 and 60 minutes",
+      "result": "PASS",
+      "detail": "[60,300,900,3600]"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "bounded: after the 5th failed attempt the email is marked failed and not tried again",
+      "result": "PASS",
+      "detail": "failed 5"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "the mail server saw exactly 5 delivery attempts, all the same message (same Message-ID)",
+      "result": "PASS",
+      "detail": "5"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "every failure is logged with a masked address only",
+      "result": "PASS",
+      "detail": "5"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "the Super Admin delivery log lists it: masked address, reason, 5 of 5 attempts, retry offered",
+      "result": "PASS",
+      "detail": "200 {\"id\":\"adf9e745-035a-4280-875c-5141a8ff02a8\",\"messageId\":null,\"template\":\"enquiry_received\",\"category\":\"notification\",\"subject\":\"New website enquiry ENQ-00071: Course registration / quotation (Vietnam"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "staff other than the Super Admin cannot see the delivery log or retry (403)",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "manual retry by the Super Admin: queued again with at most 3 more attempts",
+      "result": "PASS",
+      "detail": "200 pending 8"
+    },
+    {
+      "section": "F. Temporary failures: retries with backoff, bounded",
+      "name": "the mail server accepts it now: delivered once",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "address refused (550): failed after one attempt, reason \"recipient\", not retried",
+      "result": "PASS",
+      "detail": "failed recipient"
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "connection lost after the message was sent (no reply): \"delivery unknown\", never resent automatically",
+      "result": "PASS",
+      "detail": "skipped delivery_unknown"
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "the worker reports the failure (exit 1)",
+      "result": "PASS",
+      "detail": "Sent 2, retrying 0, failed 2, skipped 1, quiet-hour deferred 0, ambiguous 1."
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "running the worker again does not retry them",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "failures logged with masked addresses only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "mail server unreachable: every email stays queued for a later retry (nothing lost, nothing sent)",
+      "result": "PASS",
+      "detail": "Sent 0, retrying 5, failed 0, skipped 0, quiet-hour deferred 0, ambiguous 0. connect,connect,connect,connect,connect"
+    },
+    {
+      "section": "G. Permanent failures, lost replies and an unreachable server",
+      "name": "when the server is back, the queued emails are delivered (once each)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "the same submission sent again (same submission id): same 202, no second enquiry, notification or email",
+      "result": "PASS",
+      "detail": "202 {\"enq\":10,\"notes\":65,\"mail\":64} vs {\"enq\":10,\"notes\":65,\"mail\":64}"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "a duplicate (same contact and message, new submission): 202, nothing new stored or notified",
+      "result": "PASS",
+      "detail": "{\"enq\":10,\"notes\":65,\"mail\":64}"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "honeypot hit: 202, nothing stored or notified",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "the visitor gets the identical answer for new, repeated, duplicate and honeypot submissions",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your  | {\"success\":true,\"message\":\"Thank you. We have received your  | {\"success\":true,\"message\":\"Thank you. We have received your  | {\"success\":true,\"message\":\"Thank you. We have received your "
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "processing the same audit event again (e.g. a retried job) adds no notification and no email",
+      "result": "PASS",
+      "detail": "{\"enq\":10,\"notes\":65,\"mail\":64}"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "the same submission arriving twice at the same moment on two servers: one enquiry, one notification and one email per Super Admin",
+      "result": "PASS",
+      "detail": "202/202 5"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "two Super Admins assigning the same enquiry at once: one succeeds, the other gets 409; exactly one agent (the winner) is notified",
+      "result": "PASS",
+      "detail": "200/409 1"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "two mail workers running at the same moment: each of the 16 emails is sent exactly once",
+      "result": "PASS",
+      "detail": "Sent 8, retrying 0, failed 0, skipped 0, quiet-hour deferred 0, ambiguous 0. | Sent 8, retrying 0, failed 0, skipped 0, quiet-hour deferred 0, ambiguous 0."
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "so far only Super Admins (and the assigned agent) were notified: never Admin, Support, Finance, Marketing, affiliates or learners",
+      "result": "PASS",
+      "detail": "super_admin,sales_agent"
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "the same for every queued email",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "another sales agent never hears about an enquiry assigned to someone else",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "a Super Admin who lost the role after the email was queued: skipped at send time (not_entitled), never delivered",
+      "result": "PASS",
+      "detail": "skipped not_entitled"
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "a suspended Super Admin is not part of the enquiry team (no notification, no email)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "lead moved to another agent before the email went out: the first agent's email is skipped (not_entitled)",
+      "result": "PASS",
+      "detail": "200 skipped not_entitled"
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "admin: the enquiry details (and their notification status) stay Super Admin only (403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "agent2: the enquiry details (and their notification status) stay Super Admin only (403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "agent: the enquiry details (and their notification status) stay Super Admin only (403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "I. Recipient permissions and privacy",
+      "name": "the agent sees the assignment in their own notifications, platform data only, opening their lead",
+      "result": "PASS",
+      "detail": "200 4 /sales-agent/leads?lead=LD-00016"
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "Pakistan enquiry with a Pakistan team configured (ENQUIRY_NOTIFY_PK): only that Super Admin is notified; a listed non-Super-Admin address is ignored",
+      "result": "PASS",
+      "detail": "123"
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "Vietnam enquiry on the same server (no Vietnam list): every active Super Admin",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "closing the Pakistan enquiry notifies the Pakistan team only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "a team list naming no active Super Admin falls back to every active Super Admin (nobody is missed)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "Vietnam office set to Vietnamese: Vietnamese subject and text, Vietnam local time (UTC+7)",
+      "result": "PASS",
+      "detail": "Yêu cầu mới từ website ENQ-00082: Đăng ký khóa học / báo giá (Việt Nam) | Nhận lúc: 14:33, 21/12/2026 (giờ Việt Nam)"
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "Pakistan office: English, Pakistan local time (UTC+5)",
+      "result": "PASS",
+      "detail": "New website enquiry ENQ-00081: Course registration / quotation (Pakistan) | Received: 21 Dec 2026, 12:33 (Pakistan time)"
+    },
+    {
+      "section": "J. Vietnam and Pakistan workflows",
+      "name": "no visitor data in the regional emails",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "Super Admin with \"Affiliates & agents\" emails off: in-app notification only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "switched off after the email was queued: skipped at send time (\"preferences\")",
+      "result": "PASS",
+      "detail": "skipped preferences"
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "quiet hours: the in-app notification arrives now; the email is held until the end of quiet hours",
+      "result": "PASS",
+      "detail": "{\"id\":3,\"uuid\":\"4e831a28-a90a-495b-99eb-f20381b2f21c\",\"event_key\":\"n:122:enquiry:86:received\",\"user_id\":122,\"template\":\"enquiry_received\",\"params\":\"{\\\"number\\\":\\\"ENQ-00086\\\",\\\"type\\\":\\\"quotation\\\",\\\"m"
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "agent with the \"New lead\" in-app switch off but email on: email only (the two switches are independent, as for every notification)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "ENQUIRY_EMAIL_EVENTS=received: new-enquiry emails still go out; closing notifies in-app but emails nobody",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "hourly cap of 2: the third new-enquiry email of the hour is not queued; all three in-app notifications arrive",
+      "result": "PASS",
+      "detail": "1,1,1 1,1,0"
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "the cap is logged once per recipient per hour, without addresses",
+      "result": "PASS",
+      "detail": "6 lines for 6 Super Admins"
+    },
+    {
+      "section": "K. Preferences, quiet hours, email events, hourly cap, email off",
+      "name": "email delivery off, or limited to security emails: in-app notifications still arrive, nothing is queued",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "L. A notification failure never breaks the enquiry workflow",
+      "name": "new enquiry while notifications fail: the visitor still gets 202 and the enquiry is stored",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "L. A notification failure never breaks the enquiry workflow",
+      "name": "assignment while notifications fail: still succeeds (200), lead created, enquiry assigned",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "L. A notification failure never breaks the enquiry workflow",
+      "name": "the failure is logged without visitor data",
+      "result": "PASS",
+      "detail": "[21-Dec-2026 07:34:15 UTC] [2026-12-21T07:34:15+00:00] notification for enquiries.received skipped: SQLSTATE[45000]: <<Unknown error>>: 1644 test-induced notification failure\r | [21-Dec-2026 07:34:16 UTC] [2026-12-21T07:34:16+00:00] notification for enquiries.assigned skipped: SQLSTATE[45000]: <<Unknown error>>: 1644 test-induced notification failure\r"
+    },
+    {
+      "section": "L. A notification failure never breaks the enquiry workflow",
+      "name": "test trigger removed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "GET /api/enquiries/{id} lists who was told about it: one row per Super Admin, in-app delivered and email sent, with times",
+      "result": "PASS",
+      "detail": "{\"event\":\"received\",\"recipient\":{\"name\":\"TST Super Admin\",\"role\":\"Super Admin\"},\"inApp\":{\"status\":\"delivered\",\"at\":\"2026-12-21T07:32:37Z\",\"readAt\":null},\"email\":{\"status\":\"sent\",\"attempts\":1,\"maxAttempts\":5,\"queuedAt\":\"2026-12-21T07:32:37Z\",\"nextAttemptAt\":null,\"sentAt\":\"2026-12-21T07:32:38Z\",\"reason\":null},\"at\":\"2026-12-21T07:32:37Z\"}"
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "recipients appear by name and role only: no email address anywhere in the list",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "a retried email shows its attempts and final state",
+      "result": "PASS",
+      "detail": "{\"status\":\"sent\",\"attempts\":6,\"maxAttempts\":8,\"queuedAt\":\"2026-12-21T07:32:52Z\",\"nextAttemptAt\":null,\"sentAt\":\"2026-12-21T07:32:58Z\",\"reason\":null}"
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "failed and unconfirmed deliveries show their reason (recipient refused; delivery unknown)",
+      "result": "PASS",
+      "detail": "[{\"status\":\"failed\",\"attempts\":1,\"maxAttempts\":5,\"queuedAt\":\"2026-12-21T07:32:59Z\",\"nextAttemptAt\":null,\"sentAt\":null,\"reason\":\"recipient\"},{\"status\":\"skipped\",\"attempts\":1,\"maxAttempts\":5,\"queuedAt\":\"2026-12-21T07:32:59Z\",\"nextAttemptAt\":null,\"sentAt\":null,\"reason\":\"delivery_unknown\"}]"
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "an email held for quiet hours shows as scheduled, with the time it will go",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "closing and reopening appear as their own rows, with their own times",
+      "result": "PASS",
+      "detail": "[\"closed\",\"closed\",\"closed\",\"closed\",\"received\",\"received\",\"received\",\"received\",\"received\",\"reopened\",\"reopened\",\"reopened\",\"reopened\",\"closed\",\"closed\",\"closed\",\"closed\"]"
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "an email waiting for its next attempt shows as retrying, with the reason and next attempt time",
+      "result": "PASS",
+      "detail": "{\"status\":\"retrying\",\"attempts\":1,\"maxAttempts\":5,\"queuedAt\":\"2026-12-21T07:34:24Z\",\"nextAttemptAt\":\"2026-12-21T07:35:25Z\",\"sentAt\":null,\"reason\":\"rejected\"}"
+    },
+    {
+      "section": "M. Notification status and timestamps in the enquiry details (Super Admin)",
+      "name": "read status: once the agent opens the notification, the enquiry shows it read, with the time",
+      "result": "PASS",
+      "detail": "200 {\"status\":\"read\",\"at\":\"2026-12-21T07:32:42Z\",\"readAt\":\"2026-12-21T07:34:27Z\"}"
+    },
+    {
+      "section": "N. Existing email templates unchanged",
+      "name": "all 8 existing email renderings are byte-identical to the pre-stage version",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "section": "Cleanup",
+      "name": "test data exported to the stage backup folder",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cleanup",
+      "name": "test enquiries, queued emails and temporary accounts removed; mail settings restored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cleanup",
+      "name": "the only mail server configured during the run was on 127.0.0.1 (the fake SMTP server; a closed local port for the outage test)",
+      "result": "PASS",
+      "detail": "[\"127.0.0.1\",\"127.0.0.1\",\"127.0.0.1\",\"127.0.0.1\",\"127.0.0.1\",\"127.0.0.1\"]"
+    }
+  ]
+}

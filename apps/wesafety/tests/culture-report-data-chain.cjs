@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),T=require('../scripts/culture-vm.cjs');
+(async()=>{const fixture=(await import('../lib/tst-complete-simulation.json',{with:{type:'json'}})).default;const p=structuredClone(fixture);T.getState().projects.push(p);
+const report=()=>T.withCultureReadCache(()=>T.cultureReportData(p,'assessment'));
+let r=report();assert(r.approvedReferenceLayout);const overview=r.sections.find(s=>s.title==='Executive Overview');assert(overview);
+p.cultureEnterpriseScenario.sourceKey='stale';r=report();assert(!r.sections.find(s=>s.title==='Executive Overview').paragraphs.some(s=>s.startsWith('CONFIRMED IN SIMULATION')));
+const v={level:3,status:'Recorded',scope:'Test scope',rule:'Test qualitative rule',rationale:'Test evidence rationale',meaning:'Planned prevention',whyNotHigher:'Consistency gaps',limitations:'Simulation',nextSteps:'Test next steps'};
+T.cultureEnterpriseSave(p,v);const stored=JSON.parse(JSON.stringify(p));assert.equal(stored.cultureEnterpriseDecision.sourceKey,T.cultureEnterpriseKey(stored));r=report();assert(r.sections.find(s=>s.title==='Executive Overview').paragraphs[0].includes('CONFIRMED IN SIMULATION'));
+p.scopePlanning.scope+=' changed';r=report();assert(r.sections.find(s=>s.title==='Executive Overview').paragraphs[0].includes('review required'));
+p.scopePlanning.limitations='Scope restriction test';p.cultureQualityReview={...p.cultureQualityReview,limitations:'Quality restriction test'};r=report();const method=r.sections.find(s=>s.title==='Method and interpretation').paragraphs.join('\n');assert(method.includes('Scope restriction test'));assert(method.includes('Quality restriction test'));
+assert(T.cultureCurrentPriorities(p).includes('No current approved'));
+console.log('PASS enterprise save/reload, stale scope invalidates confirmation, current priorities only, scope/quality limitations reach report.');})();

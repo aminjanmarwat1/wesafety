@@ -1,0 +1,23 @@
+﻿PASS anonymous denied
+PASS wrong portal denied
+PASS CSRF required
+PASS invalid name/status refused
+PASS foreign link refused without attaching it
+PASS campaign created from own link
+PASS forged affiliate id ignored; session owner persisted
+PASS existing link campaign field reused
+PASS successful zero activity remains zero
+PASS existing membership cannot be stolen
+PASS cross-owner campaign edit indistinguishable from missing
+PASS forged owner list remains scoped
+PASS grouped clicks read actual link history
+PASS ending campaign persists
+PASS campaign status does not alter referral link behavior
+PASS history retained
+PASS membership removal succeeds
+PASS grouping cleared without deleting link
+PASS link history follows explicit new grouping
+PASS shared default-code link not silently reattributed
+PASS successful mutations audited
+PASS corrected forward migration rehearsed
+22 passed, 0 failed

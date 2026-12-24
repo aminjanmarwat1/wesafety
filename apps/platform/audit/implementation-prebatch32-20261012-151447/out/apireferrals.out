@@ -1,0 +1,107 @@
+﻿1. Access: rewards are staff-only, the learner view is the learner's own
+  ✓ anonymous → 401 on rewards
+  ✓ learner → 403 on rewards
+  ✓ affiliate → 403 on rewards
+  ✓ sales agent → 403 on rewards
+  ✓ admin (referrals.view + commissions.view) → 200
+  ✓ referrals.view without commissions.view → 403 (commission amounts)
+  ✓ permission restored → 200
+  ✓ anonymous → 401 on the learner view
+  ✓ staff → 403 on the learner view
+  ✓ affiliate → 403 on the learner view
+  ✓ sales agent → 403 on the learner view
+  ✓ learner → 403 on the referral list
+2. Links and clicks
+  ✓ affiliate creates an own link
+  ✓ an affiliate can't create a link for someone else (affiliateId ignored)
+  ✓ click on the link counted (visitor cookie)
+  ✓ clicked referral for the link's affiliate (affiliateId in the body ignored), 30-day window
+  ✓ repeat click: not counted again, still one referral
+  ✓ one click row for the link
+  ✓ link stats show the one click
+  ✓ the affiliate's own click isn't counted
+  ✓ unknown code isn't tracked
+3. Sign-up attribution
+  ✓ learner signs up after the click
+  ✓ attributed to the clicked link's affiliate (ids in the body ignored)
+  ✓ registration opens a 30-day order window on the same link
+  ✓ code typed at sign-up attributes (source code)
+  ✓ no link or code → no attribution
+4. The learner's own view (/api/learner/referral)
+  ✓ shows the partner, code, how and when
+  ✓ nothing else: no ids, emails, commission or status
+  ✓ query parameters can't switch to another learner
+  ✓ code sign-up shows the code
+  ✓ direct learner → referredBy null
+  ✓ no learner points or discounts anywhere
+5. Duplicate attribution
+  ✓ a later click by another affiliate + sign-in never replaces a live attribution
+  ✓ still exactly one live referral for the learner
+  ✓ the database refuses a second live referral for the learner
+  ✓ two affiliates for one visitor: the code at sign-up wins, the other referral expires
+6. Self-referral protection
+  ✓ learner with the affiliate's phone isn't attributed
+  ✓ the self-referral is recorded as rejected
+  ✓ the learner doesn't see a rejected self-referral
+  ✓ staff see it on the student (status rejected)
+  ✓ the self-referred learner's order isn't attributed
+  ✓ the affiliate's own email can't sign up as a learner
+7. Conversion → commission (referral reward)
+  ✓ order attributed server-side to the live referral
+  ✓ referral → qualified (order placed)
+  ✓ affiliateId from the browser refused on orders
+  ✓ paid → converted
+  ✓ one pending commission for the affiliate, linked to the referral
+  ✓ exactly one commission for the order
+  ✓ a second order reuses the same referral (no new attribution)
+  ✓ cancelling a later order leaves the conversion
+  ✓ affiliate sees the referral with its commission, without the learner's email
+  ✓ the learner never sees commission
+8. Referral rewards (staff)
+  ✓ counts match SQL
+  ✓ generated / awaiting / paid / reversed match SQL
+  ✓ list total = referral commissions
+  ✓ the new commission is listed with referral, affiliate, learner and order
+  ✓ every row is a referral commission
+  ✓ no learner emails in rewards
+  ✓ policy from server config
+  ✓ newest first
+  ✓ status filter: awaiting = pending + available
+  ✓ status filter: paid
+  ✓ search by referral id
+  ✓ search by commission id
+  ✓ search by learner number
+  ✓ search by partner code
+  ✓ SQL in search is just text
+  ✓ pagination (stats ignore paging)
+  ✓ top referrers ordered by converted referrals
+  ✓ top referrer conversions match SQL
+  ✓ rewards, learner and student reads change nothing
+9. Rejection reverses the reward; restore brings it back
+  ✓ staff rejects the referral
+  ✓ its pending commission is cancelled
+  ✓ rewards show it cancelled (payable 0)
+  ✓ the learner no longer sees a rejected referral
+  ✓ restore → converted, commission reinstated
+  ✓ learner view back after restore
+10. 30-day attribution window
+  ✓ sign-up 31 days after the click → not attributed, click expired
+  ✓ sign-up 29 days after the click → attributed
+  ✓ order 31 days after sign-up → not attributed, referral expired
+  ✓ order 29 days after sign-up → attributed
+  ✓ an expired attribution still shows how the learner joined
+11. Ownership
+  ✓ another affiliate's referral → 404
+  ✓ ?affiliate= can't widen an affiliate's own list
+  ✓ searching another affiliate's learner finds nothing
+  ✓ KAMRAN31 can't open SAFE18's referral
+  ✓ learner can't open referral records
+  ✓ seeded learner gets only their own attribution
+  ✓ staff student detail: referral id, affiliate, how, when
+  ✓ direct learner: no referral on the student
+12. Audit trail
+  ✓ attribution logged once
+  ✓ conversion logged
+  ✓ review logged
+  ✓ no visitor ids or secrets in referral logs
+94 passed, 0 failed

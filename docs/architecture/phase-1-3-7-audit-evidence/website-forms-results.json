@@ -1,0 +1,319 @@
+{
+  "probe": "Stage 1.3.7 audit: public website forms (Microsoft Edge)",
+  "base": "http://127.0.0.1:3137",
+  "ranAt": "2026-12-20T14:26:25.638Z",
+  "forms": [
+    {
+      "form": "Contact / enquiry (contact page)",
+      "page": "/contact/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "name",
+          "email",
+          "organisation",
+          "role",
+          "country",
+          "phone",
+          "service",
+          "message",
+          "consent"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [],
+      "resultText": "Email liên hệ đã sẵn sàng để rà soát. Chưa có thư được gửi. Mở ứng dụng email hoặc sao chép nội dung rồi gửi đến sales@tst.edu.vn. Mở ứng dụng email ↗Sao chép nội dung liên hệ",
+      "resultMailto": "mailto:sales@tst.edu.vn",
+      "opened": [],
+      "destination": "mailto:sales@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to sales@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": [
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined",
+        "coPhoneFields is not defined"
+      ]
+    },
+    {
+      "form": "Classroom course interest (course calendar)",
+      "page": "/course-calendar/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "course",
+          "month",
+          "location",
+          "name",
+          "email",
+          "notes"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [
+        "mailto:sales@tst.edu.vn (with subject and body)"
+      ],
+      "resultText": null,
+      "resultMailto": null,
+      "opened": [],
+      "destination": "mailto:sales@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to sales@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "Become a consultant",
+      "page": "/consultants/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "name",
+          "email",
+          "organisation",
+          "location",
+          "specialism",
+          "experience",
+          "availability",
+          "profile",
+          "message",
+          "consent"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [],
+      "resultText": "Email đề nghị đã được chuẩn bị. Chưa gửi đề nghị. Rà soát nội dung rồi gửi đến support@tst.edu.vn bằng ứng dụng email của bạn. Mở ứng dụng email ↗ Sao chép đề nghị",
+      "resultMailto": "mailto:support@tst.edu.vn",
+      "opened": [],
+      "destination": "mailto:support@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to support@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "Become a partner",
+      "page": "/partners/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "name",
+          "email",
+          "organisation",
+          "location",
+          "specialism",
+          "audience",
+          "market",
+          "profile",
+          "message",
+          "consent"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [],
+      "resultText": "Email đề nghị đã được chuẩn bị. Chưa gửi đề nghị. Rà soát nội dung rồi gửi đến support@tst.edu.vn bằng ứng dụng email của bạn. Mở ứng dụng email ↗ Sao chép đề nghị",
+      "resultMailto": "mailto:support@tst.edu.vn",
+      "opened": [],
+      "destination": "mailto:support@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to support@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "HSE careers: candidates",
+      "page": "/hse-careers-candidates/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "name",
+          "email",
+          "phone",
+          "location",
+          "role",
+          "experience",
+          "profile",
+          "arrangement",
+          "skills",
+          "interests"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [
+        "mailto:support@tst.edu.vn (with subject and body)"
+      ],
+      "resultText": "Đã chuẩn bị nội dung email. Nếu ứng dụng email không mở, hãy dùng liên kết gửi email trực tiếp bên dưới.",
+      "resultMailto": null,
+      "opened": [],
+      "destination": "mailto:support@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to support@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "HSE careers: employers",
+      "page": "/hse-careers-employers/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "name",
+          "email",
+          "phone",
+          "company",
+          "role",
+          "location",
+          "pay",
+          "deadline",
+          "arrangement",
+          "skills"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [
+        "mailto:support@tst.edu.vn (with subject and body)"
+      ],
+      "resultText": "Đã chuẩn bị nội dung email. Nếu ứng dụng email không mở, hãy dùng liên kết gửi email trực tiếp bên dưới.",
+      "resultMailto": null,
+      "opened": [],
+      "destination": "mailto:support@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to support@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "HSE careers: experts",
+      "page": "/hse-careers-experts/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "name",
+          "email",
+          "phone",
+          "location",
+          "role",
+          "experience",
+          "profile",
+          "arrangement",
+          "skills",
+          "interests"
+        ],
+        "valid": true
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [
+        "mailto:support@tst.edu.vn (with subject and body)"
+      ],
+      "resultText": "Đã chuẩn bị nội dung email. Nếu ứng dụng email không mở, hãy dùng liên kết gửi email trực tiếp bên dưới.",
+      "resultMailto": null,
+      "opened": [],
+      "destination": "mailto:support@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to support@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "Course registration / quotation (checkout dialog)",
+      "page": "/global-courses/",
+      "pageStatus": 200,
+      "fill": {
+        "filled": [
+          "mode",
+          "currency",
+          "name",
+          "email",
+          "country",
+          "phone",
+          "date",
+          "note"
+        ],
+        "valid": true,
+        "stage2": [
+          "payment"
+        ]
+      },
+      "requestsAfterSubmit": [],
+      "apiRequests": [],
+      "offSiteRequests": [],
+      "navigationRequested": [
+        "mailto:sales@tst.edu.vn (with subject and body)"
+      ],
+      "resultText": "59 khóa học",
+      "resultMailto": null,
+      "opened": [],
+      "destination": "mailto:sales@tst.edu.vn",
+      "verdict": "Frontend-only: prepares an e-mail to sales@tst.edu.vn; nothing is sent or stored",
+      "pageErrors": []
+    },
+    {
+      "form": "NEBOSH registration page",
+      "page": "/nebosh-registration/",
+      "pageStatus": 200,
+      "formRendered": false,
+      "heading": "Tạo tài khoản.Xác nhận email.Tiếp tục đăng ký khóa học.",
+      "handoffLinks": [
+        "https://tst.edu.vn/mod/customcert/verify_certificate.php",
+        "https://tst.edu.vn/login/signup.php",
+        "https://tst.edu.vn/courseregistration.php",
+        "https://tst.edu.vn/login/forgot_password.php",
+        "mailto:sales@tst.edu.vn",
+        "mailto:support@tst.edu.vn"
+      ],
+      "forms": 0,
+      "verdict": "No form rendered: guide with links to the existing tst.edu.vn account and registration pages"
+    }
+  ],
+  "databaseBefore": {
+    "users": 21,
+    "students": 20,
+    "sales_leads": 0,
+    "customers": 0,
+    "support_requests": 0,
+    "mail_outbox": 0,
+    "user_activity_logs": 43,
+    "orders": 0
+  },
+  "databaseAfter": {
+    "users": 21,
+    "students": 20,
+    "sales_leads": 0,
+    "customers": 0,
+    "support_requests": 0,
+    "mail_outbox": 0,
+    "user_activity_logs": 43,
+    "orders": 0
+  },
+  "databaseUnchanged": true,
+  "homeLinks": {
+    "login": [
+      "/login"
+    ],
+    "platformOther": [],
+    "external": [
+      "https://tst.edu.vn/mod/customcert/verify_certificate.php",
+      "https://wa.me/84779018334",
+      "https://login.base.vn/a/login?return=",
+      "https://xspace.base.vn/"
+    ]
+  },
+  "loginPageStatus": 200,
+  "loginPageLinks": [
+    "/student/register",
+    "/affiliate/register"
+  ]
+}

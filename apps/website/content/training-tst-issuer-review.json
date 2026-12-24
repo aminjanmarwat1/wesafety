@@ -1,0 +1,11 @@
+{
+  "checked": "2026-10-22",
+  "instruction": "All Training courses use TST Education completion certificates; preserve supplied detailed curriculum.",
+  "changes": [
+    "Training profile providers and certificate sections set to TST.",
+    "ABIOSH references retained as curriculum sources only.",
+    "Removed Training redirection to BCSP global qualification pages.",
+    "Global Courses awarders and profiles unchanged.",
+    "Source modules, duration and assessment detail preserved."
+  ]
+}

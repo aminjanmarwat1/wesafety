@@ -1,0 +1,48 @@
+# TST Partner Platform — scheduled jobs (Linux cron).
+#
+# Install for the web server user (one crontab per server — never on two servers that share
+# a database, and never alongside the Windows tasks for the same database):
+#
+#   sudo crontab -u www-data api/deploy/crontab.txt      # replaces that user's crontab
+#   sudo crontab -u www-data -l                           # check
+#
+# Edit APP and PHP below first. Times are the server's local time. `flock -n` skips a run
+# while the previous one is still going, so a slow run never overlaps the next one.
+# Mail claims prevent concurrent sends; SMTP is not exactly-once. See audit/MAIL_HARDENING_REPORT.md.
+# The reconcile jobs are read-only; they exit 1 on a mismatch, and cron mails the output
+# to MAILTO — set it to someone who will act on it (see api/deploy/README.md).
+
+APP=/var/www/tst-partner
+PHP=/usr/bin/php
+LOG=/var/www/tst-partner/api/storage/logs/scheduler.log
+MAILTO=""
+
+# m    h  dom mon dow  command
+# Send queued email, recover ambiguous claims and enforce retention — every minute.
+*     *  *   *   *    flock -n /tmp/tst-send-mail.lock $PHP $APP/api/database/send-mail.php >> $LOG 2>&1
+# Queue due daily/weekly notification summaries and mail held back by quiet hours (Stage 1.3.14: was
+# missing from this file). It only queues mail; send-mail.php delivers it, and nothing is sent while mail
+# is off in Super Admin Settings -> Mail. Check first with: $PHP $APP/api/database/schedule-notifications.php --dry-run
+*/5   *  *   *   *    flock -n /tmp/tst-schedule-notifications.lock $PHP $APP/api/database/schedule-notifications.php --limit=50 >> $LOG 2>&1
+# Follow-up reminders for sales agents (due within the next hour) — every 15 minutes.
+*/15  *  *   *   *    flock -n /tmp/tst-notify-due.lock $PHP $APP/api/database/notify-due.php >> $LOG 2>&1
+# Commissions past their validation period → available + credited to the wallet — hourly.
+5     *  *   *   *    flock -n /tmp/tst-release-commissions.lock $PHP $APP/api/database/release-commissions.php >> $LOG 2>&1
+# Retry LMS sync for enrollments not in the LMS yet (no-op while the LMS is off) — hourly.
+20    *  *   *   *    flock -n /tmp/tst-lms-sync.lock $PHP $APP/api/database/lms-sync.php >> $LOG 2>&1
+# Moodle health check of switched-on capabilities (no-op while LMS_INTEGRATION_ALLOWED is off) — every 15 minutes.
+*/15  *  *   *   *    flock -n /tmp/tst-lms-health.lock $PHP $APP/api/database/lms-health.php >> $LOG 2>&1
+# LMS log retention: sync log 365 days, Moodle health checks 90 days — daily 03:40.
+40    3  *   *   *    flock -n /tmp/tst-lms-retention.lock $PHP $APP/api/database/lms-retention.php >> $LOG 2>&1
+# Expire inactive loyalty balances — daily 02:30.
+30    2  *   *   *    flock -n /tmp/tst-expire-loyalty.lock $PHP $APP/api/database/expire-loyalty.php >> $LOG 2>&1
+# Reconciliation (read-only; output only on a mismatch, so cron mails it) — daily 03:00 / 03:10.
+0     3  *   *   *    $PHP $APP/api/database/reconcile-wallets.php --quiet || $PHP $APP/api/database/reconcile-wallets.php
+10    3  *   *   *    $PHP $APP/api/database/reconcile-loyalty.php --quiet || $PHP $APP/api/database/reconcile-loyalty.php
+# Website enquiry retention — daily 04:00 (Stage 1.3.14: was missing from this file). It DELETES spam and
+# unlinked enquiries and ANONYMISES linked ones past ENQUIRY_RETENTION_DAYS / ENQUIRY_SPAM_RETENTION_DAYS.
+# Left commented out on purpose: enable it only after the owner approves those periods with the privacy
+# notice, and after a dry run: $PHP $APP/api/database/purge-enquiries.php --dry-run
+# 0     4  *   *   *    flock -n /tmp/tst-purge-enquiries.lock $PHP $APP/api/database/purge-enquiries.php >> $LOG 2>&1
+# Database backup — daily 01:30 (see api/deploy/backup-db.sh; keeps 14 days by default).
+30    1  *   *   *    flock -n /tmp/tst-backup.lock $APP/api/deploy/backup-db.sh >> $LOG 2>&1

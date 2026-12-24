@@ -1,0 +1,43 @@
+{
+  "course": "global-97",
+  "source": "Diploma+in+Corporate+Governance_course_brochure.pdf",
+  "publisher": "The Corporate Governance Institute",
+  "documentPages": 22,
+  "documentMetadataDate": "2024-11-08",
+  "modules": 10,
+  "topicCount": 96,
+  "fees": "Existing TST offers unchanged",
+  "credits": "20; framework not specified in brochure",
+  "notSpecified": [
+    "Pass mark",
+    "Exam duration",
+    "Named university credit-rating body",
+    "Credit framework"
+  ],
+  "officialSource": "https://www.thecorporategovernanceinstitute.com/courses-diploma/",
+  "checked": "2026-10-23",
+  "currentFacts": {
+    "contactHours": "30+",
+    "accessMonths": 6,
+    "assessments": 2,
+    "questionsPerAssessment": 75,
+    "minutesPerAssessment": 90,
+    "issuer": "The Corporate Governance Institute",
+    "accreditation": "Birkbeck, University of London; FHEQ Level 5"
+  },
+  "curriculumBasis": "Detailed topics preserved from user-supplied brochure; current delivery and award facts checked against official page.",
+  "passRequirement": {
+    "value": "Overall average across both assessments ≥50%",
+    "source": "User-supplied screenshot, 2026-10-23"
+  },
+  "userConfirmedAssessment": {
+    "date": "2026-10-23",
+    "method": "Assignment",
+    "passRule": "Score >65% for each assignment"
+  },
+  "userConfirmedAwardRoute": {
+    "date": "2026-10-23",
+    "issuer": "CPD",
+    "scope": "All four CPD courses; remove other provider or university award claims"
+  }
+}

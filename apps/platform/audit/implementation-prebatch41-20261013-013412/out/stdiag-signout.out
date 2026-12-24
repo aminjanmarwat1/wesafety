@@ -1,0 +1,11 @@
+﻿SIGN-OUT final url: /secure-admin-login
+  pushState -> /secure-admin-login @2991ms
+      at history.<computed> (<anonymous>:7:83)
+      at win.history.pushState (node_modules/@tanstack/history/dist/esm/index.js:301:33)
+      at flush (node_modules/@tanstack/history/dist/esm/index.js:185:67)
+      at node_modules/@tanstack/history/dist/esm/index.js:200:60
+TOASTS at click time: [{"text":"Student account suspended\nMuhammad Hassa","x":1060,"y":-48,"w":356,"h":74},{"text":"Changes saved successfully\nStudent Muham","x":1061,"y":-11,"w":355,"h":91}]
+REACTIVATE count: 1
+  #0 {"box":{"x":1174.703125,"y":161,"width":156.296875,"height":36},"disabled":false,"ariaDisabled":null,"pointer":"auto","covered":null,"inDialog":false,"bodyPointer":"auto"}
+REACTIVATE click ok; status now: active
+1 passed, 0 failed

@@ -1,0 +1,303 @@
+{
+  "suite": "Stage 1.3.6 KPI migration (API, gateway, code)",
+  "base": "http://127.0.0.1:3148",
+  "ranAt": "2026-12-20T12:09:57.526Z",
+  "pass": 49,
+  "fail": 0,
+  "results": [
+    {
+      "section": "Setup: test accounts (existing fixtures) and a learner",
+      "name": "fixture accounts sign in (Super Admin, Admin, Support, Finance, Marketing, Affiliate, Sales Agent)",
+      "result": "PASS",
+      "detail": "sa:200 admin:200 support:200 finance:200 marketing:200 affiliate:200 agent:200"
+    },
+    {
+      "section": "Setup: test accounts (existing fixtures) and a learner",
+      "name": "learner account registered and signed in",
+      "result": "PASS",
+      "detail": "201"
+    },
+    {
+      "section": "Setup: test accounts (existing fixtures) and a learner",
+      "name": "the Super Admin signs in through the single sign-in endpoint (portal super_admin, application wesafety)",
+      "result": "PASS",
+      "detail": "super_admin/wesafety"
+    },
+    {
+      "section": "Landing: the WeSafety Central Dashboard for the Super Admin only",
+      "name": "Super Admin GET /dashboard -> 200, the WeSafety shell (not the React app)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Landing: the WeSafety Central Dashboard for the Super Admin only",
+      "name": "Super Admin gets the KPI module, and it is this stage's version",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Landing: the WeSafety Central Dashboard for the Super Admin only",
+      "name": "the shell header's \"Central Platform\" link opens the WeSafety landing (#/apps), not the ISO dashboard",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Landing: the WeSafety Central Dashboard for the Super Admin only",
+      "name": "anonymous: /dashboard -> 302 /login, KPI module -> 401",
+      "result": "PASS",
+      "detail": "302 /login / 401"
+    },
+    {
+      "section": "Landing: the WeSafety Central Dashboard for the Super Admin only",
+      "name": "every other role (5 staff roles, Affiliate, Sales Agent, Learner): shell and KPI module refused (no 200)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Landing: the WeSafety Central Dashboard for the Super Admin only",
+      "name": "TST staff keep their React portal: Admin /admin/dashboard -> 200 app shell, /me portal admin",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Server-side permissions on every endpoint the KPI module calls",
+      "name": "Super Admin: all 24 KPI endpoints exist and answer 200 with data",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Server-side permissions on every endpoint the KPI module calls",
+      "name": "Affiliate, Sales Agent and Learner: 14 staff KPI endpoints -> 403 each (41 calls)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Server-side permissions on every endpoint the KPI module calls",
+      "name": "Sales Agent /api/commissions/stats is allowed by design but scoped to its own commissions (not the platform figures)",
+      "result": "PASS",
+      "detail": "agent 0 vs platform 136080"
+    },
+    {
+      "section": "Server-side permissions on every endpoint the KPI module calls",
+      "name": "Super-Admin-only endpoints behind Employees (/api/team, /api/roles) and reconciliation: every staff role -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Server-side permissions on every endpoint the KPI module calls",
+      "name": "anonymous KPI API call -> 401",
+      "result": "PASS",
+      "detail": "401"
+    },
+    {
+      "section": "The one KPI write (monthly target): CSRF and permission enforced by the API",
+      "name": "Super Admin target change without the CSRF token -> 419 (CSRF refused)",
+      "result": "PASS",
+      "detail": "419"
+    },
+    {
+      "section": "The one KPI write (monthly target): CSRF and permission enforced by the API",
+      "name": "Affiliate target change (with its own CSRF token) -> 403",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "The one KPI write (monthly target): CSRF and permission enforced by the API",
+      "name": "Super Admin with CSRF: target saved, re-read from the API, then restored",
+      "result": "PASS",
+      "detail": "200 150000 -> 151000 -> 150000"
+    },
+    {
+      "section": "Module code: read-only Employees, no demo data, only existing endpoints",
+      "name": "the only direct POST request is the generic post() helper",
+      "result": "PASS",
+      "detail": "request('POST', p, { body });"
+    },
+    {
+      "section": "Module code: read-only Employees, no demo data, only existing endpoints",
+      "name": "the module's only write is the monthly target (POST /api/sales-agents/{id}/target)",
+      "result": "PASS",
+      "detail": "/api/sales-agents/${encodeURIComponent(id)}/target"
+    },
+    {
+      "section": "Module code: read-only Employees, no demo data, only existing endpoints",
+      "name": "no write call anywhere near the Employees/roles endpoints",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module code: read-only Employees, no demo data, only existing endpoints",
+      "name": "every API path the module uses (20) is an existing route",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module code: read-only Employees, no demo data, only existing endpoints",
+      "name": "no hard-coded sample/demo figures in the module (no \"PKR 4,8\", \"482\", sample arrays)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module code: read-only Employees, no demo data, only existing endpoints",
+      "name": "every \"WeSafety Central Platform\" link (bridge and module) opens the WeSafety landing #/apps",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "sales report CSV: 200, /text\\/csv/, attachment *.csv, real file (11974 bytes)",
+      "result": "PASS",
+      "detail": "200 text/csv; charset=utf-8 sales-report-2026-12-20.csv ï»¿\""
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "sales report XLSX: 200, /spreadsheetml/, attachment *.xlsx, real file (70616 bytes)",
+      "result": "PASS",
+      "detail": "200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet sales-report-2026-12-20.xlsx PK\u0003\u0004"
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "sales report PDF: 200, /application\\/pdf/, attachment *.pdf, real file (59703 bytes)",
+      "result": "PASS",
+      "detail": "200 application/pdf sales-report-2026-12-20.pdf %PDF"
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "Overview \"Export sales CSV (30 days)\" request (date=30d) -> 200 CSV",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "table export (sales / courses) as Excel -> 200 PK file",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "recent exports lists the files just exported, with the fields the module shows (filename, type, format, rows, by, at)",
+      "result": "PASS",
+      "detail": "sales-report-2026-12-20.csv,sales-report-2026-12-20.xlsx,sales-report-2026-12-20.pdf in [sales-report-courses-2026-12-20.xlsx,sales-report-2026-12-20.csv,sales-report-2026-12-20.pdf,sales-report-2026-12-20.xlsx,sales-report-2026-12-20.csv,sales-report-2026-12-20.pdf]"
+    },
+    {
+      "section": "Report exports (CSV, Excel, PDF) and the recent-exports log",
+      "name": "reconciliation report stays Super-Admin-only (Affiliate -> 403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Platform overview (/api/analytics/overview): 29 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "platform overview has data to compare (12 revenue months, at least one recent order)",
+      "result": "PASS",
+      "detail": "12 months, 6 orders"
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Pending payouts (/api/payouts/stats): 2 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Commission by month (/api/commissions/stats): 2 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Recent transactions (/api/wallets/stats): 6 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Report centre (/api/reports/overview): 9 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Sales report (/api/reports/sales): 11 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Sales team (/api/sales-agents/team): 19 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Sales agents (/api/sales-agents): 13 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Sales commission (/api/sales-agents/commissions): 20 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Affiliate performance (/api/affiliates/performance): 21 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "affiliate \"Conversion rate\" is conversions ÷ sign-ups (the corrected label), not visitors to paid orders",
+      "result": "PASS",
+      "detail": "0/0 -> 0"
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Employees (/api/team): 10 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "Activity (/api/activity): 12 fields present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Response contract: every field the module reads is present (live data)",
+      "name": "activity category filter is applied by the API (financial ⊂ all)",
+      "result": "PASS",
+      "detail": "69 of 311"
+    },
+    {
+      "section": "Old TST KPI pages kept (not retired; the brief requires separate approval)",
+      "name": "old React KPI routes still served (10 paths -> 200 app shell)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Old TST KPI pages kept (not retired; the brief requires separate approval)",
+      "name": "old /users-roles keeps its existing redirect to /admin/team (unchanged)",
+      "result": "PASS",
+      "detail": "307 /admin/team"
+    },
+    {
+      "section": "Old TST KPI pages kept (not retired; the brief requires separate approval)",
+      "name": "old React KPI route files still present (7)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "no API response contained a session token, password hash, token hash or internal error text",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ]
+}

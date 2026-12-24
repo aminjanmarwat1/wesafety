@@ -1,0 +1,579 @@
+{
+  "suite": "Stage 1.3.12 course mapping & enquiry routing API",
+  "run": "45520a",
+  "ranAt": "2026-12-22T15:43:47.933Z",
+  "pass": 95,
+  "fail": 0,
+  "results": [
+    {
+      "section": "Setup: accounts, sales agents and platform test courses",
+      "name": "Super Admin, staff, two sales agents, affiliate and learner sign in",
+      "result": "PASS",
+      "detail": "{\"sa\":200,\"admin\":200,\"support\":200,\"finance\":200,\"marketing\":200,\"affiliate\":200,\"agent\":200,\"agent2\":200,\"student\":201}"
+    },
+    {
+      "section": "Setup: accounts, sales agents and platform test courses",
+      "name": "platform test courses created (active, active, draft, archived, spare)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "GET /api/enquiries/courses -> 200 with the 91 website courses",
+      "result": "PASS",
+      "detail": "200 91"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "nothing is pre-linked: every website course starts \"not linked\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "the catalogue lists both website catalogues and their registration paths",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "published fees are the website's own (IOSH Managing safely: USD 312 eLearning / 590 Classroom), none in PKR",
+      "result": "PASS",
+      "detail": "[{\"format\":\"eLearning\",\"currency\":\"USD\",\"amount\":\"312.00\"},{\"format\":\"Classroom\",\"currency\":\"USD\",\"amount\":\"590.00\"}]"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "platform courses offered for linking exclude archived ones",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "the catalogue answer holds no personal data and is not cacheable",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "link IOSH Managing safely (global-20) to an active platform course -> 200 \"linked\"",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Course link saved.\",\"data\":{\"ref\":\"global-20\",\"platformCourse\":{\"id\":24,\"code\":\"T12A-45520a\",\"title\":\"Test IOSH Managing Safely 45520a\",\"status\":\"active\"},\"link\":\"linked\"}}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "the link is stored with who made it",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "the link is audited (enquiries.course_mapped: website course, platform course, previous)",
+      "result": "PASS",
+      "detail": "{\"website_course\":\"global-20\",\"course\":\"T12A-45520a\",\"previous\":null}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "saving the same link again changes nothing and writes no audit row",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "link GWO Sea Survival (global-57) to another active course, BBS (training:bbs) to a DRAFT course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): archived course",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"courseId\":\"Archived courses cannot be linked. Choose an active course.\"},\"code\":\""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): course that does not exist",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"courseId\":\"That platform course does not exist.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): non-numeric course id",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"courseId\":\"Choose a platform course.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): negative course id",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"courseId\":\"Choose a platform course.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): website course not in the catalogue",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"ref\":\"Choose a course from the website catalogue.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): malformed reference",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"ref\":\"Choose a course from the website catalogue.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused (422): empty reference",
+      "result": "PASS",
+      "detail": "422 {\"success\":false,\"message\":\"Please correct the highlighted fields.\",\"errors\":{\"ref\":\"Choose a course from the website catalogue.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "refused links stored nothing",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "linking without the CSRF token -> 419, nothing stored",
+      "result": "PASS",
+      "detail": "419"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "anonymous visitor -> 401 on the catalogue and on linking",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "admin: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "support: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "finance: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "marketing: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "agent: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "affiliate: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "student: 403 on the catalogue and on linking; nothing stored",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "browser-supplied role or permission headers change nothing (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. Website course catalogue and course mapping (Super Admin)",
+      "name": "unlinking (courseId null) -> \"not linked\", audited with the previous course",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Course link saved.\",\"data\":{\"ref\":\"global-56\",\"platformCourse\":null,\"link\":\"not_linked\"}}"
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "every test enquiry was accepted by the intake (202)",
+      "result": "PASS",
+      "detail": "regUsd:202 pkr:202 vnd:202 titleOnly:202 interestVi:202 interestRef:202 unknown:202 forgedRef:202 badRef:202 gwoBlended:202 contact:202 noFee:202"
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "USD Classroom with a published fee -> \"registration\", website course global-20",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "Pakistan / PKR -> \"quotation\" (no PKR fee is published)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "Vietnam / VND without a published VND fee -> \"quotation\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "no course reference: the exact English title is recognised (registration at the eLearning fee)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "course-interest form in Vietnamese: the Vietnamese title is recognised -> \"interest\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "course-interest form with its reference -> \"interest\", training:bbs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "an unknown course is kept as typed, not recognised, and needs a quotation (safe fallback)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "an unknown reference is ignored; the title decides",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "classification comes from the published catalogue, not the browser's message (no \"Listed fee\" sent, still registration)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "a malformed reference is dropped without blocking the enquiry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "GWO \"Blended learning + onsite practical\" is matched to its published eLearning fee -> \"registration\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "a course with no published fee -> \"quotation\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "other enquiry types store no course reference or request",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "every course enquiry reached the central inbox unassigned",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "an identical resubmission is merged into the first enquiry (202, duplicate count 1, no second row)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Public intake: course recognition, classification and regional pricing",
+      "name": "a different course reference alone does not create a second enquiry (same contact and content)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "inbox rows carry the course, the request and the platform link",
+      "result": "PASS",
+      "detail": "{\"r\":\"global-20\",\"t\":\"IOSH Managing safely\",\"q\":\"registration\",\"l\":\"linked\"}"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "inbox lists the course request labels",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "an unrecognised course shows the typed name and \"unrecognised\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "a non-course enquiry has no course fields set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "filter request=registration returns exactly those enquiries",
+      "result": "PASS",
+      "detail": "5 vs 5"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "filter request=quotation returns exactly those enquiries",
+      "result": "PASS",
+      "detail": "4 vs 4"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "filter request=interest returns exactly those enquiries",
+      "result": "PASS",
+      "detail": "2 vs 2"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "filter course=unlinked: course enquiries without an ACTIVE platform course (draft link, unrecognised, not linked)",
+      "result": "PASS",
+      "detail": "[\"global-116\",\"global-55\",null,\"training:bbs\"]"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "invalid course filters -> 422",
+      "result": "PASS",
+      "detail": "422/422"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "details: published fee exactly as listed (USD 590.00 Classroom) with the \"confirmed by TST\" note",
+      "result": "PASS",
+      "detail": "{\"amount\":\"590.00\",\"currency\":\"USD\",\"format\":\"Classroom\"}"
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "details: platform course link, provider and registration path",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "details (PKR): no fee, \"TST prepares a quotation in PKR\"",
+      "result": "PASS",
+      "detail": "PKR fees are not published: TST prepares a quotation in PKR."
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "details (unrecognised): name as written, no fee, no platform course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "details (Vietnamese title): catalogue title shown with the title as written",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "details expose no IP hash, fingerprint or submission id",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Central inbox: course details, filters and fallback display",
+      "name": "the course mapping view counts enquiries per website course and the unrecognised ones",
+      "result": "PASS",
+      "detail": "{\"total\":6,\"open\":6}"
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "both active sales agents are eligible for assignment",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "assigning a registration for a linked course: one lead with that ACTIVE platform course",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Enquiry assigned successfully.\",\"data\":{\"id\":\"09486864-0241-4340-bbe2-6034f5b0f995\",\"number\":\"ENQ-00027\",\"type\":\"quotation\",\"typeLabel\":\"Course registration / quotation\",\"ma"
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "the lead value is NOT copied from the website fee (expected value stays 0; CRM values are in PKR)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "lead notes: enquiry number, market and currency, course, request, published fee and platform course",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00027 · Course registration / quotation · Vietnam, prices in USD · Course: IOSH Managing safely · website course global-20 · Registration at a published fee · format Classroom · published fee USD 590.00 · platform course T12A-45520a.\nListed fee: USD 590.00"
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "the assignment audit names the website course and the lead's platform course (no contact data)",
+      "result": "PASS",
+      "detail": "{\"enquiry\":\"ENQ-00027\",\"lead\":\"LD-00011\",\"linked\":false,\"website_course\":\"global-20\",\"course\":\"T12A-45520a\"}"
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "the enquiry shows the lead's course once assigned",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "PKR quotation for a linked course: lead gets the course, notes say quotation, value 0",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00028 · Course registration / quotation · Pakistan, prices in PKR · Course: IOSH Managing safely · website course global-20 · Quotation request · format Classroom · no published fee (quotation) · platform course T12A-45520a."
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "course linked to a DRAFT platform course: the lead gets no course; notes explain why",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00032 · Course interest · Vietnam, prices in VND · Course: Certificate in Behavior Based Safety (BBS) ® · website course training:bbs · Course interest · format Classroom · fee not requested · linked platform course T12D-45520a is not active (lead has no course)."
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "unrecognised course: lead without a course, notes keep the name as written",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "recognised but not linked: lead without a course, notes name the website course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "assignment without the CSRF token -> 419",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "admin cannot assign enquiries (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "agent cannot assign enquiries (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "marketing cannot assign enquiries (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "a new enquiry from the same contact (another course) is stored separately",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "creating a second open lead for the contact is refused (409 existing_lead, names the lead)",
+      "result": "PASS",
+      "detail": "{\"success\":false,\"message\":\"This contact already has an open lead. Link the enquiry to it instead of creating another lead.\",\"errors\":{\"lead\":\"Link to LD-00011\"},\"code\":\"existing_lead\"}"
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "linking to the open lead works and keeps that lead's own course (no change from the other course)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "still exactly one open lead for the contact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "the linked enquiry's course is recorded in the lead's activity",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00039 · Course registration / quotation · Vietnam, prices in USD · Course: GWO Sea Survival · website course global-57 · Registration at a published fee · format Classroom · published fee USD 399.00 · platform course T12B-45520a.\nSecond course question."
+    },
+    {
+      "section": "D. Assignment to sales agents and CRM lead creation",
+      "name": "changing a course link later does not change existing leads",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "lead details list the website enquiries behind the lead (both, newest first)",
+      "result": "PASS",
+      "detail": "200 GWO Sea Survival|IOSH Managing safely"
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "enquiry source, market, request, format, published fee and platform course are shown",
+      "result": "PASS",
+      "detail": "{\"number\":\"ENQ-00027\",\"type\":\"quotation\",\"typeLabel\":\"Course registration / quotation\",\"source\":\"Website\",\"sourcePage\":\"/en/global-courses/\",\"market\":\"vn\",\"marketLabel\":\"Vietnam\",\"currency\":\"USD\",\"course\":{\"title\":\"IOSH Managing safely\",\"asWritten\":\"IOSH Managing safely\",\"recognised\":true,\"ref\":\"glo"
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "the lead's own course is the linked platform course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "the enquiry entries carry no contact details, message, uuid or IP data",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "a lead without a course still shows the website course and why (fallback)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "another sales agent cannot open the lead or its enquiries (404, nothing leaked)",
+      "result": "PASS",
+      "detail": "404"
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "the PKR lead's agent sees \"quotation in PKR\" and no fee",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. CRM: the sales agent sees the course and the enquiry source",
+      "name": "lead detail keeps its existing keys (lead, followUps, activity, orders)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. A deleted platform course unlinks safely",
+      "name": "the website course falls back to \"not linked\" (ON DELETE SET NULL)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cleanup",
+      "name": "test data exported, test enquiries and course links removed, leads soft-deleted, test courses and accounts removed",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

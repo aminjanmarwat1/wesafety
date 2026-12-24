@@ -1,0 +1,26 @@
+{
+  "checked": "2026-10-22",
+  "courseId": "global-exemplar-27701",
+  "standard": "ISO/IEC 27701:2025",
+  "sources": [
+    [
+      "Official programme reference ↗",
+      "https://www.iso.org/standard/27701"
+    ],
+    [
+      "Exemplar Global training provider register ↗",
+      "https://exemplarglobal.org/client-register/"
+    ],
+    [
+      "Exemplar Global PIMS Lead Auditor badge requirements ↗",
+      "https://www.credly.com/org/exemplar-global/badge/certified-privacy-information-management-systems-lead-auditor"
+    ]
+  ],
+  "priceUSD": 300,
+  "priceScope": "Both eLearning and Classroom; user supplied a single price",
+  "notes": [
+    "TST learning themes, not an official syllabus.",
+    "New course duration not invented.",
+    "Personnel certification separate from course completion."
+  ]
+}

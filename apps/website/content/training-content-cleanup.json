@@ -1,0 +1,9 @@
+{
+  "scope": "All TST Training course pages",
+  "duration": "Only duration text; no source metadata, duplicated course title, pass marks or project deadline cards",
+  "assessment": "Marks and deadlines shown in assessment; separate instructions retained",
+  "certificate": "Issuer and completion requirements; no repeated marks/deadlines",
+  "faq": "Duplicate assessment and certification answers removed",
+  "syllabus": "All modules and supplied topics preserved",
+  "teachingLanguage": "Bilingual English–Vietnamese; shown once in Study options for all TST Training courses."
+}

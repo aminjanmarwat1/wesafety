@@ -1,0 +1,5 @@
+const seoRenderBefore=render;
+function syncSEO(){const hash=getSiteHash(),entry=SEO_ROUTES.find(e=>e.hash===hash);document.querySelectorAll('a[href^="#"]').forEach(a=>{const href=a.getAttribute('href');const target=SEO_ROUTES.find(e=>e.hash===href);if(target)a.setAttribute('href',target.path);else if(href!=='#main'&&href!=='#network-apply')a.setAttribute('href','/'+href);});if(!entry)return;const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.origin+entry.path;const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content=entry.noindex?'noindex,follow':'index,follow';const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=entry.description;document.querySelectorAll('.desktop-nav>a').forEach(a=>{const selected=a.getAttribute('href')===entry.path;a.classList.toggle('active',selected);});}
+render=function(){seoRenderBefore();syncSEO();};syncSEO();
+
+document.addEventListener('click',e=>{const a=e.target.closest('a.skip');if(a){e.preventDefault();document.querySelector('main')?.focus();document.querySelector('main')?.scrollIntoView();}});

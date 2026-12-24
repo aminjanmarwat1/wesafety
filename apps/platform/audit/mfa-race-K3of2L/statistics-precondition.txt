@@ -1,0 +1,1 @@
+Disposable server only; automatic statistics recalculation disabled; six fixture tables analyzed before holder lock.

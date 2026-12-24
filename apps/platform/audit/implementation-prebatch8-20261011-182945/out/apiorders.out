@@ -1,0 +1,155 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student → 403
+  ✓ affiliate (no orders.view) → 403
+  ✓ sales agent with orders.view → 200
+  ✓ without orders.create → 403
+  ✓ write without CSRF → 419
+Permissions in the database
+  ✓ order/payment permissions exist once
+  ✓ admin defaults (no delete, no price override)
+List, search, filters, sorting, pagination
+  ✓ standard response
+  ✓ first page of 79
+  ✓ stats from MySQL
+  ✓ row shape
+  ✓ no raw columns
+  ✓ stats: part-paid orders and rejected payments
+  ✓ rows carry the payment awaiting verification
+  ✓ no pending payment → pendingPayment null
+  ✓ default sort: newest first
+  ✓ search by order number
+  ✓ search by student name
+  ✓ search by email
+  ✓ search by learner number
+  ✓ search by course code
+  ✓ search by course title
+  ✓ search by transaction reference
+  ✓ LIKE wildcard escaped
+  ✓ filter status=pending
+  ✓ filter status=refunded
+  ✓ filter payment_status=partially_paid
+  ✓ filter payment_status=awaiting_verification
+  ✓ filter student_id=STU-10245
+  ✓ filter course_id=1
+  ✓ filter course_id=nebosh-igc
+  ✓ filter payment_method=jazzcash
+  ✓ filter source=affiliate
+  ✓ filter affiliate=none
+  ✓ date_from (KPIs follow the date range)
+  ✓ date_to
+  ✓ sort by amount asc
+  ✓ sort by student
+  ✓ page 2
+  ✓ page clamped, bad params ignored
+Options
+  ✓ options (Super Admin)
+  ✓ manager can't override prices by default
+Details
+  ✓ GET /api/orders/{id}
+  ✓ customer + order
+  ✓ items with the linked enrollment
+  ✓ payments + events
+  ✓ lookup by UUID
+  ✓ unknown → 404
+  ✓ malformed id → 404
+  ✓ a sales agent can't open an order they didn't sell (scoped to sales_orders)
+  ✓ staff with payments.view see the payment ledger
+Create — validation
+  ✓ student + items required
+  ✓ field-level errors
+  ✓ draft course can't be sold
+  ✓ duplicate course line rejected
+  ✓ quantity 0 rejected
+  ✓ price override needs permission
+  ✓ discount needs permission
+  ✓ discount capped at line total
+Create — success, multiple items, price snapshot
+  ✓ created by manager
+  ✓ totals recalculated by the backend (client total/status ignored)
+  ✓ multiple items, quantity, list price snapshot
+  ✓ stored with UUID, source, method, audit
+  ✓ order created logged
+  ✓ historical price kept after the course price changed
+  ✓ new orders use the new course price
+  ✓ Super Admin override + discount + paid at creation → confirmed
+  ✓ status + payment logged
+Update
+  ✓ header fields updated
+  ✓ items replaced while unpaid; kept snapshot for unchanged course
+  ✓ updates logged
+  ✓ totals, statuses and customer protected
+  ✓ edit needs orders.edit
+Payments
+  ✓ amount must be above 0
+  ✓ negative amount rejected
+  ✓ overpayment rejected
+  ✓ card numbers refused
+  ✓ pending payment recorded (awaiting verification)
+  ✓ duplicate transaction reference rejected
+  ✓ pending payments count towards the overpayment limit
+  ✓ items locked after a payment is recorded
+  ✓ verified → partially paid
+  ✓ can't confirm twice
+  ✓ rejecting needs a reason
+  ✓ payment rejected (failed), totals unchanged
+  ✓ pending payment cancelled
+  ✓ recording payments needs payments.create
+  ✓ second payment → paid → order confirmed (backend decided)
+  ✓ no payments beyond the total
+  ✓ payments.created logged
+  ✓ payments.confirmed logged
+  ✓ payments.failed logged
+  ✓ payments.cancelled logged
+  ✓ orders.payment_status_changed logged
+  ✓ orders.status_changed logged
+Complete / cancel
+  ✓ pending order can't be completed
+  ✓ cancel needs a reason
+  ✓ cancel needs orders.cancel
+  ✓ unpaid order cancelled; pending payment cancelled too
+  ✓ no payments on a cancelled order
+  ✓ cancelled orders can't be edited
+  ✓ paid order can't be cancelled
+  ✓ confirmed → completed
+  ✓ order cancelled logged
+Refunds
+  ✓ refund needs a reason
+  ✓ refund above the refundable amount rejected
+  ✓ zero refund rejected
+  ✓ Admin refunds over PKR 50,000 need a Super Admin
+  ✓ partial refund
+  ✓ refund row linked to the payment; original payment kept
+  ✓ paid amount and original payments preserved
+  ✓ refund needs orders.refund
+  ✓ per-payment refund limited to that payment
+  ✓ payment refunded through /api/payments/{id}/refund
+  ✓ Super Admin refunds the rest → order refunded
+  ✓ nothing left to refund
+  ✓ each refund logged
+  ✓ list row shows the latest refund reason
+  ✓ database refuses refunded > paid (CHECK)
+  ✓ database refuses deleting an order with items/payments (RESTRICT)
+  ✓ no API to delete orders
+Order → Enrollment (through EnrollmentService)
+  ✓ paid two-course order
+  ✓ no enrollment created automatically
+  ✓ item enrolled
+  ✓ new enrollment linked to the order item (source order)
+  ✓ existing enrollment linked instead of duplicated
+  ✓ can't enroll the same item twice
+  ✓ unpaid/cancelled orders can't enroll
+  ✓ refund with enrollment cancellation (limit applies)
+  ✓ full refund cancels the linked enrollments via EnrollmentService
+  ✓ enrollment cancellation logged by the Enrollment module
+Course deactivation
+  ✓ inactive course can't be sold
+  ✓ existing orders for the course are kept and still show it
+Safety
+  ✓ no card data or secrets in logs
+  ✓ malformed JSON → clean 400
+  ✓ wrong types → 422, no DB errors
+  ✓ absurd refund amount rejected
+138 passed, 0 failed
+ERROR 4025 (23000) at line 1: CONSTRAINT `chk_orders_amounts` failed for `tst_partner_platform_test`.`orders`
+ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`tst_partner_platform_test`.`order_items`, CONSTRAINT `fk_order_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`))

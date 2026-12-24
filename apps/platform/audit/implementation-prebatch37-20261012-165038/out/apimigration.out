@@ -1,0 +1,48 @@
+﻿PASS rehearsal starts from the 020 schema with seven forward migrations pending
+PASS no 021-027 objects exist before the upgrade
+PASS 020 schema holds populated business data before the upgrade
+--- migrate.php output ---
+Database tst_partner_platform_test ready
+Migrated 021_mail.sql
+Migrated 022_lms_unknown_status.sql
+Migrated 023_announcements.sql
+Migrated 024_affiliate_campaigns.sql
+Migrated 025_marketing_materials.sql
+Migrated 026_user_mfa.sql
+Migrated 027_notification_email_events.sql
+7 migration(s) applied
+---
+PASS non-fresh migrate applies exactly the seven pending migrations without dropping anything
+PASS recorded 021_mail.sql
+PASS recorded 022_lms_unknown_status.sql
+PASS recorded 023_announcements.sql
+PASS recorded 024_affiliate_campaigns.sql
+PASS recorded 025_marketing_materials.sql
+PASS recorded 026_user_mfa.sql
+PASS recorded 027_notification_email_events.sql
+PASS every pre-existing table count, financial total and user credential hash is unchanged
+PASS forward migrations add exactly the six announcement/material permissions
+PASS new table announcements exists
+PASS new table marketing_materials exists
+PASS new table notification_email_events exists
+PASS new table mail_outbox exists
+PASS 022 adds the unknown LMS enrollment status
+PASS a second run is a no-op
+19 passed, 0 failed
+PASS seeded credentials still sign in after the upgrade
+PASS existing orders list on the upgraded schema
+PASS /api/announcements answers on the upgraded schema
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: /api/materials answers on the upgraded schema
+    at check (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimigration.mjs:12:10)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimigration.mjs:59:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+Node.js v22.14.0

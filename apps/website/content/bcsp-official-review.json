@@ -1,0 +1,59 @@
+{
+  "checked": "2026-10-22",
+  "courses": [
+    "global-23",
+    "global-22"
+  ],
+  "sourceFiles": [
+    "ASP-Blueprint(1).pdf",
+    "CSP-Blueprint(1).pdf"
+  ],
+  "blueprints": {
+    "ASP11": {
+      "version": "2024.04.24",
+      "weights": [
+        10,
+        25,
+        8,
+        12,
+        10,
+        12,
+        7,
+        11,
+        5
+      ]
+    },
+    "CSP11": {
+      "version": "2024.04.24",
+      "weights": [
+        25,
+        25,
+        15,
+        9,
+        6,
+        10,
+        10
+      ]
+    }
+  },
+  "sources": [
+    "https://www.bcsp.org/associate-safety-professional-asp",
+    "https://www.bcsp.org/certified-safety-professional-csp",
+    "https://online.fliphtml5.com/pbcyp/ijfs/",
+    "https://fliphtml5.com/pbcyp/ijfs/basic",
+    "https://www.bcsp.org/hubfs/Website/Downloads-PDFs-and-PPTs/BCSP-At-A-Glance.pdf"
+  ],
+  "verification": "Uploaded blueprints extracted and matched against currently linked BCSP blueprints. BCSP June 2026 Complete Guide text inspected through publisher text page. April 2026 exam-time table visually verified.",
+  "examHours": {
+    "ASP": 5,
+    "CSP": 5.5
+  },
+  "notes": [
+    "TST source catalogue duration retained: ASP three months, CSP six months; not a BCSP required course.",
+    "TST tuition unchanged and separate from BCSP exam/application fees.",
+    "No automatic qualification or exam eligibility from completing TST learning.",
+    "Training and Global Courses detail routes use the same profile.",
+    "Existing registration diagram moved into Progression rather than before course content."
+  ],
+  "newCourses": 0
+}

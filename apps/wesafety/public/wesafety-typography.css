@@ -1,0 +1,21 @@
+/* Shared screen typography. Printed report layouts retain their own type scale. */
+@media screen{
+:root{--ws-font:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ws-text:14px;--ws-caption:13px;--ws-title:26px;--ws-section:20px;--ws-subtitle:16px}
+body{font-family:var(--ws-font)!important;font-size:var(--ws-text)!important;line-height:1.55!important}
+body :is(button,input,select,textarea,table,label,summary,h1,h2,h3,h4,h5,h6,p,small,nav,a):not(.rp *):not(.report-page *){font-family:var(--ws-font)!important}
+body :is(p,li,dd,dt,input,select,textarea,button,.btn):not(.rp *):not(.report-page *){font-size:var(--ws-text)!important;line-height:1.55!important}
+body :is(td,th,label,small,.small,.muted,.ic-note,.week-note,.week-cadence,.activity-count,.week-legend>span,.pillar-chart-legend>span,.pillar-chart-numbers>span,.pillar-chart-footer):not(.rp *):not(.report-page *){font-size:var(--ws-caption)!important;line-height:1.5!important}
+body :is(h1,.cx-shell h1):not(.rp *):not(.report-page *){font-size:var(--ws-title)!important;line-height:1.25!important;font-weight:700!important;letter-spacing:-.3px}
+body :is(h2,.ux-programme h2,.reference-header h2):not(.rp *):not(.report-page *){font-size:var(--ws-section)!important;line-height:1.35!important;font-weight:650!important}
+body :is(h3,h4,h5,h6):not(.rp *):not(.report-page *){font-size:var(--ws-subtitle)!important;line-height:1.4!important;font-weight:600!important}
+body summary:not(.rp *){font-size:var(--ws-text)!important;line-height:1.5!important}
+body :is(.week-activity,.compact-programme-link,.activity-raci td button,.pillar-chart-title>b,.pillar-chart-numbers>b,.ic-label,.ic-detail-list>b){font-size:var(--ws-text)!important;line-height:1.5!important}
+body :is(.ic-legend button,.week-toolbar .btn,.week-header nav button,.reference-options,.reference-tools,.ic-detail-list span,.ic-detail-list small){font-size:var(--ws-caption)!important}
+body :is(input,select,button.btn){min-height:36px}body textarea{min-height:80px}
+body .reference-routine .week-cell{min-height:34px!important;height:34px!important}
+body .pillar-mini-donut small{font-size:11px!important}body .pillar-mini-donut strong{font-size:25px!important}
+body .ic-donut strong{font-size:34px!important}body .ic-donut span{font-size:13px!important}
+body .pillar-chart-title{min-height:48px}body .pillar-chart-numbers{gap:7px}
+body .week-table{min-width:850px}body .reference-routine .week-table tbody th small{font-size:12px!important}
+@media(max-width:600px){:root{--ws-title:23px;--ws-section:18px}.pillar-chart-title{min-height:0!important}}
+}

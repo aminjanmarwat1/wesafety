@@ -1,0 +1,46 @@
+﻿PASS anonymous enrollment status denied
+PASS real unenrolled status and test-key readiness
+PASS enrollment requires CSRF
+PASS enrollment requires current password
+PASS authenticated manual enrollment and noncacheable response
+PASS pending secret stored encrypted
+PASS invalid first code cannot activate
+PASS failed verification accounting survives transaction
+PASS restarting enrollment replaces pending secret
+PASS expired enrollment cannot activate
+PASS cancel clears pending secret
+PASS first verified code activates owner enrollment and returns eight distinct recovery codes
+PASS active secret and recovery codes not stored plaintext
+PASS enrollment revokes other existing session
+PASS owner state ignores forged id and never retrieves secrets or codes
+PASS account security status reflects real enrollment
+PASS password alone creates no cookie or session
+PASS incorrect second factor denied
+PASS activation code cannot be replayed for login
+PASS unused recovery code authenticates a real session
+PASS recovery code consumed in persisted state
+PASS used recovery code cannot create another session
+PASS successful recovery consumption audited once
+PASS new real time slice authenticates and persists
+PASS same TOTP slice cannot authenticate twice
+PASS password plus factor rotates all recovery codes
+PASS rotation revokes all other sessions
+PASS old unused code rejected after rotation
+PASS password and current factor remove stored enrollment
+PASS password-only login restored only after verified removal
+PASS private owner remains hidden from common login even with a correct factor
+PASS private login also requires enrolled factor
+PASS factor verified in correct private portal
+PASS actual password reset retains MFA enrollment
+PASS reset revokes previous verified session
+PASS new password does not bypass second factor
+PASS new password plus retained recovery factor works
+PASS sixth attempt throttled despite correct password and valid recovery factor
+PASS independent-PDO TOTP race: two waiting workers, one persisted session
+PASS independent-PDO recovery race: two waiting workers, one persisted session
+PASS independent-PDO TOTP race: two waiting workers, one persisted session
+PASS independent-PDO recovery race: two waiting workers, one persisted session
+PASS independent-PDO enrollment race: no unverified session survives activation
+PASS independent-PDO enrollment race: no unverified session survives activation
+PASS forward MFA migration rehearsed
+45 passed, 0 failed

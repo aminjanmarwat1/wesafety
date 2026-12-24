@@ -1,0 +1,48 @@
+﻿setup: STU-10483 ENR-000080 ORD-10080 PMT-000078 | other learner STU-10484 ENR-000081
+1. Dashboard: the learner's own data, no mock
+  ✓ no mock learner, lessons, instructors or ids
+  ✓ greets the learner; Continue Learning = their active course
+  ✓ Online Learning panel: LMS access summary (integration off)
+  ✓ no local module progress on the dashboard
+  ✓ recent activity from the audit trail
+  ✓ nothing from the other learner
+  ✓ no staff notes
+  ✓ quick actions describe real features only
+2. My Courses: real statuses and access
+  ✓ both of the learner's courses
+  ✓ pending and active statuses from the enrollments
+  ✓ LMS state on each course (no local module progress)
+  ✓ no mock and no other learner's course
+3. Course pages: syllabus, locked pending course, another learner's course
+  ✓ course page: outline + honest LMS state, no Mark as Studied
+  ✓ no Start Course while the LMS isn't set up
+  ✓ pending course: locked with the server's note; no invented content
+  ✓ another learner's course → Course not found (nothing leaks)
+4. Enrollments
+  ✓ the learner's ENR- codes and courses
+  ✓ no other learner's enrollment, no mock
+  ✓ drawer: the order and payment behind the enrollment
+  ✓ drawer shows no staff note
+5. Orders and payments
+  ✓ the learner's order with its real total
+  ✓ no other learner's order, no mock
+  ✓ payment PMT-000078 from the transactions ledger
+  ✓ only the learner's own payments
+6. Certificates: none invented
+  ✓ empty state, no mock certificates
+7. Profile: real record, edits reach MySQL
+  ✓ profile from the student record
+  ✓ summary and account activity
+  ✓ no IP addresses
+  ✓ city saved to MySQL
+  ✓ page shows the saved value
+  ✓ invalid phone stops the save
+8. Mobile: dashboard and player fit 390px
+  ✓ no horizontal scroll on /student/dashboard
+  ✓ no horizontal scroll on /student/courses/iosh-ws
+  ✓ no horizontal scroll on /student/enrollments
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+36 passed, 0 failed

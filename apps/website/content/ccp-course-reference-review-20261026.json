@@ -1,0 +1,17 @@
+{
+  "updated": "2026-10-26",
+  "courses": {
+    "emergency-explosion": 75,
+    "industrial-explosives": 74,
+    "machinery": 73,
+    "ppe": 87
+  },
+  "approach": "Original TST bilingual curriculum aligned to functional coverage of user-specified reference pages; no external-provider branding, fee, certification or additional delivery modes imported.",
+  "durations": {
+    "emergency-explosion": 5,
+    "industrial-explosives": 5,
+    "machinery": 5,
+    "ppe": 1
+  },
+  "fees": "unchanged"
+}

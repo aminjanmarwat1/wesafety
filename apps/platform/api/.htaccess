@@ -1,0 +1,13 @@
+# When api/ itself sits inside the web root, send every request to public/index.php and
+# never serve anything else from this folder (.env, app/, config/, storage/, database/).
+# Better still: point the virtual host's DocumentRoot at api/public.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/index.php [QSA,L]
+</IfModule>
+
+<FilesMatch "^\.|\.(env|sql|log|md)$">
+    Require all denied
+</FilesMatch>

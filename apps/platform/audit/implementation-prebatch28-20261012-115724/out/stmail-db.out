@@ -1,0 +1,62 @@
+﻿1. Not configured: the tab says so and nothing pretends to work
+  ✓ status: not configured, incomplete, not tested
+  ✓ links use the trusted frontend address from the server
+  ✓ test buttons are disabled until a complete configuration is saved
+  ✓ no on / off button while unconfigured
+  ✓ delivery log is empty
+  ✓ /login: "Forgot password?" says reset by email isn't available (no fake form)
+  ✓ /secure-admin-login: "Forgot password?" says reset by email isn't available (no fake form)
+2. Validation is shown on the fields; nothing is stored
+  ✓ an invalid host is refused by the server and shown on the field
+  ✓ nothing stored
+  ✓ Cancel restores the saved (empty) values
+3. Save a configuration — the password is write-only
+  ✓ saved on the server; password stored only encrypted; delivery still off
+  ✓ the password field is empty again and only says one is stored
+  ✓ status: configured, off
+  ✓ no mail API response ever carried the password or the key
+  ✓ saving with an empty password field keeps the stored password
+4. Test connection and send a test email
+  ✓ connection test passes against the fake server (STARTTLS, CA-verified)
+  ✓ status card shows the last test passed
+  ✓ signed in over TLS
+  ✓ UI says the server accepted it — not that it was delivered
+  ✓ the test email reached the fake server, to the typed address only
+5. Wrong password: a safe error, never the credentials
+  ✓ changing the connection clears the old test result
+  ✓ failure explained without the username or password
+  ✓ status card shows the failed test, sanitized
+  ✓ correct password restored; connection passes again
+6. Turn email on; the delivery log shows masked addresses
+  ✓ email delivery on (saved)
+  ✓ delivery log: the test email, recipient masked, 'Accepted'
+7. Forgot password → email → reset page
+  ✓ the dialog starts from the address typed on the sign-in form
+  ✓ generic confirmation
+  ✓ an unknown address gets the identical answer (no account disclosure)
+  ✓ one reset email (to the account only), link on the trusted frontend address
+  ✓ the token is removed from the address bar
+  ✓ page is noindex
+  ✓ a password that misses the policy is refused before sending
+  ✓ live requirement checklist from the server's policy
+  ✓ mismatched confirmation shown on the field
+  ✓ the link is used up
+  ✓ signs in with the new password
+  ✓ a 'password changed' security email follows
+8. A used or broken link can't be used; a new one can be requested
+  ✓ the used link is refused by the server
+  ✓ 'Send a new link' opens the request form
+  ✓ a malformed link shows the same message without a form
+  ✓ no token at all → same message
+  ✓ no horizontal scroll at phone width
+9. The Super Admin sign-in offers reset too; turning email off withdraws it
+  ✓ /secure-admin-login: the request form is offered while email is on
+  ✓ email delivery off
+  ✓ sign-in page says reset by email isn't available again
+10. Admin notification settings: digest not offered
+  ✓ Admin → Settings → Notifications: digest frequency is disabled with a 'not available yet' note
+  ✓ server log has no SMTP password, key or reset token
+  ✓ every message went to the local fake server, to test accounts or test addresses only
+  ✓ no page errors
+  ✓ no API 5xx
+51 passed, 0 failed

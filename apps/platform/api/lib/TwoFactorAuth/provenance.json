@@ -1,0 +1,52 @@
+﻿[
+    {
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/LICENSE",
+        "sha256":  "9fba714068f7431a54f7596fc65597dfcd68c5f0b7dc3b322ce3b4464978e3c6"
+    },
+    {
+        "file":  "composer.json",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/composer.json",
+        "sha256":  "84eba54eacbce3a39f47dfcc8b3b823b4b7e52a23301ae4cd313b63b8e41b258"
+    },
+    {
+        "file":  "lib/TwoFactorAuth.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/TwoFactorAuth.php",
+        "sha256":  "c8d951c900fd26f7f923bc467b1cc5a6f83e227d6a5e9404d33e8e9023318c23"
+    },
+    {
+        "file":  "lib/TwoFactorAuthException.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/TwoFactorAuthException.php",
+        "sha256":  "13f60c2bdb2703df421fa5533863fb0cb63ca624f216fbeb1a4144dd2eaa6c2f"
+    },
+    {
+        "file":  "lib/Algorithm.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/Algorithm.php",
+        "sha256":  "0a696e1cbf0607ab04fc12e912867df2c245ac5ff0332d4bebc28457da5d84fb"
+    },
+    {
+        "file":  "lib/Providers/Qr/IQRCodeProvider.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/Providers/Qr/IQRCodeProvider.php",
+        "sha256":  "122522334bed542431a2cc0263c6a6b68d1496600d90b0514e00ee184c4a95f3"
+    },
+    {
+        "file":  "lib/Providers/Rng/IRNGProvider.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/Providers/Rng/IRNGProvider.php",
+        "sha256":  "716ddeffa1feaa26d7d4141b6e64389770337e4eb182c72fb59b78f1c7b486e8"
+    },
+    {
+        "file":  "lib/Providers/Rng/CSRNGProvider.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/Providers/Rng/CSRNGProvider.php",
+        "sha256":  "aeecfb2b86bdd398dc5f3edf313f53e2aed0a0a03ac29f96a7a315940fdc69a8"
+    },
+    {
+        "file":  "lib/Providers/Time/ITimeProvider.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/Providers/Time/ITimeProvider.php",
+        "sha256":  "f94374daa6b3fa3a23814538d7d59505777a20fe07cd7579fe93207b65db894a"
+    },
+    {
+        "file":  "lib/Providers/Time/LocalMachineTimeProvider.php",
+        "url":  "https://raw.githubusercontent.com/RobThree/TwoFactorAuth/v3.0.3/lib/Providers/Time/LocalMachineTimeProvider.php",
+        "sha256":  "7d0b5b0186e47902b6de88371a8aee9b1c52633fcff81da8ad64ab9351f67c34"
+    }
+]

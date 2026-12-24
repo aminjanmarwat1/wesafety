@@ -1,0 +1,23 @@
+# TST Platform, Stage 1.3.5 (docs/architecture/PHASE_1_3_5_IMPLEMENTATION_REPORT.md).
+#
+# This folder is meant to reach users only through the authenticating gateway (locally
+# apps/website/local-server.cjs, which checks the session with the PHP API). Where Apache can
+# reach it directly - the repository sits under the XAMPP document root - the files that the
+# gateway serves only to a verified Super Admin must not be readable without that check:
+# the WeSafety shell (index.html), its bridge and KPI scripts, and the script that embeds a
+# customer's plan data. The gated application folders (iso, v42, customers, learner,
+# customer-plans) carry their own "deny all" rules. Hidden files are never served.
+#
+# Local/test protection only: production hosting needs the equivalent rules in its own
+# server configuration (see the report).
+
+Options -Indexes
+DirectoryIndex disabled
+
+<FilesMatch "(?i)^(index\.html?|wesafety-platform-integrated\.js|tst-kpi-module\.js|culture-plan-intake-model\.js)[. ]*$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

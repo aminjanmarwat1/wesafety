@@ -1,0 +1,300 @@
+{
+  "probe": "Stage 1.3.7 audit: platform public API",
+  "base": "http://127.0.0.1:3137",
+  "ranAt": "2026-12-20T14:22:45.311Z",
+  "confirmed": 30,
+  "notAsExpected": 0,
+  "results": [
+    {
+      "area": "public endpoints",
+      "name": "GET /api/health answers without sign-in; fields returned",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 200,
+        "keys": [
+          "status",
+          "database"
+        ]
+      }
+    },
+    {
+      "area": "public endpoints",
+      "name": "GET /api/settings/public answers without sign-in; keys returned (no secrets expected)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 200,
+        "keys": [
+          "platformName",
+          "organizationName",
+          "learnerRegistration",
+          "affiliateApplications",
+          "maintenance",
+          "passwordResetAvailable"
+        ]
+      }
+    },
+    {
+      "area": "public endpoints",
+      "name": "GET /api/auth/password-policy answers without sign-in",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "anonymous POST /api/sales/leads is refused (no public lead intake exists)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 401,
+        "message": "Please sign in to continue."
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "POST /api/leads does not exist",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "POST /api/enquiries does not exist",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "POST /api/contact does not exist",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "POST /api/quotes does not exist",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "POST /api/public/leads does not exist",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "POST /api/website/enquiry does not exist",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "Super Admin sign-in for the staff checks",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "even a Super Admin cannot create an unassigned lead with POST /api/sales/leads (sales agents only)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 403,
+        "message": "Only sales agents can use the Sales portal."
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "lead source 'Website' already exists in the CRM's source list; no website lead stored",
+      "result": "CONFIRMED",
+      "detail": {
+        "websiteLeads": 0
+      }
+    },
+    {
+      "area": "registration",
+      "name": "POST /api/auth/register creates an active learner account and student record at once (no e-mail verification step)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 201,
+        "user": [
+          "active",
+          "student"
+        ],
+        "signedIn": true
+      }
+    },
+    {
+      "area": "registration",
+      "name": "every self-registered learner is stored with country 'Pakistan' (hard-coded)",
+      "result": "CONFIRMED",
+      "detail": {
+        "country": "Pakistan",
+        "source": "direct"
+      }
+    },
+    {
+      "area": "email",
+      "name": "with mail delivery off, the welcome e-mail is not queued at all (dropped, not held for later)",
+      "result": "CONFIRMED",
+      "detail": {
+        "outbox": null
+      }
+    },
+    {
+      "area": "email",
+      "name": "mail delivery is off until a Super Admin configures SMTP (outbox rows wait)",
+      "result": "CONFIRMED",
+      "detail": {
+        "mailEnabled": "0"
+      }
+    },
+    {
+      "area": "registration",
+      "name": "duplicate e-mail (other case) is refused, and the answer says the account exists (account enumeration)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 422,
+        "message": "An account with this email already exists."
+      }
+    },
+    {
+      "area": "registration",
+      "name": "a Vietnamese mobile number is accepted by the phone rule",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 201,
+        "message": "Account created."
+      }
+    },
+    {
+      "area": "input security",
+      "name": "markup in a name is accepted and stored as typed (safe only because every screen escapes output)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 201,
+        "storedName": "<b>x</b> Probe"
+      }
+    },
+    {
+      "area": "input security",
+      "name": "sign-up from a foreign Origin is refused (Origin allow-list)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "area": "input security",
+      "name": "sign-up without an Origin header (scripts, bots) is accepted: no CAPTCHA or bot check",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "area": "input security",
+      "name": "over-long fields are rejected by validation",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 422
+      }
+    },
+    {
+      "area": "rate limiting",
+      "name": "a forged X-Forwarded-For is ignored: the API records the gateway address (TRUSTED_PROXY unset), so every visitor shares one address",
+      "result": "CONFIRMED",
+      "detail": {
+        "ipLogged": "127.0.0.1"
+      }
+    },
+    {
+      "area": "rate limiting",
+      "name": "after 20 sign-ups in an hour from one address the next one gets 429 (site-wide when all traffic shares the gateway address)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 429,
+        "signupsCounted": 20,
+        "createdForTest": 15,
+        "lastStatus": 201
+      }
+    },
+    {
+      "area": "rate limiting",
+      "name": "the affiliate application shares the same limit (429)",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 429
+      }
+    },
+    {
+      "area": "email",
+      "name": "forgot-password gives the same answer for known and unknown e-mails",
+      "result": "CONFIRMED",
+      "detail": {
+        "known": [
+          200,
+          "Your password-reset request was accepted for processing. If the account is eligible and email delivery is available, a reset link will be emailed. Delivery is not guaranteed; check your inbox and spam folder."
+        ],
+        "unknown": [
+          200,
+          "Your password-reset request was accepted for processing. If the account is eligible and email delivery is available, a reset link will be emailed. Delivery is not guaranteed; check your inbox and spam folder."
+        ]
+      }
+    },
+    {
+      "area": "email",
+      "name": "with mail delivery off, no password-reset e-mail is queued either (the answer still says a link may be e-mailed)",
+      "result": "CONFIRMED",
+      "detail": {
+        "queued": 0
+      }
+    },
+    {
+      "area": "public endpoints",
+      "name": "POST /api/referrals/track with an unknown code stores nothing",
+      "result": "CONFIRMED",
+      "detail": {
+        "status": 200,
+        "data": {
+          "valid": false
+        }
+      }
+    },
+    {
+      "area": "CRM",
+      "name": "sales_leads, customers and support_requests are unchanged by every public call",
+      "result": "CONFIRMED",
+      "detail": {
+        "before": {
+          "users": 1,
+          "students": 0,
+          "sales_leads": 0,
+          "customers": 0,
+          "support_requests": 0,
+          "mail_outbox": 0
+        },
+        "after": {
+          "users": 21,
+          "students": 20,
+          "sales_leads": 0,
+          "customers": 0,
+          "support_requests": 0,
+          "mail_outbox": 0
+        }
+      }
+    }
+  ]
+}

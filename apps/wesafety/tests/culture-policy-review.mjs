@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {policyAction,POLICY_CHECKS} from '../lib/culture-policy-review.mjs';
+const members=[{email:'consultant@test',role:'consultant',active:1},{email:'client@test',role:'client',active:1},{email:'reviewer@test',role:'reviewer',active:1}];let p={cultureWorkflow:{records:[{id:'source',cultureDimension:'A2D2'}]}};
+function go(role,op,input={}){p=policyAction(p,{email:role+'@test'},role,{operation:'toolkit-gov-policy-'+op,id:p.cultureGovernanceTools?.policies[0]?.id,...input},members);}
+go('consultant','save',{title:'Fair reporting',version:'1',dimension:'A2D2',category:'Fair treatment',department:'HR',owner:'client@test',approver:'client@test',verifier:'reviewer@test',due:'2026-01-01',reviewDate:'2026-02-01',programme:'source',criterion:'Sample decisions and worker feedback'});
+const rejected=(role,op,input={})=>assert.throws(()=>go(role,op,input));rejected('client','approve',{note:'Bypass'});rejected('consultant','review');
+go('client','document',{fileId:'stored-file',filename:'policy.pdf',version:'1'});
+const review={};POLICY_CHECKS.A2D2.forEach((_,i)=>Object.assign(review,{['check'+i]:'Acceptable',['reference'+i]:'Section '+i,['note'+i]:'Reviewed and evidenced'}));
+rejected('client','review',review);go('consultant','review',review);rejected('client','submit');go('consultant','submit');rejected('consultant','approve',{note:'Wrong role'});go('client','approve',{note:'Approved'});
+go('consultant','task',{title:'Apply to three decisions',owner:'client@test',due:'2026-01-01',output:'Decision samples'});let x=p.cultureGovernanceTools.policies[0],taskId=x.tasks[0].id;
+rejected('client','deliver',{taskId,note:'No evidence'});go('client','deliver',{taskId,note:'Applied',fileId:'evidence-file',filename:'evidence.pdf'});rejected('client','verify-task',{taskId,result:'Verified',note:'Self verify'});go('reviewer','verify-task',{taskId,result:'Verified',note:'Checked samples'});go('reviewer','effectiveness',{result:'Effective',note:'Workers confirm policy is used',fileId:'effect-file',filename:'feedback.pdf'});
+x=p.cultureGovernanceTools.policies[0];assert.equal(x.status,'Effective');assert.equal(x.history.find(h=>h.tasks.length)?.tasks[0].status,'Open');go('client','document',{fileId:'new-version',filename:'policy-v2.pdf',version:'2'});x=p.cultureGovernanceTools.policies[0];assert.equal(x.status,'Draft');assert.equal(x.approval,null);assert.equal(x.files.length,2);assert.equal(x.verification,null);rejected('reviewer','effectiveness',{result:'Effective',note:'Old evidence',fileId:'effect-file'});
+console.log('PASS policy review gates, role separation, evidence requirements, history isolation and revision invalidation.');

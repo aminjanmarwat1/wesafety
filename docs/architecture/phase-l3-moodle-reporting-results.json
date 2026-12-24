@@ -1,0 +1,330 @@
+{
+  "stage": "L3",
+  "suite": "test-moodle-reporting-l3",
+  "db": "tst_l3_reporting",
+  "ranAt": "2026-12-23T16:47:30.274Z",
+  "pass": 64,
+  "fail": 0,
+  "results": [
+    {
+      "name": "KPI reporting capability is OFF by default; Sync Now unavailable; no snapshot",
+      "result": "PASS",
+      "detail": "[{\"key\":\"kpi_reporting\",\"label\":\"KPI reporting\",\"enabled\":false,\"lastTest\":null},false]"
+    },
+    {
+      "name": "eight Moodle metrics, none configured; source labelled \"Moodle LMS\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unauthenticated: every reporting route refused (401)",
+      "result": "PASS",
+      "detail": "401,401,401"
+    },
+    {
+      "name": "staff Admin: every reporting route refused (403), including Sync Now",
+      "result": "PASS",
+      "detail": "403,403,403"
+    },
+    {
+      "name": "Sales Agent: every reporting route refused (403), including Sync Now",
+      "result": "PASS",
+      "detail": "403,403,403"
+    },
+    {
+      "name": "Super Admin without the CSRF token: set-up save and Sync Now refused (419)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the refused set-up changes were not stored, and nothing reached Moodle",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "report IDs saved (platform set-up only: nothing sent to Moodle)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "duplicate counting prevented at set-up: the same report for two metrics is refused (422)",
+      "result": "PASS",
+      "detail": "{\"success\":false,\"message\":\"Report 101 is already used for Registered learners: each metric needs its own report, so nothing is counted twice.\",\"errors\":{\"reports.courses_inactive\":\"Report 101 is alre"
+    },
+    {
+      "name": "invalid report IDs, unknown metrics and malformed set-up refused (422)",
+      "result": "PASS",
+      "detail": "422,422,422"
+    },
+    {
+      "name": "refused set-up changed nothing (learners_total still 101, courses_inactive still empty)",
+      "result": "PASS",
+      "detail": "{\"courses_inactive\":\"null\",\"learners_total\":\"101\",\"learners_active\":\"102\",\"learners_suspended\":\"103\",\"courses_total\":\"104\",\"courses_active\":\"105\",\"enrolments_total\":\"107\",\"completions_total\":\"108\"}"
+    },
+    {
+      "name": "LMS_INTEGRATION_ALLOWED=false: Sync Now not started, nothing sent",
+      "result": "PASS",
+      "detail": "The server does not allow LMS traffic (LMS_INTEGRATION_ALLOWED is off), so nothing is sent to Moodle. Nothing was sent to Moodle."
+    },
+    {
+      "name": "connection test passed but the capability is OFF: Sync Now not started, nothing sent",
+      "result": "PASS",
+      "detail": "Switch on the KPI reporting capability first (LMS → Moodle). It can be switched on only after its own test passes. Nothing was sent to Moodle."
+    },
+    {
+      "name": "a passing general connection test does not switch reporting on",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "missing reporting function (core_reportbuilder_retrieve_report not in the service): capability test fails, cannot be enabled",
+      "result": "PASS",
+      "detail": "[[\"core_reportbuilder_retrieve_report\"],422]"
+    },
+    {
+      "name": "missing report permission (moodle/reportbuilder:view): capability test fails as missing_permission, cannot be enabled",
+      "result": "PASS",
+      "detail": "missing_permission"
+    },
+    {
+      "name": "with a failing capability test Sync Now is not started; nothing sent",
+      "result": "PASS",
+      "detail": "Switch on the KPI reporting capability first (LMS → Moodle). It can be switched on only after its own test passes. Nothing was sent to Moodle."
+    },
+    {
+      "name": "separate capability test passes, then KPI reporting is switched on explicitly (throwaway DB only)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "valid aggregate reports: sync succeeds and becomes the snapshot",
+      "result": "PASS",
+      "detail": "Read 6 Moodle metrics, 2 not available (no report set, or not confirmed)."
+    },
+    {
+      "name": "values stored as read: learners 1250 / 1200 / 50, courses 32 / 30, enrolments 4800",
+      "result": "PASS",
+      "detail": "[[\"learners_total\",1250,\"ok\"],[\"learners_active\",1200,\"ok\"],[\"learners_suspended\",50,\"ok\"],[\"courses_total\",32,\"ok\"],[\"courses_active\",30,\"ok\"],[\"courses_inactive\",null,\"not_configured\"],[\"enrolments_total\",4800,\"ok\"],[\"completions_total\",null,\"not_verified\"]]"
+    },
+    {
+      "name": "unconfigured metric is unavailable (null, \"not_configured\"), never 0",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "completions not confirmed: \"not_verified\", value null, and report 108 never requested",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only core_reportbuilder_retrieve_report was called: 6 requests, POST form-encoded, token only in the body, page 0 / perpage 1",
+      "result": "PASS",
+      "detail": "core_reportbuilder_retrieve_report:101,core_reportbuilder_retrieve_report:102,core_reportbuilder_retrieve_report:103,core_reportbuilder_retrieve_report:104,core_reportbuilder_retrieve_report:105,core_reportbuilder_retrieve_report:107"
+    },
+    {
+      "name": "reporting period and source recorded: totals as at the sync time, site address, Moodle release",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "consistency: learners add up (1200 + 50 = 1250); courses checked as far as configured",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "zero is a value: confirmed completions report answers 0 → status ok, value 0 (shown as 0, not unavailable)",
+      "result": "PASS",
+      "detail": "{\"key\":\"completions_total\",\"label\":\"Course completions\",\"family\":\"completions\",\"status\":\"ok\",\"value\":0,\"reportId\":108,\"message\":\"Read 0 from report 108.\"}"
+    },
+    {
+      "name": "courses add up (30 + 2 = 32) and completions are within enrolments",
+      "result": "PASS",
+      "detail": "[[\"learners_add_up\",\"pass\"],[\"courses_add_up\",\"pass\"],[\"completions_within_enrolments\",\"pass\"]]"
+    },
+    {
+      "name": "a report that lists learners (names, email addresses): sync fails (not_aggregate); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Registered learners: Report 202 has 2 columns. A metric report must have exactly one column: a count. The previous snapshot is still shown.\",{\"key\":\"learners_total\",\"label\":\"Registered learners\",\"status\":\"failed\",\"reportId\":202,\"problem\":\"not_aggregate\",\"message\":"
+    },
+    {
+      "name": "a failed sync keeps no values (every metric of the failed run has value null in storage)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the learner names and email addresses of that report are in no response, log or table",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "malformed answer (no data section): sync fails (malformed); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Registered learners: Moodle's answer for report 203 is not a report (details and data are missing). The previous snapshot is still shown.\",{\"key\":\"learners_total\",\"label\":\"Registered learners\",\"status\":\"failed\",\"reportId\":203,\"problem\":\"malformed\",\"message\":\"Moodl"
+    },
+    {
+      "name": "report built on the wrong source (Users for courses): sync fails (wrong_source); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Courses: Report 204 is built on the \\\"Users\\\" source; Courses needs a report built on \\\"Courses\\\". The previous snapshot is still shown.\",{\"key\":\"courses_total\",\"label\":\"Courses\",\"status\":\"failed\",\"reportId\":204,\"problem\":\"wrong_source\",\"message\":\"Report 204 is bu"
+    },
+    {
+      "name": "value that is not a whole number (\"12.5\"): sync fails (bad_value); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Registered learners: Report 208's value is not a whole number of 0 or more, so it is not a count. The previous snapshot is still shown.\",{\"key\":\"learners_total\",\"label\":\"Registered learners\",\"status\":\"failed\",\"reportId\":208,\"problem\":\"bad_value\",\"message\":\"Report "
+    },
+    {
+      "name": "report that returns no rows: sync fails (not_aggregate); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Registered learners: Report 210 returned no rows. A count-only report always returns one row (0 when nothing matches): check that its only column is a count. The previous snapshot is still shown.\",{\"key\":\"learners_total\",\"label\":\"Registered learners\",\"status\":\"fai"
+    },
+    {
+      "name": "missing report permission (HTTP 200 errorreportview): sync fails (missing_permission); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Suspended learners: The Moodle service account may not view report 201 (errorreportview). Add the account to the report's audience and check it holds moodle/reportbuilder:view (X7). The previous snapshot is still shown.\",{\"key\":\"learners_suspended\",\"label\":\"Suspen"
+    },
+    {
+      "name": "the permission message tells the administrator to add the account to the report's audience",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "report that does not exist (HTTP 200 invalidrecord): sync fails (report_missing); the previous snapshot stays",
+      "result": "PASS",
+      "detail": "[\"1 of 8 reports could not be used. Suspended learners: Moodle has no report 299 (invalidrecord): check the report ID in the reporting set-up. The previous snapshot is still shown.\",{\"key\":\"learners_suspended\",\"label\":\"Suspended learners\",\"status\":\"failed\",\"reportId\":299,\"problem\":\"report_missing\",\""
+    },
+    {
+      "name": "failed sync logged as failed with HTTP 200 and the Moodle error code",
+      "result": "PASS",
+      "detail": "[\"failed\",\"200\",\"invalidrecord\"]"
+    },
+    {
+      "name": "totals that don't add up (1200 + 60 ≠ 1250: double counting): sync fails, nothing saved, previous snapshot stays",
+      "result": "PASS",
+      "detail": "The totals don't add up, so they were not saved. Active + Suspended = 1,260, but the total is 1,250: a report counts some learners twice, misses some, or uses other conditions. The previous snapshot is still shown."
+    },
+    {
+      "name": "timeout then answer: the read is retried once and the sync succeeds (retries = 1)",
+      "result": "PASS",
+      "detail": "[\"Read 8 Moodle metrics.\",1]"
+    },
+    {
+      "name": "no answer twice: fails after 2 attempts within the time limits (2 s timeout each); previous snapshot stays",
+      "result": "PASS",
+      "detail": "4315 ms; No answer from Moodle: Operation timed out after 2006 milliseconds with 0 bytes received (tried 2 times)"
+    },
+    {
+      "name": "HTTP 502 then answer: retried once, sync succeeds",
+      "result": "PASS",
+      "detail": "Read 8 Moodle metrics."
+    },
+    {
+      "name": "a sync already running: Sync Now answers 409 (sync_running) and sends nothing",
+      "result": "PASS",
+      "detail": "409 {\"success\":false,\"message\":\"A Moodle sync is already running (started 2026-12-23T16:47:21Z). Wait for it to finish, then try again.\",\"code\":\"sync_running\"}"
+    },
+    {
+      "name": "a crashed sync (lock expired) is closed as failed and a new sync runs",
+      "result": "PASS",
+      "detail": "[[\"failed\",\"null\",\"Abandoned: the sync did not finish before its lock expired, so nothing was saved.\"]]"
+    },
+    {
+      "name": "two Sync Now at the same time (two servers): the second gets 409 while the first runs, the first succeeds; one sync row",
+      "result": "PASS",
+      "detail": "409 / Read 8 Moodle metrics."
+    },
+    {
+      "name": "no sync left running",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "token revoked in Moodle: first report fails (invalidtoken), the rest are not requested; previous snapshot stays",
+      "result": "PASS",
+      "detail": "1 requests; 8 of 8 reports could not be used. Registered learners: Moodle refused the request (invalidtoken): Invalid token - token not found The previous snapshot is still shown."
+    },
+    {
+      "name": "reporting function removed from the service (accessexception): sync fails at once, previous snapshot stays",
+      "result": "PASS",
+      "detail": "8 of 8 reports could not be used. Registered learners: Moodle refused the report request (accessexception): Moodle refused the request (accessexception): Access control exception The token's service may lack core_reportbuilder_retrieve_report, or the toke"
+    },
+    {
+      "name": "capability test older than 24 hours: Sync Now not started, nothing sent",
+      "result": "PASS",
+      "detail": "The last successful KPI reporting test is older than 24 hours. Test the capability again first. Nothing was sent to Moodle."
+    },
+    {
+      "name": "last connection test failed: Sync Now not started, nothing sent",
+      "result": "PASS",
+      "detail": "The last Moodle connection test did not pass. Run a successful connection test first. Nothing was sent to Moodle."
+    },
+    {
+      "name": "platform tables unchanged by every sync (61 tables checksummed, LMS tables / audit log / sessions excluded)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform analytics and dashboard KPIs answer exactly as before the syncs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform analytics carry no Moodle figure or Moodle source (Moodle data lives only in the Moodle reporting API)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "every Sync Now logged (ok, failed, skipped) with its own operation identifier for started syncs",
+      "result": "PASS",
+      "detail": "25"
+    },
+    {
+      "name": "no token in any API response, sync log, snapshot or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no learner name or email, no report-editor name or email, no service-account name in any reporting response or log",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle's debuginfo (which echoed the token) is not stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "snapshots hold only status, count, report ID, problem and message per metric",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reporting responses carry no learner-level fields (no userid, username, email, fullname)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only read-only functions reached the fake Moodle (site info, report list, report retrieve)",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_reportbuilder_list_reports,core_reportbuilder_retrieve_report"
+    },
+    {
+      "name": "KPI reporting switched off again: Sync Now refused, nothing sent, the last snapshot is still shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all five capabilities are OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the L1/L2 Moodle view keeps its shape; KPI reporting is now marked \"in use\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "first and second snapshots were real, separate syncs",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

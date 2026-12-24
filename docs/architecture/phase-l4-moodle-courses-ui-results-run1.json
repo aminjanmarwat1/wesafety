@@ -1,0 +1,253 @@
+{
+  "suite": "Stage L4 Moodle courses browser test (run 1, before fixes)",
+  "note": "Converted from the console log of the first run; the run-2 file holds the final results.",
+  "passed": 48,
+  "failed": 1,
+  "results": [
+    {
+      "name": "Super Admin LMS page has a separate \"Moodle courses\" tab next to the Moodle tab",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability OFF by default: gate says \"not in use\", Moodle is not contacted, read-only statement shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability OFF: Refresh catalogue, Look up and Map course are disabled",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "empty state: no catalogue copy yet, no mapping yet, ownership 0",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability OFF: inspection answers UNKNOWN, blocks enrolment, and says nothing was sent to Moodle",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Course enrolment switched on after its own passing test (throwaway DB only)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the capability row says it is used read-only by LMS → Moodle courses and that nothing enrols",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "gate: Course enrolment ready",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Refresh catalogue: one read-only request; the copy lists the 7 courses (site front page left out)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "catalogue table tells available, hidden, ended and unverified courses apart",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "catalogue row shows ID, names, category and dates",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "catalogue search by name",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "\"Available only\" leaves out hidden, ended and unverified courses",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Look up in Moodle: a course added after the refresh is read live and shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Look up: a course Moodle does not return is refused with the reason under the field (never invented)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the Moodle course picker offers only available courses (no hidden, ended or unverified)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the platform course picker offers the unmapped platform courses",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Map course: mapping created after a live check; row shows Active, the Moodle course, who and when",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "duplicate prevented in the form: the mapped Moodle course is disabled, the mapped platform course is no longer offered",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the catalogue shows which platform course a Moodle course is mapped to",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "inactive course rejected: a Moodle course hidden since the refresh is refused at mapping time, reason under the field",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the live check updated the copy: course 102 now shown as hidden",
+      "result": "FAIL",
+      "detail": "available"
+    },
+    {
+      "name": "once visible again (refresh), the course maps (second mapping created)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the change picker disables Moodle courses already used by another active mapping",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "mapping update: Moodle course changed after a live check; \"Changed by\" shown; history \"changed 101 → 106\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Deactivate: the mapping becomes Inactive (Moodle not contacted)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Reactivate: checked live in Moodle again, then Active",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "TST Platform course IDs unchanged by mapping",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "participant visibility not confirmed by default",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "learner not listed, visibility NOT confirmed: UNKNOWN with the clear warning (role=alert), enrolment blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the mapped-course picker fills the Moodle course ID (106: an empty course, still UNKNOWN unconfirmed)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "existing ACTIVE enrolment: EXISTING · Active enrolment · Future enrolment: blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "suspended enrolment: EXISTING · Enrolment not active · blocked (never reactivated)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "expired enrolment: EXISTING · Enrolment not active · blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the result lists its checks with their status",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Super Admin confirms participant visibility: \"Confirmed by …\" shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "NOT_FOUND only after both lists were read completely and visibility confirmed: \"No enrolment found (Stage L4 never enrols)\", no warning",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "incomplete participant list (participants hidden from the account): UNKNOWN with the warning, blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle permission failure: UNKNOWN with the warning, blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "invalid input is refused in the form with the reason under the field",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership count still 0: an existing Moodle enrolment is never recorded as platform-created",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no participant name, teacher name or course summary reaches the page or any Moodle API response",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the browser never sent a request to Moodle (all Moodle traffic is server-side)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in the page or any Moodle API response",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only read-only functions reached the fake Moodle: no account creation, no enrolment, no unenrolment",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales Agent signs in to the sales-agent portal",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales Agent opening /lms gets no Moodle courses tab, catalogue or inspection",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales Agent session: Moodle courses, catalogue and enrolment inspection refused (403); sync log refused",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all five capabilities OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

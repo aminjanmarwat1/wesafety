@@ -1,0 +1,251 @@
+{
+  "ranAt": "2026-11-02T10:01:48.846Z",
+  "pass": 48,
+  "fail": 0,
+  "results": [
+    {
+      "name": "anonymous /dashboard ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "anonymous page shows no dashboard content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anonymous /dashboard#/kpi (with forged localStorage) still ends on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login#/kpi"
+    },
+    {
+      "name": "Super Admin login via API",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Super Admin stays on /dashboard",
+      "ok": true,
+      "detail": "http://localhost:3000/dashboard#/apps"
+    },
+    {
+      "name": "page revealed only after server verification (header strip present)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "header shows GLOBAL SUPER ADMIN badge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Chart.js available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TST KPI app is on the navigation rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"overview\" renders title \"TST KPI Overview\"",
+      "ok": true,
+      "detail": "TST KPI Overview"
+    },
+    {
+      "name": "KPI page \"overview\" loaded live data without an error",
+      "ok": true,
+      "detail": "No activity recorded for this period. The figures below are live from the database and are zero because nothing has been recorded yet.\nHeadline performance · 04"
+    },
+    {
+      "name": "KPI page \"overview\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"analytics\" renders title \"Business Analytics\"",
+      "ok": true,
+      "detail": "Business Analytics"
+    },
+    {
+      "name": "KPI page \"analytics\" loaded live data without an error",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affiliates\nSales agent\nAll agents\nAli Raza\nChannel\nAll channels\nDir"
+    },
+    {
+      "name": "KPI page \"analytics\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"reports\" renders title \"KPI Reports & Exports\"",
+      "ok": true,
+      "detail": "KPI Reports & Exports"
+    },
+    {
+      "name": "KPI page \"reports\" loaded live data without an error",
+      "ok": true,
+      "detail": "Report\nSales\nAffiliates\nCommissions\nPayouts\nLoyalty\nDate\nAll time\nToday\nLast 7 days\nLast 30 days\nThis month\nCustom range\nCourse\nAll courses\nAffiliate\nAll affili"
+    },
+    {
+      "name": "KPI page \"reports\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"sales-team\" renders title \"Sales Team Performance\"",
+      "ok": true,
+      "detail": "Sales Team Performance"
+    },
+    {
+      "name": "KPI page \"sales-team\" loaded live data without an error",
+      "ok": true,
+      "detail": "No activity recorded for this period. The figures below are live from the database and are zero because nothing has been recorded yet.\nREVENUE\nPKR 0\nSales recor"
+    },
+    {
+      "name": "KPI page \"sales-team\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"sales-agents\" renders title \"Sales Agents & Targets\"",
+      "ok": true,
+      "detail": "Sales Agents & Targets"
+    },
+    {
+      "name": "KPI page \"sales-agents\" loaded live data without an error",
+      "ok": true,
+      "detail": "Search\nStatus\nAll\nActive\nOn leave\nInactive\nRegion\nAll regions\nLahore\nPeriod\nThis month\nLast month\nLast 90 days\nLast 12 months\nAll time\nAGENTS\n1\n1 active, 0 on l"
+    },
+    {
+      "name": "KPI page \"sales-agents\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"affiliates\" renders title \"Affiliate Performance\"",
+      "ok": true,
+      "detail": "Affiliate Performance"
+    },
+    {
+      "name": "KPI page \"affiliates\" loaded live data without an error",
+      "ok": true,
+      "detail": "Affiliate\nAll affiliates\nFrom\nTo\n\n04 Oct 2026 – 02 Nov 2026 (compared with the previous period of equal length)\n\nNo activity recorded for this period. The figur"
+    },
+    {
+      "name": "KPI page \"affiliates\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"employees\" renders title \"Employees & Teams\"",
+      "ok": true,
+      "detail": "Employees & Teams"
+    },
+    {
+      "name": "KPI page \"employees\" loaded live data without an error",
+      "ok": true,
+      "detail": "Search\nRole\nAll roles\nAdmin / Manager\nSales Agent\nSupport\nFinance\nMarketing\nDepartment\nAll departments\nManagement\nSales\nCustomer Support\nFinance\nMarketing\nOpera"
+    },
+    {
+      "name": "KPI page \"employees\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI page \"activity\" renders title \"Activity Log\"",
+      "ok": true,
+      "detail": "Activity Log"
+    },
+    {
+      "name": "KPI page \"activity\" loaded live data without an error",
+      "ok": true,
+      "detail": "Search\nRange\nToday\nLast 7 days\nLast 30 days\nThis month\nAll time\nType\nAll types\nstudent\ncourse\norder\nenrollment\naffiliate\nreferral\nsales agent\ncommission\nwallet\n"
+    },
+    {
+      "name": "KPI page \"activity\" shows the TST KPI MANAGEMENT sidebar with it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overview renders its charts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy #/team redirects to #/kpi/employees",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar section collapses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar section expands again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: switching type loads the affiliates report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: CSV export downloads a file",
+      "ok": true,
+      "detail": "affiliates-report-2026-11-02.csv"
+    },
+    {
+      "name": "sales target saved through the UI and re-read from the API",
+      "ok": true,
+      "detail": "0 -> 1000"
+    },
+    {
+      "name": "sales target restored to its original value",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "session revoked server-side from elsewhere",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "open dashboard is sent to /login on the next API call after revocation",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "new tab / refresh with the revoked session cannot open the dashboard",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "Sign Out button lands on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "the session cookie used before Sign Out is dead on the server",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "Back button after Sign Out does not reveal the dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors during the run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pageErrors": [],
+  "knownPreexistingPageErrors": [
+    "pageerror: WS_APPS is not defined"
+  ]
+}

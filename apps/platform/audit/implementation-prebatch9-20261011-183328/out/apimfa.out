@@ -1,0 +1,16 @@
+﻿PASS anonymous enrollment status denied
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: test login
+500 !== 200
+    at login (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfa.mjs:70:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfa.mjs:89:17 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 500,
+  expected: 200,
+  operator: 'strictEqual'
+}
+Node.js v22.14.0

@@ -1,0 +1,163 @@
+# Claude continuation baseline
+
+Recorded 12 October 2026, 11:40–11:50 PKT, before any application edit in this continuation.
+
+## Repository state
+
+- Branch `main`. HEAD `654725a5df9393cfcef7e4c37a3efdddaf2fb781`. HEAD has not moved since the audit began.
+- 162 `git status --short` entries:
+  - 109 tracked files modified (1,835 insertions, 893 deletions against HEAD);
+  - 53 untracked paths, including all of `audit/` and `tests/`, migrations 021–027, `api/lib/`
+    (vendored TwoFactorAuth), and the announcement, campaign, material, MFA, mail and maintenance
+    services, controllers and UI.
+- Nothing was committed, pushed, reset, stashed, cleaned or restored. Existing changes are preserved.
+
+## Processes at start
+
+- No PHP, MariaDB (`mysqld`), Vite, Playwright or test-runner process was running.
+- No listener on 3306, 8001, 2027, 2525 or 2526.
+- Codex is idle: app-server processes from the desktop app and the VS Code and Antigravity extensions,
+  plus its node REPL helpers. No child test process, and nothing listening.
+- Unrelated node processes: Adobe Creative Cloud and two `chrome-devtools-mcp` instances.
+- No process was terminated.
+
+## Latest Codex evidence
+
+**Last generated progress snapshot:** `IMPLEMENTATION_PROGRESS_REPORT.md`, 05:50 UTC (10:50 PKT).
+
+- 58 isolated tests pass.
+- TypeScript and the production build pass.
+- 181 PHP files lint clean.
+- ESLint: 489 legacy errors and 14 warnings, with 0 new against HEAD.
+- 20 integration suites show their latest completed result as PASS.
+
+**Batch 25** (`implementation-batch25-api.log`, 11:02–11:11 PKT) is the interrupted batch.
+
+| Suite | Result |
+| --- | --- |
+| apiescalations | PASS 17/0 |
+| apinotifications | PASS 96/0 |
+| apimail | PASS 86/0 |
+| apischedule | **FAIL** (exit 1). Not recorded in the progress report, which predates it |
+
+Batch 25 environment and evidence:
+
+- **Disposable server:** run `164e22910b7a4adc8c46542f5c0441e6`, verified data directory, server stopped.
+- **Data:** retained under `%TEMP%\tst-audit-mariadb-164e22910b7a4adc8c46542f5c0441e6`.
+- **Archived outputs:** prior outputs are in `implementation-prebatch25-*`, and the batch-25
+  outputs in `implementation-prebatch26-20261012-114613`.
+
+**apischedule failure diagnosis.** This was an application defect, not the tool limit and not a
+stale assertion.
+
+- The PHP readback script stopped at check 14, "missed weekly schedule queues one current pending
+  digest". `display_errors` is off, so the exception appears only in `api/storage/logs/php-error.log`
+  (06:10:59 UTC).
+- **Cause:** `NotificationEmailSchedule::produce()` expired pending payloads seven days after
+  **capture**.
+  - A weekly event captured just after Monday's cutoff is due almost exactly seven days later.
+  - Any late producer run therefore discarded it as `retention`. The design's own rule says a late
+    invocation must still aggregate retained events.
+  - The same check passed in batch 15 on Sunday night only because that event was due the next
+    morning.
+- **Fix:** payloads now expire seven days after becoming **due**, with a hard bound of fifteen days
+  after capture (a week of waiting, plus a day of quiet hours, plus seven days' grace).
+- **Regression:** added to `audit/notification-schedule-db-checks.php` and independent of weekday.
+  It sets up three events with backdated capture and due times and checks:
+  - an event captured eight days ago and due one hour ago is still sent;
+  - an event due eight days ago is expired;
+  - an event captured sixteen days ago is expired.
+
+## Approval boundary used here
+
+The user's continuation instructions authorize use of the existing guarded disposable runner. That
+runner only targets a new temporary MariaDB data directory on 127.0.0.1:3306, refuses an occupied
+port, verifies `@@datadir`/port and a nonce preflight before the guarded `--fresh` reset of
+`tst_partner_platform_test`, and stops only its own processes. The proof file's `Approval` field is
+written by Codex's script and still names its 10 October conversation; this continuation relies on
+the 12 October instruction instead. No working database (`C:\xampp\mysql\data`,
+`tst_partner_platform`) was opened.
+
+## Known open items at start (from Codex reports, to be revalidated)
+
+- **Sound preference:** disabled in the UI. The consumer is designed but not implemented.
+- **LMS authority:** catalog, schedule, progress, completion and certificates are BLOCKED. There is
+  no vendor documentation and no non-production tenant.
+- **External acceptance:** real SMTP, deployed workers and the scheduler, and staging are BLOCKED.
+- **Browser coverage:** inventory-wide control-level browser acceptance is incomplete.
+- **Lint:** legacy debt remains (489 errors / 14 warnings at the last checkpoint).
+- **Commerce:** the generated sales batch dates remain.
+
+## Report paths
+
+The existing authoritative paths are kept:
+
+- `IMPLEMENTATION_ACCEPTANCE_MATRIX.md` (generated by `update-current-feature-matrix.cjs`);
+- `IMPLEMENTATION_PROGRESS_REPORT.md` (generated by `write-implementation-progress.cjs`);
+- `FULL_SYSTEM_TEST_REPORT.md`;
+- `PRODUCTION_READINESS_CHECKLIST.md`;
+- `EXTERNAL_DEPENDENCIES.md`;
+- `RELEASE_DECISION.md`.
+
+No duplicates are created.
+
+## Continuation log
+
+| Time (PKT) | Step | Result |
+| --- | --- | --- |
+| 11:46 | Batch 26: apiescalations, apinotifications, apimail, apischedule, apischedule-races (API-only, guarded) | escalations 17/0, notifications 96/0 and mail 86/0 PASS. apischedule FAIL at the new expiry check; races FAIL (they import apischedule). **Mixed-version evidence:** `NotificationService.php` was edited between 11:47 and 11:50 while notifications was running; superseded by batch 28 |
+| 11:47–11:54 | Section 4G sound consumer implemented (server marker plus cursor; client hook, audio engine, toggle) | 4 new isolated tests PASS |
+| 11:55 | Batch 27: apischedule alone, with diagnostic message | FAIL: `expired=suppressed/, capped=suppressed/`. Second defect: the retention UPDATE's SET order evaluated `reason` after `status` changed, so the retention reason was never recorded. Fixed by ordering `reason` before `status` |
+| 11:57 | Batch 28: apiescalations, apinotifications, apimail, apischedule, apischedule-races, apisound on final backend code | running |
+| 11:59 | `npm test` | 62/62 PASS (58 existing plus 4 sound) |
+| 12:00 | ESLint on every file changed in this continuation | 0 findings, after formatting new lines with Prettier |
+
+| 12:06 | Batch 28 result | 6/6 PASS on final backend code: escalations 17, notifications 96, mail 86, schedule 34 (with the two retention checks), schedule races 34 plus 5 mixed-digest checks, the CLI check and 2 races, sound 15 |
+| 12:07 | Referral-tracking maintenance gate; mock LMS limited to testing/local | `lms-provider-environment` test PASS, and it fails on the old rule |
+| 12:07–12:39 | Batch 29: seven feature areas, API plus browser | 24 PASS, 1 FAIL (`stsettings-db` still expected two-factor to be "Not available"; corrected to the real unenrolled state) |
+| 12:39–12:49 | Super Admin affiliates materials placeholder replaced with a link to `/materials`; two-factor help text corrected; overrides for `staffiliates-db`, `stmail-db` and `stplatform-db` assert the implemented features | lint clean |
+| 12:49–14:41 | Batch 30: full regression, 42 suites | 35 PASS, 7 FAIL: 4 outdated expectations (now overrides), 2 MFA-boundary defects, 1 `ststudents` click |
+| 14:45–15:14 | Batch 31: fixes plus boundary-sensitive suites | 12 PASS; `stauth` still FAIL (first boundary fix insufficient), `ststudents` FAIL |
+| 15:14–15:26 | Batches 32–33: instrumented diagnostic | Root cause recorded (single push to `/login`; remount when the path becomes public). Boundary fixed on every path; `stauth` PASS |
+| 15:26–15:31 | Batch 34: `ststudents` with full call log | The toast stack intercepts the click while hovered (an existing UX overlap, toast config unchanged since HEAD); override moves the pointer away |
+| 15:32–15:34 | Final build plus TypeScript; batch 35 from 15:34: all 36 browser suites plus the order races on the final source | **36/36 PASS; 6/6 independent-PDO order races PASS** (finished 16:40) |
+| 16:41 | Whole-tree ESLint against HEAD | 489 errors / 14 warnings (HEAD 497/17); 0 new |
+| 16:42 | Reports regenerated (`write-implementation-progress.cjs`, `update-current-feature-matrix.cjs`) | 72/72 suites PASS |
+
+## Second continuation prompt (same day)
+
+The state was re-checked: HEAD unchanged, 173 status entries, and no test processes or listeners. No `src/` or `api/` file had changed since batch 35; the only new files were test-upload fixtures. The interrupted mail/scheduling work had already been completed by batch 28 on final backend code.
+
+| Time | Step | Result |
+| --- | --- | --- |
+| 16:49–16:50 | Batch 36: new forward-only migration rehearsal (`audit/migration-rehearsal.php`, `audit/suites/apimigration.mjs`) | Rehearsal 19/19 PASS. The suite FAILED on my own fixture: it listed materials as a staff member without `?manage=1`, which reads the affiliate feed and is refused for staff |
+| 16:50–16:51 | Batch 37: corrected fixture | 27/27 PASS |
+| 16:51 | Reports regenerated | 73/73 suites PASS; 2,826 API assertions counted once |
+
+Security headers and CORS were already asserted by `apisecurity` (PASS in batch 29), so no duplicate suite was added.
+
+## Stopping point (for the next session)
+
+Nothing is running. Every current suite's latest completed result is PASS on the final source. The next work needs external inputs; see `RELEASE_DECISION.md` and `EXTERNAL_DEPENDENCIES.md`.
+
+If any `src/` or `api/` file changes, re-run, in this order:
+
+1. `npm test`
+2. `node node_modules/typescript/bin/tsc --noEmit -p .`
+3. `npm run build`
+4. `node audit/compare-head-lint.cjs`
+5. The affected suites through the guarded runner:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File audit\run-isolated-audit.ps1 -Suites <names> [-NoVite] [-ExtraChecks]
+   ```
+
+   Archive `audit\out` first, as `implementation-prebatchNN-*`.
+6. `node audit/write-implementation-progress.cjs`
+
+Never edit served code while a batch is running.
+
+Queued backend fixes (applied at 12:07, before batch 29):
+
+1. `POST /api/referrals/track` is a public business write that maintenance mode does not block (section 4D).
+2. The mock LMS provider is selectable in any non-production `APP_ENV`, including staging. Restrict it to `testing` and `local` (section 8).

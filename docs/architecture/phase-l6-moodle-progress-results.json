@@ -1,0 +1,390 @@
+{
+  "stage": "L6",
+  "suite": "test-moodle-progress-l6",
+  "db": "tst_l6_progress",
+  "ranAt": "2026-12-24T04:32:30.465Z",
+  "pass": 76,
+  "fail": 0,
+  "results": [
+    {
+      "name": "unauthenticated: every progress route refused (401)",
+      "result": "PASS",
+      "detail": "401,401,401,401,401"
+    },
+    {
+      "name": "staff Admin: every progress route refused (403), including the global learner progress list",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: every progress route refused (403), including the global learner progress list",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Super Admin without the CSRF token: every change refused (419)",
+      "result": "PASS",
+      "detail": "419,419,419,419"
+    },
+    {
+      "name": "refused requests created nothing, changed nothing and sent nothing to Moodle",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Super Admin access: 200; source \"Moodle LMS\"; nothing stored yet; sync not possible (Course enrolment off)",
+      "result": "PASS",
+      "detail": "{\"code\":\"capability_unusable\",\"scope\":{\"total\":0,\"stored\":0}}"
+    },
+    {
+      "name": "defaults: all five capabilities OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "sync while the capability is off: 409 capability_unusable, nothing sent to Moodle, refusal logged",
+      "result": "PASS",
+      "detail": "409 capability_unusable"
+    },
+    {
+      "name": "server without LMS traffic (LMS_INTEGRATION_ALLOWED off): 409, nothing sent",
+      "result": "PASS",
+      "detail": "The server does not allow LMS traffic (LMS_INTEGRATION_ALLOWED is off), so nothing is sent to Moodle. Nothing was sent to Moodle."
+    },
+    {
+      "name": "invalid links refused (no learner, non-number, zero, unknown learner: 422)",
+      "result": "PASS",
+      "detail": "422,422,422,422"
+    },
+    {
+      "name": "links created for 18 learners (201), unverified until the next sync; Moodle not contacted",
+      "result": "PASS",
+      "detail": "{\"A\":201,\"B\":201,\"C\":201,\"D\":201,\"F\":201,\"G\":201,\"H\":201,\"I\":201,\"J\":201,\"K\":201,\"L\":201,\"N\":201,\"O\":201,\"P\":201,\"Q\":201,\"S\":201,\"T\":201,\"R\":201}"
+    },
+    {
+      "name": "one link per learner and one learner per Moodle user ID (409 link_exists)",
+      "result": "PASS",
+      "detail": "409:This learner is already linked to a Moodle user. Remove that link first. | 409:That Moodle user ID is already linked to another platform learner."
+    },
+    {
+      "name": "the database refuses a duplicate link either way",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "token without core_user_get_users_by_field (unsupported function): capability on, but sync refused 409 functions_missing, nothing sent",
+      "result": "PASS",
+      "detail": "409 functions_missing Ready: every required function is available, the token is not over-privileged and the permission check passed."
+    },
+    {
+      "name": "connection test older than 24 hours: sync refused (409 connection_test), nothing sent",
+      "result": "PASS",
+      "detail": "409 connection_test"
+    },
+    {
+      "name": "set-up: catalogue refresh, four mappings, course 3 mapping deactivated, Moodle course 305 marked missing",
+      "result": "PASS",
+      "detail": "[\"Moodle returned 4 courses.\",[201,201,201,201],200]"
+    },
+    {
+      "name": "gate passes: capability on and tested, connection test fresh, both functions listed",
+      "result": "PASS",
+      "detail": "null"
+    },
+    {
+      "name": "first sync: 200 succeeded; source \"Moodle LMS\", Moodle version and site recorded; who started it recorded",
+      "result": "PASS",
+      "detail": "200 succeeded Read Moodle progress for 13 learners (19 rows updated)."
+    },
+    {
+      "name": "identity read in one batch (core_user_get_users_by_field, field=id) for the 15 linked learners with active, verified mappings",
+      "result": "PASS",
+      "detail": "[15]"
+    },
+    {
+      "name": "progress read once per verified learner (13 learners), plus one retry after a timeout",
+      "result": "PASS",
+      "detail": "14 15 1"
+    },
+    {
+      "name": "only the two read functions were sent during the sync (no write, no completion-status or grade call)",
+      "result": "PASS",
+      "detail": "core_user_get_users_by_field,core_enrol_get_users_courses"
+    },
+    {
+      "name": "complete learner: complete, Moodle percentage 100, reported now",
+      "result": "PASS",
+      "detail": "{\"state\":\"complete\",\"reason\":\"\",\"pct\":\"100.00\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"113\"}"
+    },
+    {
+      "name": "incomplete learner: incomplete, Moodle percentage 40",
+      "result": "PASS",
+      "detail": "{\"state\":\"incomplete\",\"reason\":\"\",\"pct\":\"40.00\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"114\"}"
+    },
+    {
+      "name": "missing completion data (permission withheld by Moodle): unknown withheld, no percentage",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"withheld\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"115\"}"
+    },
+    {
+      "name": "completion tracking disabled for the course: unavailable completion_disabled (suspended Moodle account still identified)",
+      "result": "PASS",
+      "detail": "{\"state\":\"unavailable\",\"reason\":\"completion_disabled\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"126\"}"
+    },
+    {
+      "name": "unknown learner identity (no link): unknown no_link, never matched by name",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"no_link\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"110\"}"
+    },
+    {
+      "name": "unknown learner identity (Moodle email differs): unknown identity_unverified; Moodle progress not requested",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"identity_unverified\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"116\"}"
+    },
+    {
+      "name": "unknown learner identity (Moodle user does not exist): unknown identity_unverified, nothing created in Moodle",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"identity_unverified\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"117\"}"
+    },
+    {
+      "name": "verified links recorded (verified, verified_at set)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "course not listed by Moodle for the learner: unknown not_listed",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"not_listed\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"118\"}"
+    },
+    {
+      "name": "learner not tracked: unavailable not_tracked; no completion criteria: unavailable no_criteria",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "invalid course mapping (deactivated): unknown not_mapped, Moodle not asked",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"not_mapped\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"111\"}"
+    },
+    {
+      "name": "invalid course mapping (Moodle course no longer in the catalogue): unknown mapping_unverified",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"mapping_unverified\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"112\"}"
+    },
+    {
+      "name": "out of scope: unmapped course, cancelled and pending enrolments have no progress row",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "progress out of range (150): incomplete, percentage not shown (never invented)",
+      "result": "PASS",
+      "detail": "{\"state\":\"incomplete\",\"reason\":\"\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"122\"}"
+    },
+    {
+      "name": "timeout and retry: the learner whose first request timed out was read on the retry (complete)",
+      "result": "PASS",
+      "detail": "{\"state\":\"complete\",\"reason\":\"\",\"pct\":\"100.00\",\"stateAt\":\"2026-12-24 04:32:10\",\"syncId\":\"15\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:10\",\"id\":\"123\"}"
+    },
+    {
+      "name": "a learner in two mapped courses: both read from one request (incomplete 60 and unavailable)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform \"completed\" enrolment is not treated as Moodle completion (Moodle: no criteria)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "sync counts: 19 rows in scope, all read; 3 complete, 5 incomplete, 4 unavailable, 7 unknown; 13 learners read",
+      "result": "PASS",
+      "detail": "{\"status\":\"succeeded\",\"source\":\"Moodle LMS\",\"site\":\"http://127.0.0.1:50380/ok\",\"release\":\"4.5.3 (Build: 20250303)\",\"total\":19,\"read\":19,\"failed\":0,\"remaining\":0,\"learners\":13,\"complete\":3,\"incomplete\":5,\"unavailable\":4,\"unknown\":7,\"requests\":15,\"retries\":1,\"message\":\"Read Moodle progress for 13 lear"
+    },
+    {
+      "name": "percentages only for complete/incomplete; no completion date stored (column does not exist)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the database refuses a percentage on an unknown row, an unknown state and a percentage over 100",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "view: 19 rows with learner reference, mapped course, status, verified percentage, no completion date, last successful sync, source label",
+      "result": "PASS",
+      "detail": "19"
+    },
+    {
+      "name": "status filter works; an unknown filter is refused (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "view never carries an email address, Moodle name, last access or extra Moodle field",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "idempotent: a second sync updates the same rows (same ids, same states, no duplicates)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the database refuses a second row for the same learner and course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle unreachable: sync failed (identity read timed out twice), previous results kept with the error recorded",
+      "result": "PASS",
+      "detail": "[\"failed\",{\"state\":\"complete\",\"reason\":\"\",\"pct\":\"100.00\",\"stateAt\":\"2026-12-24 04:32:17\",\"syncId\":\"16\",\"error\":\"The Moodle account could not be checked: Moodle did not answer in time.\",\"checkedAt\":\"2026-12-24 04:32:18\",\"id\":\"113\"}]"
+    },
+    {
+      "name": "after the failure the view still shows the last successful sync and flags the failed one",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "invalid answer (object, not a list): previous result kept (complete 100) with the error",
+      "result": "PASS",
+      "detail": "{\"state\":\"complete\",\"reason\":\"\",\"pct\":\"100.00\",\"stateAt\":\"2026-12-24 04:32:17\",\"syncId\":\"16\",\"error\":\"Moodle's answer was not a list of courses, so progress could not be read.\",\"checkedAt\":\"2026-12-24 04:32:23\",\"id\":\"120\"}"
+    },
+    {
+      "name": "incomplete answer (tracking flag missing): previous result kept (incomplete 20) with the error",
+      "result": "PASS",
+      "detail": "{\"state\":\"incomplete\",\"reason\":\"\",\"pct\":\"20.00\",\"stateAt\":\"2026-12-24 04:32:17\",\"syncId\":\"16\",\"error\":\"Moodle's completion answer for this course was incomplete or malformed, so it was not used.\",\"checkedAt\":\"2026-12-24 04:32:23\",\"id\":\"121\"}"
+    },
+    {
+      "name": "missing permission for one learner (nopermissions): previous result kept, error recorded, the sync went on",
+      "result": "PASS",
+      "detail": "{\"state\":\"incomplete\",\"reason\":\"\",\"pct\":\"10.00\",\"stateAt\":\"2026-12-24 04:32:17\",\"syncId\":\"16\",\"error\":\"Progress could not be read: Moodle refused for lack of permission (nopermissions).\",\"checkedAt\":\"2026-12-24 04:32:23\",\"id\":\"124\"}"
+    },
+    {
+      "name": "the rest was updated (B now complete), the sync is partial with 3 failed rows",
+      "result": "PASS",
+      "detail": "{\"status\":\"partial\",\"source\":\"Moodle LMS\",\"site\":\"http://127.0.0.1:50380/ok\",\"release\":\"4.5.3 (Build: 20250303)\",\"total\":19,\"read\":16,\"failed\":3,\"remaining\":0,\"learners\":12,\"complete\":4,\"incomplete\":4,\"unavailable\":4,\"unknown\":7,\"requests\":14,\"retries\":0,\"message\":\"Read Moodle progress for 12 learne"
+    },
+    {
+      "name": "Moodle's raw error text (with the user ID) is not stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "accessexception (function no longer allowed): stops after the first learner; the rest are not requested and keep their results",
+      "result": "PASS",
+      "detail": "{\"status\":\"partial\",\"source\":\"Moodle LMS\",\"site\":\"http://127.0.0.1:50380/ok\",\"release\":\"4.5.3 (Build: 20250303)\",\"total\":19,\"read\":3,\"failed\":1,\"remaining\":15,\"learners\":0,\"complete\":4,\"incomplete\":4,\"unavailable\":4,\"unknown\":7,\"requests\":2,\"retries\":0,\"message\":\"Read Moodle progress for 0 learners."
+    },
+    {
+      "name": "every result kept as it was (states, percentages; report times of confirmed results); the error recorded only on the learner that was asked",
+      "result": "PASS",
+      "detail": "1"
+    },
+    {
+      "name": "learner cap: at most 2 learners requested (identity for those 2 only); the rest wait for the next sync",
+      "result": "PASS",
+      "detail": "{\"status\":\"partial\",\"source\":\"Moodle LMS\",\"site\":\"http://127.0.0.1:50380/ok\",\"release\":\"4.5.3 (Build: 20250303)\",\"total\":19,\"read\":5,\"failed\":0,\"remaining\":14,\"learners\":2,\"complete\":4,\"incomplete\":4,\"unavailable\":4,\"unknown\":7,\"requests\":3,\"retries\":0,\"message\":\"Read Moodle progress for 2 learners."
+    },
+    {
+      "name": "a sync already running: 409 sync_running, nothing sent; the view shows it running and Sync unavailable",
+      "result": "PASS",
+      "detail": "409 sync_running"
+    },
+    {
+      "name": "a crashed sync (lock expired) is closed as abandoned and a new sync runs",
+      "result": "PASS",
+      "detail": "200 succeeded"
+    },
+    {
+      "name": "the database refuses a second running sync (and a running sync without its slot)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "two Super Admins at once (two servers, one database): the second sync is refused 409 sync_running while the first finishes",
+      "result": "PASS",
+      "detail": "409 200"
+    },
+    {
+      "name": "removing a link deletes that learner's Moodle progress rows (404 for an unknown link)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "after the link is gone the learner is unknown (no_link) at the next sync",
+      "result": "PASS",
+      "detail": "{\"state\":\"unknown\",\"reason\":\"no_link\",\"pct\":\"\",\"stateAt\":\"2026-12-24 04:32:28\",\"syncId\":\"28\",\"error\":\"\",\"checkedAt\":\"2026-12-24 04:32:28\",\"id\":\"200\"}"
+    },
+    {
+      "name": "retention: out-of-range values refused (422); 30 days saved with who and when",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "retention job: progress rows not checked for 30+ days and old syncs deleted; the newest successful sync kept",
+      "result": "PASS",
+      "detail": "Deleted 0 sync-log rows, 0 health checks, 0 finished operations, 0 Moodle reporting syncs, 1 Moodle progress rows, 9 Moodle progress syncs."
+    },
+    {
+      "name": "every Super Admin view of learner progress is audited (who, row count and filter only)",
+      "result": "PASS",
+      "detail": "7"
+    },
+    {
+      "name": "syncs (started and refused), link changes and retention changes are audited",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the view lists the latest access history with names",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "progress syncs are in the LMS sync log (operation progress_sync, Course enrolment capability)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no personal learner data in logs: no learner code, name, email or Moodle user ID in the sync log, audit trail or PHP server log",
+      "result": "PASS",
+      "detail": "progress_sync|course_enrolment||Switch on the Course enrolment capability first (LMS ? Moodle). It can be switched on only after its own test passes. Nothing was sent to Moodle.|\r\nprogress_sync|course"
+    },
+    {
+      "name": "no token in any response, log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no email address, Moodle name, username, last access or extra Moodle field in any response, log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle's debug information is not stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only read functions reached the fake Moodle in the whole suite: no account, enrolment or completion change",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_enrol_get_users_courses,core_course_get_courses_by_field,core_user_get_users_by_field"
+    },
+    {
+      "name": "platform KPIs unchanged: every platform table (enrolments and their progress, learners, orders, payments, KPI data…) unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform enrolment status, progress and completion untouched",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability switched off again: sync refused (409), nothing sent; all five capabilities OFF",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

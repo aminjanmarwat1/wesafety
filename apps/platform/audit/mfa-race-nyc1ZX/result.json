@@ -1,0 +1,16 @@
+{
+  "name": "Concurrent TOTP consumption",
+  "reverse": false,
+  "waitedWorkers": 2,
+  "results": [
+    {
+      "status": 401,
+      "code": "mfa_invalid"
+    },
+    {
+      "status": 200
+    }
+  ],
+  "sessionDelta": 1,
+  "boundary": "Exactly one factor consumption creates a session"
+}

@@ -1,0 +1,127 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student role → 403
+  ✓ affiliate role → 403
+  ✓ sales agent (no students.view) → 403
+  ✓ admin/manager with students.view → 200
+List, search, filters, sort, pagination
+  ✓ first page of 46 students
+  ✓ stats
+  ✓ row shape
+  ✓ search by name
+  ✓ search by learner number
+  ✓ search by phone
+  ✓ search by email
+  ✓ status filter
+  ✓ course filter
+  ✓ group = none
+  ✓ group filter
+  ✓ 3+ courses filter
+  ✓ registered this month
+  ✓ registration date range
+  ✓ sort by name asc
+  ✓ sort by courses desc
+  ✓ last page
+  ✓ page clamped
+  ✓ SQL-ish search is just text
+  ✓ options
+Details
+  ✓ details + learning summary
+  ✓ enrollments + activity
+  ✓ unknown student 404
+  ✓ malformed id 404
+Create + validation
+  ✓ field-level validation
+  ✓ duplicate email (student)
+  ✓ duplicate email (other account)
+  ✓ duplicate learner number
+  ✓ CSRF required
+  ✓ no students.create → 403
+  ✓ created
+  ✓ no password in response
+  ✓ student can sign in with temporary password (forced change)
+  ✓ creation logged (enrollment logged by the Enrollment service)
+Edit
+  ✓ updated (learner number unchanged, group removed)
+  ✓ edit duplicate email
+  ✓ manager with students.edit can edit
+  ✓ update logged with actor
+Status
+  ✓ suspend
+  ✓ suspended student's session ended
+  ✓ suspended student can't sign in
+  ✓ deactivate
+  ✓ activate
+  ✓ account status kept in sync
+  ✓ pending student can't sign in
+  ✓ status changes logged
+Enroll from profile
+  ✓ enrolled
+  ✓ already enrolled rejected
+  ✓ draft course rejected
+  ✓ bad intake rejected
+  ✓ enroll needs students.edit
+Bulk
+  ✓ bulk suspend
+  ✓ bulk assign group
+  ✓ bulk results
+  ✓ unknown bulk action
+  ✓ bulk needs permission
+Archive
+  ✓ archive keeps linked records
+  ✓ enrollments still in database
+  ✓ archived student hidden
+  ✓ archived not counted (one created, one archived)
+  ✓ archived student can't sign in
+  ✓ archived email stays reserved
+  ✓ manager with students.delete can archive
+Groups
+  ✓ groups list + stats
+  ✓ groups report courses taken by members
+  ✓ group search
+  ✓ group name required
+  ✓ duplicate group name
+  ✓ group created
+  ✓ group renamed
+  ✓ members added
+  ✓ adding twice doesn't duplicate
+  ✓ linked, not copied
+  ✓ group details: courses + activity
+  ✓ member removed
+  ✓ membership logged on student
+  ✓ no students.groups → 403
+  ✓ group archived
+  ✓ archived group hidden
+  ✓ student remains, without archived group
+Import
+  ✓ preview parsed
+  ✓ valid / invalid / duplicate counts
+  ✓ group + course matched
+  ✓ row-level errors
+  ✓ duplicates in file + database
+  ✓ unknown group/course are warnings
+  ✓ quoted CSV field
+  ✓ malformed row reported
+  ✓ unexpected column ignored + reported
+  ✓ preview inserts nothing
+  ✓ header-only file rejected
+  ✓ email must be mapped
+  ✓ mapping outside the file rejected
+  ✓ oversized file rejected
+  ✓ too many rows rejected
+  ✓ binary content rejected
+  ✓ manager with students.import can preview
+  ✓ no students.import → 403
+  ✓ import committed (valid rows only)
+  ✓ 3 students imported
+  ✓ import logged
+  ✓ imported student has group + enrollment
+  ✓ re-import doesn't duplicate
+Roles & Permissions integration
+  ✓ admin has students.import + students.groups by default
+  ✓ Super Admin removes students.import/create from Admin
+  ✓ manager can no longer import
+  ✓ manager can no longer create
+Secrets
+  ✓ no password data in list
+113 passed, 0 failed

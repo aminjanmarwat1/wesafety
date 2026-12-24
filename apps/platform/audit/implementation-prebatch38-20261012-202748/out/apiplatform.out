@@ -1,0 +1,93 @@
+﻿1. Read access and defaults
+  ✓ fresh seed: no platform settings row (configuration defaults apply)
+  ✓ public view: platform name + both sign-ups open (no sign-in needed)
+  ✓ public view exposes only those six values (maintenance off; reset by email off while mail is unconfigured)
+  ✓ anonymous GET platform → 401
+  ✓ Super Admin reads the editable values = configuration defaults
+  ✓ limits published for the form (password min ≥ 8)
+  ✓ no secrets in the platform settings response
+  ✓ Admin reads platform values but gets no editable block
+  ✓ affiliate can't read platform settings → 403
+  ✓ sales agent can't read platform settings → 403
+  ✓ learner can't read platform settings → 403
+2. Write access: Super Admin only, CSRF
+  ✓ anonymous PUT → 401
+  ✓ Admin PUT → 403
+  ✓ affiliate PUT → 403
+  ✓ sales agent PUT → 403
+  ✓ learner PUT → 403
+  ✓ Super Admin PUT without the CSRF token → 419
+  ✓ nothing saved or logged by the refused requests
+3. Server-side validation (422)
+  ✓ password shorter than 8 → 422 on minLength
+  ✓ password longer than 64 → 422 on minLength
+  ✓ non-numeric length → 422 on minLength
+  ✓ non-boolean switch → 422 on requireSymbol
+  ✓ missing fields → 422 on requireUpper
+  ✓ 0-hour session → 422 on sessionHours
+  ✓ 25-hour session → 422 on sessionHours
+  ✓ 91 remembered days → 422 on rememberDays
+  ✓ 4-minute idle timeout → 422 on idleMinutes
+  ✓ idle timeout longer than the session → 422 on idleMinutes
+  ✓ 2 attempts → 422 on maxFailedAttempts
+  ✓ 21 attempts → 422 on maxFailedAttempts
+  ✓ negative attempts → 422 on maxFailedAttempts
+  ✓ 0-minute lockout → 422 on lockoutMinutes
+  ✓ 1 instead of true → 422 on learnerRegistration
+  ✓ 1-character platform name → 422 on platformName
+  ✓ 81-character platform name → 422 on platformName
+  ✓ markup in the platform name → 422 on platformName
+  ✓ invalid support email → 422 on supportEmail
+  ✓ invalid support phone → 422 on supportPhone
+  ✓ invalid WhatsApp number → 422 on supportWhatsapp
+  ✓ unknown section → 422 on section
+  ✓ no invalid value was stored or logged
+4. Password policy really changes validation
+  ✓ saved minimum length 12
+  ✓ the save response says who saved it and when
+  ✓ GET /api/auth/password-policy publishes 12
+  ✓ an 11-character password is now refused (learner sign-up)
+  ✓ a 12-character password is accepted
+  ✓ min 8 without a symbol: 'Abcdefg1' accepted
+  ✓ upper-case still required: 'abcdefg1' refused
+  ✓ password policy restored to the defaults
+5. Session policy really changes new sessions and the idle timeout
+  ✓ saved 2 h / 3 days / 30 min
+  ✓ a new normal session expires in 2 hours
+  ✓ a new remembered session expires in 3 days
+  ✓ the learner's Security page shows the new policy
+  ✓ 31 minutes idle → signed out under the 30-minute timeout
+  ✓ a remembered session isn't ended by the idle timeout (existing rule)
+  ✓ session policy restored
+6. Failed sign-in policy really changes the lockout
+  ✓ saved 3 attempts / 5 minutes
+  ✓ after 3 failures even the right password is locked out (≤ 5 min)
+  ✓ with 10 allowed, 6 failures don't lock the account (the default 5 would have)
+  ✓ sign-in policy restored
+7. Registration switches really close and reopen public sign-up
+  ✓ learner self-registration OFF
+  ✓ public learner sign-up → 403 registration_closed, no account created
+  ✓ the sign-up page is told registration is closed
+  ✓ existing learners still sign in
+  ✓ staff can still create learners
+  ✓ learners ON again, partner applications OFF
+  ✓ learner sign-up works again
+  ✓ public partner application → 403 applications_closed, nothing created
+  ✓ existing affiliates keep working
+  ✓ staff still manage affiliates
+  ✓ partner applications reopen (unchanged flow: pending)
+8. Identity: platform name and support contacts
+  ✓ identity saved (email normalised)
+  ✓ sign-in pages get the new names
+  ✓ learner Help shows the new support contacts
+  ✓ cleared contacts disappear from Help
+9. Persistence, audit, forged ids
+  ✓ values persist across sessions, with last save and who saved
+  ✓ forged userId / updated_by ignored: saved by the session's Super Admin, not stored
+  ✓ every change is audited by the Super Admin (13 records)
+  ✓ audit records old → new values
+  ✓ no passwords or secrets in the audit records
+  ✓ saving unchanged values logs nothing
+  ✓ the audit is readable in the Activity Center
+  ✓ a hand-edited weak value in the database is ignored (configuration default applies)
+83 passed, 0 failed

@@ -1,0 +1,38 @@
+{
+  "checked": "2026-10-22",
+  "courses": [
+    "global-abe-leadership-3",
+    "global-124",
+    "global-abe-business-3",
+    "global-126",
+    "global-127",
+    "global-128"
+  ],
+  "sourceSpecifications": [
+    "abe_level_3_foundation_diploma_in_leadership_spec-v2-2025-03-05.pdf",
+    "ABE Level 5 Diploma in Business Management and Leadership Spec-v2-2024-11-12.pdf",
+    "ABE Level 3 Diploma in Business Management Spec-v2-2025-03-05_0.pdf",
+    "L4 Dip in BM_Qual spec_v3.5_Final.pdf",
+    "l5_dip_in_bm_qual_spec_v3.3_final.pdf",
+    "L6 Dip in BM_Qual spec_v3.3_Final.pdf"
+  ],
+  "sourcePages": [
+    "https://www.abeuk.com/courses-qualifications/qualification/abe-level-3-foundation-diploma-leadership",
+    "https://www.abeuk.com/courses-qualifications/qualification/abe-level-5-diploma-business-management-and-leadership",
+    "https://www.abeuk.com/courses-qualifications/qualification/abe-level-3-diploma-business-management",
+    "https://www.abeuk.com/courses-qualifications/qualification/abe-level-4-diploma-business-management",
+    "https://www.abeuk.com/courses-qualifications/qualification/abe-level-5-diploma-business-management",
+    "https://www.abeuk.com/courses-qualifications/qualification/abe-level-6-diploma-business-management"
+  ],
+  "notes": [
+    "Level 3 website labels all four compulsory; March 2025 PDF labels two core plus two optional. All four are required for this award; copy explains that distinction.",
+    "Level 5 has seven available units but learners complete six: four core plus two optional.",
+    "No automatic IOSH or BCSP recognition claim for business qualifications.",
+    "Existing Level 5 fees unchanged; new Level 3 fees set to zero.",
+    "University progression and MIoL application are conditional.",
+    "User removed Foundation Business Management and selected full Level 3 Diploma 610/5395/8: twelve units, 120 credits, 600 GLH and 1200 TQT. Foundation was never published.",
+    "Level 4 v3.5 December 2025: eight compulsory units, two assignments, three timed OBEs and three timed exams. Existing prices preserved.",
+    "L5 BM PDF has a stray Marketing title in entry text; exact qualification table and official page confirm Business Management 603/1596/9. L5/L6 optional assessment types vary; no fixed exam/assignment count asserted."
+  ],
+  "newCourses": 2
+}

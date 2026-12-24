@@ -1,0 +1,202 @@
+{
+  "ranAt": "2026-11-02T10:02:34.229Z",
+  "pass": 39,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Super Admin login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Apps page lists the WeSafety applications",
+      "ok": true,
+      "detail": "found 27"
+    },
+    {
+      "name": "Apps page lists TST KPI Management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app \"OHS Compliance AuditLegal requirements, \" (#/ohs-compliance-audit) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 583"
+    },
+    {
+      "name": "app \"Environment Compliance AuditAssess envir\" (#/service-app/env-audit) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 266"
+    },
+    {
+      "name": "app \"Risk AssessmentAssess task hazards, risk\" (#/risk-assessment) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 737"
+    },
+    {
+      "name": "app \"Incident InvestigationReport and investi\" (#/incident) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 1278"
+    },
+    {
+      "name": "app \"OSHE Compliance ReportPrepare, review, a\" (#/legalrep) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 8821"
+    },
+    {
+      "name": "app \"OSHE TrainingYour courses, progress, res\" (#/train) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 213"
+    },
+    {
+      "name": "app \"Permit to WorkManage permits for hazardo\" (#/ptw) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 676"
+    },
+    {
+      "name": "app \"Lock Out – Tag OutManage energy isolatio\" (#/service-app/loto) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 210"
+    },
+    {
+      "name": "app \"Safety InspectionEquipment, inspection r\" (#/insp) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 2646"
+    },
+    {
+      "name": "app \"Emergency Preparedness & DrillsPlan emer\" (#/service-app/emergency-drills) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 255"
+    },
+    {
+      "name": "app \"Occupational Health & FitnessTrack healt\" (#/service-app/occupational-health) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 255"
+    },
+    {
+      "name": "app \"HSE Document ControlReview, approve, iss\" (#/service-app/hse-document-control) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 229"
+    },
+    {
+      "name": "app \"Safety Culture ChangeSafety culture surv\" (#/safety-culture) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 1442"
+    },
+    {
+      "name": "app \"Safety Card ReportReport and follow up s\" (#/obs) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 84"
+    },
+    {
+      "name": "app \"Gemba Walk & TalkLeadership visits, work\" (#/service-app/gemba) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 254"
+    },
+    {
+      "name": "app \"Contractor ManagementManage contractor r\" (#/contractor) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 608"
+    },
+    {
+      "name": "app \"Project ManagementTrack service projects\" (#/services) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 3343"
+    },
+    {
+      "name": "app \"OSHE Site AuditAssess OHSE performance a\" (#/service-app/ohse-site) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 259"
+    },
+    {
+      "name": "app \"Five Star Occupational Health and Safety\" (#/five-star/ohs) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 1331"
+    },
+    {
+      "name": "app \"Five Star Wellbeing AuditFive Star Wellb\" (#/five-star/wb) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 522"
+    },
+    {
+      "name": "app \"Five Star Process Safety Management Audi\" (#/five-star/psm) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 502"
+    },
+    {
+      "name": "app \"Five Star Environmental Sustainability A\" (#/five-star/env) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 539"
+    },
+    {
+      "name": "app \"ZERO ProgrammeA tailored prevention and \" (#/service-app/zero-programme) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 272"
+    },
+    {
+      "name": "app \"TST KPI ManagementBusiness KPIs, reports\" (#/kpi) renders content with no script errors",
+      "ok": true,
+      "detail": "content length 1780"
+    },
+    {
+      "name": "app \"CustomersShared company profiles, sites \" external route /customers/ responds",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "app \"ISO AuditAudit ISO management systems\" external route /iso/?workspace=audit responds",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "app \"ISO ConsultantBuild and implement ISO ma\" external route /iso/?workspace=consultant responds",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "public/sub-app / -> 200 and mentions TST",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "public/sub-app /login -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "public/sub-app /iso/ -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "public/sub-app /customers/ -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "public/sub-app /learner/ -> 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "shared WeSafety asset /shared-customers.js still served",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "shared WeSafety asset /culture-workspace.js still served",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "shared WeSafety asset /survey.html still served",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "existing public TST API (/api/auth/password-policy) works",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

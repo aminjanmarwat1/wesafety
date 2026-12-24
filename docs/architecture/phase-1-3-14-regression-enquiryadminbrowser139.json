@@ -1,0 +1,19 @@
+{
+  "suite": "Stage 1.3.9 enquiry admin browser",
+  "base": "http://127.0.0.1:3171",
+  "ranAt": "2026-12-22T17:30:10.376Z",
+  "pass": 1,
+  "fail": 1,
+  "results": [
+    {
+      "name": "suite ran to completion",
+      "result": "FAIL",
+      "detail": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:3171/dashboard\"\n============================================================\n    at signIn (C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-enquiry-admin-browser.cjs:65:16)\n    at async C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-enquiry-admin-browser.cjs:128:5"
+    },
+    {
+      "name": "test data exported and removed (fixture enquiries deleted, leads soft-deleted, accounts removed)",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

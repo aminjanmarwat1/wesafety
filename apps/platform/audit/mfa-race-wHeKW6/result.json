@@ -1,0 +1,16 @@
+{
+  "name": "Password-only login versus enrollment",
+  "reverse": true,
+  "waitedWorkers": 2,
+  "results": [
+    {
+      "status": 200
+    },
+    {
+      "status": 428,
+      "code": "mfa_required"
+    }
+  ],
+  "sessionDelta": 0,
+  "boundary": "Enrollment leaves only the factor-verified enrolling session active"
+}

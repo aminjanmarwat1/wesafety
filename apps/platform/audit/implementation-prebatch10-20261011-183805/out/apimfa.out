@@ -1,0 +1,31 @@
+﻿PASS anonymous enrollment status denied
+PASS real unenrolled status and test-key readiness
+PASS enrollment requires CSRF
+PASS enrollment requires current password
+PASS authenticated manual enrollment and noncacheable response
+PASS pending secret stored encrypted
+Refused test-only PHP environment: unexpected target.
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+Error: Command failed: C:/xampp/php/php.exe C:/xampp/htdocs/nexus-tst-loyalty-main/audit/mfa-fixture-code.php invalid
+Refused test-only PHP environment: unexpected target.
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at execFileSync (node:child_process:918:15)
+    at code (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfa.mjs:74:3)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfa.mjs:116:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  status: 2,
+  signal: null,
+  output: [
+    null,
+    '',
+    'Refused test-only PHP environment: unexpected target.\n'
+  ],
+  pid: 32500,
+  stdout: '',
+  stderr: 'Refused test-only PHP environment: unexpected target.\n'
+}
+Node.js v22.14.0

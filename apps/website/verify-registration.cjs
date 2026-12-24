@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const handlers={};const context={pages:{},pageTitles:{},GLOBAL_COURSES:[{id:'test-course',provider:'NEBOSH',title:'Test qualification'}],esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),wsIntro:()=>'',render(){},document:{addEventListener:(type,fn)=>handlers[type]=fn},Date};vm.createContext(context);vm.runInContext(fs.readFileSync('dist/nebosh-registration.js','utf8'),context);
+const html=vm.runInContext('nrForm()',context);
+assert.equal((html.match(/<fieldset data-nr-stage=/g)||[]).length,8);
+assert.equal(vm.runInContext('NR_TERMS.length',context),7);assert.equal(vm.runInContext('NR_REQUIREMENTS.length',context),12);
+assert.equal((html.match(/name="neboshRequirement\d+" required/g)||[]).length,12);
+assert(!/\schecked(?:\s|>)/.test(html));assert(html.includes('not sent your details'));assert(html.includes('name="identityFront"'));assert(html.includes('name="paymentProof"'));assert(html.includes('name="communicationEvidence"'));
+let valid=false,shown=null,reported=false;context.nrStage=s=>shown=s;context.$=()=>({querySelectorAll:()=>[{closest:()=>null,checkValidity:()=>valid,reportValidity:()=>reported=true}]});
+assert.equal(context.nrValidate(1),false);assert.equal(shown,1);assert(reported);valid=true;assert.equal(context.nrValidate(1),true);
+let message='',list='';const input={name:'paymentProof',files:[{name:'bad.exe',size:20}],dataset:{nrMax:'1'},matches:()=>true,setCustomValidity:m=>message=m,get validationMessage(){return message},parentElement:{querySelector:()=>({set textContent(v){list=v}})}};
+handlers.change({target:input});assert(message.includes('JPG'));input.files=[{name:'proof.pdf',size:2048}];handlers.change({target:input});assert.equal(message,'');assert(list.includes('not uploaded'));
+input.files=[{name:'a.pdf',size:1},{name:'b.pdf',size:1}];handlers.change({target:input});assert(message.includes('up to 1'));
+assert(!/fetch\(|localStorage|sessionStorage|XMLHttpRequest/.test(fs.readFileSync('dist/nebosh-registration.js','utf8')));
+console.log('PASS: eight sections, seven exact-policy sections, twelve unchecked declarations, required-field gate, file type/count validation and explicit no-transmission draft.');

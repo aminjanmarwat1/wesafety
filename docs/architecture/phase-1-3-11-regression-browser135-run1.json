@@ -1,0 +1,89 @@
+{
+  "suite": "Stage 1.3.5 portal integration (browser)",
+  "base": "http://127.0.0.1:3151",
+  "ranAt": "2026-12-21T06:58:43.866Z",
+  "pass": 14,
+  "fail": 2,
+  "results": [
+    {
+      "name": "admin: signs in to /admin/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/admin/dashboard | /admin/dashboard | /admin/dashboard"
+    },
+    {
+      "name": "admin: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "affiliate: signs in to /affiliate/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/affiliate/dashboard | /affiliate/dashboard | /affiliate/dashboard"
+    },
+    {
+      "name": "affiliate: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "agent: signs in to /sales-agent/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/sales-agent/dashboard | /sales-agent/dashboard | /sales-agent/dashboard"
+    },
+    {
+      "name": "agent: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "learner: signs in to /student/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/student/dashboard | /student/dashboard | /student/dashboard"
+    },
+    {
+      "name": "learner: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "Super Admin: signs in to the WeSafety shell (/dashboard); a Super Admin page in a new tab is restored, not sent to sign-in",
+      "result": "PASS",
+      "detail": "/dashboard | /audit-logs"
+    },
+    {
+      "name": "13 portal, Super Admin and gated URLs without a session all end on /login (no portal content)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a stale cookie pair (session already ended): the restore asks once, gets 401, goes to /login and the cookies are cleared",
+      "result": "PASS",
+      "detail": "/login []"
+    },
+    {
+      "name": "affiliate: /admin/dashboard, /sales-agent/dashboard, /student/dashboard, /audit-logs opened in a new tab -> restored as affiliate, back on /affiliate/dashboard with \"You don't have access to that page.\", no error",
+      "result": "FAIL",
+      "detail": "/sales-agent/dashboard -> /affiliate/dashboard toast false ERROR"
+    },
+    {
+      "name": "agent: /affiliate/dashboard, /admin/team opened in a new tab -> restored as agent, back on /sales-agent/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "learner: /admin/dashboard, /sales-agent/leads opened in a new tab -> restored as learner, back on /student/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "admin: /student/dashboard, /affiliate/dashboard, /audit-logs opened in a new tab -> restored as admin, back on /admin/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "browser check ran to completion",
+      "result": "FAIL",
+      "detail": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:3151/login?\"\n============================================================\n    at signIn (C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-portal-integration-browser.cjs:67:11)\n    at async C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-portal-integration-browser.cjs:217:18"
+    }
+  ]
+}

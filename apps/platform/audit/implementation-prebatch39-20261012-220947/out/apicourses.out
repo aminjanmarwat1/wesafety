@@ -1,0 +1,135 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student role → 403
+  ✓ affiliate (no courses.view) → 403
+  ✓ sales agent cannot create → 403
+  ✓ admin/manager with courses.view → 200
+  ✓ write without CSRF token → 419 csrf_mismatch
+  ✓ non-JSON body → 415
+Permissions in the database
+  ✓ courses.view/create/edit/delete/archive exist once
+  ✓ no duplicate archive permission
+  ✓ admin granted all five course permissions by default
+Response format, list, search, filters, sort, pagination
+  ✓ standard {success, message, data}
+  ✓ 13 courses, page 1 of 2
+  ✓ status stats
+  ✓ row shape: id, uuid, code, category, instructor
+  ✓ enrollment counts + catalogue fields
+  ✓ no raw DB columns leaked
+  ✓ search by instructor name
+  ✓ search by short title
+  ✓ search by category name
+  ✓ LIKE wildcard escaped
+  ✓ category filter
+  ✓ status filter
+  ✓ delivery mode filter
+  ✓ featured filter
+  ✓ price range on effective price
+  ✓ sale price counts as the effective price
+  ✓ sort by price asc
+  ✓ sort by title asc
+  ✓ sort by enrollments desc
+  ✓ page 2
+  ✓ page clamped, bad per_page/sort ignored
+Details
+  ✓ GET /api/courses/{id}
+  ✓ enrollments from the Student module
+  ✓ sales / affiliates / activity sections
+  ✓ unknown id → 404
+  ✓ non-numeric id → 404
+Create + validation
+  ✓ invalid create → 422
+  ✓ field-level errors
+  ✓ duplicate title rejected
+  ✓ duplicate code rejected
+  ✓ invalid code format rejected
+  ✓ active needs price + 40-char description
+  ✓ sale price must be below price
+  ✓ admin creates a draft course
+  ✓ auto code, uuid, slug
+  ✓ normalised currency/intakes; drafts can't be featured
+  ✓ only Super Admin sets commission (admin's 15% ignored)
+  ✓ stored in MySQL with FKs
+  ✓ course created logged
+  ✓ Super Admin: custom code, commission, active + featured
+Update (partial, protected identifiers)
+  ✓ partial update keeps untouched fields
+  ✓ course code is protected
+  ✓ id / uuid ignored
+  ✓ admin cannot change commission
+  ✓ Super Admin can change commission
+  ✓ rename to an existing title rejected
+  ✓ no-op update is not logged
+  ✓ update log lists changed fields
+Status lifecycle
+  ✓ draft can't be deactivated
+  ✓ activate
+  ✓ active course can be featured
+  ✓ deactivate clears featured
+  ✓ archive
+  ✓ restore archived → active
+  ✓ courses.activated logged
+  ✓ courses.deactivated logged
+  ✓ courses.archived logged
+  ✓ activation checks completeness
+  ✓ status change through PUT uses the same rules
+  ✓ archived → inactive rejected
+Archive permission is separate (Roles & Permissions)
+  ✓ without courses.archive → 403
+  ✓ …also through PUT
+  ✓ edit actions still allowed
+  ✓ without courses.edit → PUT 403
+  ✓ view still allowed
+Student integration
+  ✓ student options read the same catalogue (statuses included)
+  ✓ archived courses hidden from student options
+  ✓ inactive course can't take enrollments
+  ✓ active course takes enrollments
+  ✓ archiving keeps enrollments
+  ✓ student profile still shows the archived course's enrollment
+Delete safety
+  ✓ course with enrollments can't be deleted
+  ✓ seeded course with history can't be deleted
+  ✓ duplicate → draft copy
+  ✓ delete needs courses.delete
+  ✓ unused course deleted + logged
+Image upload
+  ✓ PNG accepted, safe URL returned
+  ✓ only the relative path is stored in MySQL
+  ✓ image served to signed-in users
+  ✓ image not public
+  ✓ path traversal → 404
+  ✓ PHP disguised as PNG rejected (content check)
+  ✓ GIF/other types rejected
+  ✓ declared type must match the contents
+  ✓ size limit enforced
+  ✓ failed uploads keep the current image
+  ✓ replacing deletes the old file
+  ✓ image removed
+  ✓ image updates logged
+Categories
+  ✓ list with counts, in sort order
+  ✓ duplicate name rejected (case-insensitive)
+  ✓ validation
+  ✓ create category
+  ✓ update (partial)
+  ✓ category with courses needs a target
+  ✓ category delete needs courses.delete
+  ✓ courses moved, category deleted
+  ✓ courses.category_created logged
+  ✓ courses.category_updated logged
+  ✓ courses.category_deleted logged
+Instructors
+  ✓ list with counts
+  ✓ validation
+  ✓ create instructor
+  ✓ duplicate email rejected
+  ✓ update (partial)
+  ✓ instructor with courses can't be removed
+  ✓ unused instructor removed
+No sensitive data / raw errors
+  ✓ course logs carry no sensitive data
+  ✓ malformed JSON → clean 400
+  ✓ wrong types → 422, no DB errors
+120 passed, 0 failed

@@ -1,0 +1,23 @@
+/* Stage 1.3.10 — online sending for the website enquiry forms (enquiry-forms.js). Uses the site's own colours and
+   type scale; only applies to forms switched to online mode (.enq-online). */
+.enq-online .enq-block{display:grid;gap:10px;margin:18px 0 8px}
+.enq-online .enq-check{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:var(--font-caption,13px);line-height:1.6;color:var(--muted,#586b76);font-weight:400;margin:0}
+.enq-online .enq-check input{margin-top:3px;flex-shrink:0;width:auto;min-height:0}
+.enq-online .enq-privacy{font-size:var(--font-caption,13px);line-height:1.6;color:var(--muted,#586b76);margin:0}
+.enq-online .enq-privacy a{color:var(--navy2,#1d4963);text-decoration:underline;text-underline-offset:2px}
+.enq-online .enq-version{display:inline-block;color:var(--muted,#586b76);opacity:.85}
+.enq-online .enq-turnstile{min-height:65px;max-width:100%;overflow:hidden}
+.enq-online .enq-hp{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.enq-online .enq-alert{margin:12px 0;padding:12px 14px;border-left:3px solid #b42318;border-radius:6px;background:#fef3f2;color:#7a271a;font-size:14px;line-height:1.55}
+.enq-online .enq-alert[hidden]{display:none!important}
+.enq-online .enq-alert p{margin:0 0 6px;font-size:14px;color:inherit}
+.enq-online .enq-alert p:last-of-type{margin-bottom:0}
+.enq-online .enq-alert .button{margin-top:10px}
+.enq-online .enq-field-error{display:block;margin-top:5px;color:#b42318;font-size:12.5px;font-weight:500;line-height:1.4}
+.enq-online [aria-invalid="true"]{border-color:#b42318!important;outline-color:#b42318}
+.enq-online button[aria-busy="true"]{opacity:.72;cursor:progress}
+.enq-online .enq-success{padding:22px 24px;border:1px solid var(--line,#dce5e8);border-left:4px solid var(--mintdark,#25795f);border-radius:10px;background:var(--pale,#f3f7f7);outline:none}
+.enq-online .enq-success h3{margin:0 0 8px;color:var(--ink,#142735)}
+.enq-online .enq-success p{margin:0 0 14px;color:var(--muted,#586b76)}
+.enq-online.enq-sent>:not(.enq-success){display:none!important}
+@media (max-width:640px){.enq-online .enq-success{padding:18px}.enq-online .enq-alert .button{width:100%}}

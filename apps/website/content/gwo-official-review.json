@@ -1,0 +1,42 @@
+{
+  "checked": "2026-10-22",
+  "sources": [
+    "https://www.globalwindsafety.org/standards/basic-safety-training-standard",
+    "https://online.flippingbook.com/view/984936413/",
+    "https://www.globalwindsafety.org/winda/winda-for-delegates"
+  ],
+  "userFiles": [
+    "GWO Basic Safety Training For onshore EN.docx",
+    "GWO Basic Safety Training For offshore EN.docx",
+    "GWO Sea Survival EN.docx"
+  ],
+  "courses": [
+    {
+      "id": "global-55",
+      "title": "GWO Basic Safety Training for Offshore",
+      "oldTitle": "GWO Basic Safety Training for offshore",
+      "duration": "5 modules; timetable confirmed"
+    },
+    {
+      "id": "global-56",
+      "title": "GWO Basic Safety Training for Onshore",
+      "oldTitle": "GWO Basic Safety Training for Onshore",
+      "duration": "4 modules; timetable confirmed"
+    },
+    {
+      "id": "global-57",
+      "title": "GWO Sea Survival",
+      "oldTitle": "GWO Sea Survival",
+      "duration": "7 h 25 min contact time"
+    }
+  ],
+  "corrections": [
+    "Onshore: four modules; remove Sea Survival copied into source document.",
+    "Offshore: five modules; Sea Survival standalone is one module.",
+    "Replace unsupported 50 hours per module and assignment-only assessment.",
+    "Use per-module initial contact times from V20 table 5.4.1. Table individual times sum to 35h45 but printed overall total is 36h10; do not silently resolve discrepancy. Complete package timetable must be confirmed with provider.",
+    "Old Download PDF points to V13 2019; current linked flippingbook V20 used.",
+    "Keep all existing fees; online price key labelled blended with onsite practical, not online-only completion.",
+    "WINDA and 24-month validity explained; no job guarantee or automatic authorisation."
+  ]
+}

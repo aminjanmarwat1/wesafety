@@ -1,0 +1,5 @@
+﻿- Super Admin: landed /dashboard | 21/21 pages OK | errors: none
+- Admin: landed /admin/dashboard | 20/20 pages OK | errors: none
+- Affiliate: landed /affiliate/dashboard | 13/13 pages OK | errors: none
+- Sales Agent: landed /sales-agent/dashboard | 15/15 pages OK | errors: none
+- Learner: landed /student/dashboard | 12/12 pages OK | errors: none

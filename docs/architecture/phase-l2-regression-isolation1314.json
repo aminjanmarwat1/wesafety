@@ -1,0 +1,158 @@
+{
+  "suite": "Stage 1.3.14 Sales Agent isolation",
+  "ranAt": "2026-12-23T14:45:52.049Z",
+  "pass": 30,
+  "fail": 0,
+  "results": [
+    {
+      "name": "setup: the fixture agent exists, and the test DB has an enrollment and an order belonging to someone else",
+      "result": "PASS",
+      "detail": "agent true, other enrollment 1, other order true, own enrollment 0"
+    },
+    {
+      "name": "agent GET /api/lms/enrollments?status=all -> 403, no other learner's hand-off data",
+      "result": "PASS",
+      "detail": "status 403, leaked false"
+    },
+    {
+      "name": "agent GET /api/lms/enrollments -> 403, no other learner's hand-off data",
+      "result": "PASS",
+      "detail": "status 403, leaked false"
+    },
+    {
+      "name": "agent GET /api/lms/log -> 403, no other learner's hand-off data",
+      "result": "PASS",
+      "detail": "status 403, leaked false"
+    },
+    {
+      "name": "agent GET /api/lms/overview -> 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/lms/courses -> 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/lms/mappings -> 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/lms/settings -> 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent POST /api/lms/enrollments/sync -> 403, nothing changed",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent POST /api/lms/enrollments/{other}/retry -> 403, nothing changed",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/enrollments -> 200 and every row is one of their own customers' enrollments",
+      "result": "PASS",
+      "detail": "status 200, rows 0, own 0, foreign 0"
+    },
+    {
+      "name": "agent GET another agent's enrollment -> 404 (reported like a missing one)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "name": "agent GET /api/orders -> 200 and every row is their own sale",
+      "result": "PASS",
+      "detail": "status 200, rows 0, own 0"
+    },
+    {
+      "name": "agent GET another agent's order -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "name": "agent GET /api/students -> 403 (no such permission)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/enquiries -> 403 (no such permission)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/team -> 403 (no such permission)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent GET /api/sales-agents -> 403 (no such permission)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "agent's own portal page GET /api/sales/enrollments still works (200)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "admin GET /api/lms/enrollments -> 200 with the planted hand-off rows",
+      "result": "PASS",
+      "detail": "status 200, rows 1"
+    },
+    {
+      "name": "admin GET /api/lms/log -> 200 with the planted log rows",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "support GET /api/lms/enrollments -> 200 with the planted hand-off rows",
+      "result": "PASS",
+      "detail": "status 200, rows 1"
+    },
+    {
+      "name": "support GET /api/lms/log -> 200 with the planted log rows",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "sa GET /api/lms/enrollments -> 200 with the planted hand-off rows",
+      "result": "PASS",
+      "detail": "status 200, rows 1"
+    },
+    {
+      "name": "sa GET /api/lms/log -> 200 with the planted log rows",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "finance GET /api/lms/enrollments -> 403 (no enrollments.view)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "marketing GET /api/lms/enrollments -> 403 (no enrollments.view)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "name": "Super Admin GET /api/lms/settings -> 200 and never returns an API key value",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "refused requests changed no hand-off row (status and attempts as planted)",
+      "result": "PASS",
+      "detail": "1 of 1"
+    },
+    {
+      "name": "clean-up: every planted row removed",
+      "result": "PASS",
+      "detail": "0 left"
+    }
+  ]
+}

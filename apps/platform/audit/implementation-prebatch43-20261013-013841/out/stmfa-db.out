@@ -1,0 +1,13 @@
+﻿PASS mobile genuine unenrolled state
+PASS real manual authenticator setup
+PASS UI activation and persisted enrollment
+PASS one-time recovery display protects unsaved codes
+PASS reload persists status without redisplaying secrets
+PASS password alone stays outside authenticated portal
+PASS browser recovery sign-in consumes one persisted code
+PASS used recovery code rejected by real login UI
+PASS real recovery rotation shows fresh codes once
+PASS authenticated UI removal clears factor and recovery hashes
+PASS MFA status failure offers retry
+PASS no browser application exceptions
+12 passed, 0 failed

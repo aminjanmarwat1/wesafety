@@ -1,0 +1,35 @@
+﻿1. Super Admin analytics: headline from the server
+  ✓ Net revenue = API (PKR 1,885,100)
+  ✓ period 15 Jul 2026 – 12 Oct 2026 vs 16 Apr 2026 – 14 Jul 2026
+  ✓ New students = API
+  ✓ the old mock analytics page is gone
+2. Super Admin analytics: sections and filters
+  ✓ orders section: placed = API
+  ✓ 12 months, no comparison: agent revenue = API and no 'vs' period
+  ✓ agent table lists Ali Raza
+  ✓ commission earned = API
+3. Super Admin dashboard: overview widgets are real
+  ✓ Net Revenue (30 days) = API (PKR 443,700)
+  ✓ orders and active affiliates from the API
+  ✓ no mock dashboard figures (PKR 2,480,000 / 1,248 orders)
+  ✓ recent orders start with ORD-10062
+  ✓ top course: NEBOSH International General Certificate
+4. Admin dashboard: KPIs, tasks and today
+  ✓ total students and pending enrollments = API
+  ✓ pending tasks: 9 open
+  ✓ today's summary uses real queues
+  ✓ no invented tickets, task progress or mock orders
+  ✓ Review opens the record (/admin/orders/ORD-10073)
+5. Admin dashboard: ranges
+  ✓ today's figures
+6. Admin analytics
+  ✓ 30-day analytics = API
+7. Sales agent, affiliate and learner: no analytics
+  ✓ sales@example.com: analytics → 403
+  ✓ affiliate@tstpartner.com: analytics → 403
+  ✓ student@example.com: analytics → 403
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+25 passed, 0 failed

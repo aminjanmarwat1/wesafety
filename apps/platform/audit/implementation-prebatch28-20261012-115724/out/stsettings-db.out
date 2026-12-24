@@ -1,0 +1,50 @@
+﻿1. Learner: notifications, learning preferences, disabled controls, real sessions
+  ✓ email preference is honest about delivery
+  ✓ reward notifications off — saved in notification_preferences
+  ✓ course view saved in user_preferences
+  ✓ no retired course-player settings (autoplay, resume)
+  ✓ the saved value is shown after a reload
+  ✓ General: disabled with an honest note
+  ✓ Privacy: disabled with an honest note
+  ✓ real sessions: this browser + the phone signed in through the API
+  ✓ no IP addresses or invented sessions
+  ✓ that device is really signed out (session revoked in MySQL)
+2. Affiliate: notifications saved, unsupported sections disabled, real programme rules
+  ✓ campaign notifications off — saved
+  ✓ payout rules from the server (no invented schedule)
+  ✓ payout preferences disabled with a note
+  ✓ attribution window from config; tracking choices disabled
+  ✓ real sessions, no demo wording
+3. Sales agent: display and sales preferences saved and applied
+  ✓ theme saved in user_preferences
+  ✓ dark theme applied to the portal
+  ✓ default lead priority saved
+  ✓ follow-up reminder timing disabled (fixed for everyone)
+  ✓ General disabled
+4. Admin: start page, display, programme preferences, real limits
+  ✓ unsupported general controls disabled
+  ✓ start page saved in user_preferences
+  ✓ limits from the server configuration
+  ✓ personal commission preferences disabled
+  ✓ email/digest choices are honest about delivery
+  ✓ signing in again lands on the saved start page
+5. Admin profile: real contact edit, sessions, 2FA not available
+  ✓ no invented manager, employee id, sessions or activity
+  ✓ real email; two-factor shown as not available
+  ✓ phone and city saved to MySQL
+  ✓ page and activity show the change
+  ✓ real sessions, no IPs
+6. Super Admin: real platform values, own notifications and security
+  ✓ no invented values (Raast, Strict 2FA, webhook 200 OK…)
+  ✓ currency, time zone and password policy from the server
+  ✓ maintenance mode / 2FA shown as not available
+  ✓ commission programme values from the server
+  ✓ Super Admin sessions and sign-in history
+7. Mobile: settings fit 390px
+  ✓ no horizontal scroll on /student/settings?section=security
+  ✓ no horizontal scroll on /student/settings?section=learning
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+40 passed, 0 failed

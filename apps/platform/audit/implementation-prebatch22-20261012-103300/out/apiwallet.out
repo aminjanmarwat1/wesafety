@@ -1,0 +1,165 @@
+﻿  (finance login unavailable: login bilal.ahmed@tstpartner.com: {"success":false,"message":"There's no portal for the Finance role yet. Contact your a )
+Authentication / authorization
+  ✓ anonymous → 401 on /api/wallets
+  ✓ anonymous → 401 on /api/wallet
+  ✓ student → 403 on the staff wallet list
+  ✓ affiliate → 403 on the staff wallet list
+  ✓ sales agent → 403 on the staff wallet list
+  ✓ learner has no wallet (403)
+  ✓ sales agent → 403 on the affiliate wallet endpoint (their wallet is in the Sales portal)
+  ✓ sales agent can't use the affiliate wallet endpoint
+  ✓ admin: view only (wallets.view; no adjust/manage)
+  ✓ staff have no own wallet (403)
+  ✓ default grants: Super Admin full, Admin + Finance view only, Sales Agent / Student none
+  ✓ write without CSRF → 419
+  ✓ no endpoint sets a balance or edits the ledger (PUT /api/wallets/{id})
+  ✓ no endpoint sets a balance or edits the ledger (PATCH /api/wallets/{id})
+  ✓ no endpoint sets a balance or edits the ledger (DELETE /api/wallets/{id})
+  ✓ no endpoint sets a balance or edits the ledger (POST /api/wallets)
+  ✓ no endpoint sets a balance or edits the ledger (DELETE /api/wallets/{id}/transactions/1)
+  ✓ no endpoint sets a balance or edits the ledger (PUT /api/wallets/{id}/balance)
+One wallet per affiliate
+  ✓ every affiliate has a wallet
+  ✓ never two wallets for one affiliate
+  ✓ no sales agent wallets
+  ✓ database refuses a second wallet for the same affiliate
+  ✓ database refuses an invalid currency
+  ✓ staff-created affiliate gets an empty PKR wallet
+  ✓ wallet creation logged
+  ✓ self-registered (pending) affiliate gets a wallet too
+Retrieval, statistics, listing (staff)
+  ✓ list totals match the database
+  ✓ no password hashes, payout accounts or internal ids in the list
+  ✓ row: affiliate, balances and last transaction
+  ✓ search by partner code
+  ✓ search by wallet id
+  ✓ affiliate filter
+  ✓ balance filter (zero)
+  ✓ currency filter, sort by name, pagination
+  ✓ currency filter excludes other currencies
+  ✓ stats: 12-month cash flow, ledger totals, recent, largest balances
+  ✓ detail: wallet, ledger check, Super Admin can adjust
+  ✓ detail for admin: no adjust
+  ✓ unknown wallet → 404
+  ✓ wallet ledger, paginated
+  ✓ global ledger: type filter (counts unfiltered)
+  ✓ global ledger: wallet + direction filter
+  ✓ global ledger: search by commission id
+  ✓ global ledger: date range
+Affiliate: own wallet only
+  ✓ affiliate gets their real wallet
+  ✓ affiliate view hides staff/admin information
+  ✓ /api/affiliates/me/wallet
+  ✓ /api/wallet/stats
+  ✓ own wallet by id
+  ✓ another affiliate's wallet by id → 404 (Test 10)
+  ✓ staff wallet endpoint → 403 for affiliates
+  ✓ another wallet's ledger → 403
+  ✓ affiliate ledger ignores ?affiliate=/?wallet= and hides internal fields
+  ✓ each affiliate sees only their own wallet
+Test 1 — pending commission doesn't increase available
+  ✓ paid order → pending commission (4,200)
+  ✓ available unchanged; pending +4,200; no ledger entry
+  ✓ affiliate sees it in pending, with its release date
+Test 2 — available credits the wallet exactly once
+  ✓ commission approved early → available
+  ✓ available +4,200, pending −4,200, lifetime earned +4,200
+  ✓ one commission_available credit, keyed commission_available:{uuid}
+  ✓ ledger row records the balance before and after
+  ✓ credit logged (actor = who approved)
+Test 3 — repeated sweeps / requests don't duplicate
+  ✓ approving twice → 422, still one credit
+  ✓ dashboard / list reloads don't post again
+  ✓ validation sweep from 4 concurrent requests → exactly one credit
+  ✓ sweep credit logged as the system
+  ✓ re-running the backfill (migrate --seed) posts nothing
+Test 4 — partial refund → proportional reversal
+  ✓ 25% refund recorded
+  ✓ commission_reversal of 550 (25% of 2,200), booked against the refund adjustment
+  ✓ available −550, lifetime earned unchanged, lifetime reversed +550
+  ✓ deterministic reversal reference
+  ✓ the original credit stays in the ledger
+Test 5 — full refund reverses the rest
+  ✓ remaining 1,650 reversed; commission reversed
+  ✓ net 0 for the commission; lifetime reversed +2,200 in total
+Test 6 — duplicate refund / reversal is idempotent
+  ✓ refunding more than was paid → rejected, no wallet entry
+  ✓ reversing an already reversed commission → 422, no wallet entry
+  ✓ re-running order sync (recalculate) posts nothing
+Test 7 — cancelled order → no wallet credit
+  ✓ unpaid order cancelled → no commission, no wallet entry
+Test 8 — rejected referral reverses an available commission
+  ✓ referral rejected → commission reversed
+  ✓ wallet debited the 1,800 that was credited
+  ✓ reversal described and logged
+Test 9 — restored referral restores the commission
+  ✓ referral restored → commission available again
+  ✓ commission_reinstatement credit: balance, earned and reversed back where they were
+  ✓ reinstatement logged
+Tests 11 & 12 — adjustments: Super Admin only, reason and notes required
+  ✓ admin can't adjust (403)
+  ✓ affiliate can't adjust (403)
+  ✓ sales agent can't adjust (403)
+  ✓ student can't adjust (403)
+  ✓ admin can't put a wallet on hold
+  ✓ reason required
+  ✓ notes required
+  ✓ reason must match the direction's list
+  ✓ invalid amount "0" → 422
+  ✓ invalid amount "-5" → 422
+  ✓ invalid amount "12.345" → 422
+  ✓ invalid amount "abc" → 422
+  ✓ invalid amount "10000001" → 422
+  ✓ invalid amount "" → 422
+  ✓ direction must be credit or debit
+  ✓ a debit can't exceed the available balance (never negative)
+  ✓ invalid requests post nothing
+  ✓ valid credit → 201; backend computes the balance (client values ignored)
+  ✓ immutable ledger row with reason, notes and author; lifetime earned untouched
+  ✓ adjustment activity-logged (notes not copied into the log)
+  ✓ same idempotency key again → returns the first transaction, nothing new
+  ✓ affiliate sees the reason, not the staff notes or learner emails
+  ✓ staff see the notes and author
+  ✓ valid debit → 201
+Decimal safety
+  ✓ 0.10 + 0.20 = exactly 0.30 more (DECIMAL, no float drift)
+  ✓ every money column is DECIMAL
+Hold / release
+  ✓ hold needs a reason
+  ✓ put on hold (logged)
+  ✓ affiliate sees the hold, not the internal reason
+  ✓ commissions are still credited while on hold
+  ✓ already on hold → 422
+  ✓ released (logged)
+Test 13 — a failed wallet posting rolls back the whole operation
+  ✓ approval fails with a generic 5xx (no raw database error)
+  ✓ commission still pending, nothing logged
+  ✓ wallet balances and ledger unchanged
+  ✓ a failing adjustment changes nothing
+  ✓ after the failure clears, the same approval credits once
+Test 14 — a wallet can never go negative (shortfall → amount owed)
+  ✓ available reduced to 500
+  ✓ 2,200 reversal against 500: full reversal recorded, available 0, 1,700 owed
+  ✓ wallet: available 0, owed 1,700 (shortfall logged)
+  ✓ database refuses a negative balance, or a balance while money is owed
+  ✓ affiliate sees available 0 and the amount owed
+  ✓ no debit while nothing is available
+  ✓ next 1,800 credit first repays the 1,700 owed → available 100
+  ✓ restoring the clawed-back commission reinstates it
+Test 15 — ledger history is immutable
+  ✓ UPDATE on wallet_transactions refused by the database
+  ✓ DELETE on wallet_transactions refused by the database
+  ✓ wallets can't be deleted
+  ✓ history unchanged
+  ✓ a ledger row whose balances don't add up is refused (CHECK)
+  ✓ a commission credit can't be a debit (CHECK)
+Reconciliation
+  ✓ every wallet reconciles from its ledger
+  ✓ a tampered total is reported
+  ✓ …logged, and not silently overwritten
+  ✓ CLI reconciliation: all wallets reconcile (exit 0)
+  ✓ wallet detail ledger check ok
+Payout compatibility
+  ✓ no payout records created
+  ✓ nothing paid: no payout ledger rows, no paid commissions, lifetime paid 0
+apiwallet: 142 passed, 0 failed

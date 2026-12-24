@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),T=require('../scripts/culture-vm.cjs'),p=structuredClone(require('../public/culture-step3-complete-example.json'));
+T.setStep3Example(p);Object.assign(T.govUi(p.id),{open:true,dimension:'A2D1'});T.hsUi(p.id).view='strategy';T.hsUi(p.id).overview='matrix';
+const before=JSON.stringify(p),html=T.govRender(p);assert(html.includes('Interactive Hoshin Kanri X-Matrix'));assert(html.indexOf('hx-workspace')<html.indexOf('Strategy register &amp; administration')||html.includes('Strategy register & administration'));
+const matrix=T.hxMatrix(p);assert(!matrix.includes('<details'));for(const arm of ['hx-top','hx-left','hx-right','hx-bottom','hx-owners','hx-center'])assert(matrix.includes(arm));assert.equal((matrix.match(/class="hx-corner"/g)||[]).length,4);assert(!matrix.includes('undefined'));assert(matrix.includes('Derived through annual objective'));assert(matrix.includes('data-kind="priority"'));assert(matrix.includes('data-kind="objective"'));assert.equal(JSON.stringify(p),before);
+const marks=x=>(x.match(/class="hx-link hx-dot"/g)||[]).length;const n=marks(matrix);p.cultureGovernanceTools.objectives[0].strategicGoals=[];assert(marks(T.hxMatrix(p))<n,'Removing a stored link removes its direct and derived marks');
+p.cultureGovernanceTools.objectives=[];assert(T.hxMatrix(p).includes('No annual objectives yet.'));
+console.log('PASS visible X-Matrix, four quadrants, responsibility column, live direct/derived links, navigation IDs, no mutation and empty state.');

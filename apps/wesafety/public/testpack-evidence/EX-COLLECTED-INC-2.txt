@@ -1,0 +1,8 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · collected incident report 2
+Date: 2026-09-10
+Scope: SYNTHETIC · existing customer report received for assessor review
+
+SYNTHETIC EXAMPLE ONLY. Received mock incident report INC-EX-2. Assessor checked chronology, root causes, assigned corrective actions, lesson-sharing records and effectiveness verification. Action is in progress; effectiveness is not established.

@@ -1,0 +1,13 @@
+﻿PASS sound toggle is available and off for a new staff account
+PASS sound consent persists in the disposable database
+PASS saved sound preference survives reload
+PASS existing unread notifications do not play on load
+PASS audio is unlocked by a user gesture
+PASS a new unread delivery plays one tone
+PASS repeated polling does not replay
+PASS an older row marked unread stays silent
+PASS sound opt-out persists
+PASS no tone after opting out
+PASS notification settings fit a 390px viewport
+PASS no browser page exceptions during the sound workflow
+12 passed, 0 failed

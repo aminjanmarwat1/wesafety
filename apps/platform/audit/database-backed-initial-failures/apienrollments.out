@@ -1,0 +1,115 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student role → 403
+  ✓ affiliate → 403
+  ✓ sales agent with enrollments.view → 200
+  ✓ admin/manager → 200
+  ✓ write without CSRF → 419
+Permissions in the database
+  ✓ six enrollment permissions, no duplicates
+  ✓ admin defaults
+List, search, filters, sort, pagination
+  ✓ standard response format
+  ✓ first page of 79
+  ✓ stats match MySQL
+  ✓ row shape
+  ✓ no raw columns
+  ✓ default sort: newest enrollment first
+  ✓ search by student learner number
+  ✓ search by student name
+  ✓ search by student email
+  ✓ search by enrollment number
+  ✓ search by course code
+  ✓ search by course title
+  ✓ LIKE wildcard escaped
+  ✓ student filter
+  ✓ course filter (id)
+  ✓ course filter (code)
+  ✓ status filter
+  ✓ intake filter
+  ✓ source filter
+  ✓ completion filter
+  ✓ enrollment date from
+  ✓ enrollment date to
+  ✓ progress range
+  ✓ sort by progress desc
+  ✓ sort by student asc
+  ✓ sort by expected completion (estimated from course duration)
+  ✓ page 2
+  ✓ page clamped, bad per_page/sort ignored
+Options
+  ✓ form options
+  ✓ student search for the picker
+Details
+  ✓ GET /api/enrollments/{id}
+  ✓ student + course details
+  ✓ enrollment fields + its order reference
+  ✓ timeline + activity
+  ✓ lookup by UUID
+  ✓ unknown → 404
+  ✓ malformed id → 404
+Create — validation
+  ✓ required fields
+  ✓ invalid student + course
+  ✓ draft course rejected
+  ✓ inactive course rejected
+  ✓ archived course rejected
+  ✓ archiving the course kept its enrollments
+  ✓ field-level errors
+  ✓ start before enrollment date rejected
+  ✓ expected completion before start rejected
+  ✓ recording a completion needs enrollments.complete
+  ✓ unknown order reference rejected
+  ✓ suspended student can't be enrolled
+Create — success + duplicate protection
+  ✓ created
+  ✓ defaults: active, trainer from course, start = today, estimated end
+  ✓ stored in MySQL with UUID + audit columns
+  ✓ enrollment created logged (actor + target)
+  ✓ duplicate current enrollment rejected
+  ✓ no duplicate row created
+  ✓ pending enrollment by course code, past date, no start yet
+  ✓ record a past completion (no certificate generated)
+  ✓ certificate status reported, not invented
+Order reference (existing orders only)
+ERROR 1265 (01000) at line 1: Data truncated for column 'status' at row 1
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+Error: Command failed: C:\xampp\mysql\bin\mysql.exe -uroot tst_partner_platform_test -N -e INSERT INTO orders (uuid, order_number, student_id, subtotal, total, status, placed_at) VALUES (UUID(), 'ORD-T-1001', 1, 78000, 78000, 'paid', UTC_TIMESTAMP())
+ERROR 1265 (01000) at line 1: Data truncated for column 'status' at row 1
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at execFileSync (node:child_process:918:15)
+    at sql (file:///C:/Users/Amin%20Jan%20Marwat/AppData/Local/Temp/claude/c--xampp-htdocs-nexus-tst-loyalty-main/d404e7c7-a4fe-49ce-835c-788e25169f83/scratchpad/drive/apienrollments.mjs:13:20)
+    at file:///C:/Users/Amin%20Jan%20Marwat/AppData/Local/Temp/claude/c--xampp-htdocs-nexus-tst-loyalty-main/d404e7c7-a4fe-49ce-835c-788e25169f83/scratchpad/drive/apienrollments.mjs:212:1
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(75) [Uint8Array] [
+       69,  82,  82,  79,  82,  32,  49,  50,  54,  53,  32,  40,
+       48,  49,  48,  48,  48,  41,  32,  97, 116,  32, 108, 105,
+      110, 101,  32,  49,  58,  32,  68,  97, 116,  97,  32, 116,
+      114, 117, 110,  99,  97, 116, 101, 100,  32, 102, 111, 114,
+       32,  99, 111, 108, 117, 109, 110,  32,  39, 115, 116,  97,
+      116, 117, 115,  39,  32,  97, 116,  32, 114, 111, 119,  32,
+       49,  13,  10
+    ]
+  ],
+  pid: 40844,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(75) [Uint8Array] [
+     69,  82,  82,  79,  82,  32,  49,  50,  54,  53,  32,  40,
+     48,  49,  48,  48,  48,  41,  32,  97, 116,  32, 108, 105,
+    110, 101,  32,  49,  58,  32,  68,  97, 116,  97,  32, 116,
+    114, 117, 110,  99,  97, 116, 101, 100,  32, 102, 111, 114,
+     32,  99, 111, 108, 117, 109, 110,  32,  39, 115, 116,  97,
+    116, 117, 115,  39,  32,  97, 116,  32, 114, 111, 119,  32,
+     49,  13,  10
+  ]
+}
+Node.js v22.14.0

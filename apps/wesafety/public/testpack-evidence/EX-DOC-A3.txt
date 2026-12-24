@@ -1,0 +1,18 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A3 · document review
+Date: 2026-10-12
+Scope: SYNTHETIC · six mock records sampled
+
+SYNTHETIC EXAMPLE ONLY. Mock policy, meeting minutes, training and follow-up records support the following scenario 3 checks:
+A3D1-K207: Manpower planning accounts for contingencies to address abnormal operating conditions, periods of high workload and/ or staff movement.
+A3D1-K210: A work scheduling system is used to ensure that tasks performed in adjacent work areas are co-ordinated to avoid potential conflicts.
+A3D1-K213: Manpower resources are adequate to meet the requirements of both business operations and WSH assurance.
+A3D1-K216: WSH performance recognition balances incentives/ rewards for good WSH performance with a just/ fair disciplinary process for dealing with safety violations.
+A3D1-K219: Risk assessments and/ or hazard & operability studies are used to develop contingency plans and actions.
+A3D1-K222: Incidents, near misses and accidents are investigated by management to uncover root causes and contributing factors so that enhancements can be made and lessons shared with all stakeholders.
+A3D1-K225: An anonymous/ amnesty WSH incident reporting system is implemented to gather information and learn from adverse workplace events.
+A3D2-K237: Proposed changes to work plans, equipment and processes must be reviewed by a technically competent management committee to validate the underlying assumptions, operability and potential WSH impact.
+A3D2-K240: The effectiveness of the WSH reporting system is reviewed regularly and the necessary enhancements made.
+This is fabricated test evidence, not an assessment of TST Education.

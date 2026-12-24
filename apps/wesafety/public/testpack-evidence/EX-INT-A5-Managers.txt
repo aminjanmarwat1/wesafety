@@ -1,0 +1,25 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A5 · Managers interview
+Date: 2026-10-12
+Scope: SYNTHETIC · training centre · Managers · three fictional interviewees
+
+SYNTHETIC EXAMPLE ONLY. No actual staff were interviewed.
+Question: Describe a recent example of how these practices operate.
+Response: The fictional team described routine involvement, clear responsibilities and feedback after concerns.
+Probe: What happened under time pressure, and who can corroborate this?
+Response: The fictional supervisor described escalation and a documented follow-up.
+Scenario 3 verification points simulated in this note:
+A5D1-K342: Stakeholders participate actively in WSH Committees and their enhancement initiatives, such as SIT, WIT, RA and RM.
+A5D1-K345: WSH knowledge and best practices are shared with other work groups and co-workers, e.g. stakeholders will voluntarily teach their co-worker how to perform a task safely if help is needed.
+A5D2-K363: Stakeholders accept that it is their duty and responsibility to report unsafe actions and/ or adverse events.
+A5D3-K381: WSH performance of stakeholders is monitored and assessed, and feedback is given on how performance could be improved.
+A5D3-K384: Management response after an incident focuses on addressing the cause of the incident rather than the assignment of blame.
+A5D3-K387: Functional teams are empowered with the authority to propose, review and implement WSH enhancement initiatives.
+A5D3-K390: Management fosters a climate that encourages communication and teamwork.
+A5D3-K393: WSH performance is part of stakeholder and department appraisals.
+A5D3-K396: WSH performance recognition balances incentives/ rewards for good WSH performance with a just/ fair disciplinary process for dealing with safety violations.
+A5D3-K399: Management encourages stakeholders to voice their WSH concerns and challenge and/ or report unsafe acts.
+A5D3-K402: An anonymous/ amnesty WSH incident reporting system is implemented to gather information and learn from adverse workplace events.
+Contradictions: Improvement is needed to demonstrate consistent preventive and organisation-wide practice at higher scenarios.

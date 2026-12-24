@@ -1,0 +1,1219 @@
+[
+  {
+    "id": "short-001",
+    "title": "Award in Hazard Identification and Control Selection",
+    "parent": "training:hira",
+    "sourceModules": [
+      "2 · Hazard identification",
+      "4 · Control planning"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-002",
+    "title": "Award in Workplace Risk Assessment and Prioritisation",
+    "parent": "training:hira",
+    "sourceModules": [
+      "3 · Risk assessment",
+      "4 · Control planning",
+      "5 · Documentation and review"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-003",
+    "title": "Award in Incident Evidence and Event Reconstruction",
+    "parent": "training:investigation",
+    "sourceModules": [
+      "Part 1 · Incident/Accident Investigation"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-004",
+    "title": "Award in Incident Cause Analysis with 5 Why",
+    "parent": "training:investigation",
+    "sourceModules": [
+      "Part 2 · Root Cause Analysis"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-005",
+    "title": "Award in Corrective Actions and Recurrence Prevention",
+    "parent": "training:investigation",
+    "sourceModules": [
+      "Part 2 · Root Cause Analysis",
+      "Practical application"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-006",
+    "title": "Award in Safety Observation and Feedback",
+    "parent": "training:bbs",
+    "sourceModules": [
+      "Module 3: Observation and Feedback",
+      "Module 5: Data Collection and Analysis"
+    ],
+    "sourceTopicBulletsUsed": 6,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-007",
+    "title": "Award in Toolbox Talks and Safety Communication",
+    "parent": "training:leadership",
+    "sourceModules": [
+      "3 · Communication, engagement and coaching"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-008",
+    "title": "Award in Safety Leadership and Worker Participation",
+    "parent": "training:culture",
+    "sourceModules": [
+      "Module 4: Leadership in Safety Culture Change",
+      "Module 6: Communication and Engagement"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-009",
+    "title": "Award in Hazardous Energy Control Awareness — LOTO",
+    "parent": "training:loto",
+    "sourceModules": [
+      "Module 1: Introduction to Hazardous Energy Sources",
+      "Module 2: Principles of Energy Control",
+      "Module 3: Identifying and Assessing Hazardous Energy",
+      "Module 4: Lockout/Tagout Procedures",
+      "Module 6: Training and Communication"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-010",
+    "title": "Award in PPE Selection, Inspection and Care",
+    "parent": "training:ppe",
+    "sourceModules": [
+      "Hazard assessment",
+      "Selection and compatibility",
+      "Inspection and equipment care"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-011",
+    "title": "Award in Working at Height Safety Awareness",
+    "parent": "training:height-rescue",
+    "sourceModules": [
+      "Module 1: Unsafe acts, unsafe conditions and work-at-height planning",
+      "Module 2: Hazards of working at height",
+      "Module 3: Fall-prevention and fall-protection methods",
+      "Module 7: Personal protective equipment for work at height"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-012",
+    "title": "Award in Confined Space Safety Awareness",
+    "parent": "training:confined-rescue",
+    "sourceModules": [
+      "Module 1: Confined-space definitions, types and risk management",
+      "Module 2: Confined-space hazards",
+      "Module 4: Entry permits and safe work arrangements",
+      "Module 6: Duties, responsibilities and competence",
+      "Module 7: Emergency and rescue procedures"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-013",
+    "title": "Award in Pressure Equipment and Boiler Abnormality Awareness",
+    "parent": "training:pressure-boiler",
+    "sourceModules": [
+      "Boiler control system",
+      "Boiler protection system",
+      "Boiler operation",
+      "Boiler incident and fault response"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-014",
+    "title": "Award in Defensive Driving and Hazard Anticipation",
+    "parent": "training:defensive-driving",
+    "sourceModules": [
+      "1 · Driver responsibilities and readiness",
+      "3 · Observation and hazard recognition",
+      "4 · Speed, spacing and vehicle control"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-015",
+    "title": "Award in Workplace Fire Prevention",
+    "parent": "training:fire",
+    "sourceModules": [
+      "1 · Fire principles and development",
+      "2 · Hazard recognition and prevention",
+      "3 · Detection, alarm and protective systems"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-016",
+    "title": "Award in Fire Warden and Evacuation Coordination",
+    "parent": "training:fire",
+    "sourceModules": [
+      "4 · Emergency roles and coordination",
+      "6 · Evacuation, drills and improvement"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-017",
+    "title": "Award in Hot Work Safety and Fire Watcher Duties",
+    "parent": "training:fire",
+    "sourceModules": [
+      "2 · Hazard recognition and prevention",
+      "4 · Emergency roles and coordination",
+      "5 · Initial firefighting equipment awareness"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-018",
+    "title": "Award in Chemical Spill Response Awareness",
+    "parent": "training:spill",
+    "sourceModules": [
+      "PART 1 – SPILL AWARENESS",
+      "PART 2 – INTERNATIONAL ENVIRONMENT SPILLAGE RESPONSE"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-019",
+    "title": "Award in Introduction to HAZID and Incident Scenarios",
+    "parent": "training:hazop",
+    "sourceModules": [
+      "HH2 · HAZID Studies"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-020",
+    "title": "Award in Introduction to HAZOP Guidewords and Deviations",
+    "parent": "training:hazop",
+    "sourceModules": [
+      "HH1 · HAZOP Studies"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-021",
+    "title": "Award in Management of Change Awareness — MOC",
+    "parent": "training:psm",
+    "sourceModules": [
+      "4 · Asset integrity, change and emergency readiness"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-022",
+    "title": "Award in Introduction to FMEA and Failure Prioritisation",
+    "parent": "training:fmea",
+    "sourceModules": [
+      "Introduction to FMEA",
+      "Design FMEA",
+      "Process FMEA"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-023",
+    "title": "Award in Equipment Root Cause Failure Analysis Awareness — RCFA",
+    "parent": "training:equipment-rcfa",
+    "sourceModules": [
+      "Investigation scope and failure context",
+      "Field investigation and evidence review",
+      "Structured causal-analysis tools",
+      "Hypotheses, system factors and cause conclusions"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-024",
+    "title": "Award in Mental Health and Stress Awareness",
+    "parent": "training:wellbeing",
+    "sourceModules": [
+      "1 · Understanding Wellbeing and its value",
+      "2 · Six practical routes to better Wellbeing"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-025",
+    "title": "Award in Work-related Stress Factors and Controls",
+    "parent": "training:stress",
+    "sourceModules": [
+      "1 · Understanding workplace stress",
+      "2 · Finding and assessing stress risks",
+      "3 · Prevention, support and continuous review"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-026",
+    "title": "Award in Workload Management and Burnout Prevention",
+    "parent": "training:stress",
+    "sourceModules": [
+      "1 · Understanding workplace stress",
+      "2 · Finding and assessing stress risks",
+      "3 · Prevention, support and continuous review"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-027",
+    "title": "Award in Fatigue Management and Recovery",
+    "parent": "training:wellbeing",
+    "sourceModules": [
+      "1 · Understanding Wellbeing and its value",
+      "2 · Six practical routes to better Wellbeing"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-028",
+    "title": "Award in Supportive Conversations and Psychological Safety",
+    "parent": "training:hsw-managers",
+    "sourceModules": [
+      "Risk and engagement",
+      "Wellbeing and action"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-029",
+    "title": "Award in Workplace Bullying and Harassment Prevention",
+    "parent": "training:stress",
+    "sourceModules": [
+      "1 · Understanding workplace stress",
+      "2 · Finding and assessing stress risks",
+      "3 · Prevention, support and continuous review"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-030",
+    "title": "Award in Team Wellbeing Planning",
+    "parent": "training:wellbeing",
+    "sourceModules": [
+      "2 · Six practical routes to better Wellbeing",
+      "3 · Planning and evaluating workplace improvements"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-031",
+    "title": "Award in Work-related Musculoskeletal Disorder Awareness",
+    "parent": "training:ergo",
+    "sourceModules": [
+      "Module 1: Introduction to Ergonomics",
+      "Module 2: Ergonomic Risk Factors",
+      "Module 3: Workplace Ergonomic Assessment",
+      "Module 4: Solutions and Interventions"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-032",
+    "title": "Award in ESG and Sustainability Awareness",
+    "parent": "global-96",
+    "sourceModules": [
+      "Module 1 · The origins of ESG",
+      "Module 2 · The evolving ESG landscape"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-033",
+    "title": "Award in ESG Material Topics and Objectives",
+    "parent": "global-96",
+    "sourceModules": [
+      "Module 5 · Integrating ESG into business strategy"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-034",
+    "title": "Award in Greenhouse Gas and Net Zero Awareness",
+    "parent": "global-95",
+    "sourceModules": [
+      "Module 4 · Decarbonisation: Achieving Net Zero"
+    ],
+    "sourceTopicBulletsUsed": 4,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-035",
+    "title": "Award in Circular Economy and Resource Efficiency",
+    "parent": "global-95",
+    "sourceModules": [
+      "Module 5 · Circular Economy and Sustainable Products",
+      "Module 9 · Sustainable Operations"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-036",
+    "title": "Award in Sustainable Supply Chain Awareness",
+    "parent": "global-95",
+    "sourceModules": [
+      "Module 10 · Sustainable Supply Chain"
+    ],
+    "sourceTopicBulletsUsed": 7,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-037",
+    "title": "Award in ESG Data Collection and Quality",
+    "parent": "global-96",
+    "sourceModules": [
+      "Module 8 · ESG and data quality: why it matters"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-038",
+    "title": "Award in ESG Leadership Ethics and Governance",
+    "parent": "global-97",
+    "sourceModules": [
+      "Module 1 · Introduction to corporate governance",
+      "Module 3 · Governance architecture",
+      "Module 5 · Culture",
+      "Module 8 · Risk"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-039",
+    "title": "Award in Sustainability Reporting CSRD and ESRS Overview",
+    "parent": "global-98",
+    "sourceModules": [
+      "Lesson 1 · The Origins and Legislative Foundations of the CSRD",
+      "Lesson 2 · Implications of the CSRD for Business Organisations",
+      "Lesson 3 · Preparing for CSRD: Key Implementation Steps for Businesses",
+      "Lesson 5 · Understanding the ESRS: European Sustainability Reporting Standards"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-040",
+    "title": "Award in Environmental Aspects and Impacts",
+    "parent": "training:environment",
+    "sourceModules": [
+      "1 · Environmental management context",
+      "2 · Aspects, impacts and risk priorities"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-041",
+    "title": "Award in Environmental Risk Assessment and Prioritisation",
+    "parent": "training:environment",
+    "sourceModules": [
+      "2 · Aspects, impacts and risk priorities"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-042",
+    "title": "Award in Environmental Compliance Obligation Awareness",
+    "parent": "training:environment",
+    "sourceModules": [
+      "1 · Environmental management context",
+      "4 · Monitoring, evidence and emergency readiness"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-043",
+    "title": "Award in Waste Segregation Storage and Control",
+    "parent": "training:environment",
+    "sourceModules": [
+      "3 · Operational controls and resource efficiency"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-044",
+    "title": "Award in Pollution Prevention in Production",
+    "parent": "training:environment",
+    "sourceModules": [
+      "2 · Aspects, impacts and risk priorities",
+      "3 · Operational controls and resource efficiency"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-045",
+    "title": "Award in Environmental Monitoring and Performance Awareness",
+    "parent": "training:environment",
+    "sourceModules": [
+      "4 · Monitoring, evidence and emergency readiness",
+      "5 · Objectives, engagement and improvement"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-046",
+    "title": "Award in Environmental Incident Reporting and Improvement",
+    "parent": "training:environment",
+    "sourceModules": [
+      "4 · Monitoring, evidence and emergency readiness",
+      "5 · Objectives, engagement and improvement"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-047",
+    "title": "Award in Food Safety and Microbiology Fundamentals",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "1 · An introduction to food safety",
+      "2 · Microbiology"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-048",
+    "title": "Award in Cross-contamination and Allergen Control",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "3 · Contamination hazards and controls"
+    ],
+    "sourceTopicBulletsUsed": 4,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-049",
+    "title": "Award in Food Handler Hygiene and Health",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "5 · Personal hygiene"
+    ],
+    "sourceTopicBulletsUsed": 4,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-050",
+    "title": "Award in Food Storage and Temperature Control",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "6 · The storage and temperature control of food",
+      "7 · Food spoilage and preservation"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-051",
+    "title": "Award in Food Premises Cleaning Disinfection and Pest Control",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "8 · The design and construction of food premises and equipment",
+      "9 · Cleaning and disinfection",
+      "10 · Pest management"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-052",
+    "title": "Award in HACCP and Food Safety Supervision Fundamentals",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "11 · Supervision of food safety",
+      "12 · Food safety management systems"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-053",
+    "title": "Award in Food Incident Reporting and Traceability",
+    "parent": "training:food-safety-l3",
+    "sourceModules": [
+      "4 · Food poisoning",
+      "12 · Food safety management systems",
+      "13 · Food safety legislation"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-054",
+    "title": "Award in First Aider Role Scene Safety and Calling for Help",
+    "parent": "global-114",
+    "sourceModules": [
+      "Introduction to first aid",
+      "Preparing to help"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-055",
+    "title": "Award in Initial Casualty Assessment Knowledge",
+    "parent": "global-115",
+    "sourceModules": [
+      "Emergency preparation and casualty assessment"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-056",
+    "title": "Award in Adult CPR and AED Awareness",
+    "parent": "global-114",
+    "sourceModules": [
+      "CPR, AED, and airway obstruction"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-057",
+    "title": "Award in Child and Infant CPR and Airway Obstruction Awareness",
+    "parent": "global-116",
+    "sourceModules": [
+      "Basic life support for adults and children",
+      "Basic life support for infants"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-058",
+    "title": "Award in Bleeding Wound and Shock Awareness",
+    "parent": "global-115",
+    "sourceModules": [
+      "Bleeding, shock and wound care"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-059",
+    "title": "Award in Burn and Chemical Exposure First Aid Knowledge",
+    "parent": "global-115",
+    "sourceModules": [
+      "Burns and traumatic injuries"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-060",
+    "title": "Award in Head Spinal and Limb Injury Awareness",
+    "parent": "global-115",
+    "sourceModules": [
+      "Burns and traumatic injuries"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-061",
+    "title": "Award in Common Medical Emergency Recognition",
+    "parent": "global-115",
+    "sourceModules": [
+      "Sudden illness and poisoning"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-062",
+    "title": "Award in Poisoning Bites and Stings Awareness",
+    "parent": "global-115",
+    "sourceModules": [
+      "Sudden illness and poisoning",
+      "Environmental and special emergencies"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-063",
+    "title": "Award in Heat Cold and Drowning Emergency Awareness",
+    "parent": "global-115",
+    "sourceModules": [
+      "Environmental and special emergencies"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-064",
+    "title": "Award in First Aid Team Coordination and Casualty Handover",
+    "parent": "global-115",
+    "sourceModules": [
+      "Emergency preparation and casualty assessment",
+      "Rescue coordination and disaster preparedness"
+    ],
+    "sourceTopicBulletsUsed": 0,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-065",
+    "title": "Award in Back Injury Prevention in Manual Handling",
+    "parent": "training:ergo",
+    "sourceModules": [
+      "Module 2: Ergonomic Risk Factors",
+      "Module 3: Workplace Ergonomic Assessment",
+      "Module 4: Solutions and Interventions"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-066",
+    "title": "Award in Office Ergonomics for Neck Shoulder Back and Wrist Comfort",
+    "parent": "training:ergo",
+    "sourceModules": [
+      "Module 2: Ergonomic Risk Factors",
+      "Module 3: Workplace Ergonomic Assessment",
+      "Module 4: Solutions and Interventions"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  },
+  {
+    "id": "short-067",
+    "title": "Award in Musculoskeletal Risk Controls for Repetition and Awkward Postures",
+    "parent": "training:ergo",
+    "sourceModules": [
+      "Module 2: Ergonomic Risk Factors",
+      "Module 3: Workplace Ergonomic Assessment",
+      "Module 4: Solutions and Interventions"
+    ],
+    "sourceTopicBulletsUsed": 8,
+    "scope": "Knowledge awareness only; no practical assessment",
+    "durationHours": 2,
+    "format": "eLearning",
+    "assessment": "15 MCQ / 80% / 20 minutes",
+    "prices": {
+      "VND": 0,
+      "USD": 0
+    }
+  }
+]

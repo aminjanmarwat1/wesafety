@@ -1,0 +1,20 @@
+{
+  "updated": "2026-10-26",
+  "scope": "Approved durations for the 13 previously unspecified TST training programmes",
+  "durationDays": {
+    "machinery": 3,
+    "wellbeing": 1,
+    "leadership": 2,
+    "stress": 1,
+    "fire": 2,
+    "environment": 2,
+    "psm": 3,
+    "first-aid": 2,
+    "height-rescue": 2,
+    "confined-rescue": 2,
+    "scaffolding": 2,
+    "defensive-driving": 2,
+    "emergency-team": 2
+  },
+  "fees": "unchanged"
+}

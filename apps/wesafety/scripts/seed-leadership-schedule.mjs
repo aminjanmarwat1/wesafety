@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+import {leadershipNextDate} from '../lib/culture-leadership-schedule.mjs';
+const path='public/culture-step3-complete-example.json',p=JSON.parse(fs.readFileSync(path,'utf8'));
+for(const w of Object.values(p.culturePDCA||{})){if(!w.leadership)continue;for(const plan of w.leadership.plans){const walk=w.leadership.walks.find(x=>x.plan===plan.id);if(!walk)continue;const start=new Date(walk.date+'T12:00:00Z');start.setUTCDate(start.getUTCDate()-14);plan.frequency='Weekly';plan.scheduleStart=start.toISOString().slice(0,10);plan.due=leadershipNextDate(walk.date,'Weekly');plan.checklist='Ask what makes safe work difficult\nListen without blame and recognise good practice\nReview earlier concerns and agree follow-up';walk.scheduledFor=walk.date;walk.checklistSnapshot=plan.checklist;walk.checklistReview='SIMULATED: constraints discussed; positive practice recognised; previous concern reviewed and linked commitment agreed.';}}
+fs.writeFileSync(path,JSON.stringify(p,null,2)+'\n');

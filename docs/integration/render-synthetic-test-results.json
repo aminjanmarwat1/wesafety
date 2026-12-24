@@ -1,0 +1,128 @@
+{
+  "ranAt": "2026-11-02T10:01:59.409Z",
+  "note": "synthetic payloads; rendering only",
+  "pass": 24,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Super Admin login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overview: headline metrics render with formatted values",
+      "ok": true,
+      "detail": "Headline performance · 01 Oct 2026 – 30 Oct 2026 vs prev\nNET REVENUE\nPKR 1,200,000\n▲ 25.0%\nhint Net revenue\nPAID ORDERS\n"
+    },
+    {
+      "name": "overview: tables render populated rows (agents, tasks)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overview: charts drawn on canvases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overview: API text is escaped (no HTML injection)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analytics/revenue: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics/students: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics/courses: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics/orders: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics/affiliates: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics/agents: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics/commissions: renders table + chart",
+      "ok": true,
+      "detail": "Compare\nPrevious period\nSame period last year\nNo comparison\nCourse\nAll courses\nAffiliate\nAll affilia"
+    },
+    {
+      "name": "analytics: escaped text safe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: KPIs, breakdown and table render",
+      "ok": true,
+      "detail": "Report\nSales\nAffiliates\nCommissions\nPayouts\nLoyalty\nDate\nAll time\nToday\nLast 7 days\nLast 30 days\nThis month\nCustom range\nCourse\nAll courses\nAffiliate\nAll affili"
+    },
+    {
+      "name": "reports: formatted currency/date/status cells",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: Next fetches page 2 from the table endpoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: sorting by a column re-queries with sort+dir and resets to page 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports: table ids with API text are escaped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "affiliates: totals, leaderboard and course rows render",
+      "ok": true,
+      "detail": "Affiliate\nAll affiliates\nFrom\nTo\n\n01 Oct 2026 – 30 Oct 2026 (compared with the previous period of equal length)\n\nCLICKS\n100\n▲ 25.0%\n80 uniqu"
+    },
+    {
+      "name": "affiliates: chart drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sales-team: totals, change vs previous, leaderboard, top courses render",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sales-team: two charts drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar header is a compact bar (not stretched by shell CSS)",
+      "ok": true,
+      "detail": "height 46"
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

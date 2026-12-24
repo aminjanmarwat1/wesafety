@@ -1,0 +1,36 @@
+﻿setup: ORD-10080 PAY-000001 unread SA 2 admin 1 learner 3 agent 1 affiliate 1
+1. Super Admin: bell with the real unread count
+  ✓ bell says 2 unread (from the server)
+  ✓ dropdown lists the latest real notifications
+  ✓ no mock notifications in the dropdown
+2. Super Admin: notifications page — tabs, read, delete + undo, read all
+  ✓ All Alerts (2)
+  ✓ real notifications listed
+  ✓ Mark read → one fewer unread in the database
+  ✓ Dismiss + Undo restores it
+  ✓ Mark All as Read → 0 unread
+  ✓ the bell clears
+3. Admin: bell, notification center, drawer
+  ✓ Admin bell: 1 unread
+  ✓ real notifications in the Students tab, no mock rows
+  ✓ the drawer links to the student
+  ✓ opening it marks it read
+4. Admin: notification preferences are stored on the server
+  ✓ Students in-app off is saved in notification_preferences
+  ✓ …and still off after a reload
+5. Affiliate: own notifications and badge
+  ✓ own payout notifications only (no staff queue items)
+  ✓ mark all read
+6. Sales agent: lead assignment notification
+  ✓ lead assigned shows in the agent's feed
+  ✓ clicking it opens the leads page
+  ✓ …and marks it read
+7. Learner: payment confirmed, preferences
+  ✓ learner sees "Payment confirmed" for ORD-10080
+  ✓ no mock learner notifications
+  ✓ Mark All Read
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+25 passed, 0 failed

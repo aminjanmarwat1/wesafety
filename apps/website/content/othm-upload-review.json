@@ -1,0 +1,21 @@
+{
+  "checked": "2026-10-22",
+  "uniqueSpecifications": 4,
+  "coursePages": 5,
+  "duplicates": "Level 6 files 09-12 and09-15 are byte-identical and describe both Certificate and Diploma; no duplicate courses created",
+  "versions": {
+    "Level3": "December2023",
+    "Level5": "January2026",
+    "Level6": "December2023",
+    "Level7": "December2023"
+  },
+  "sourceDiscrepancies": [
+    "Level5 source states16credits/96TQT but its own credit definition implies160TQT; values not silently recalculated",
+    "Level6 legacy IPD wording not copied over current IOSH PDA pathway"
+  ],
+  "changes": [
+    "unit references and credit/hour metadata",
+    "Level5 entry updated to2026 specification",
+    "Level3 age16 and Level6 Diploma admission details"
+  ]
+}

@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),T=require('../scripts/culture-vm.cjs');
+const p=structuredClone(require('../lib/tst-complete-simulation.json'));T.getState().projects.push(p);T.getUi().step3DataView='project';const r=p.cultureWorkflow.records.find(r=>r.kind==='programmes');
+const cloud=T.getCultureCloud();cloud.active=true;cloud.identity={email:'tst@x.com',role:'owner'};
+const render=()=>T.withCultureReadCache(()=>T.cxPhase(p.id,3));
+let html=render();assert(html.includes('Add programme'));assert(!html.includes('Joint PDCA workspace'));assert(!html.includes('Consultant workspace'));assert(!html.includes('improve-grid'));
+T.compactState(p.id).creating=true;html=render();assert(html.includes('Safety Leadership in Practice'));assert(html.includes('Create custom programme'));assert(html.includes('toolkit-create'));
+T.improveUi(p.id).query='NO-MATCH-789';assert(render().includes('No matching programmes'));T.improveUi(p.id).query='';
+p.culturePDCA={[r.id]:{cycle:1,status:'Implementing',team:{consultant:'tst@x.com',clientOwner:'client@x.com',sponsor:'client@x.com',reviewer:'review@x.com'},plan:{title:r.title,baseline:'TEST BASELINE',target:'TEST TARGET'},planApproval:{email:'client@x.com'},history:[],cycles:[],tasks:[{id:'task',title:'Work observation',tool:'work',assignee:'tst@x.com',reviewer:'review@x.com',status:'In progress',comments:[],sessions:[{id:'session',date:'2026-10-16',participants:'Anonymous team',fields:{expected:'Procedure',actual:'TOOL-OBSERVATION-123',constraints:'Time',proposal:'Trial'},evidence:'TOOL-REF-456',nextActions:'Review'}]}]}};
+Object.assign(T.improveUi(p.id),{record:r.id,step:2});T.compactState(p.id).task='task';html=render();for(const token of ['How to perform','toolkit-session','TOOL-OBSERVATION-123','Submit task for review','Session history'])assert(html.includes(token),token);
+const report=T.withCultureReadCache(()=>T.cultureReportData(p,'phase3'));const text=JSON.stringify(report.sections);assert(text.includes('TOOL-OBSERVATION-123'));assert(text.includes('TOOL-REF-456'));assert(text.includes('TEST BASELINE'));
+assert(!JSON.stringify(T.cultureReportData(p,'assessment').sections).includes('TOOL-OBSERVATION-123'));
+const frozen={version:1,status:'Issued',snapshot:{visualReport:structuredClone(report)}};p.culturePDCA[r.id].tasks[0].sessions[0].fields.actual='REVISED';const old=T.withCultureReadCache(()=>T.cxReportStandalone(p.id,3,frozen));assert(old.includes('TOOL-OBSERVATION-123'));assert(!old.includes('REVISED'));
+console.log('PASS compact programme list, template picker, filters, task-local tools, session evidence in reports, frozen snapshots and unchanged assessment.');

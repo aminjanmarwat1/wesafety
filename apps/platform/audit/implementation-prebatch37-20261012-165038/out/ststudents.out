@@ -1,0 +1,60 @@
+﻿Super Admin: All Students from the database
+  ✓ KPI shows 46 students
+  ✓ first page has 10 rows
+  ✓ server pagination footer
+  ✓ columns
+Super Admin: search, filters, sort, pagination
+  ✓ search by name (server)
+  ✓ search by learner number
+  ✓ status filter
+  ✓ group filter
+  ✓ sort by name (server)
+  ✓ next page
+Super Admin: quick preview drawer
+  ✓ drawer shows API detail + activity
+Super Admin: Add Student — validation + create
+  ✓ client validation
+  ✓ server duplicate email shown on the field
+  ✓ created STU-10483
+  ✓ profile shows saved data
+  ✓ row exists in MySQL
+  ✓ enrollment saved
+Super Admin: Edit + status
+  ✓ form prefilled, learner number locked
+  ✓ saved
+  ✓ suspended
+  ✓ login account suspended too
+  ✓ activity log on profile
+Super Admin: Student Groups
+  ✓ duplicate group name rejected by API
+  ✓ group created
+  ✓ student added to group
+  ✓ membership removed in MySQL
+Super Admin: Import — server preview + import
+  ✓ preview with valid / duplicate / invalid rows
+  ✓ preview saved nothing
+  ✓ 7 students imported into MySQL
+Super Admin: archive from the table
+  ✓ confirmation explains archive
+  ✓ archived student gone from list
+  ✓ soft-deleted, row kept
+Admin: students list, filters, profile, enroll
+  ✓ list from API
+  ✓ search
+  ✓ pending filter
+  ✓ profile + learning summary
+  ✓ enrollment in MySQL
+  ✓ groups page from API
+  ✓ admin import preview from server
+Permission-based UI (Admin/Manager)
+  ✓ Add student hidden without students.create
+  ✓ Import hidden without students.import
+  ✓ Delete hidden without students.delete
+  ✓ API refuses the hidden action too
+  ✓ admin permissions restored
+Session expiry on the Students page
+  ✓ expired session → /login with message
+Mobile layout
+  ✓ no horizontal page overflow at 390px
+  ✓ no page errors
+47 passed, 0 failed

@@ -1,0 +1,72 @@
+{
+  "ranAt": "2026-12-20T11:59:09.048Z",
+  "pass": 13,
+  "fail": 0,
+  "results": [
+    {
+      "name": "before rollback: Admin signs in with applications [admin]",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rollback script: exit 0, the three tables and the 029 migration row are gone",
+      "result": "PASS",
+      "detail": "exit 0 tables 0 row 0"
+    },
+    {
+      "name": "without the tables: existing Admin session still works (Students 200)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "without the tables: Admin, Support, Affiliate, Agent and Super Admin sign in (200), application null, applications null (not known)",
+      "result": "PASS",
+      "detail": "admin:200/null support:200/null affiliate:200/null agent:200/null sa:200/null"
+    },
+    {
+      "name": "without the tables: affiliate and agent APIs answer (200)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "without the tables: management endpoint answers with the generic 503 (no SQL detail)",
+      "result": "PASS",
+      "detail": "status 503"
+    },
+    {
+      "name": "without the tables: Super Admin still reaches the WeSafety dashboard via the proxy",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "without the tables: /iso/ stays gated (Super Admin 200, Admin 403, anonymous 302)",
+      "result": "PASS",
+      "detail": "200/403/302"
+    },
+    {
+      "name": "re-apply: migrate.php applies 029 only",
+      "result": "PASS",
+      "detail": "Migrated 029_application_access.sql | 1 migration(s) applied"
+    },
+    {
+      "name": "re-apply: the migration itself writes the 8 role defaults when roles exist",
+      "result": "PASS",
+      "detail": "8"
+    },
+    {
+      "name": "re-apply: the Admin session opened before the rollback still works, application admin",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "re-apply: Students 200 for that session",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "name": "re-running the seeder adds no duplicate defaults (still 8)",
+      "result": "PASS",
+      "detail": "exit 0"
+    }
+  ]
+}

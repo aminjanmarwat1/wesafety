@@ -1,0 +1,34 @@
+﻿1. Authentication
+  ✓ anonymous → 401
+2. Super Admin: the whole audit trail
+  ✓ last 30 days by default: items / page / pageSize / total / totalPages
+  ✓ newest first
+  ✓ KPIs from the server
+  ✓ sign-ins (with IP addresses) are visible to the Super Admin
+  ✓ a payment row: order reference, amount, actor, source and link
+  ✓ details carry no account numbers or secrets
+3. Admin: only the modules their role may view
+  ✓ no sign-ins, team or role changes for an Admin
+  ✓ no IP addresses for an Admin
+  ✓ links point into the Admin portal
+  ✓ without orders.view: no order or payment activity
+4. Sales agents, affiliates and learners: their own actions only
+  ✓ sales agent: only their own (a forged user filter is ignored)
+  ✓ sales agent: no IPs, internal details or other people
+  ✓ affiliate: only their own (a forged user filter is ignored)
+  ✓ affiliate: no IPs, internal details or other people
+  ✓ learner: only their own (a forged user filter is ignored)
+  ✓ learner: no IPs, internal details or other people
+5. Filters
+  ✓ type
+  ✓ status = failed
+  ✓ user (actor)
+  ✓ financial category (audit logs tab)
+  ✓ security category
+  ✓ range today (business timezone)
+  ✓ custom range
+  ✓ 422 for type=spaceship
+  ✓ 422 for range=custom&from=2026-02-01&to=2026-01-01
+6. Read-only
+  ✓ reading the feed writes nothing
+27 passed, 0 failed

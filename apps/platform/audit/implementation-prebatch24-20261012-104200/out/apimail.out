@@ -1,0 +1,99 @@
+﻿1. Not configured: nothing is sent and nothing is claimed
+  ✓ Super Admin sees 'not configured' (key ready, trusted frontend URL)
+  ✓ sign-in pages are told password reset isn't available
+  ✓ notification settings still say no emails are sent
+  ✓ forgot password: generic answer, no token and no email while mail is off
+2. Access: Super Admin only, CSRF
+  ✓ anonymous → 401 on every mail endpoint
+  ✓ Admin → 403 on every mail endpoint
+  ✓ affiliate → 403 on every mail endpoint
+  ✓ sales agent → 403 on every mail endpoint
+  ✓ learner → 403 on every mail endpoint
+  ✓ Super Admin change without CSRF token → 419
+3. Validation (422)
+  ✓ {"host":""} → 422 on host
+  ✓ {"host":"smtp://mail.example.com"} → 422 on host
+  ✓ {"port":0} → 422 on port
+  ✓ {"port":70000} → 422 on port
+  ✓ {"port":"abc"} → 422 on port
+  ✓ {"encryption":"rot13"} → 422 on encryption
+  ✓ {"host":"smtp.example.com","encryption":"none"} → 422 on encryption
+  ✓ {"auth":"yes"} → 422 on auth
+  ✓ {"username":""} → 422 on username
+  ✓ {"password":""} → 422 on password
+  ✓ {"password":"line1\nline2"} → 422 on password
+  ✓ {"fromEmail":"no-reply"} → 422 on fromEmail
+  ✓ {"fromName":"Evil <x@y>"} → 422 on fromName
+  ✓ {"fromName":"A"} → 422 on fromName
+  ✓ {"replyTo":"bad@"} → 422 on replyTo
+  ✓ {"notificationMode":"all"} → 422 on notificationMode
+  ✓ {"enabled":"on"} → 422 on enabled
+  ✓ nothing stored by invalid requests
+4. The SMTP password is write-only and encrypted
+  ✓ saved: password set, masked, delivery still off
+  ✓ stored only encrypted (AES-256-GCM, v1:…)
+  ✓ the response never contains the password or the key
+  ✓ a blank password keeps the stored one (other fields updated)
+  ✓ GET never returns the password
+  ✓ changes are audited without the password
+5. Connection test (certificates verified)
+  ✓ STARTTLS with a CA-signed certificate + login → connected
+  ✓ wrong password → 'auth' failure; the password is nowhere in the response and the message names no credentials
+  ✓ untrusted certificate → refused ('tls'), verification is never switched off
+  ✓ nothing listening → 'connect'
+  ✓ changing the connection clears the old test result (configuration ≠ tested)
+6. Test email (explicit recipient, rate limited)
+  ✓ invalid recipient → 422
+  ✓ test email accepted by the server over TLS (and the UI says acceptance ≠ delivery)
+  ✓ branded subject, HTML + plain-text parts
+  ✓ recipient refused → reported as failed, never as sent
+  ✓ more than 10 test emails an hour → 429
+7. Switching delivery on
+  ✓ email delivery on
+  ✓ sign-in pages offer password reset; settings say emails are sent
+8. Forgot / reset password
+  ✓ unknown address: same answer, nothing created
+  ✓ known address (any case): same answer, one live token
+  ✓ only the SHA-256 of the token is stored
+  ✓ the queued link is encrypted (no token in the outbox)
+  ✓ the email arrives with a link built from the trusted frontend URL (not the API host it was requested from)
+  ✓ after sending, the encrypted link is wiped from the outbox
+  ✓ the token is in no activity log
+  ✓ weak new password → 422 (policy enforced)
+  ✓ mismatched confirmation → 422
+  ✓ valid link → password changed
+  ✓ every existing session of that account is signed out
+  ✓ the new password works
+  ✓ the same link again → rejected (single use)
+  ✓ a 'password changed' security email is queued even though this learner switched email off
+  ✓ an expired link is rejected
+  ✓ a made-up token is rejected
+  ✓ per-address limit (3 an hour) and only one live link at a time
+9. Notification emails follow preferences; duplicates are prevented
+  ✓ learner opens a support request
+  ✓ confirmation email queued for the requester
+  ✓ staff with the 'System' email switch on get the new request
+  ✓ user text is HTML-escaped in the HTML part (and plain in the text part)
+  ✓ staff reply
+  ✓ reply email sent exactly once (re-running the job doesn't resend)
+  ✓ email switched off → no confirmation email (the request itself still works)
+  ✓ no event was queued twice
+10. Failures never undo the business operation; retries are bounded
+  ✓ staff suspend an enrollment
+  ✓ enrollment re-activated while the mail server is down; email queued
+  ✓ send failed: recorded (connect), retry scheduled later, enrollment untouched
+  ✓ retry delivered it once
+  ✓ refused recipient → failed after one attempt (permanent, not retried)
+  ✓ temporary failures stop at max attempts (no endless retries)
+11. Delivery log (Super Admin), retry, security-only mode
+  ✓ delivery log: masked addresses, safe error categories, no message contents
+  ✓ a failed message can be retried by hand (bounded)
+  ✓ …and is sent once the problem is fixed
+  ✓ 'security & account only' mode: notification emails are not queued
+  ✓ …and settings pages say notification emails are off
+12. Switching email off, and logs stay clean
+  ✓ email off: nothing queued, job sends nothing, reset not offered
+  ✓ server log has no SMTP password, key or reset token
+  ✓ outbox has no SMTP password
+  ✓ every message went to the local fake server, to test-database accounts or test addresses only
+86 passed, 0 failed

@@ -1,0 +1,1566 @@
+{
+  "ranAt": "2026-12-20T23:36:00.664Z",
+  "base": "http://127.0.0.1:3141",
+  "vite": "http://127.0.0.1:5141",
+  "apache": "http://127.0.0.1:8181/TST-WESAFETY-INTEGRATED",
+  "pass": 255,
+  "fail": 0,
+  "warn": 4,
+  "skip": 0,
+  "results": [
+    {
+      "section": "0. Fixture script cannot run outside the CLI",
+      "name": "php-cgi (register_argc_argv=1, ?setup) gets 404 from security-fixtures.php",
+      "result": "PASS",
+      "detail": "Status: 404 Not Found"
+    },
+    {
+      "section": "0. Fixture script cannot run outside the CLI",
+      "name": "php-cgi run prints no tokens or credentials",
+      "result": "PASS",
+      "detail": "91B"
+    },
+    {
+      "section": "0. Fixture script cannot run outside the CLI",
+      "name": "php-cgi run created no accounts",
+      "result": "PASS",
+      "detail": "before 6, after 6"
+    },
+    {
+      "section": "1. Unauthenticated API requests",
+      "name": "route table loaded",
+      "result": "PASS",
+      "detail": "364 routes"
+    },
+    {
+      "section": "1. Unauthenticated API requests",
+      "name": "no route is public except the 13 reviewed public endpoints",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1. Unauthenticated API requests",
+      "name": "every authenticated state-changing route has CSRF middleware",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1. Unauthenticated API requests",
+      "name": "all 351 protected routes return 401 without a session",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1. Unauthenticated API requests",
+      "name": "all 351 protected routes return 401 with a forged (well-formed) session token",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "short token: /api/auth/me -> 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "SQL-ish token: /api/auth/me -> 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "empty token: /api/auth/me -> 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "128-char token: /api/auth/me -> 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "unicode token: /api/auth/me -> 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "expired Super Admin session: me/team/settings write all 401",
+      "result": "PASS",
+      "detail": "401/401/401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "revoked Super Admin session: me/team/settings write all 401",
+      "result": "PASS",
+      "detail": "401/401/401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "deactivated account session: me/team/settings write all 401",
+      "result": "PASS",
+      "detail": "401/401/401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "control: a valid fixture session is accepted",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "session token in Authorization header is not accepted (cookie only)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "session token in the query string is not accepted",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "2. Invalid, expired, revoked and misplaced sessions",
+      "name": "token comparison is exact (upper-cased token rejected)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "Super Admin signs in (control)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "session cookie is HttpOnly",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "session cookie has SameSite",
+      "result": "PASS",
+      "detail": "tst_session=<redacted>; path=/; HttpOnly; SameSite=Lax"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "session cookie is scoped to Path=/",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "session cookie has no Secure flag in this run (COOKIE_SECURE=false, local HTTP); production forces it - see section 9",
+      "result": "WARN",
+      "detail": ""
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "session token is 64 hex chars (256-bit)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "login issues a NEW token (pre-set attacker cookie is not adopted)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "the pre-set attacker token is not a valid session afterwards",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "state change without X-CSRF-Token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "state change with a wrong X-CSRF-Token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "another session's CSRF token is not accepted",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "logout without CSRF token -> 419 (no forced logout by third-party sites)",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "CORS: untrusted Origin is not reflected",
+      "result": "PASS",
+      "detail": "none"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "CORS: preflight from an untrusted Origin gets no allow-origin",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "CORS: Origin \"null\" is not reflected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "3. Sign-in, cookies, session fixation and CSRF",
+      "name": "CORS: configured origin is allowed with credentials",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "student: all 41 Super-Admin-only routes refused (401/403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "affiliate: all 41 Super-Admin-only routes refused (401/403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "sales agent: all 41 Super-Admin-only routes refused (401/403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "staff admin (non-super): all 41 Super-Admin-only routes refused (401/403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "affiliate + forged super_admin portal: all 41 Super-Admin-only routes refused (401/403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "staff admin + forged super_admin portal: all 41 Super-Admin-only routes refused (401/403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "student (no permissions): all 204 permission-guarded staff routes -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "affiliate (no permissions): all 204 permission-guarded staff routes -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "public sign-up succeeds (control)",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "sign-up ignores role/role_id/status/portal fields (account is a learner)",
+      "result": "PASS",
+      "detail": "{\"role\":\"student\",\"portal\":\"student\"}"
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "learner profile update cannot change role or e-mail (mass assignment)",
+      "result": "PASS",
+      "detail": "update 422, role student"
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "learner credentials are refused by the Super Admin sign-in",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "4. Privilege escalation",
+      "name": "second learner signs up (control)",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: PHP source labelled image/png -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: application/x-php data URL -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: SVG with script -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: text labelled application/pdf -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: HTML labelled image/jpeg -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: empty image/png -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: oversized (3.3 MB) image/png -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: not a data URL (remote URL) -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload rejected: path-like value -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "material upload accepted: real PNG (control)",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "profile photo rejected: PHP as image/png -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "profile photo rejected: SVG -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "profile photo rejected: GIF -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "profile photo accepted: real PNG (control)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "learner opens a support request (control)",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: shell.php -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: double extension evil.php.png -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: .htaccess -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: SVG -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: HTML -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: empty .txt -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: PHP renamed .pdf -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: PHP renamed .docx -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment rejected: NUL byte name -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "traversal file name is neutralised (stored under a random name, no slashes kept)",
+      "result": "PASS",
+      "detail": "status 201, name \"evil.txt\""
+    },
+    {
+      "section": "5. File uploads",
+      "name": "another learner cannot attach to someone else's message",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "5. File uploads",
+      "name": "support attachment accepted: real .txt (control)",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "owner downloads their attachment (control)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "attachment served as download with nosniff + sandbox CSP",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "anonymous cannot download the attachment",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "another learner cannot download the attachment",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "affiliate cannot download the attachment",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "sales agent cannot download the attachment",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "forged session cannot download the attachment",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "another learner cannot open the support request (IDOR)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "attachment id ATT-1 OR 1=1 -> 404, no file content",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "attachment id ATT-1' -> 404, no file content",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "attachment id ../../.env -> 404, no file content",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "attachment id ATT-000001\u0000 -> 404, no file content",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "attachment id ..\\..\\config\\database.php -> 404, no file content",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "affiliate downloads a published material (control)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material served as attachment with nosniff + sandbox CSP",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "anonymous cannot download marketing material",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "student cannot download marketing material",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "sales agent cannot download marketing material",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "learner (registered) cannot download marketing material",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "affiliate cannot download an unpublished (draft) material",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material id ../../.env -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material id 1 OR 1=1 -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material id 1' -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material id -1 -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material id 1e3 -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "material id 0x1 -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "signed-in user loads an avatar (control)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "anonymous cannot load avatars",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/../../../.env -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/../../../.env -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/..\\..\\..\\.env -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/..\\..\\..\\.env -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/../config/database.php -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/../config/database.php -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/php-error.log -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/php-error.log -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/00000000000000000000000000000000.php -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/00000000000000000000000000000000.php -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/x.png\u0000.php -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/x.png\u0000.php -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/avatars/.. -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "6. Unauthorized downloads and file-path traversal through the API",
+      "name": "/api/files/courses/.. -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "control: student list readable by Super Admin",
+      "result": "PASS",
+      "detail": "total 6"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students?q= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/team?q= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/orders?search= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/affiliates?q= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/courses?q= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/enrollments?q= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/transactions?q= injection payloads: no 5xx, no widened result set",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students sort/dir/page/per_page payloads: whitelisted, no delay, no 5xx",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/team sort/dir/page/per_page payloads: whitelisted, no delay, no 5xx",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/orders sort/direction/page/per_page payloads: whitelisted, no delay, no 5xx",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/affiliates sort/dir/page/per_page payloads: whitelisted, no delay, no 5xx",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/commissions sort/dir/page/per_page payloads: whitelisted, no delay, no 5xx",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "time-based payload does not delay the query (< 2.5 s)",
+      "result": "PASS",
+      "detail": "40 ms, status 200"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students/1 OR 1=1 -> 4xx (never another record or 5xx)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students/1' -> 4xx (never another record or 5xx)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students/1;DROP TABLE users -> 4xx (never another record or 5xx)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students/1 UNION SELECT 1 -> 4xx (never another record or 5xx)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students/-1 -> 4xx (never another record or 5xx)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "/api/students/0x31 -> 4xx (never another record or 5xx)",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "login: SQL payload in password -> 401, no session",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "login: SQL payload in e-mail -> 422 validation, no session",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "admin-login: quoted-local-part SQL payload -> 4xx, no session",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "login: array/object-typed fields are rejected (no type juggling)",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "public referral lookup with SQL payload: no 5xx and no data",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "7. SQL injection",
+      "name": "database intact after all payloads (student total unchanged or larger)",
+      "result": "PASS",
+      "detail": "6 -> 6"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "malformed JSON -> 4xx with a generic message",
+      "result": "PASS",
+      "detail": "status 400"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "unknown API route -> 404 JSON, no internals",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "wrong method -> 405 with Allow header",
+      "result": "PASS",
+      "detail": "status 405"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "absurd numeric id -> 4xx, no internals",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "API responses carry X-Content-Type-Options: nosniff",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "API does not advertise the PHP version (X-Powered-By)",
+      "result": "PASS",
+      "detail": "none"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "login throttle: 6th failed attempt for one account -> 429",
+      "result": "PASS",
+      "detail": "401,401,401,401,401,429"
+    },
+    {
+      "section": "8. Error disclosure and rate limiting",
+      "name": "throttled response carries Retry-After",
+      "result": "PASS",
+      "detail": "status 429"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "login: password as object -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "admin-login: password as array -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "register: password as object -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "reset-password: password/confirm as objects -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "change-password: all fields as objects -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "verify-password: password as array -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "payout: amount as object -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "wallet adjustment: amount as array -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "loyalty adjustment: points as object -> 4xx, never 500",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "Super Admin: 174 state-changing routes x 2 bodies with array/object fields -> no 500",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "8b. Type confusion: array/object values never cause a 500",
+      "name": "learner: 35 state-changing routes x 2 bodies with array/object fields -> no 500",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "9. Configuration hardening (local PHP checks)",
+      "name": "APP_ENV=production forces the Secure cookie even if COOKIE_SECURE=false",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "9. Configuration hardening (local PHP checks)",
+      "name": "APP_ENV=Production (any case) also forces Secure",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "9. Configuration hardening (local PHP checks)",
+      "name": "local development can still opt out (COOKIE_SECURE=false, APP_ENV=development)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "9. Configuration hardening (local PHP checks)",
+      "name": "bootstrap sets zend.exception_ignore_args=1 (no argument values in traces)",
+      "result": "PASS",
+      "detail": "1"
+    },
+    {
+      "section": "9. Configuration hardening (local PHP checks)",
+      "name": "bootstrap keeps display_errors off",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs api/.env -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs API/.ENV (case variant) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs api/.env.example -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs storage/logs/php-error.log -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs config/database.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs bootstrap.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs storage/materials/ (listing) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs audit/ evidence -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /@fs %2e%2e escape to repo root -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /API/storage/logs/php-error.log (case bypass of /api proxy) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /Api/config/database.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /aPI/.env -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /%61pi/config/database.php (encoded) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 82B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /%2561pi/config/database.php (double-encoded) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /audit/application-build.log -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /Audit/application-build.log -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /src/%2e%2e%2fapi%2fconfig%2fdatabase.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /.env -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /.git/config -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /.htaccess -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /API%5cconfig%5cdatabase.php (backslash) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /API/config/database.php. (trailing dot) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy /API/config/database.php::$DATA (ADS) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 14B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /iso/..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /iso/..%5c..%5c..%5cpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /iso/..%252f..%252f..%2… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /iso/..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /customers/..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /customers/..%5c..%5c..%5cpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /customers/..%252f..%252f..%2… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /customers/..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /learner/..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /learner/..%5c..%5c..%5cpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /learner/..%252f..%252f..%2… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /learner/..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /..%5c..%5c..%5cpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /..%252f..%252f..%2… exposes nothing",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy traversal /..%2f..%2f..%2fpla… exposes nothing",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy rejects a foreign Host header (DNS rebinding) -> 421",
+      "result": "PASS",
+      "detail": "status 421"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "foreign Host cannot reach the gated shell even with a valid session",
+      "result": "PASS",
+      "detail": "status 421"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy accepts Host: localhost (control)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "WebSocket upgrade with a foreign Host is dropped",
+      "result": "PASS",
+      "detail": "closed"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "proxy responses carry nosniff",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs api/.env -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs API/.ENV (case variant) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs api/.env.example -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs storage/logs/php-error.log -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs config/database.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs bootstrap.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs storage/materials/ (listing) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs audit/ evidence -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /@fs %2e%2e escape to repo root -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /API/storage/logs/php-error.log (case bypass of /api proxy) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /Api/config/database.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /aPI/.env -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /%61pi/config/database.php (encoded) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /%2561pi/config/database.php (double-encoded) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /audit/application-build.log -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /Audit/application-build.log -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /src/%2e%2e%2fapi%2fconfig%2fdatabase.php -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /.env -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /.git/config -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /.htaccess -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /API%5cconfig%5cdatabase.php (backslash) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /API/config/database.php. (trailing dot) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite /API/config/database.php::$DATA (ADS) -> refused",
+      "result": "PASS",
+      "detail": "status 404, 9B"
+    },
+    {
+      "section": "10. Sensitive files through the dev proxy and Vite",
+      "name": "vite rejects a foreign Host header",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/.env -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/.env.example -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/storage/logs/php-error.log -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/database/migrations/001_core.sql -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/storage/materials/ -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/storage/uploads/support/ -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /scripts/security-fixtures.php?setup -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /scripts/security-fixtures.php -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /scripts/test-security.cjs -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /docs/integration/SECURITY_FIX_REPORT.md -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /docs/ -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /backups/ -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /backups/phase-1.1-security-2026-12-17/MANIFEST.sha256 -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/audit/application-build.log -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/audit/ -> 403/404 and no content",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/config/database.php never returns PHP source or secrets",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/bootstrap.php never returns PHP source or secrets",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/platform/api/app/Core/Env.php never returns PHP source or secrets",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache serves /start-dev.cjs (source/shell outside the proxy gate)",
+      "result": "WARN",
+      "detail": "5183B"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache serves /apps/website/local-server.cjs (source/shell outside the proxy gate)",
+      "result": "WARN",
+      "detail": "21709B"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache /apps/wesafety/public/wesafety-platform-integrated.js not served",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "11. Repository under the Apache web root",
+      "name": "apache serves /package.json (source/shell outside the proxy gate)",
+      "result": "WARN",
+      "detail": "432B"
+    },
+    {
+      "section": "12. No internal details leaked in any API response of this run",
+      "name": "no stack traces, SQL errors or server paths in API responses",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

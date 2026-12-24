@@ -1,0 +1,52 @@
+TST EDUCATION — FICTIONAL WORKFLOW EXAMPLE
+Not an actual company record or site visit.
+
+TST · Incident record review · sample
+Assessor: TST consultant · sample
+Date: 2026-10-15
+Scope: SYNTHETIC · training rooms and equipment store
+Reporting period: 2026-09-01 — 2026-10-14
+Activity: Review injury, near-miss and unsafe-event records
+Sample: Three fictional event records: injury, near miss and equipment fault
+
+FW26-INC · Section 1 · EC-4-Q1
+Question: Does the investigation identify organisational factors as well as immediate causes?
+SYNTHETIC: Incident IR-01 (minor handling injury, 05 Sep) identifies trolley condition, task planning and supervision, beyond the immediate handling error. The review records responsible owners and due dates.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-INC · Section 2 · EC-4-Q2
+Question: What evidence shows the corrective action worked after implementation?
+SYNTHETIC: IR-01 action closure is signed, but a follow-up sample still found one unsuitable trolley in use. Closure does not establish sustained effectiveness; further control checks are needed.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-INC · Section 3 · EC-5-Q1
+Question: Were near misses reported promptly and without fear of unfair treatment?
+SYNTHETIC: NM-02 (trip near miss, 10 Sep) was reported within the shift. The fictional report records a supervisor thanking the reporter, without blaming the individual.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-INC · Section 4 · EC-5-Q2
+Question: Was learning shared with other exposed teams and checked in practice?
+SYNTHETIC: The briefing attendance list exists for NM-02, but feedback to all affected staff and understanding on the second shift were not demonstrated.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-INC · Section 5 · EC-6-Q1
+Question: Were failed controls, changes and competing priorities examined?
+SYNTHETIC: UE-03 (equipment fault, 15 Sep) records a missed pre-use check, a change in setup and time pressure. Isolation was applied before further use.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-INC · Section 6 · EC-6-Q2
+Question: Do repeated events show an unresolved pattern?
+SYNTHETIC: Two repeated cable-management events point to a planning/control-verification gap. Actions require a repeat-task effectiveness check; do not infer improvement from fewer reports.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.

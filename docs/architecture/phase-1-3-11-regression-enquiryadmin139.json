@@ -1,0 +1,639 @@
+{
+  "suite": "Stage 1.3.9 enquiry admin API",
+  "run": "31696f",
+  "ranAt": "2026-12-21T07:20:14.566Z",
+  "pass": 105,
+  "fail": 0,
+  "results": [
+    {
+      "section": "Setup: fixture accounts, agents and synthetic enquiries",
+      "name": "30 synthetic enquiries seeded straight into the test database (public intake untouched)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Setup: fixture accounts, agents and synthetic enquiries",
+      "name": "Super Admin, staff, agent, affiliate and learner test accounts sign in",
+      "result": "PASS",
+      "detail": "{\"sa\":200,\"admin\":200,\"support\":200,\"finance\":200,\"marketing\":200,\"affiliate\":200,\"agent\":200,\"student\":201}"
+    },
+    {
+      "section": "Setup: fixture accounts, agents and synthetic enquiries",
+      "name": "extra agents created: on leave (eligible), suspended and deleted (not eligible)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "A. The public intake stays switched off",
+      "name": "POST /api/public/enquiries -> 503 enquiries_unavailable (PUBLIC_ENQUIRIES_ENABLED left off)",
+      "result": "PASS",
+      "detail": "503 enquiries_unavailable"
+    },
+    {
+      "section": "A. The public intake stays switched off",
+      "name": "the inbox reports the intake as off (booleans only, no setting names or values)",
+      "result": "PASS",
+      "detail": "{\"enabled\":false,\"configured\":false}"
+    },
+    {
+      "section": "A. The public intake stays switched off",
+      "name": "no enquiry was stored by the public endpoint",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "default list: every enquiry, newest first, 25 per page",
+      "result": "PASS",
+      "detail": "200 30"
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "each row carries contact name, email, phone, market, enquiry type, submission date and status",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "counts by status: 27 unassigned, 0 assigned, 2 closed, 1 spam",
+      "result": "PASS",
+      "detail": "{\"new\":27,\"assigned\":0,\"closed\":2,\"spam\":1}"
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "Active tab = unassigned + assigned only (27)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "Closed tab = closed + spam only (3), shown separately from active",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "pagination: 10 per page -> 3 pages; pages do not overlap; past the end is empty",
+      "result": "PASS",
+      "detail": "3 10 0"
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "page size is capped at 100",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Listing, counts, groups and pagination",
+      "name": "staff list never includes the IP hash, fingerprint or submission id",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "submission date, newest first",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "submission date, oldest first",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "contact name A–Z (anonymised, nameless rows first)",
+      "result": "PASS",
+      "detail": "|Fx Alpha Tran|Fx Bravo Khan|Fx Charlie Le"
+    },
+    {
+      "section": "C. Sorting",
+      "name": "contact name Z–A",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "status in workflow order (unassigned, assigned, closed, spam)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "market by label (Pakistan before Vietnam)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "enquiry type by label, descending",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Sorting",
+      "name": "unknown sort, direction or group -> 422 (no SQL built from input)",
+      "result": "PASS",
+      "detail": "422/422/422"
+    },
+    {
+      "section": "C. Sorting",
+      "name": "an injection attempt in sort is refused (422) and the table is intact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "market filter: Pakistan only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "enquiry type filter: callback only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "status filter: spam only (1)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "\"unassigned\" means status new",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "status outside the chosen group matches nothing",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "search by name finds both enquiries of one contact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "search by full email",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "search by phone digits, typed without spaces or country code",
+      "result": "PASS",
+      "detail": "ENQ-00004"
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "search by organisation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "search by enquiry number (any case) finds exactly that enquiry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "a \"%\" search is literal (no match-everything wildcard)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "filters and search combine",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Filters and search",
+      "name": "unknown market, type or status -> 422",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "complete details: contact, organisation, course, preferred contact, language, source page, details",
+      "result": "PASS",
+      "detail": "{\"id\":\"43ba6dc7-1bbb-4cc8-9869-184240c96ec9\",\"number\":\"ENQ-00001\",\"type\":\"course_interest\",\"typeLabel\":\"Course interest\",\"market\":\"vn\",\"marketLabel\":\"Vietnam\",\"currency\":\"VND\",\"language\":\"vi\",\"name\":\"Fx Alpha Tran\",\"email\":\"alpha.13a206@enq-test.invalid\",\"phone\":\"+84 9186 001 101\",\"organisation\":\"Sa"
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "consent status and timestamps: contact consent given + privacy-notice version, marketing consent with its own time",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "submission timestamp and market/currency",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "history starts with the submission",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "history shows identical resubmissions",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "the same contact's other enquiries are listed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "anonymised enquiry: no personal data, flagged, history says so",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "detail never includes the IP hash, fingerprint or submission id",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "unknown or malformed id -> 404",
+      "result": "PASS",
+      "detail": "404/404"
+    },
+    {
+      "section": "E. Viewing an enquiry",
+      "name": "responses are never cached (Cache-Control: no-store)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Eligible sales agents",
+      "name": "active agents are listed (the fixture agent)",
+      "result": "PASS",
+      "detail": "AGT-0137,AGT-0141"
+    },
+    {
+      "section": "F. Eligible sales agents",
+      "name": "an agent on leave is listed and flagged (the CRM allows leads for agents on leave)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Eligible sales agents",
+      "name": "suspended and deleted agents are not listed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Eligible sales agents",
+      "name": "only agents are listed (no other roles)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Eligible sales agents",
+      "name": "agent list holds no contact or payout data",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "assign -> 200 with confirmation: status assigned, agent and CRM lead reference",
+      "result": "PASS",
+      "detail": "200 {\"id\":\"43ba6dc7-1bbb-4cc8-9869-184240c96ec9\",\"number\":\"ENQ-00001\",\"type\":\"course_interest\",\"typeLabel\":\"Course interest\",\"market\":\"vn\",\"marketLabel\":\"Vietnam\",\"currency\":\"VND\",\"language\":\"vi\",\"name\":\""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "exactly one CRM lead created through the existing workflow (source Website, the agent, contact copied, status new)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "the lead reference shown equals the stored lead",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "the lead notes carry the enquiry number, type and market (no IP or hashes)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "the lead history records the assignment",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "audit log: enquiries.assigned by the Super Admin, with enquiry and lead numbers, no contact details",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00001 assigned as lead LD-00001 (Sec Test agent, AGT-0137)"
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "enquiry history shows the assignment: lead, agent, who and when",
+      "result": "PASS",
+      "detail": "{\"kind\":\"assigned\",\"title\":\"Assigned as new lead LD-00001\",\"detail\":\"Sales agent: Sec Test agent (AGT-0137)\",\"actor\":\"Sec Test sa\",\"at\":\"2026-12-21T07:19:50Z\"}"
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "assignment status in the detail: agent, lead and its CRM status, assigned by and when",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "the agent got exactly one notification about the assignment and no email was queued (email delivery is off here)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "the agent's open-lead count went up by one",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "a suspended or deleted agent is refused (422) and the enquiry stays unassigned",
+      "result": "PASS",
+      "detail": "422/422"
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "an agent on leave can receive it (same rule as CRM lead assignment)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "assign needs exactly one of agent / lead (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Assignment and CRM lead creation",
+      "name": "assign without the CSRF token -> 419, nothing changes",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "assigning an already-assigned enquiry -> 409 already_assigned; no second lead",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "first enquiry of a contact creates its lead",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "the contact's second enquiry shows the open lead to link to",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "creating a second lead for that contact is refused: 409 existing_lead naming the lead; nothing created",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "linking to the existing lead works: same lead reference, still one lead, its agent kept",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "history records the link",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "setup: an open CRM lead exists for the Lima contact (created through POST /api/sales-agents/{code}/leads)",
+      "result": "PASS",
+      "detail": "201 {\"success\":true,\"message\":\"Lead assigned.\",\"data\":{\"id\":\"LD-00004\",\"agentId\":\"AGT-0137\",\"name\":\"Fx Lima Butt\",\"company\":"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "website enquiry from a contact with an existing CRM lead -> 409 existing_lead (no duplicate)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "linking to another contact's lead is refused (422)",
+      "result": "PASS",
+      "detail": "422"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "…and linking it to that lead works",
+      "result": "PASS",
+      "detail": "200 LD-00004"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "second API process on the same test database is up (real parallel requests)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "two simultaneous assignments: one succeeds, the other is refused (409); exactly one lead",
+      "result": "PASS",
+      "detail": "200,409 leads=1"
+    },
+    {
+      "section": "H. Duplicate prevention",
+      "name": "close and assign at the same instant: exactly one wins and the record is consistent",
+      "result": "PASS",
+      "detail": "409/200 assigned"
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "close with a reason -> closed; the reason is stored cleaned",
+      "result": "PASS",
+      "detail": "200 \"Answered by phone\""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "a closed enquiry moves from the Active list to the Closed list",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "history shows the close with its reason, who and when",
+      "result": "PASS",
+      "detail": "{\"kind\":\"closed\",\"title\":\"Closed\",\"detail\":\"Reason: Answered by phone\",\"actor\":\"Sec Test sa\",\"at\":\"2026-12-21T07:19:56Z\"}"
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "audit log: enquiries.status with from/to and the reason",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "closing twice or marking a closed enquiry as spam -> 422",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "reopen -> back to unassigned (Active), history says reopened",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "mark as spam -> spam; an over-long reason is cut to 255 characters",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "an assigned enquiry cannot be closed here (409: follow it up on its lead)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "an anonymised enquiry can be neither reopened nor assigned (409)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "status can only be closed, spam or new (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Closing, spam and reopening",
+      "name": "status change without the CSRF token -> 419",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Audit log",
+      "name": "Super Admin audit log lists the assignment as \"Website enquiry assigned\"",
+      "result": "PASS",
+      "detail": "Website enquiry assigned"
+    },
+    {
+      "section": "J. Audit log",
+      "name": "status changes appear as \"Website enquiry status changed\", record = the enquiry number",
+      "result": "PASS",
+      "detail": "{\"kind\":\"enquiry\",\"id\":\"ENQ-00010\",\"label\":\"ENQ-00010\"}"
+    },
+    {
+      "section": "J. Audit log",
+      "name": "audit entries hold no contact details",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Audit log",
+      "name": "Admin-portal staff do not see enquiry audit entries",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "anonymous visitor -> 401 on list, detail, agents, assign and status",
+      "result": "PASS",
+      "detail": "401/401/401/401/401"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "admin: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "support: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "finance: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "marketing: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "agent: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "affiliate: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "student: 403 on all five enquiry endpoints; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403/403"
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "denied answers are not cacheable either",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "the enquiry is untouched by every denied attempt",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. Unauthorised access",
+      "name": "browser-supplied role or permission headers change nothing (still 403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cleanup",
+      "name": "test data exported, fixture enquiries removed, their leads soft-deleted, fixture accounts removed",
+      "result": "PASS",
+      "detail": "{\"enquiriesDeleted\":30,\"leadsSoftDeleted\":6}"
+    }
+  ]
+}

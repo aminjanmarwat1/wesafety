@@ -1,0 +1,36 @@
+﻿1. Learner sends a support request with a file
+  ✓ no invented SLAs, contacts or ticket history on the learner Help page
+  ✓ no fake requests for a new learner
+  ✓ FAQs no longer describe the retired lesson player
+  ✓ request stored with its file
+  ✓ it appears under Your requests (Open)
+  ✓ the new request opens with its conversation and file
+  ✓ the file downloads
+2. Admin answers from Support Requests
+  ✓ the learner's request is in the inbox
+  ✓ internal note shown to staff, marked internal
+  ✓ reply sets Waiting for reply
+3. Learner sees the reply (never the note) and follows up
+  ✓ reply from “TST Support”, status Waiting for your reply
+  ✓ no internal note or staff name
+  ✓ follow-up reopens the request
+  ✓ learner resolves it
+4. Super Admin: Help & Support is the real inbox
+  ✓ no invented SLAs, docs or contacts
+  ✓ the request is in the Super Admin inbox
+5. Admin Help: real request form and content
+  ✓ no fake popularity, dates or status
+  ✓ article: real refund limit, no fake rating or date
+  ✓ no promised response times
+  ✓ Admin request stored (goes to the Super Admin)
+6. Affiliate and sales agent: real requests, corrected guides
+  ✓ affiliate guide: no invented schedule or domain
+  ✓ no fake affiliate tickets
+  ✓ affiliate request stored
+  ✓ no fake sales tickets
+  ✓ sales FAQs: no invented discount cap, batches or payout timing
+7. Mobile layout
+  ✓ no horizontal page scroll at 390px
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+28 passed, 0 failed

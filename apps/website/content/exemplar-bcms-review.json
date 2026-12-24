@@ -1,0 +1,26 @@
+{
+  "checked": "2026-10-22",
+  "courseId": "global-34",
+  "standard": "ISO 22301:2019",
+  "sources": [
+    [
+      "Official programme reference ↗",
+      "https://exemplarglobal.org/certification/business-continuity-management-systems-iso-22301-auditor/"
+    ],
+    [
+      "Exemplar Global training provider register ↗",
+      "https://exemplarglobal.org/client-register/"
+    ],
+    [
+      "ISO 22301:2019 ↗",
+      "https://www.iso.org/standard/75106.html"
+    ]
+  ],
+  "priceUSD": 300,
+  "priceScope": "Both eLearning and Classroom; user supplied a single price",
+  "notes": [
+    "TST learning themes, not an official syllabus.",
+    "New course duration not invented.",
+    "Personnel certification separate from course completion."
+  ]
+}

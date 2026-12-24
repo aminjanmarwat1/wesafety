@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {pdcaAction} from '../lib/culture-pdca.mjs';
+import {secureCultureProject} from '../lib/culture-governance.mjs';
+const actor={userId:'consultant',email:'consultant@tst.test'};let p={cultureWorkflow:{records:[{id:'r',kind:'programmes'}]}};
+const run=(operation,input={},role='consultant')=>pdcaAction(p,actor,role,{programme:'r',operation,...input});
+assert.throws(()=>run('consult-analysis',{},'client'),/consultant/);
+p=run('consult-journal',{date:'2026-10-15',type:'Observation',work:'Observed handover',evidence:'OBS-1',observations:'Missing checks'});const id=p.cultureConsultingDelivery.r.journal[0].id;
+p=run('consult-journal',{entry:id,date:'2026-10-15',type:'Observation',work:'Observed two handovers',evidence:'OBS-1/2'});assert.equal(p.cultureConsultingDelivery.r.journal.length,1);assert.equal(p.cultureConsultingDelivery.r.journal[0].revisions[0].work,'Observed handover');
+assert.throws(()=>run('consult-analysis',{outcome:'Demonstrated improvement'}),/measured results/);
+p=run('consult-analysis',{outcome:'Demonstrated improvement',actual:'9/10',measurementDate:'2026-10-15',measurementSource:'OBS-1/2',interpretation:'Initial observed improvement',limitations:'Short sample',recommendations:'Continue observation'});
+const forged=structuredClone(p);forged.cultureConsultingDelivery.r.analysis.actual='100%';assert.throws(()=>secureCultureProject(p,forged,actor),/authenticated PDCA/);assert.equal(p.cultureConsultingDelivery.r.analysis.actual,'9/10');console.log('PASS consultant-only edits, journal revisions, evidence requirements and forged-write protection.');

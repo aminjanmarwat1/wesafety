@@ -1,0 +1,23 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A3 · Workers interview
+Date: 2026-10-12
+Scope: SYNTHETIC · training centre · Workers · three fictional interviewees
+
+SYNTHETIC EXAMPLE ONLY. No actual staff were interviewed.
+Question: Describe a recent example of how these practices operate.
+Response: The fictional team described routine involvement, clear responsibilities and feedback after concerns.
+Probe: What happened under time pressure, and who can corroborate this?
+Response: The fictional supervisor described escalation and a documented follow-up.
+Scenario 3 verification points simulated in this note:
+A3D1-K207: Manpower planning accounts for contingencies to address abnormal operating conditions, periods of high workload and/ or staff movement.
+A3D1-K210: A work scheduling system is used to ensure that tasks performed in adjacent work areas are co-ordinated to avoid potential conflicts.
+A3D1-K213: Manpower resources are adequate to meet the requirements of both business operations and WSH assurance.
+A3D1-K216: WSH performance recognition balances incentives/ rewards for good WSH performance with a just/ fair disciplinary process for dealing with safety violations.
+A3D1-K219: Risk assessments and/ or hazard & operability studies are used to develop contingency plans and actions.
+A3D1-K222: Incidents, near misses and accidents are investigated by management to uncover root causes and contributing factors so that enhancements can be made and lessons shared with all stakeholders.
+A3D1-K225: An anonymous/ amnesty WSH incident reporting system is implemented to gather information and learn from adverse workplace events.
+A3D2-K237: Proposed changes to work plans, equipment and processes must be reviewed by a technically competent management committee to validate the underlying assumptions, operability and potential WSH impact.
+A3D2-K240: The effectiveness of the WSH reporting system is reviewed regularly and the necessary enhancements made.
+Contradictions: Improvement is needed to demonstrate consistent preventive and organisation-wide practice at higher scenarios.

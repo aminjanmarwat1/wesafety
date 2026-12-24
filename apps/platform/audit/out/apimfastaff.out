@@ -1,0 +1,26 @@
+﻿PASS unenrolled Super Admin cannot enable staff enforcement
+PASS ordinary staff cannot alter the platform MFA policy
+PASS staff policy requires CSRF before factor verification
+PASS staff policy requires current password
+PASS staff policy requires a valid one-time factor
+PASS verified Super Admin enables persisted enforcement
+PASS enforcement is read back from actual storage
+PASS existing unenrolled staff session loses business access
+PASS restricted session can inspect its own authentication state
+PASS restricted session retains own security status
+PASS real status exposes required staff enrollment
+PASS maintenance retains own required-enrollment recovery status
+PASS forced password change precedes mandatory enrollment
+PASS restricted staff can actually complete forced password change
+PASS password change alone does not bypass enrollment restriction
+PASS new password-only staff session is restricted
+PASS learner remains outside staff enforcement
+PASS affiliate remains outside staff enforcement
+PASS enforcing Super Admin cannot remove its factor
+PASS restricted staff can complete verified enrollment
+PASS enrolled staff resumes business APIs
+PASS enrollment revokes other password-only staff sessions
+PASS ordinary enrolled staff factor removal is refused while required
+PASS refused factor removal did not consume recovery code and verified policy removal succeeds
+PASS staff can remove factor after policy removal without losing its code
+25 passed, 0 failed

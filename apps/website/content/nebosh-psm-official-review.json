@@ -1,0 +1,16 @@
+{
+  "checked": "2026-10-22",
+  "version": "1.2",
+  "source": "User supplied psm-lp-guide-v1.2.pdf",
+  "published": "April 2026",
+  "specification": "October 2023",
+  "sourceDiscrepancy": "LP guide page4 and public course page recommend IELTS6; page7 paragraph says7. Public entry copy follows course page and key features.",
+  "corrections": [
+    "4 elements within PSM1",
+    "49.5 hours",
+    "40 questions,90min,60%",
+    "closed book",
+    "credit-rated not regulator-accredited",
+    "remove automatic AIOSH claim"
+  ]
+}

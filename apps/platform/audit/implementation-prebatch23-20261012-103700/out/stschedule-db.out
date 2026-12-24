@@ -1,0 +1,10 @@
+﻿PASS digest frequency is available to authenticated staff
+PASS daily digest choices persist in the disposable database
+PASS overnight quiet interval persists
+PASS saved digest choices survive reload
+PASS saved quiet hours survive reload
+PASS equal endpoints show validation and preserve previously saved interval
+PASS weekly frequency saves through actual UI and API
+PASS scheduling settings fit a 390px viewport
+PASS no browser page exceptions during scheduling workflow
+9 passed, 0 failed

@@ -1,0 +1,29 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A4 · Managers interview
+Date: 2026-10-12
+Scope: SYNTHETIC · training centre · Managers · three fictional interviewees
+
+SYNTHETIC EXAMPLE ONLY. No actual staff were interviewed.
+Question: Describe a recent example of how these practices operate.
+Response: The fictional team described routine involvement, clear responsibilities and feedback after concerns.
+Probe: What happened under time pressure, and who can corroborate this?
+Response: The fictional supervisor described escalation and a documented follow-up.
+Scenario 3 verification points simulated in this note:
+A4D1-K255: Health and physical ability are assessed periodically to determine fitness for duty.
+A4D1-K258: The training provided to stakeholders goes beyond the knowledge and skills required for the present job.
+A4D1-K261: Refresher training is conducted for infrequently performed tasks prior to execution.
+A4D1-K264: WSH performance of stakeholders is monitored and assessed by managers, and feedback is given on how performance could be improved.
+A4D2-K282: Incidents, near misses and accidents are investigated by management to uncover root causes and contributing factors so that enhancements can be made and lessons shared with all stakeholders.
+A4D2-K285: Risk assessments and/ or hazard & operability studies are used to develop contingency plans and actions.
+A4D2-K288: The effectiveness of the WSH reporting system is reviewed regularly and the necessary enhancements made.
+A4D2-K291: WSH KPIs are reviewed by management at regular intervals followed by appropriate and timely actions for improvement.
+A4D2-K294: Management response after an incident focuses on addressing the cause of the incident rather than the assignment of blame.
+A4D3-K306: Training programme is benchmarked against industry standards.
+A4D3-K309: WSH trends and best practices reported by industry leaders are tracked by management.
+A4D3-K312: Budget for WSH training and supervision is benchmarked against the industry.
+A4D4-K324: Contractors are required to participate in WSH initiatives such as WSH meetings and training programmes.
+A4D4-K327: WSH knowledge and best practices are shared with other work groups and co-workers, e.g. stakeholders will voluntarily teach their co-worker how to perform a task safely if help is needed.
+A4D4-K330: To raise awareness and promote WSH, internal campaigns and competitions with incentives are organized regularly and led by management.
+Contradictions: Improvement is needed to demonstrate consistent preventive and organisation-wide practice at higher scenarios.

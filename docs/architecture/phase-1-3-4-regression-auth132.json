@@ -1,0 +1,464 @@
+{
+  "ranAt": "2026-12-20T08:44:39.568Z",
+  "base": "http://127.0.0.1:3137",
+  "pass": 76,
+  "fail": 0,
+  "results": [
+    {
+      "section": "Schema: user_roles and the Super Admin guard",
+      "name": "user_roles exists with id, user_id, role_id, assigned_by, assigned_at",
+      "result": "PASS",
+      "detail": "[\"id\",\"user_id\",\"role_id\",\"assigned_by\",\"assigned_at\"]"
+    },
+    {
+      "section": "Schema: user_roles and the Super Admin guard",
+      "name": "one row per (user, role): unique key present",
+      "result": "PASS",
+      "detail": "2 key columns"
+    },
+    {
+      "section": "Schema: user_roles and the Super Admin guard",
+      "name": "foreign keys to users (cascade), roles (restrict) and the assigner",
+      "result": "PASS",
+      "detail": "[\"fk_user_roles_assigned_by\",\"fk_user_roles_role\",\"fk_user_roles_user\"]"
+    },
+    {
+      "section": "Schema: user_roles and the Super Admin guard",
+      "name": "the database refuses to disable the Super Admin role (CHECK constraint)",
+      "result": "PASS",
+      "detail": "refused"
+    },
+    {
+      "section": "Schema: user_roles and the Super Admin guard",
+      "name": "existing accounts keep their single primary role (no rows copied or moved)",
+      "result": "PASS",
+      "detail": "0 rows"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "sa: role super_admin, roles [super_admin] (primary, granting), portals [super_admin]",
+      "result": "PASS",
+      "detail": "{\"role\":\"super_admin\",\"roles\":[{\"slug\":\"super_admin\",\"name\":\"Super Admin\",\"primary\":true,\"granting\":true}],\"portals\":[\"super_admin\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "admin: role admin, roles [admin] (primary, granting), portals [admin]",
+      "result": "PASS",
+      "detail": "{\"role\":\"admin\",\"roles\":[{\"slug\":\"admin\",\"name\":\"Admin / Manager\",\"primary\":true,\"granting\":true}],\"portals\":[\"admin\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "admin: permissions exactly the role's own, same order",
+      "result": "PASS",
+      "detail": "53"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "support: role support, roles [support] (primary, granting), portals [admin]",
+      "result": "PASS",
+      "detail": "{\"role\":\"support\",\"roles\":[{\"slug\":\"support\",\"name\":\"Support\",\"primary\":true,\"granting\":true}],\"portals\":[\"admin\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "support: permissions exactly the role's own, same order",
+      "result": "PASS",
+      "detail": "8"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "finance: role finance, roles [finance] (primary, granting), portals [admin]",
+      "result": "PASS",
+      "detail": "{\"role\":\"finance\",\"roles\":[{\"slug\":\"finance\",\"name\":\"Finance\",\"primary\":true,\"granting\":true}],\"portals\":[\"admin\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "finance: permissions exactly the role's own, same order",
+      "result": "PASS",
+      "detail": "15"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "marketing: role marketing, roles [marketing] (primary, granting), portals [admin]",
+      "result": "PASS",
+      "detail": "{\"role\":\"marketing\",\"roles\":[{\"slug\":\"marketing\",\"name\":\"Marketing\",\"primary\":true,\"granting\":true}],\"portals\":[\"admin\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "marketing: permissions exactly the role's own, same order",
+      "result": "PASS",
+      "detail": "15"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "affiliate: role affiliate, roles [affiliate] (primary, granting), portals [affiliate]",
+      "result": "PASS",
+      "detail": "{\"role\":\"affiliate\",\"roles\":[{\"slug\":\"affiliate\",\"name\":\"Affiliate\",\"primary\":true,\"granting\":true}],\"portals\":[\"affiliate\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "agent: role sales_agent, roles [sales_agent] (primary, granting), portals [sales_agent]",
+      "result": "PASS",
+      "detail": "{\"role\":\"sales_agent\",\"roles\":[{\"slug\":\"sales_agent\",\"name\":\"Sales Agent\",\"primary\":true,\"granting\":true}],\"portals\":[\"sales_agent\"]}"
+    },
+    {
+      "section": "Single-role users: unchanged access",
+      "name": "agent: permissions exactly the role's own, same order",
+      "result": "PASS",
+      "detail": "14"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "GET roles: primary listed, portals [admin], addable = admin, finance, marketing only",
+      "result": "PASS",
+      "detail": "{\"status\":200,\"addable\":[\"admin\",\"finance\",\"marketing\"],\"portals\":[\"admin\"]}"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "adding Finance without confirm -> 409 confirmation_required naming payouts.approve, nothing granted",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "add Finance to Support -> 201, Finance now granting",
+      "result": "PASS",
+      "detail": "status 201 "
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "Support's EXISTING session now has the union of Support + Finance permissions (no re-login)",
+      "result": "PASS",
+      "detail": "8 -> 22 (expected 22)"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "`role` stays the primary role; roles lists both; session stays common",
+      "result": "PASS",
+      "detail": "{\"role\":\"support\",\"roles\":[\"support\",\"finance\"]}"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "module access follows the union: Payouts (Finance) 200, Students (Support) 200, Affiliates (neither) 403",
+      "result": "PASS",
+      "detail": "200/200/403"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "grant audited (team.role_granted) with the resulting role combination",
+      "result": "PASS",
+      "detail": "{\"role\":\"finance\",\"roles\":[\"support\",\"finance\"],\"portals\":[\"admin\"],\"permissionsAdded\":14,\"sensitive\":[\"payouts.approve\",\"payouts.process\"]}"
+    },
+    {
+      "section": "Multiple roles: adding a role (Super Admin)",
+      "name": "adding Admin (sensitive permissions) without confirm -> 409 confirmation_required, nothing granted",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Duplicate assignments",
+      "name": "adding Finance again -> 409 duplicate_role",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Duplicate assignments",
+      "name": "adding the primary role -> 409 duplicate_role",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Duplicate assignments",
+      "name": "two parallel identical grants -> one 201, one 409; exactly one row",
+      "result": "PASS",
+      "detail": "201,409 rows=1"
+    },
+    {
+      "section": "Permission aggregation and Super Admin isolation",
+      "name": "adding Admin with confirm -> 201 (Support now holds Support + Finance + Marketing + Admin)",
+      "result": "PASS",
+      "detail": "status 201 "
+    },
+    {
+      "section": "Permission aggregation and Super Admin isolation",
+      "name": "permissions = exact union of the four roles",
+      "result": "PASS",
+      "detail": "65 vs 65"
+    },
+    {
+      "section": "Permission aggregation and Super Admin isolation",
+      "name": "no team.* or roles.* permission, role is not super_admin, session stays common",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Permission aggregation and Super Admin isolation",
+      "name": "all staff roles combined still get 403 on every Super-Admin-only route (incl. role management)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Permission aggregation and Super Admin isolation",
+      "name": "combined-role matrix: 49 permitted module GETs open, 24 others 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Permission aggregation and Super Admin isolation",
+      "name": "all 55 state-changing routes outside the combined permissions -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "only the Super Admin can view, add or remove roles (others 403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "Super Admin adding \"super_admin\" as an additional role -> 422",
+      "result": "PASS",
+      "detail": "status 422 validation_failed"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "Super Admin adding \"sales_agent\" as an additional role -> 422",
+      "result": "PASS",
+      "detail": "status 422 validation_failed"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "Super Admin adding \"affiliate\" as an additional role -> 422",
+      "result": "PASS",
+      "detail": "status 422 validation_failed"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "Super Admin adding \"student\" as an additional role -> 422",
+      "result": "PASS",
+      "detail": "status 422 validation_failed"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "Super Admin adding \"no_such_role\" as an additional role -> 422",
+      "result": "PASS",
+      "detail": "status 422 validation_failed"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "adding a role to the Super Admin account -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "adding a role to an affiliate (not a team member) -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "adding a staff role to a Sales Agent -> 422 multi_role_unsupported (segregation of duties)",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "GET roles for a Sales Agent: multi-role not supported, nothing addable",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "adding a role without the CSRF token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "Unauthorized role assignment",
+      "name": "roles claimed in the sign-in request are ignored",
+      "result": "PASS",
+      "detail": "[{\"slug\":\"marketing\",\"name\":\"Marketing\",\"primary\":true,\"granting\":true}]"
+    },
+    {
+      "section": "Grants written directly to the database (bypassing the API) never grant",
+      "name": "Super Admin role as an additional role: listed as not granting, no new permission, /api/team 403",
+      "result": "PASS",
+      "detail": "{\"sr\":{\"slug\":\"super_admin\",\"name\":\"Super Admin\",\"primary\":false,\"granting\":false},\"team\":403}"
+    },
+    {
+      "section": "Grants written directly to the database (bypassing the API) never grant",
+      "name": "…the Super Admin sees why (reason: protected)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Grants written directly to the database (bypassing the API) never grant",
+      "name": "staff role on a Sales Agent (cross-portal): not granting, portals stay [sales_agent], Students 403",
+      "result": "PASS",
+      "detail": "{\"portals\":[\"sales_agent\"],\"students\":403}"
+    },
+    {
+      "section": "Grants written directly to the database (bypassing the API) never grant",
+      "name": "additional role on the Super Admin: ignored (super_admin_exclusive), Super Admin unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "setup: Marketing + Finance",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "…Payouts open for Marketing via Finance",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "Finance disabled: Marketing loses Finance permissions immediately (Payouts 403)",
+      "result": "PASS",
+      "detail": "payouts 403"
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "a disabled role cannot be added (422)",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "an account whose only role is disabled cannot sign in (403 no_portal)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "…and its live session is refused (403 no_portal)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "Finance re-enabled: Marketing has Payouts again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Disabled roles grant nothing",
+      "name": "primary role disabled but an additional role active: signs in to the Admin portal with only the active role's permissions",
+      "result": "PASS",
+      "detail": "status 200 15"
+    },
+    {
+      "section": "Removing roles",
+      "name": "remove Finance from Marketing -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Removing roles",
+      "name": "…effective immediately in the existing session (Payouts 403)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Removing roles",
+      "name": "removal audited (team.role_revoked) with the resulting roles",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Removing roles",
+      "name": "removing the primary role -> 409 primary_role",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Removing roles",
+      "name": "removing a role that is not assigned -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "Removing roles",
+      "name": "removing an unknown role -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "Removing roles",
+      "name": "removing Admin from the last active Admin-role holder -> 409 last_admin",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Removing roles",
+      "name": "with another active Admin, removing it works -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Primary role change (existing Edit) cleans up grants",
+      "name": "primary Support -> Finance: the Finance grant is removed (now primary), Marketing stays",
+      "result": "PASS",
+      "detail": "status 200 [\"marketing\"]"
+    },
+    {
+      "section": "Primary role change (existing Edit) cleans up grants",
+      "name": "primary -> Sales Agent: Admin-portal grants removed (cross-portal never kept)",
+      "result": "PASS",
+      "detail": "status 200 rows=0"
+    },
+    {
+      "section": "Primary role change (existing Edit) cleans up grants",
+      "name": "…each removal audited (reason primary_role_changed)",
+      "result": "PASS",
+      "detail": "2"
+    },
+    {
+      "section": "Primary role change (existing Edit) cleans up grants",
+      "name": "…and, as before, a primary-role change signs the member out (401)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "Session persistence, login and logout with multiple roles",
+      "name": "multi-role sign-in: 200, role = primary (admin), roles [admin, finance], portals [admin]",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Session persistence, login and logout with multiple roles",
+      "name": "the session keeps the same resolved permissions across requests",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Session persistence, login and logout with multiple roles",
+      "name": "a session created before this change (inserted directly) sees the new roles too",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Session persistence, login and logout with multiple roles",
+      "name": "logout -> 200, that cookie is dead, the other device stays signed in",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Session persistence, login and logout with multiple roles",
+      "name": "a role without sensitive permissions (Support) needs no confirmation -> 201; Super Admin Team still works",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "Leak check",
+      "name": "no API response contained a password hash, token hash or internal error text",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ]
+}

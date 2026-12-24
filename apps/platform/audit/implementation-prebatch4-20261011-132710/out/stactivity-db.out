@@ -1,0 +1,26 @@
+﻿setup: ORD-10080
+1. Super Admin dashboard → Activity tab: the real audit trail
+  ✓ 93 activities (server total)
+  ✓ KPIs from the server
+  ✓ the new payment on ORD-10080 appears
+  ✓ no mock activity or invented KPIs
+2. Super Admin: filters and the detail drawer
+  ✓ search narrows on the server (4)
+  ✓ drawer shows the record and (Super Admin only) the IP address
+3. Super Admin: audit logs
+  ✓ all 179 entries, counted on the server
+  ✓ no invented security claims or mock rows
+  ✓ financial tab: payments, not sign-ins
+4. Admin: activity center within the role's modules
+  ✓ KPIs from the server (69)
+  ✓ no sign-in events for an Admin
+  ✓ no mock activity (support tickets) in the feed
+5. Portals only see their own activity
+  ✓ sales@example.com: own activity only, no IPs
+  ✓ partners@safetyfirst.pk: own activity only, no IPs
+  ✓ student@example.com: own activity only, no IPs
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+17 passed, 0 failed

@@ -1,0 +1,111 @@
+﻿1. Authentication and permissions
+  ✓ anonymous → 401 on GET /api/lms/settings
+  ✓ anonymous → 401 on GET /api/lms/overview
+  ✓ anonymous → 401 on GET /api/lms/mappings
+  ✓ anonymous → 401 on GET /api/lms/courses
+  ✓ anonymous → 401 on GET /api/lms/enrollments
+  ✓ anonymous → 401 on GET /api/lms/log
+  ✓ anonymous → 401 on POST /api/lms/test-connection
+  ✓ Admin → 403 on GET /api/lms/settings (Super Admin only)
+  ✓ Admin → 403 on PUT /api/lms/settings (Super Admin only)
+  ✓ Admin → 403 on POST /api/lms/test-connection (Super Admin only)
+  ✓ Affiliate → 403 on the LMS overview
+  ✓ Learner → 403 on the LMS overview
+  ✓ Sales agent → 403 on the LMS overview
+  ✓ learner can't retry an LMS sync
+2. Settings: encrypted key, never returned
+  ✓ not configured yet; server encryption key present
+  ✓ providers: TST custom LMS (adapter pending) + test LMS (non-production)
+  ✓ invalid base URL → 422
+  ✓ unknown provider → 422
+  ✓ too-short API key → 422
+  ✓ the custom LMS can't be switched on without its adapter
+  ✓ saved: masked key (last 4 only)
+  ✓ the key isn't in the response
+  ✓ stored encrypted (AES-GCM), not in plain text
+  ✓ a blank key keeps the stored one
+3. Connection test
+  ✓ wrong key → failed, safely worded
+  ✓ LMS error → failed
+  ✓ correct key → connected
+  ✓ the server sends the key to the LMS (bearer), never to the browser
+  ✓ integration switched on
+4. LMS courses and mapping
+  ✓ Admin lists LMS courses (live)
+  ✓ search
+  ✓ iosh-ws → L-101 (title, status, URL from the LMS)
+  ✓ one LMS course can't be mapped to two TST courses
+  ✓ unknown LMS course → 422
+  ✓ nebosh-igc → L-202
+  ✓ first-aid → L-303 (the LMS gives no course link)
+  ✓ mappings list: every TST course, 3 mapped
+  ✓ only mapping metadata stored — no lessons, modules or content columns
+  ✓ sync: 2 refreshed, 1 missing in the LMS
+  ✓ titles refreshed; the missing course flagged
+  ✓ a sales agent can't change mappings (courses.edit)
+5. Paid enrollment → LMS user + enrollment (after the payment commits)
+  ✓ payment recorded
+  ✓ TST ENR-000080 active → LMS enrolled with reference tst-enrollment-80
+  ✓ one LMS user created, one LMS enrollment
+  ✓ learner ↔ LMS user mapping stored (created)
+  ✓ learner Start Course → the LMS course URL
+  ✓ course page: ready (link only via launch), no local progress fields
+  ✓ second course: the same LMS user is reused (no duplicate account)
+  ✓ no LMS course link → launch refused (no URL invented)
+  ✓ …and the page says access is ready, sign in to the LMS
+6. Existing LMS account is linked by email, not duplicated
+  ✓ found by email → linked (no createUser call)
+  ✓ mapping recorded as linked
+7. Idempotency: retries and repeated events never duplicate
+  ✓ retry on an enrolled counterpart: nothing to do
+  ✓ parallel retries: still one LMS enrollment and one counterpart row
+  ✓ external references are unique
+8. Pending payment → no LMS enrollment until it's confirmed
+  ✓ agent sale awaiting verification: TST enrollment pending, nothing sent to the LMS
+  ✓ payment confirmed → enrollment active → LMS enrolled
+9. LMS failure: payment and enrollment stay; staff see it; retry fixes it
+  ✓ payment still recorded
+  ✓ TST enrollment active, payment kept
+  ✓ counterpart failed with a safe error
+  ✓ unconfirmed LMS access is unavailable (no technical error or start URL)
+  ✓ no launch while it isn't ready
+  ✓ listed under 'needs attention'
+  ✓ the enrollment page shows the failure
+  ✓ Retry → enrolled (2 attempts)
+  ✓ …exactly one LMS enrollment
+  ✓ LMS unreachable: payment OK, counterpart failed
+  ✓ back online → retry enrolls
+9b. Only a confirmed LMS answer counts; unconfirmed outcomes never duplicate
+  ✓ LMS answer without an enrollment → NOT enrolled (failed)
+  ✓ learner is not told the course is ready
+  ✓ retry → enrolled once
+  ✓ LMS applied it but answered 503 → TST shows failed (unconfirmed), LMS has 1
+  ✓ retry finds it by lookup → enrolled, still exactly 1 LMS enrollment
+  ✓ 'needs verification' filter lists it as a problem
+  ✓ Sync all never resends an unknown enrollment
+  ✓ Retry without confirmation → 409, nothing sent
+  ✓ confirmed retry → lookup finds it, no duplicate
+  ✓ the staff confirmation is in the activity log
+10. Unmapped courses, suspension, bulk sync
+  ✓ course without a mapping → 'not mapped' (visible to staff)
+  ✓ fire-safety mapped → L-404
+  ✓ mapped, retried → enrolled
+  ✓ suspended in TST → removed from the LMS
+  ✓ suspended learner can't launch
+  ✓ resumed → enrolled again (same LMS enrollment, no duplicate)
+  ✓ removing a mapping with enrolled learners needs confirmation
+  ✓ integration off: nothing sent (no row)
+  ✓ switched back on → 'sync all active enrollments' catches up
+11. Secrets and logs
+  ✓ the API key is in none of the 131 API responses
+  ✓ not in the activity log
+  ✓ not in the LMS sync log (which records every operation)
+  ✓ not in notifications
+  ✓ sync log: every enrollment, failure, user creation and link
+12. Retired local progress
+  ✓ enrollment_module_progress removed by migration 017 (it was empty)
+  ✓ Mark as Studied endpoint gone
+  ✓ dashboard: no local learning progress, LMS access summary instead
+13. LMS operations leave the finances alone
+  ✓ orders, payments, commissions, wallets, loyalty and enrollments unchanged by LMS operations
+96 passed, 0 failed

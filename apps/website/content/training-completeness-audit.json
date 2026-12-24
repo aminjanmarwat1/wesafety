@@ -1,0 +1,46 @@
+{
+  "checked": "2026-10-23",
+  "sourceTopicsExpanded": {
+    "training:hazop": 83,
+    "training:investigation": 29,
+    "training:spill": 38,
+    "training:asp": 84,
+    "training:csp": 47,
+    "training:project": 46,
+    "training:bbs": 27,
+    "training:hira": 20,
+    "training:opex-process": 15
+  },
+  "sourceFiles": [
+    "ABI-5010-WTM.pdf",
+    "ABI9010ver2.pdf",
+    "ABI12110-CERTIFICATE-IN-SPILL-RESPONSE-AND-MANAGEMENTver2.pdf",
+    "ASP-Blueprint(1).pdf",
+    "CSP-Blueprint(1).pdf",
+    "ABI7011.pdf",
+    "BBS.docx"
+  ],
+  "issuer": "TST Education",
+  "globalCourses": "unchanged",
+  "remainingGenericIds": [
+    "loto",
+    "ergo",
+    "machinery",
+    "culture",
+    "iso9001",
+    "iso14001",
+    "iso45001",
+    "wellbeing",
+    "leadership",
+    "stress",
+    "fire",
+    "pha",
+    "environment",
+    "psm"
+  ],
+  "notes": [
+    "Generic fallback pages must not be reported as complete detailed curricula.",
+    "External web pages cannot be reproduced wholesale; detailed TST-specific source material needed for faithful full content.",
+    "HIRA and OpEx now expose concise topic-level reference outlines; exact standalone TST curricula are still needed for the 14 generic courses."
+  ]
+}

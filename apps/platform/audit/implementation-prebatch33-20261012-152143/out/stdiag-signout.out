@@ -1,0 +1,10 @@
+﻿SIGN-OUT final url: /login
+  pushState -> /login @2913ms
+      at history.<computed> (<anonymous>:7:83)
+      at win.history.pushState (node_modules/@tanstack/history/dist/esm/index.js:301:33)
+      at flush (node_modules/@tanstack/history/dist/esm/index.js:185:67)
+      at node_modules/@tanstack/history/dist/esm/index.js:200:60
+REACTIVATE count: 1
+  #0 {"box":{"x":1174.703125,"y":161,"width":156.296875,"height":36},"disabled":false,"ariaDisabled":null,"pointer":"auto","covered":null,"inDialog":false,"bodyPointer":"auto"}
+REACTIVATE click ok; status now: active
+1 passed, 0 failed

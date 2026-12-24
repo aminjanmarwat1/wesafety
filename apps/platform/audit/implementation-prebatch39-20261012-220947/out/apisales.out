@@ -1,0 +1,150 @@
+﻿1. Authentication, roles and permissions
+  ✓ anonymous → 401
+  ✓ learner → 403 on the sales portal
+  ✓ affiliate → 403 on the sales portal
+  ✓ admin can't use the agent portal (no leads.view; the service also refuses non-agents)
+  ✓ even the Super Admin (every permission) is refused by the role check
+  ✓ sales agent → 403 on the staff roster
+  ✓ write without CSRF token refused
+  ✓ meta: real courses, default rate 5%, 7-day pending, no discount right
+2. Leads — create, validation, ownership
+  ✓ validation: name, phone, course, source
+  ✓ lead created (expected value = course price)
+  ✓ owner comes from the session — a sales agent id in the body is ignored
+  ✓ first follow-up booked
+  ✓ duplicate open lead (same number) refused
+  ✓ another agent's lead → 404
+  ✓ another agent can't edit it
+  ✓ pipeline view groups by status
+  ✓ lists are scoped to the agent
+3. Lead lifecycle — contact, move, follow-up, lost, history
+  ✓ logging a call moves New → Contacted
+  ✓ moved to Interested (stage 2)
+  ✓ converting by drag-and-drop is refused
+  ✓ follow-up scheduled
+  ✓ follow-up in the past refused
+  ✓ follow-up completed
+  ✓ detail: history + follow-ups
+  ✓ lead history is append-only (trigger)
+  ✓ closed follow-ups can't be rewritten
+  ✓ marked lost with a reason
+  ✓ can't book a call with a lost lead
+  ✓ reopened lead clears the lost reason
+4. Staff assignment
+  ✓ admin (leads.assign) assigns a lead to an agent
+  ✓ assignment logged (lead history + activity log)
+  ✓ reassigned to another agent
+  ✓ can't assign to an inactive agent
+  ✓ an agent can't assign leads (no leads.assign)
+5. Conversion — existing student by email, by phone, or a new student
+  ✓ email match → existing student (no duplicate)
+  ✓ phone match → existing student
+  ✓ no match and no email → asks for the email
+  ✓ new student created through StudentService (source sales)
+  ✓ no separate sales customer/student table
+6. Orders — through OrderService, backend pricing, attribution, seats
+  ✓ order: source sales, price from the course, sales_orders attribution with the 5% rate snapshot
+  ✓ agent-reported payment recorded as pending (awaiting verification)
+  ✓ no commission before the payment is verified
+  ✓ seat reserved as a pending enrollment
+  ✓ the same course can't be sold twice to one learner
+  ✓ discounts need orders.override_price
+  ✓ client amount ignored; half recorded for instalments (pending)
+  ✓ same idempotency key → the same order
+  ✓ sales attribution can't be changed or deleted
+  ✓ another agent's order → 404
+7. Generic endpoints are scoped for sales agents
+  ✓ GET /api/orders → only the agent's own orders
+  ✓ GET /api/orders/{someone else's} → 404
+  ✓ POST /api/orders → 403 (orders go through the sales portal)
+  ✓ student search → 403 (no student directory for agents)
+  ✓ GET /api/enrollments → only seats the agent sold, no catalogue stats
+  ✓ GET /api/enrollments/{someone else's} → 404
+  ✓ affiliate commission list stays affiliate-only
+8. Payment verification → commission (pending), seat activated
+  ✓ staff verify the payment → order confirmed
+  ✓ sales commission: snapshot of basis, 5% rate, amount; no affiliate fields; 7-day pending
+  ✓ seat activated when paid
+  ✓ a sales commission can't carry affiliate attribution (CHECK)
+  ✓ re-running the order sync creates nothing new
+  ✓ agent wallet (owner_type sales_agent): commission in pending, nothing available yet
+9. Affiliate and sales attribution coexist
+  ✓ found a learner with a live affiliate referral and sold them a course
+  ✓ one affiliate commission AND one sales commission on the same item
+  ✓ both attributions kept — neither overwrote the other
+  ✓ sales never created a referral record
+10. Validation → available → wallet credit (exactly once)
+  ✓ released after the pending period
+  ✓ wallet credited with the commission
+  ✓ one ledger credit (owner_type sales_agent, no affiliate)
+  ✓ re-sync posts nothing twice
+  ✓ ledger page shows the real credit
+11. Refunds reverse the commission
+  ✓ partial refund → commission reduced pro rata
+  ✓ wallet debited by the reversal
+  ✓ full refund → commission reversed
+12. Rates are snapshots
+  ✓ Admin can't set more than 10%
+  ✓ Admin sets 8%
+  ✓ existing commission keeps 5%
+  ✓ a new sale uses 8%
+  ✓ Super Admin can go above 10%
+13. Payouts through the shared payout system
+  ✓ no payout account → refused
+  ✓ admin records the payout account (never echoed in full)
+  ✓ account number never logged
+  ✓ wallet: real balance, registered account (masked)
+  ✓ below the minimum → refused
+  ✓ more than available → refused
+  ✓ payout requested
+  ✓ same key → same payout
+  ✓ reserved from available
+  ✓ payout + payout ledger owned by the sales agent
+  ✓ another agent can't see it
+  ✓ finance queue lists it as a sales agent payout
+  ✓ affiliate filter shows affiliate payouts only
+  ✓ staff approve the sales payout
+  ✓ staff process the sales payout
+  ✓ staff complete the sales payout
+  ✓ paid → reserved moved to lifetime paid
+  ✓ commissions are never marked paid automatically
+  ✓ agent cancels a pending request → money back
+14. Concurrency — duplicate confirmations and parallel payouts
+  ✓ 3 parallel confirmations → one sales commission
+  ✓ parallel releases → one wallet credit
+  ✓ 6 parallel payouts of 23200 against 92650: exactly 3 reserved, never overspent
+15. Rollback — a failure while confirming leaves no trace
+  ✓ commission insert fails → 5xx without internals
+  ✓ payment, order and seat all rolled back
+  ✓ retry succeeds with one commission
+16. Customers, enrollments, dashboard, performance, targets
+  ✓ customers are the agent's students
+  ✓ customer detail: real orders and seats
+  ✓ another agent's customer → 404
+  ✓ enrollments page from real seats
+  ✓ customer placed in a batch (real start date)
+  ✓ only upcoming batches
+  ✓ dashboard KPIs computed from the database
+  ✓ performance series add up to the KPI
+  ✓ no target yet → none shown (nothing invented)
+  ✓ admin sets the monthly target
+  ✓ targets: target vs actual computed on the server
+  ✓ target periods validated (CHECK)
+17. Staff views and agent management
+  ✓ roster metrics from real orders
+  ✓ agent profile: real orders, commissions, wallet (reconciled), masked account
+  ✓ team report
+  ✓ commission overview lists every sales commission
+  ✓ admin adds a sales agent (Team user + profile + target)
+  ✓ the new agent can sign in (must change the password)
+  ✓ duplicate email, rate cap and password policy enforced
+  ✓ status: on leave
+18. Reconciliation and immutability
+  ✓ every wallet (affiliate + sales agent) reconciles
+  ✓ tampered sales wallet balance → detected
+  ✓ restored → reconciles again
+  ✓ a sales wallet can't point at an affiliate (CHECK)
+  ✓ sales wallet ledger is append-only
+  ✓ affiliate commissions intact (only the coexisting one added)
+  ✓ the Wallets page still lists affiliate wallets only
+131 passed, 0 failed

@@ -1,0 +1,8 @@
+﻿file:///C:/Users/Amin%20Jan%20Marwat/AppData/Local/Temp/claude/c--xampp-htdocs-nexus-tst-loyalty-main/d404e7c7-a4fe-49ce-835c-788e25169f83/scratchpad/drive/apisettings.mjs:45
+  if (r.status !== 200) throw new Error(`login ${email}: ${JSON.stringify(r.json)}`);
+                              ^
+Error: login admin@tstpartner.com: {"success":false,"message":"Something went wrong. Please try again.","code":"server_error:87da2964"}
+    at login (file:///C:/Users/Amin%20Jan%20Marwat/AppData/Local/Temp/claude/c--xampp-htdocs-nexus-tst-loyalty-main/d404e7c7-a4fe-49ce-835c-788e25169f83/scratchpad/drive/apisettings.mjs:45:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/Users/Amin%20Jan%20Marwat/AppData/Local/Temp/claude/c--xampp-htdocs-nexus-tst-loyalty-main/d404e7c7-a4fe-49ce-835c-788e25169f83/scratchpad/drive/apisettings.mjs:52:12
+Node.js v22.14.0

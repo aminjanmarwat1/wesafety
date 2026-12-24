@@ -1,0 +1,524 @@
+{
+  "captured": "2026-10-12T21:11:11.454Z",
+  "boundary": "Latest completed result per current suite; partial failed runs and historical audit assertions are not added.",
+  "results": [
+    {
+      "suite": "apilearnerportal",
+      "status": "PASS",
+      "passed": 97,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apisecurity",
+      "status": "PASS",
+      "passed": 115,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apiannouncements",
+      "status": "PASS",
+      "passed": 23,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apicampaigns",
+      "status": "PASS",
+      "passed": 22,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apimaintenance",
+      "status": "PASS",
+      "passed": 26,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apitest",
+      "status": "PASS",
+      "passed": 115,
+      "failed": 0,
+      "evidence": "implementation-batch45-courses-staff.log"
+    },
+    {
+      "suite": "apimaterials",
+      "status": "PASS",
+      "passed": 28,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apimfa",
+      "status": "PASS",
+      "passed": 45,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apimfastaff",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apisettings",
+      "status": "PASS",
+      "passed": 94,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apischedule",
+      "status": "PASS",
+      "passed": 34,
+      "failed": 0,
+      "evidence": "implementation-batch28-api.log"
+    },
+    {
+      "suite": "apimail",
+      "status": "PASS",
+      "passed": 86,
+      "failed": 0,
+      "evidence": "implementation-batch28-api.log"
+    },
+    {
+      "suite": "apinotifications",
+      "status": "PASS",
+      "passed": 96,
+      "failed": 0,
+      "evidence": "implementation-batch28-api.log"
+    },
+    {
+      "suite": "stannouncements-db",
+      "status": "PASS",
+      "passed": 13,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stmaterials-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stcampaigns-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stmaintenance-db",
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stmfa-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stschedule-db",
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stmfastaff-db",
+      "status": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apiescalations",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "evidence": "implementation-batch28-api.log"
+    },
+    {
+      "suite": "apischedule-races",
+      "status": "PASS",
+      "passed": 34,
+      "failed": 0,
+      "evidence": "implementation-batch28-api.log"
+    },
+    {
+      "suite": "apisound",
+      "status": "PASS",
+      "passed": 15,
+      "failed": 0,
+      "evidence": "implementation-batch28-api.log"
+    },
+    {
+      "suite": "apimfastaffextra",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apimfastaffraces",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apireferrals",
+      "status": "PASS",
+      "passed": 94,
+      "failed": 0,
+      "evidence": "implementation-batch29-integration.log"
+    },
+    {
+      "suite": "apilms",
+      "status": "PASS",
+      "passed": 96,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apistudents",
+      "status": "PASS",
+      "passed": 113,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apicourses",
+      "status": "PASS",
+      "passed": 120,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apienrollments",
+      "status": "PASS",
+      "passed": 119,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apiorders",
+      "status": "PASS",
+      "passed": 138,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apiaffiliates",
+      "status": "PASS",
+      "passed": 165,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apicommissions",
+      "status": "PASS",
+      "passed": 122,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apiwallet",
+      "status": "PASS",
+      "passed": 142,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apipayouts",
+      "status": "PASS",
+      "passed": 105,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apiloyalty",
+      "status": "PASS",
+      "passed": 106,
+      "failed": 0,
+      "evidence": "implementation-batch31-integration.log"
+    },
+    {
+      "suite": "apisales",
+      "status": "PASS",
+      "passed": 131,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apireports",
+      "status": "PASS",
+      "passed": 126,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apianalytics",
+      "status": "PASS",
+      "passed": 55,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apiactivity",
+      "status": "PASS",
+      "passed": 27,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apitransactions",
+      "status": "PASS",
+      "passed": 132,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apihelp",
+      "status": "PASS",
+      "passed": 93,
+      "failed": 0,
+      "evidence": "implementation-batch30-regression.log"
+    },
+    {
+      "suite": "apiplatform",
+      "status": "PASS",
+      "passed": 83,
+      "failed": 0,
+      "evidence": "implementation-batch31-integration.log"
+    },
+    {
+      "suite": "stsound-db",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stsettings-db",
+      "status": "PASS",
+      "passed": 40,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stnotifications-db",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stlms-db",
+      "status": "PASS",
+      "passed": 21,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stauth",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stteam",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "evidence": "implementation-batch45-courses-staff.log"
+    },
+    {
+      "suite": "stpassword",
+      "status": "PASS",
+      "passed": 55,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "ststudents",
+      "status": "PASS",
+      "passed": 47,
+      "failed": 0,
+      "evidence": "implementation-batch45-courses-staff.log"
+    },
+    {
+      "suite": "stcourses-db",
+      "status": "PASS",
+      "passed": 58,
+      "failed": 0,
+      "evidence": "implementation-batch45-courses-staff.log"
+    },
+    {
+      "suite": "stenrollments",
+      "status": "PASS",
+      "passed": 53,
+      "failed": 0,
+      "evidence": "implementation-batch39-dummydata.log"
+    },
+    {
+      "suite": "storders-db",
+      "status": "PASS",
+      "passed": 64,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "staffiliates-db",
+      "status": "PASS",
+      "passed": 60,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stcommissions-db",
+      "status": "PASS",
+      "passed": 36,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stwallet-db",
+      "status": "PASS",
+      "passed": 61,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stpayouts-db",
+      "status": "PASS",
+      "passed": 73,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stloyalty-db",
+      "status": "PASS",
+      "passed": 50,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stsales-db",
+      "status": "PASS",
+      "passed": 37,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "streports-db",
+      "status": "PASS",
+      "passed": 29,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stanalytics-db",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stactivity-db",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "sttransactions-db",
+      "status": "PASS",
+      "passed": 27,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stlearnerportal-db",
+      "status": "PASS",
+      "passed": 36,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "streferrals-db",
+      "status": "PASS",
+      "passed": 28,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "sthelp-db",
+      "status": "PASS",
+      "passed": 28,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stplatform-db",
+      "status": "PASS",
+      "passed": 32,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stempty-db",
+      "status": "PASS",
+      "passed": 105,
+      "failed": 0,
+      "evidence": "implementation-batch45-courses-staff.log"
+    },
+    {
+      "suite": "stmail-db",
+      "status": "PASS",
+      "passed": 51,
+      "failed": 0,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stportals",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "stregister",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "evidence": "implementation-batch38-dummydata.log"
+    },
+    {
+      "suite": "apimigration",
+      "status": "PASS",
+      "passed": 27,
+      "failed": 0,
+      "evidence": "implementation-batch37-migration.log"
+    },
+    {
+      "suite": "apidemocleanup",
+      "status": "PASS",
+      "passed": 36,
+      "failed": 0,
+      "evidence": "implementation-batch44-democleanup.log"
+    }
+  ]
+}

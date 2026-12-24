@@ -1,0 +1,21 @@
+-- Campaigns group existing links; attribution, orders and commission rules are unchanged.
+CREATE TABLE IF NOT EXISTS affiliate_campaigns (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  affiliate_id BIGINT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  description TEXT NOT NULL,
+  status ENUM('active','archived') NOT NULL DEFAULT 'active',
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY(id),
+  KEY idx_campaigns_owner (affiliate_id,status,updated_at),
+  CONSTRAINT fk_campaigns_affiliate FOREIGN KEY(affiliate_id) REFERENCES affiliates(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS affiliate_campaign_links (
+  campaign_id BIGINT UNSIGNED NOT NULL,
+  link_id BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY(campaign_id,link_id),
+  UNIQUE KEY uq_campaign_link_membership(link_id),
+  CONSTRAINT fk_campaign_links_campaign FOREIGN KEY(campaign_id) REFERENCES affiliate_campaigns(id),
+  CONSTRAINT fk_campaign_links_link FOREIGN KEY(link_id) REFERENCES affiliate_links(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

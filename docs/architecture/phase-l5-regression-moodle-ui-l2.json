@@ -1,0 +1,124 @@
+{
+  "suite": "Stage L2 Moodle verification panel browser test",
+  "base": "http://127.0.0.1:3447",
+  "ranAt": "2026-12-23T21:38:09.866Z",
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "name": "LMS traffic allowed on this test server (no \"not allowed\" banner)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "connection saved through the UI",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "connection status shows \"Connected\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "token status shows \"Accepted by Moodle\" with the mask only",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "service-account identity shown: ws_platform (Moodle user id 101)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle version shown with support status",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "last successful connection shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "available functions listed (expandable, 4)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "eight connection checks shown, all passed",
+      "result": "PASS",
+      "detail": "pass,pass,pass,pass,pass,pass,pass,pass"
+    },
+    {
+      "name": "KPI reporting: \"Insufficient permissions\" message naming the missing permission",
+      "result": "PASS",
+      "detail": "KPI reporting\n\nAggregated Moodle totals for Moodle Analytics (Super Admin, manual sync), from report builder reports. Read-only; no learner records.\n\nRun a successful connection test for this capability first.\n\nLast test 24 Dec 2026, 02:37 — The service account lacks a Moodle permission this needs. "
+    },
+    {
+      "name": "KPI reporting: own token state and its service account (ws_reports) shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "KPI reporting: the permission check is marked failed",
+      "result": "PASS",
+      "detail": "fail"
+    },
+    {
+      "name": "KPI reporting switch stays locked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "learner lookup: functions, least privilege and permission checks pass; a \"not provable\" note is shown",
+      "result": "PASS",
+      "detail": "functions:pass,least_privilege:pass,permission:pass,limits:info"
+    },
+    {
+      "name": "learner lookup switch can now be used but is still OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "revoked token: \"Authentication failed\" message with guidance",
+      "result": "PASS",
+      "detail": "Moodle connection\n\nThe TST LMS (Moodle web services). Only TST's server talks to Moodle; the browser never sees a token.\n\nAuthentication failed\nLast successful connection: 24 Dec 2026, 02:37\n\nAuthentication failed\n\nMoodle doesn't recognise this token: it is mistyped, was revoked, or was deleted afte"
+    },
+    {
+      "name": "revoked token: token status \"Not recognised (invalid or revoked)\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "revoked token: the \"Token accepted\" check is marked failed",
+      "result": "PASS",
+      "detail": "fail"
+    },
+    {
+      "name": "learner lookup switch locked again after the authentication failure",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token anywhere in the page",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in any Moodle API response",
+      "result": "PASS",
+      "detail": "responses=23"
+    },
+    {
+      "name": "only read-only calls reached the fake Moodle",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_reportbuilder_list_reports,core_user_get_users_by_field"
+    },
+    {
+      "name": "all five capabilities still OFF",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

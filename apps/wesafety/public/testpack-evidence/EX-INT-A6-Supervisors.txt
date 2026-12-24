@@ -1,0 +1,21 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A6 · Supervisors interview
+Date: 2026-10-12
+Scope: SYNTHETIC · training centre · Supervisors · three fictional interviewees
+
+SYNTHETIC EXAMPLE ONLY. No actual staff were interviewed.
+Question: Describe a recent example of how these practices operate.
+Response: The fictional team described routine involvement, clear responsibilities and feedback after concerns.
+Probe: What happened under time pressure, and who can corroborate this?
+Response: The fictional supervisor described escalation and a documented follow-up.
+Scenario 3 verification points simulated in this note:
+A6D1-K414: To raise awareness and promote WSH, internal campaigns and competitions with incentives are organized regularly and led by management.
+A6D1-K417: Contractors are required to participate in WSH initiatives such as WSH meetings and training programmes.
+A6D1-K420: Stakeholders participate actively in WSH Committees and their enhancement initiatives, such as SIT, WIT, RA and RM.
+A6D2-K444: An anonymous/ amnesty WSH incident reporting system is implemented to gather information and learn from adverse workplace events.
+A6D2-K447: Effectiveness of the WSH reporting system is reviewed regularly and the necessary enhancements made.
+A6D2-K450: Management encourages stakeholders to voice their WSH concerns and challenge and/ or report unsafe acts.
+A6D2-K453: Management response after an incident focuses on addressing the cause of the incident rather than the assignment of blame.
+Contradictions: Improvement is needed to demonstrate consistent preventive and organisation-wide practice at higher scenarios.

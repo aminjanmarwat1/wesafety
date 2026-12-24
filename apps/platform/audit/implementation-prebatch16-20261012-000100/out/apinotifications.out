@@ -1,0 +1,108 @@
+﻿1. Authentication
+  ✓ anonymous → 401 on GET /api/notifications
+  ✓ anonymous → 401 on GET /api/notifications/unread-count
+  ✓ anonymous → 401 on GET /api/notifications/preferences
+  ✓ anonymous → 401 on POST /api/notifications/read-all
+  ✓ anonymous → 401 on GET /api/activity
+  ✓ writes need the CSRF token
+  ✓ there is no endpoint to create a notification
+2. Clean start — seeding never notifies
+  ✓ fresh test database: 0 notifications (demo seeding is muted)
+  ✓ unread count 0 from the server
+  ✓ empty, paginated response with the learner's tabs
+3. Learner registration → staff with students.view
+  ✓ a learner registers
+  ✓ Super Admin and Admin (students.view) are told
+  ✓ the learner (apart from welcome points), agents and affiliates are not
+  ✓ Admin: Students tab, links to the student profile
+  ✓ Super Admin: its own tab and portal link
+4. Order paid, refunded and failed → the learner
+  ✓ staff record a full payment
+  ✓ learner: Payment confirmed (Orders tab)
+  ✓ the staff member who recorded it is not notified of their own action
+  ✓ learner: Refund processed with the amount
+  ✓ a pending payment goes to the other payment staff (Super Admin), not the recorder
+  ✓ learner: Payment not received
+5. Agent sale: verification queue, agent and learner
+  ✓ agent-recorded payment → staff verification queue (Super Admin + Admin)
+  ✓ the agent is not in the queue
+  ✓ high priority, links to the order, with details
+  ✓ agent: Payment verified (Sales tab)
+  ✓ agent: Commission pending
+  ✓ another agent hears nothing
+6. Commission available and reversed
+  ✓ release ran twice → one 'Commission available' (idempotent)
+  ✓ agent: Commission available
+  ✓ Super Admin refunds the sale in full
+  ✓ full refund → agent: Commission reversed
+7. Affiliate application → approve
+  ✓ application → staff with affiliates.approve
+  ✓ Admin: Affiliates tab → the affiliate
+  ✓ admin approves
+  ✓ affiliate: Application approved
+8. Payouts: request, review queue, approve, paid / reject
+  ✓ affiliate requests a payout
+  ✓ requesting it yourself doesn't notify you about your own action
+  ✓ review queue → payouts.approve holders only (Super Admin, not Admin)
+  ✓ affiliate: approved → sent for payment → paid
+  ✓ affiliate: Payout rejected, money back
+9. Wallet adjustment → owner
+  ✓ staff request a payout on the affiliate's behalf
+  ✓ affiliate: Payout requested (no account details or staff notes)
+  ✓ Super Admin credits a wallet
+  ✓ affiliate: Wallet credited (staff notes never included)
+10. Leads and targets → the agent
+  ✓ admin assigns a lead
+  ✓ agent: New lead assigned (Leads tab)
+  ✓ agent: Monthly target updated
+  ✓ the other agent still hears nothing
+11. Follow-up reminders (CLI, idempotent)
+  ✓ the first run sends the reminder, the second nothing
+  ✓ the agent gets one Follow-up due
+12. Security notifications
+  ✓ learner changes their password
+  ✓ the account holder is told (security notices can't be switched off)
+  ✓ an administrator reset is announced to that user
+13. Ownership — your own notifications only
+  ✓ another affiliate → 404 on GET /api/notifications/{id}
+  ✓ another affiliate → 404 on POST /api/notifications/{id}/read
+  ✓ another affiliate → 404 on DELETE /api/notifications/{id}
+  ✓ bulk ids that aren't yours are ignored
+  ✓ …and can't delete them
+  ✓ forged user / affiliate ids in the query are ignored
+  ✓ another agent's list holds only their own (security) notice
+  ✓ even the Super Admin can't open someone else's notification
+14. Read state and unread count
+  ✓ unread count from the server (5)
+  ✓ mark one read → count −1
+  ✓ marking it read again changes nothing (idempotent, read_at kept)
+  ✓ mark unread → back to the original count
+  ✓ read-all on one tab only touches that tab
+  ✓ read-all → 0 unread
+  ✓ a tab from another portal → 422
+15. Pagination, tabs and filters
+  ✓ page / pageSize / total / totalPages
+  ✓ an unsupported page size falls back to 20
+  ✓ tab filter and per-tab counts
+  ✓ priority filter
+  ✓ search
+  ✓ date filter (today)
+  ✓ a tab from another portal → 422
+  ✓ newest first
+16. Delete and undo
+  ✓ deleted notifications leave the list
+  ✓ Undo restores it
+17. Preferences (real storage)
+  ✓ learner defaults; e-mail delivery is not available
+  ✓ invalid values → 422
+  ✓ saved to the database
+  ✓ Orders switched off → no new order notifications
+  ✓ admin shape (per-category in-app / e-mail)
+  ✓ system alerts can't be switched off; students can
+file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apinotifications.mjs:695
+  r.status === 422 && Boolean(r.errors.quietTo),
+                                       ^
+TypeError: Cannot read properties of undefined (reading 'quietTo')
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apinotifications.mjs:695:40
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Node.js v22.14.0

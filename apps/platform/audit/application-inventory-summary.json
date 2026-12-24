@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-10",
+  "sourceModules": 731,
+  "routeDeclarations": 170,
+  "distinctPublicPaths": 147,
+  "controls": 2669,
+  "backendEndpoints": 330,
+  "rawBackendRegistrations": 330,
+  "frontendCalls": 314,
+  "phpAppFiles": 123,
+  "migrations": 22,
+  "historicalDeclaredTables": 59,
+  "roles": {
+    "Admin/Manager": 64,
+    "Affiliate": 17,
+    "Public/Authentication": 5,
+    "Sales Agent": 18,
+    "Learner": 16,
+    "Super Admin": 50
+  },
+  "method": "Unique source declarations, not runtime control instances or end-to-end completions."
+}

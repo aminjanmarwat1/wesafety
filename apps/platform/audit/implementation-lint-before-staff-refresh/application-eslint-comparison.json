@@ -1,0 +1,17 @@
+{
+  "head": "654725a5df9393cfcef7e4c37a3efdddaf2fb781",
+  "method": "Same installed ESLint/config; HEAD tracked source via git show. Multiset identity: file/rule/severity/message/trimmed source line; line moves ignored. Whole-file formatting messages may change identity.",
+  "headTotals": {
+    "errors": 497,
+    "warnings": 17
+  },
+  "currentTotals": {
+    "errors": 489,
+    "warnings": 14
+  },
+  "headFiles": 728,
+  "currentFiles": 820,
+  "unchangedFindingCount": 503,
+  "removedFindingCount": 11,
+  "newFindings": []
+}

@@ -1,0 +1,8 @@
+﻿file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apisecurity.mjs:89
+  if (r.status !== 200) throw new Error(`login ${email}: ${JSON.stringify(r.json)}`);
+                              ^
+Error: login admin@tstpartner.com: {"success":false,"message":"Something went wrong. Please try again.","code":"server_error:360b9771"}
+    at login (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apisecurity.mjs:89:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apisecurity.mjs:108:12
+Node.js v22.14.0

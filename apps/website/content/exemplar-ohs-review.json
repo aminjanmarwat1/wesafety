@@ -1,0 +1,19 @@
+{
+  "checked": "2026-10-22",
+  "courseId": "global-26",
+  "sourceFile": "PCD16-ISO-45001-OHS-Certification-Requirements-Edition-2-April-2022.pdf",
+  "internalDocumentVersion": "Edition 3, November 2023",
+  "sources": [
+    "https://exemplarglobal.org/certification/iso-45001-occupational-health-safety-auditor/",
+    "https://www.iso.org/standard/45001"
+  ],
+  "notes": [
+    "Filename differs from internal Edition 3 identification; internal document used.",
+    "ISO 45001:2018 remains current with Amd 1:2024; draft revision not promoted as published.",
+    "Do not copy QMS 20/35 days or Advanced grades into PCD16.",
+    "OHS management-system scope: training certificate OR 10 audit days; this is not a general Lead Auditor threshold.",
+    "PCD16 is personnel requirements, not a training syllabus. TST learning themes explicitly labelled.",
+    "Prices and five-day catalogue duration retained. Old course URL redirects to cleaned title URL."
+  ],
+  "newCourses": 0
+}

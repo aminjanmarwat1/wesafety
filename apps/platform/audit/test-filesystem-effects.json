@@ -1,0 +1,66 @@
+﻿{
+    "TestWindowStart":  "2026-10-10T19:13:59.1194794+05:00",
+    "Note":  "Upload tests use repository storage; timestamp overlap alone does not prove exclusive test ownership. Files retained; working SQL data untouched.",
+    "Files":  [
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\logs\\php-error.log",
+                      "Bytes":  262801,
+                      "Modified":  "2026-10-10T22:56:18.3542531+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\avatars\\f4af6553b229e2493c672fbca138c7f6.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T19:17:34.9408641+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\courses\\9a02728577bca251864f690f84db15e3.png",
+                      "Bytes":  79,
+                      "Modified":  "2026-10-10T22:38:01.3304275+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\28c7f77423849ceef14da27344650fac.pdf",
+                      "Bytes":  45,
+                      "Modified":  "2026-10-10T20:24:52.4174402+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\4de80a2fa531d78d9c7063ff341e870d.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T20:24:55.7573347+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\8c553ea423000ffe9a1438623fa7eaf4.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T20:24:53.2678673+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\9026f6484f3eaebf1ada43aaa0a4f056.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T20:24:50.2721194+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\c79cfafc2d1b9a40e6cd4ded70c8c54c.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T20:24:53.1208270+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\ea707cc6dba075c3bef35c7f635b8b6f.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T21:53:56.9825663+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  },
+                  {
+                      "File":  "C:\\xampp\\htdocs\\nexus-tst-loyalty-main\\api\\storage\\uploads\\support\\fb11727ccfe387f63f90827f69aaa2cb.png",
+                      "Bytes":  70,
+                      "Modified":  "2026-10-10T20:24:53.1921128+05:00",
+                      "Classification":  "Modified within the test window; retained without automatic reclassification or deletion"
+                  }
+              ]
+}

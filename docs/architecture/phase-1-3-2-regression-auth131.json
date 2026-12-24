@@ -1,0 +1,694 @@
+{
+  "ranAt": "2026-12-19T15:15:29.527Z",
+  "base": "http://127.0.0.1:3133",
+  "noStaffApi": "http://127.0.0.1:8134",
+  "pass": 114,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "sa: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "sa: role super_admin -> portal super_admin, home /dashboard, super_admin session",
+      "result": "PASS",
+      "detail": "{\"role\":\"super_admin\",\"portal\":\"super_admin\",\"home\":\"/dashboard\",\"session\":\"super_admin\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "sa: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "sa: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "admin: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "admin: role admin -> portal admin, home /admin/dashboard, common session",
+      "result": "PASS",
+      "detail": "{\"role\":\"admin\",\"portal\":\"admin\",\"home\":\"/admin/dashboard\",\"session\":\"common\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "admin: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "admin: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "support: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "support: role support -> portal admin, home /admin/dashboard, common session",
+      "result": "PASS",
+      "detail": "{\"role\":\"support\",\"portal\":\"admin\",\"home\":\"/admin/dashboard\",\"session\":\"common\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "support: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "support: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "finance: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "finance: role finance -> portal admin, home /admin/dashboard, common session",
+      "result": "PASS",
+      "detail": "{\"role\":\"finance\",\"portal\":\"admin\",\"home\":\"/admin/dashboard\",\"session\":\"common\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "finance: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "finance: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "marketing: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "marketing: role marketing -> portal admin, home /admin/dashboard, common session",
+      "result": "PASS",
+      "detail": "{\"role\":\"marketing\",\"portal\":\"admin\",\"home\":\"/admin/dashboard\",\"session\":\"common\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "marketing: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "marketing: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "affiliate: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "affiliate: role affiliate -> portal affiliate, home /affiliate/dashboard, common session",
+      "result": "PASS",
+      "detail": "{\"role\":\"affiliate\",\"portal\":\"affiliate\",\"home\":\"/affiliate/dashboard\",\"session\":\"common\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "affiliate: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "affiliate: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "agent: signs in (200)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "agent: role sales_agent -> portal sales_agent, home /sales-agent/dashboard, common session",
+      "result": "PASS",
+      "detail": "{\"role\":\"sales_agent\",\"portal\":\"sales_agent\",\"home\":\"/sales-agent/dashboard\",\"session\":\"common\"}"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "agent: session cookie is HttpOnly and its value is not in the response body",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "agent: /api/auth/me reports the same portal",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "support: permissions are exactly the role's own (8), no Super Admin permission",
+      "result": "PASS",
+      "detail": "8 vs 8"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "finance: permissions are exactly the role's own (15), no Super Admin permission",
+      "result": "PASS",
+      "detail": "15 vs 15"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "marketing: permissions are exactly the role's own (15), no Super Admin permission",
+      "result": "PASS",
+      "detail": "15 vs 15"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "learner: sign-up response carries portal student",
+      "result": "PASS",
+      "detail": "status 201"
+    },
+    {
+      "section": "1-7. One sign-in request for every role (POST /api/auth/login {entry:\"common\"})",
+      "name": "learner: signs in with the same request, portal student, home /student/dashboard",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1. Super Admin routing preserved",
+      "name": "Super Admin signs in on the private /admin page (entry admin) with a super_admin session",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1. Super Admin routing preserved",
+      "name": "legacy POST /api/auth/admin-login still signs the Super Admin in",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1. Super Admin routing preserved",
+      "name": "Super Admin session (from /login) opens the WeSafety central dashboard through the proxy gate",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "1. Super Admin routing preserved",
+      "name": "Super Admin keeps Super-Admin-only API access (/api/team 200)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "5. Backward compatibility of the sign-in contract",
+      "name": "legacy /api/auth/login (no entry): Admin still signs in, response keeps role/permissions/session fields",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "5. Backward compatibility of the sign-in contract",
+      "name": "legacy /api/auth/login (no entry): Super Admin still gets the generic 401 (private login not revealed)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "5. Backward compatibility of the sign-in contract",
+      "name": "legacy /api/auth/login: Sales Agent still signs in",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "5. Backward compatibility of the sign-in contract",
+      "name": "legacy /api/auth/login: Affiliate still signs in",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "5. Backward compatibility of the sign-in contract",
+      "name": "a session created before this change (inserted directly) is still valid",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "admin: private Super Admin page (entry admin) -> 403 wrong_portal, no session",
+      "result": "PASS",
+      "detail": "status 403 wrong_portal"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "support: private Super Admin page (entry admin) -> 403 wrong_portal, no session",
+      "result": "PASS",
+      "detail": "status 403 wrong_portal"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "finance: private Super Admin page (entry admin) -> 403 wrong_portal, no session",
+      "result": "PASS",
+      "detail": "status 403 wrong_portal"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "marketing: private Super Admin page (entry admin) -> 403 wrong_portal, no session",
+      "result": "PASS",
+      "detail": "status 403 wrong_portal"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "affiliate: private Super Admin page (entry admin) -> 403 wrong_portal, no session",
+      "result": "PASS",
+      "detail": "status 403 wrong_portal"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "agent: private Super Admin page (entry admin) -> 403 wrong_portal, no session",
+      "result": "PASS",
+      "detail": "status 403 wrong_portal"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "support: legacy admin-login -> 403 wrong_portal",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "an unknown entry value -> 422, no session",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "a non-string entry is not a crash (treated as the older contract)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "role/portal fields in the request are ignored (Support stays Support, common session)",
+      "result": "PASS",
+      "detail": "{\"role\":\"support\",\"portal\":\"admin\",\"s\":\"common\"}"
+    },
+    {
+      "section": "10a. Sign-in pages only open their own portals (no role can be claimed by the client)",
+      "name": "…and that session cannot reach Super-Admin-only routes",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "8. Invalid password: one request, one recorded attempt",
+      "name": "wrong password at /login -> 401 invalid_credentials, no session",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "8. Invalid password: one request, one recorded attempt",
+      "name": "…recorded exactly once (the old client retry counted it twice)",
+      "result": "PASS",
+      "detail": "0 -> 1"
+    },
+    {
+      "section": "8. Invalid password: one request, one recorded attempt",
+      "name": "wrong password for a staff account -> same generic 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "8. Invalid password: one request, one recorded attempt",
+      "name": "unknown e-mail -> same generic 401 (no account enumeration)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "9. Suspended account",
+      "name": "suspended account with the right password -> 403 account_inactive, no session",
+      "result": "PASS",
+      "detail": "status 403 account_inactive"
+    },
+    {
+      "section": "9. Suspended account",
+      "name": "a live session of a suspended account is refused (401)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "admin: Super-Admin-only routes -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "support: Super-Admin-only routes -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "finance: Super-Admin-only routes -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "marketing: Super-Admin-only routes -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "support: learner portal API refused",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "support: WeSafety central dashboard (Super Admin) refused by the gate",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "support: gated bridge script refused",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "finance: learner portal API refused",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "finance: WeSafety central dashboard (Super Admin) refused by the gate",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "finance: gated bridge script refused",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "marketing: learner portal API refused",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "marketing: WeSafety central dashboard (Super Admin) refused by the gate",
+      "result": "PASS",
+      "detail": "status 302"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "marketing: gated bridge script refused",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "affiliate: Admin-portal module APIs refused (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "agent: Admin-portal module APIs refused (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "10b. Unauthorized portal access (direct API requests)",
+      "name": "learner: Admin-portal module APIs refused (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "admin: 49 permitted module GETs open, 21 others -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "admin: no server error on the permitted module GETs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "support: 10 permitted module GETs open, 60 others -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "support: no server error on the permitted module GETs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "support: all 121 state-changing routes outside its permissions -> 403 (valid CSRF sent)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "finance: 13 permitted module GETs open, 57 others -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "finance: no server error on the permitted module GETs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "finance: all 122 state-changing routes outside its permissions -> 403 (valid CSRF sent)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "marketing: 6 permitted module GETs open, 64 others -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "marketing: no server error on the permitted module GETs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "11. Admin-portal module access follows each role's permissions (data-driven matrix)",
+      "name": "marketing: all 127 state-changing routes outside its permissions -> 403 (valid CSRF sent)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "12. Missing or invalid session",
+      "name": "no cookie: /api/auth/me and /api/students -> 401",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "12. Missing or invalid session",
+      "name": "forged token: /api/auth/me and /api/students -> 401",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "12. Missing or invalid session",
+      "name": "malformed token: /api/auth/me and /api/students -> 401",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "13. CSRF protection on staff sessions",
+      "name": "support: logout without X-CSRF-Token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "13. CSRF protection on staff sessions",
+      "name": "finance: state change with a wrong token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "13. CSRF protection on staff sessions",
+      "name": "marketing: another session's CSRF token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "13. CSRF protection on staff sessions",
+      "name": "support: session survives the refused requests",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "14. Two-factor authentication through the single sign-in",
+      "name": "2FA account without a code -> 428 mfa_required, no session",
+      "result": "PASS",
+      "detail": "status 428"
+    },
+    {
+      "section": "14. Two-factor authentication through the single sign-in",
+      "name": "wrong code -> 401 mfa_invalid, no session",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "14. Two-factor authentication through the single sign-in",
+      "name": "current authenticator code -> 200, Admin portal (Finance)",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "14. Two-factor authentication through the single sign-in",
+      "name": "the same code again (replay) -> 401 mfa_invalid",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "14. Two-factor authentication through the single sign-in",
+      "name": "single-use recovery code -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "14. Two-factor authentication through the single sign-in",
+      "name": "the same recovery code again -> 401",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "15. Session persistence",
+      "name": "\"remember me\": persistent cookie (Expires/Max-Age) and session.remember = true",
+      "result": "PASS",
+      "detail": "tst_session=<redacted>; expires=Mon, 18 Jan 2027 15:15:16 GMT; Max-Age=2592000; path=/; HttpOnly; SameSite=Lax"
+    },
+    {
+      "section": "15. Session persistence",
+      "name": "…expires in about 30 days",
+      "result": "PASS",
+      "detail": "30.00 days"
+    },
+    {
+      "section": "15. Session persistence",
+      "name": "…the same session keeps working across requests",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "15. Session persistence",
+      "name": "without \"remember me\": browser-session cookie (no Expires) and session.remember = false",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "15. Session persistence",
+      "name": "signing in again in the same browser replaces that browser's session (old token -> 401)",
+      "result": "PASS",
+      "detail": "200/401"
+    },
+    {
+      "section": "16. Logout",
+      "name": "logout with the CSRF token -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "16. Logout",
+      "name": "the signed-out cookie no longer works (401)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "16. Logout",
+      "name": "…not even for module APIs",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "16. Logout",
+      "name": "the same user's other device stays signed in",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Rollout switch: STAFF_PORTAL_ENABLED=false",
+      "name": "with the switch off, Finance sign-in -> 403 no_portal",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Rollout switch: STAFF_PORTAL_ENABLED=false",
+      "name": "…and Marketing's live session is refused (403 no_portal)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Rollout switch: STAFF_PORTAL_ENABLED=false",
+      "name": "…sign-out still works",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Rollout switch: STAFF_PORTAL_ENABLED=false",
+      "name": "…Admin is unaffected",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Login throttling preserved",
+      "name": "6th failed attempt for one address -> 429",
+      "result": "PASS",
+      "detail": "401,401,401,401,401,429"
+    },
+    {
+      "section": "Leak check",
+      "name": "no API response contained a session token, password hash or internal error text",
+      "result": "PASS",
+      "detail": "0 responses"
+    }
+  ]
+}

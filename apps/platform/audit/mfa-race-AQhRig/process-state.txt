@@ -1,0 +1,5 @@
+1
+InnoDB purge coordinator	1
+InnoDB purge worker	3
+InnoDB shutdown handler	1
+Statistics	2

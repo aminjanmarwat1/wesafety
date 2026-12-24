@@ -1,0 +1,155 @@
+﻿fixtures: ORD-10080 ORD-10081 ORD-10082 ORD-10083 ORD-10084 ORD-10085 ORD-10086 refund 200 fail 200 cancel 200
+1. Authentication
+  ✓ anonymous → 401 on /api/reports/options
+  ✓ anonymous → 401 on /api/reports/overview
+  ✓ anonymous → 401 on /api/reports/sales
+  ✓ anonymous → 401 on /api/reports/sales/export?format=csv
+  ✓ anonymous → 401 on /api/reports/exports
+  ✓ anonymous → 401 on /api/analytics
+  ✓ anonymous → 401 on /api/analytics/dashboard
+2. Learners get no reports
+  ✓ learner → 403 on /api/reports/options
+  ✓ learner → 403 on /api/reports/sales
+  ✓ learner → 403 on /api/reports/affiliates
+  ✓ learner → 403 on /api/reports/overview
+  ✓ learner → 403 on /api/reports/sales/export?format=csv
+  ✓ learner → 403 on /api/reports/exports
+3. Super Admin: every report
+  ✓ options: 5 reports, real courses / affiliates / agents
+  ✓ sales report builds (all time)
+  ✓ affiliates report builds (all time)
+  ✓ commissions report builds (all time)
+  ✓ payouts report builds (all time)
+  ✓ loyalty report builds (all time)
+  ✓ unknown report → 404
+4. Admin: by role permission
+  ✓ admin (reports.view + orders.view) opens the sales report
+  ✓ Super Admin removes reports.view from Admin
+  ✓ admin without reports.view → 403
+  ✓ … and no analytics
+  ✓ restored
+5. Each report needs its module's view permission
+  ✓ no loyalty.view → loyalty report 403
+  ✓ overview leaves the loyalty card out
+  ✓ options list only the reports this role may open
+6. Date-range engine (Asia/Karachi)
+  ✓ today: 2026-10-10 → 2026-10-10
+  ✓ yesterday: 2026-10-09 → 2026-10-09
+  ✓ 7d: 2026-10-04 → 2026-10-10
+  ✓ 30d: 2026-09-11 → 2026-10-10
+  ✓ month: 2026-10-01 → 2026-10-10
+  ✓ last_month: 2026-09-01 → 2026-09-30
+  ✓ quarter: 2026-10-01 → 2026-10-10
+  ✓ year: 2026-01-01 → 2026-10-10
+  ✓ all: ∞ → ∞
+  ✓ custom range: label, days and the previous period of the same length
+7. Invalid ranges are rejected
+  ✓ 422 for start after end
+  ✓ 422 for impossible date
+  ✓ 422 for missing end
+  ✓ 422 for unknown preset
+  ✓ 422 for over 10 years
+  ✓ unknown status → 422
+  ✓ unknown course → 422
+8. Comparison with the previous period (server-side, never NaN)
+  ✓ net revenue now and in the previous 7 days match the ledger
+  ✓ change % and delta computed on the server
+  ✓ trend "up"
+  ✓ 0 → 0 is flat (0%), not NaN
+  ✓ no NaN / Infinity anywhere in the payload
+  ✓ all time has no comparison (nulls)
+9. Revenue = successful payments only
+  ✓ gross paid grew by the two paid orders + the confirmed agent order only (pending / failed payments excluded)
+  ✓ paid orders +3 (an order with a payment and a refund counts once)
+  ✓ today's KPIs equal the payment ledger
+10. Order value is not cash
+  ✓ order value grew by every non-cancelled order placed (cancelled F5 excluded)
+  ✓ net revenue did not move for unpaid / pending / failed / cancelled orders
+  ✓ the failed payment exists in the ledger (and is ignored)
+11. Refunds are counted once
+  ✓ refunds +5,000 and net = gross − refunds
+  ✓ one refund row in the ledger (the parent payment's refunded_amount is not added again)
+12. Payment methods add up to net revenue
+  ✓ method split sums to net
+  ✓ real method labels
+13. Source split: each order counted once
+  ✓ channels sum to net revenue
+  ✓ Direct / Affiliate / Sales agent match the ledger
+  ✓ every order lands in exactly one channel (an agent sale to a referred learner counts once, as Sales agent)
+14. Course split of multi-course orders
+  ✓ course rows add up to net revenue
+  ✓ course filter takes only that course's line share of a multi-course order
+  ✓ the refund is split by the same share
+15. Server-side pagination and sorting
+  ✓ items / page / pageSize / total / totalPages
+  ✓ sorted by amount ascending
+  ✓ page 2 starts at the 11th smallest order (sorting happens in SQL, before paging)
+  ✓ a page past the end is clamped to the last page
+  ✓ unknown sort key / page size fall back to safe defaults
+  ✓ the report only carries the first page of each table
+16. Filters run on the server
+  ✓ agent filter = that agent's orders
+  ✓ affiliate filter = that affiliate's orders
+  ✓ status filter: cancelled orders, no value, no cash
+17. Commission report = stored commission snapshots
+  ✓ total / pending / available / paid match the commissions table
+  ✓ changing today's rates does not change reported commission (no recalculation)
+  ✓ one recipient row per affiliate / agent
+18. Affiliate report: revenue, commission and payouts kept apart
+  ✓ referred revenue / orders and affiliate commission match
+  ✓ per-affiliate revenue row
+19. Sales agent: own data only
+  ✓ agent/affiliate in the URL are ignored — always the signed-in agent's sales
+  ✓ every order row is one of their agent orders
+  ✓ agent / affiliate filters are hidden for agents
+  ✓ options: no other agents or affiliates
+  ✓ own commissions only
+  ✓ another agent sees only theirs
+20. Sales agent: no staff reports
+  ✓ agent → 403 on /api/reports/affiliates
+  ✓ agent → 403 on /api/reports/loyalty
+  ✓ agent → 403 on /api/analytics
+  ✓ agent → 403 on /api/analytics/overview
+  ✓ agent → 403 on /api/reports/reconciliation
+21. Affiliate: own data, no learner details
+  ✓ affiliate report shows only their own row (?affiliate= ignored)
+  ✓ own referred revenue
+  ✓ no e-mail addresses in any affiliate report payload
+  ✓ no commission rule names or staff notes
+  ✓ commission rows are all theirs
+  ✓ affiliate → 403 on /api/reports/sales
+  ✓ affiliate → 403 on /api/reports/loyalty
+  ✓ affiliate → 403 on /api/analytics
+22. Payouts by owner type
+  ✓ a paid affiliate payout adds to Total Paid
+  ✓ trend split by owner type (affiliate vs sales agent)
+  ✓ Total Paid matches payout_requests
+  ✓ a payout changes neither referred revenue nor commission
+  ✓ the other affiliate's payout is invisible to this affiliate
+23. Loyalty: points are never money
+  ✓ points issued match the ledger and are formatted as points
+  ✓ no money KPI in the loyalty report
+  ✓ net revenue is the payment ledger only (no points)
+24. Exports: real files, same filters, every row
+  ✓ table CSV: header + all 86 orders (not just a page)
+  ✓ report CSV carries period, filters and KPIs
+  ✓ Excel: a real .xlsx (zip with workbook and one sheet per table)
+  ✓ PDF: a real PDF document
+  ✓ unknown format → 422
+  ✓ an agent's export is scoped like the screen (their order in, staff orders out)
+  ✓ each export is logged and listed in Recent exports
+  ✓ agents only see their own exports
+25. Reports never change business data
+  ✓ orders, payments, commissions, wallets, payouts, loyalty, enrollments untouched
+26. Reconciliation (read-only)
+  ✓ every check passes on consistent data
+  ✓ ledger totals = order totals = report net
+  ✓ a tampered amount_paid is reported with the order number
+  ✓ reconciliation is Super Admin only
+27. Time series: complete, zero-filled buckets
+  ✓ 30 daily points, every one a number (zeros included)
+  ✓ the series adds up to the KPI
+  ✓ long ranges bucket by month
+  ✓ medium ranges bucket by week from the first day
+  ✓ all time: the last 12 months, no NaN / Infinity
+126 passed, 0 failed

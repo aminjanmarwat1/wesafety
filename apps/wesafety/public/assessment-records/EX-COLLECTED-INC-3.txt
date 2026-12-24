@@ -1,0 +1,6 @@
+SIMULATED ASSESSMENT RECORD
+EXAMPLE · collected incident report 3
+Date: 2026-09-15
+Scope: SYNTHETIC · existing customer report received for assessor review
+
+SYNTHETIC EXAMPLE ONLY. Received mock incident report INC-EX-3. Assessor checked chronology, root causes, assigned corrective actions, lesson-sharing records and effectiveness verification. The investigation is incomplete; more records are required.

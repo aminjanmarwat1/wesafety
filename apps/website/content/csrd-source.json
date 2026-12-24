@@ -1,0 +1,43 @@
+{
+  "course": "global-98",
+  "source": "User-supplied screenshots",
+  "screenshots": [
+    "image(20261023-104801).png",
+    "image(20261023-104816).png",
+    "image(20261023-104830).png",
+    "image(20261023-104840).png",
+    "image(20261023-104901).png",
+    "image(20261023-104915).png"
+  ],
+  "lessons": 5,
+  "topics": 18,
+  "unconfirmed": [
+    "Learning hours",
+    "Assessment method",
+    "Pass mark"
+  ],
+  "checked": "2026-10-23",
+  "catalogue": "Global Courses / CPD",
+  "commercialSource": "Existing global-98 catalogue and course offers; retained without changes",
+  "additionalSource": "https://instituteofsustainabilitystudies.com/corporate-sustainability-reporting-directive-csrd-reporting/",
+  "scope": "ISS reference facts attributed to ISS; TST fees unchanged",
+  "userConfirmedOverrides": {
+    "date": "2026-10-23",
+    "passScore": "65%",
+    "certificateIssuer": "CPD"
+  },
+  "userConfirmedAssessmentDeadline": {
+    "date": "2026-10-23",
+    "value": "1 week to complete and submit"
+  },
+  "userConfirmedAssessment": {
+    "date": "2026-10-23",
+    "method": "Assignment",
+    "passRule": "Score >65% for each assignment"
+  },
+  "userConfirmedAwardRoute": {
+    "date": "2026-10-23",
+    "issuer": "CPD",
+    "scope": "All four CPD courses; remove other provider or university award claims"
+  }
+}

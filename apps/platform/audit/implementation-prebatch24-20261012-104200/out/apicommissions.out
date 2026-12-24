@@ -1,0 +1,134 @@
+﻿Authentication / authorization
+  ✓ anonymous → 401
+  ✓ student → 403 on the staff commission list
+  ✓ affiliate → 403 on the staff commission list
+  ✓ sales agent (commissions.view) sees only their own — none, never affiliates'
+  ✓ sales agent can't open an affiliate's commission
+  ✓ admin with commissions.view → 200
+  ✓ admin can view rules (commission_rules.view) but not create
+  ✓ admin without commission_rules.create → 403
+  ✓ admin without commissions.reverse → 403
+  ✓ write without CSRF → 419
+  ✓ no endpoint sets a status or amount directly
+  ✓ no endpoint creates a commission from the browser
+Generation from real paid orders
+  ✓ unpaid attributed order → no commission
+  ✓ part payment recorded
+  ✓ partially paid order → no commission
+  ✓ paid in full → pending commission (10% affiliate rate of the historical item amount)
+  ✓ earned when paid; validation ends at the start of the business day 14 days later (Asia/Karachi)
+  ✓ linked to affiliate, referral, order item, student and course
+  ✓ creation logged (actor = who confirmed the payment)
+  ✓ one commission per order item
+  ✓ basis = historical price − discount (not the course price)
+  ✓ changing the course price later doesn't touch the commission
+  ✓ failed payment → no commission
+  ✓ payment awaiting verification → no commission yet
+  ✓ payment verified → commission created
+  ✓ cancelled order → no commission
+  ✓ order without affiliate attribution → no commission
+  ✓ self-referral → no attribution → no commission
+Idempotency
+  ✓ repeated / concurrent order events never duplicate the commission
+  ✓ database refuses a second commission for the same order item
+Rules
+  ✓ affiliate-specific rule (SAFE18 × IOSH 14%) wins
+  ✓ category + partner-type rule (agency × Design & Marketing 13%)
+  ✓ course rate when no rule or affiliate rate applies
+  ✓ default (all affiliates · every course) rule applies when nothing more specific matches
+  ✓ a more specific rule still beats the default rule
+  ✓ a course set to 0% earns no commission (explicit course setting honoured)
+  ✓ course-specific fixed rule × quantity (PKR 1,500 each)
+  ✓ a fixed fee never exceeds the amount paid for the item
+  ✓ scheduled rule (starts in 14 days) and inactive rule don't apply
+  ✓ rules can't be backdated
+  ✓ course and category together refused
+  ✓ fixed amount must be below the course price
+  ✓ Super Admin creates a rule
+  ✓ same scope + same priority + overlapping dates → configuration error
+  ✓ preview: higher priority wins among equally specific rules
+  ✓ priority decides the commission
+  ✓ rule rate changed later
+  ✓ historical snapshot: the earned commission keeps 9% / PKR 5,040
+  ✓ new sales use the new rate
+  ✓ a rule that set commissions can't be deleted
+  ✓ …but can be made inactive
+  ✓ runtime conflict → no commission chosen silently, conflict logged
+  ✓ preview reports the conflict
+  ✓ fixing the rules lets the next order event create it
+  ✓ decimal-safe: 12.5% of PKR 100.04 = 12.505 → 12.51 (half up)
+  ✓ an unused rule can be deleted
+  ✓ a category used by a rule can't be deleted
+  ✓ rule changes logged
+Admin permissions are configurable
+  ✓ admin rule above 15% needs a Super Admin
+  ✓ admin fixed amount above PKR 50,000 needs a Super Admin
+  ✓ admin with the permission creates a rule within limits
+Status lifecycle
+  ✓ validation period over → available (logged as the system, not the viewer)
+  ✓ admin approves early → available (body values ignored)
+  ✓ approving twice → 422
+  ✓ becoming available never marks it paid
+  ✓ voiding needs a reason
+  ✓ pending → cancelled by staff
+  ✓ cancelled can't be voided again
+  ✓ restore → back to pending
+  ✓ available → reversed by staff
+  ✓ restore → back to available
+  ✓ paid (future payouts) can't be approved
+  ✓ an Admin can't reverse a paid commission
+  ✓ detail explains why
+  ✓ Super Admin reverses a paid commission (paid date kept)
+Refunds and reversals
+  ✓ 25% refund → PKR 1,050 reversed, commission stays pending (audit row added)
+  ✓ re-running the sync adds no duplicate reversal
+  ✓ detail: payable PKR 3,150, adjustment and refund in the timeline
+  ✓ second partial refund → PKR 2,100 reversed in total
+  ✓ refund above what's left refused (order level)
+  ✓ full refund → reversed, never more than the original amount
+  ✓ a refund reversal can't be restored
+  ✓ multi-item partial refund reduces every item pro rata (25% → 450 + 550)
+  ✓ database refuses a reversal beyond the amount
+  ✓ database refuses negative commissions
+Referral review and affiliate status
+  ✓ referral rejected before payment
+  ✓ rejected referral → no commission
+  ✓ restored referral → the missed commission is created
+  ✓ pending commission cancelled with its referral
+  ✓ can't restore while the referral is rejected
+  ✓ restoring the referral reinstates the commission
+  ✓ available commission reversed with its referral
+  ✓ …and reinstated as available
+  ✓ historical attribution: order placed while active, paid while suspended → commission
+  ✓ suspension doesn't touch existing commissions
+  ✓ inactive affiliate → no new commission
+  ✓ reactivated → created on the next order event
+Affiliate ownership
+  ✓ affiliate sees only own commissions (?affiliate= ignored)
+  ✓ no learner emails or internal rule names
+  ✓ own KPIs match the database
+  ✓ another affiliate's commission → 404
+  ✓ own detail without staff actions or staff names
+  ✓ /api/affiliate/me/commissions alias with status filter
+  ✓ date filter
+  ✓ SAFE18 sees only its own
+  ✓ staff can't use the affiliate endpoint
+  ✓ performance: real pending / available commission + series
+Staff list, filters, KPIs
+  ✓ search by order number
+  ✓ affiliate filter
+  ✓ student filter
+  ✓ course filter
+  ✓ order filter
+  ✓ status filter
+  ✓ sort by payable commission
+  ✓ pagination
+  ✓ KPIs (total / this month / reversed) match the database
+  ✓ options
+Financial integrity
+  ✓ a failure while creating the commission rolls back the whole payment
+  ✓ retry succeeds with exactly one commission
+  ✓ no payout records created
+  ✓ every commission's wallet entries add up to what it's worth (credited once, reversed exactly)
+  ✓ commission logs hold no emails or secrets
+122 passed, 0 failed

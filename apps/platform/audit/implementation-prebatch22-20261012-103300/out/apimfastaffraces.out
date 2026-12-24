@@ -1,0 +1,41 @@
+﻿PASS unenrolled Super Admin cannot enable staff enforcement
+PASS ordinary staff cannot alter the platform MFA policy
+PASS staff policy requires CSRF before factor verification
+PASS staff policy requires current password
+PASS staff policy requires a valid one-time factor
+PASS verified Super Admin enables persisted enforcement
+PASS enforcement is read back from actual storage
+PASS existing unenrolled staff session loses business access
+PASS restricted session can inspect its own authentication state
+PASS restricted session retains own security status
+PASS real status exposes required staff enrollment
+PASS maintenance retains own required-enrollment recovery status
+PASS forced password change precedes mandatory enrollment
+PASS restricted staff can actually complete forced password change
+PASS password change alone does not bypass enrollment restriction
+PASS new password-only staff session is restricted
+PASS learner remains outside staff enforcement
+PASS affiliate remains outside staff enforcement
+PASS enforcing Super Admin cannot remove its factor
+PASS restricted staff can complete verified enrollment
+PASS enrolled staff resumes business APIs
+PASS enrollment revokes other password-only staff sessions
+PASS ordinary enrolled staff factor removal is refused while required
+PASS refused factor removal did not consume recovery code and verified policy removal succeeds
+PASS staff can remove factor after policy removal without losing its code
+25 passed, 0 failed
+PASS unused recovery code removes policy with encryption key unavailable in this child
+PASS unavailable encryption key refuses policy enable
+PASS failed policy enable rolls back recovery consumption
+PASS private Super Admin recovery login works without secret decryption
+PASS failed policy read fails closed rather than disabling mandatory enrollment
+PASS logout recovery remains allowed during injected policy-read failure
+6 additional staff recovery checks passed, 0 failed
+PASS policy enable versus factor removal preserves recovery invariant, reverse=false
+file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfastaffraces.mjs:43
+      throw new Error("Independent staff-policy lock proof did not complete");
+            ^
+Error: Independent staff-policy lock proof did not complete
+    at waitFor (file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfastaffraces.mjs:43:13)
+    at async file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apimfastaffraces.mjs:81:5
+Node.js v22.14.0

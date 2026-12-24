@@ -1,0 +1,41 @@
+﻿1. Super Admin: reports centre from real data
+  ✓ report cards for every report
+  ✓ Sales card headline = API (PKR 4,625,050)
+  ✓ no mock reports directory or simulated exports
+2. Super Admin: Sales report KPIs and server-paged table
+  ✓ Net Revenue = API (PKR 4,625,050)
+  ✓ orders table: 79 rows (server total)
+  ✓ next page loads ORD-10005 from the server
+  ✓ sorting by amount asks the server (largest order first)
+3. Super Admin: exports download real files
+  ✓ Export CSV → sales-report-2026-10-12.csv
+  ✓ Export Excel → sales-report-2026-10-12.xlsx
+  ✓ Export PDF → sales-report-2026-10-12.pdf
+  ✓ table CSV → sales-report-courses-2026-10-12.csv
+  ✓ each export is logged on the server
+  ✓ Recent exports lists the latest download
+4. Super Admin: filters reach the server
+  ✓ 30-day period (13 Sep 2026 – 12 Oct 2026) and its net revenue
+  ✓ loyalty report shows points (never PKR)
+5. Admin: commission report with record links
+  ✓ Total Commission = API (PKR 136,080)
+  ✓ commission COM-000005 links to its detail page
+6. Admin: payout and affiliate reports
+  ✓ payout report renders (KPIs + table or an honest empty state)
+  ✓ affiliate report: referred revenue = API
+7. Sales agent: own reports only, no staff reports
+  ✓ own sales report → 200
+  ✓ affiliate / loyalty reports → 403
+  ✓ the Admin reports page sends them back to their portal
+  ✓ their performance page still renders
+8. Affiliate: own report only
+  ✓ affiliate report has only their own row
+  ✓ sales report → 403
+9. Learner: no reports
+  ✓ every report endpoint → 403
+  ✓ the Super Admin reports page is not reachable
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+29 passed, 0 failed

@@ -1,0 +1,36 @@
+﻿1. Visitor opens a referral link and signs up
+  ✓ the link click was recorded once
+  ✓ attributed to the link's affiliate on sign-up
+  ✓ dashboard tile: Referrals, no points promise
+  ✓ Referrals page: partner, code and how
+  ✓ honest: no learner codes, partner programme explained
+  ✓ no mock code, link, points or discounts
+  ✓ Apply goes to the real affiliate application
+2. Direct learner, and mobile layout
+  ✓ direct learner: joined directly
+  ✓ no horizontal page scroll at 390px
+3. Admin: Referral rewards (real commissions)
+  ✓ KPIs from the API
+  ✓ no learner points anywhere
+  ✓ how-it-works uses the server policy
+  ✓ search by referral id → its commission row
+  ✓ referral detail: commission note is real (no stale text)
+  ✓ status filter: Paid out
+4. Admin: student Referrals tab
+  ✓ referred by the affiliate, with referral id and how
+  ✓ no mock learner referral code, link or points
+  ✓ loyalty tab no longer claims points for referrals
+5. Super Admin: Referral Rewards tab
+  ✓ the mock incentive policy is gone
+  ✓ real rewards list and top referrers
+6. Affiliate: own referrals only
+  ✓ the new referral is in the affiliate's list
+  ✓ another affiliate's learner is not
+  ✓ learner emails are not shown to affiliates
+7. Quick actions open the real referrals pages
+  ✓ Admin quick action → /admin/referrals (no fake form)
+  ✓ Super Admin quick action → /referrals
+  ✓ no fake create-referral form
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+28 passed, 0 failed

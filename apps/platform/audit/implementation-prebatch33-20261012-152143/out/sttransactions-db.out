@@ -1,0 +1,37 @@
+﻿setup: ORD-10080 PMT-000078 ORD-10081 PAY-000001 ledger rows 102
+1. Super Admin /transactions: the real ledger, no mock data
+  ✓ no mock figures or rows (98.4%, Stripe, TXN-hash ids…)
+  ✓ real transaction ids (PMT-…)
+  ✓ summary bar counts all 102 ledger rows
+  ✓ summary cards from the server (70 payments, 3 refunds, 0 payouts)
+2. Super Admin: views, search, drawer, links, export
+  ✓ Course payments view lists payments and refunds only
+  ✓ search ORD-10080: payment (Partially refunded) + its refund
+  ✓ drawer: real fields and timeline (refund)
+  ✓ the order reference opens the Super Admin Orders page
+  ✓ server CSV with every row (102)
+3. Admin /admin/transactions: filters, deep link, detail links
+  ✓ real rows, no mock
+  ✓ type filter with server counts (no fake referral-reward type)
+  ✓ deep-linked payout drawer: Rejected, money back, masked account
+  ✓ payout reference opens /admin/payouts/PAY-000001
+  ✓ filtered empty state
+  ✓ an unknown id shows “Transaction not found”
+4. Affiliate /affiliate/transactions: own statement, drawer, export
+  ✓ real wallet entries (WTX-…), no mock contest rows
+  ✓ the rejected payout is in the statement
+  ✓ first page shows 13 of 13 own entries
+  ✓ drawer for WTX-000019 (balance before → after)
+  ✓ server CSV of the own statement (no emails)
+5. Sales agent /sales-agent/transactions: own statement, drawer link, Excel export
+  ✓ the commission on ORD-10081 is listed
+  ✓ deep link ?t=COM-000018 opens the drawer
+  ✓ drawer links to the commission / order
+  ✓ server Excel (.xlsx) download
+6. Mobile: the ledger fits the screen
+  ✓ no horizontal page scroll at 390px (the table scrolls inside its card)
+page errors: 0 []
+api 5xx: 0 []
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+27 passed, 0 failed

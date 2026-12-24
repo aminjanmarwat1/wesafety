@@ -1,0 +1,520 @@
+{
+  "stage": "L4",
+  "suite": "test-moodle-courses-l4",
+  "db": "tst_l4_courses",
+  "ranAt": "2026-12-23T17:58:22.299Z",
+  "pass": 102,
+  "fail": 0,
+  "results": [
+    {
+      "name": "defaults: Course enrolment OFF and not usable; empty catalogue, no mappings, no ownership, visibility not confirmed",
+      "result": "PASS",
+      "detail": "{\"key\":\"course_enrolment\",\"label\":\"Course enrolment\",\"enabled\":false,\"lastTest\":null,\"canUse\":false,\"cannotUseReason\":\"Switch on the Course enrolment capability first (LMS → Moodle). It can be switched on only after its own test passes.\",\"missingFunctions\":[],\"functions\":[\"core_course_get_courses_by"
+    },
+    {
+      "name": "defaults: all five capabilities OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the three suite platform courses are offered for mapping",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unauthenticated: every Moodle courses route refused (401)",
+      "result": "PASS",
+      "detail": "401,401,401,401,401,401,401,401"
+    },
+    {
+      "name": "staff Admin: every Moodle courses route refused (403), including enrolment inspection and the catalogue",
+      "result": "PASS",
+      "detail": "403,403,403,403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: every Moodle courses route refused (403), including enrolment inspection and the catalogue",
+      "result": "PASS",
+      "detail": "403,403,403,403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: the LMS synchronisation log stays refused (403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "name": "Super Admin without the CSRF token: every change refused (419)",
+      "result": "PASS",
+      "detail": "419,419,419,419,419,419"
+    },
+    {
+      "name": "refused requests changed nothing and sent nothing to Moodle",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "LMS_INTEGRATION_ALLOWED=false: refresh not started, inspection UNKNOWN (not started), nothing sent",
+      "result": "PASS",
+      "detail": "The server does not allow LMS traffic (LMS_INTEGRATION_ALLOWED is off), so nothing is sent to Moodle. Nothing was sent to Moodle."
+    },
+    {
+      "name": "connection test passed but the capability is OFF: refresh not started, inspection UNKNOWN, nothing sent",
+      "result": "PASS",
+      "detail": "Switch on the Course enrolment capability first (LMS → Moodle). It can be switched on only after its own test passes. Nothing was sent to Moodle."
+    },
+    {
+      "name": "token without core_course_get_courses_by_field: capability test passes (L2 unchanged) but the catalogue is refused, nothing sent",
+      "result": "PASS",
+      "detail": "The Course enrolment token cannot call core_course_get_courses_by_field (according to its last test). Ask the TST LMS administrator to add it to the token's web service, then test the capability again. Nothing was sent to Moodle."
+    },
+    {
+      "name": "Course enrolment capability: own test passed and switched on (throwaway DB only)",
+      "result": "PASS",
+      "detail": "\"Ready: every required function is available, the token is not over-privileged and the permission check passed.\""
+    },
+    {
+      "name": "catalogue refresh: one read-only request (core_course_get_courses_by_field, no field)",
+      "result": "PASS",
+      "detail": "{\"ok\":true,\"started\":true,\"message\":\"Moodle returned 12 courses.\",\"courses\":12}"
+    },
+    {
+      "name": "catalogue: every course stored except the site front page (12 courses)",
+      "result": "PASS",
+      "detail": "12"
+    },
+    {
+      "name": "catalogue copy holds only id, names, category, visibility, dates (and bookkeeping): no summary, contacts or files",
+      "result": "PASS",
+      "detail": "moodle_course_id,fullname,shortname,category_id,category_name,visible,start_date,end_date,details_verified,present,first_seen_at,last_seen_at"
+    },
+    {
+      "name": "catalogue states: hidden, ended, unverified (public info only) and available told apart",
+      "result": "PASS",
+      "detail": "{\"101\":\"available\",\"102\":\"available\",\"103\":\"hidden\",\"104\":\"ended\",\"105\":\"unverified\",\"106\":\"available\",\"107\":\"available\",\"110\":\"available\",\"111\":\"available\",\"112\":\"available\",\"113\":\"available\",\"114\":\"available\"}"
+    },
+    {
+      "name": "catalogue search by name; \"available only\" leaves out hidden, ended and unverified courses",
+      "result": "PASS",
+      "detail": "1 / 9"
+    },
+    {
+      "name": "catalogue responses carry no teacher names or course summaries",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "catalogue refresh with a malformed answer: failed, previous catalogue kept",
+      "result": "PASS",
+      "detail": "Course entry 2 in Moodle's answer is incomplete or malformed, so the answer was rejected. The previous catalogue is kept. (1 requests)"
+    },
+    {
+      "name": "catalogue refresh with a Moodle HTTP-200 error (nopermissions): failed, previous catalogue kept",
+      "result": "PASS",
+      "detail": "Moodle refused for lack of permission (nopermissions). The enrolment service account must be able to view this course, its participants and their enrolments. The previous catalogue is kept. (1 requests)"
+    },
+    {
+      "name": "catalogue refresh with a empty answer: failed, previous catalogue kept",
+      "result": "PASS",
+      "detail": "Moodle returned no courses for the service account, which would empty the catalogue. The previous catalogue is kept. Check the account can see the courses. (1 requests)"
+    },
+    {
+      "name": "catalogue refresh with a timeout (retried): failed, previous catalogue kept",
+      "result": "PASS",
+      "detail": "Moodle did not answer in time. The previous catalogue is kept. (2 requests)"
+    },
+    {
+      "name": "overlapping catalogue refreshes: the second is refused (409) while the first runs",
+      "result": "PASS",
+      "detail": "200/409"
+    },
+    {
+      "name": "lookup: a course not in the copy is read live from Moodle and added",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "lookup: a course Moodle does not return is refused (422), never invented; a non-number is refused",
+      "result": "PASS",
+      "detail": "422/422"
+    },
+    {
+      "name": "lookup: Moodle timing out (after a retry) is a clear 409, nothing stored",
+      "result": "PASS",
+      "detail": "Moodle course 109 could not be checked: Moodle did not answer in time. Nothing was changed."
+    },
+    {
+      "name": "mapping created after a live check in Moodle (201); created by the Super Admin, with time",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Course mapping created.\",\"data\":{\"mapping\":{\"id\":1,\"platformCourse\":{\"id\":18,\"code\":\"L4TEST-1\",\"title\":\"NEBOSH IGC (L4 test)\",\"status\":\"\"},\"moodleCourse\":{\"id\":101,\"fullname"
+    },
+    {
+      "name": "the mapping history records its creation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "duplicate prevented: a platform course already mapped cannot be mapped again (409)",
+      "result": "PASS",
+      "detail": "L4TEST-1 is already mapped to Moodle course 101. Change that mapping instead."
+    },
+    {
+      "name": "duplicate prevented: a Moodle course already actively mapped cannot be mapped to a second platform course (409)",
+      "result": "PASS",
+      "detail": "Moodle course 101 is already mapped to L4TEST-1 — NEBOSH IGC (L4 test). A Moodle course can have one active mapping."
+    },
+    {
+      "name": "inactive course rejected: Moodle course 103 (hidden) cannot be mapped (422)",
+      "result": "PASS",
+      "detail": "Moodle course 103 can't be mapped: The course is hidden in Moodle."
+    },
+    {
+      "name": "inactive course rejected: Moodle course 104 (ended) cannot be mapped (422)",
+      "result": "PASS",
+      "detail": "Moodle course 104 can't be mapped: The course ended in Moodle on 22 Dec 2026 (UTC)."
+    },
+    {
+      "name": "inactive course rejected: Moodle course 105 (can't be confirmed as active) cannot be mapped (422)",
+      "result": "PASS",
+      "detail": "Moodle course 105 can't be mapped: Moodle sent only the course's public information (no visibility or dates), so it can't be confirmed as active. The service account needs access to the course."
+    },
+    {
+      "name": "a Moodle course ID never seen from Moodle is refused before contacting Moodle (no invented IDs)",
+      "result": "PASS",
+      "detail": "Moodle course 555 is not in the catalogue copy. Refresh the catalogue or look the course up first: course IDs are only accepted from Moodle."
+    },
+    {
+      "name": "live check: a course hidden in Moodle since the last refresh is refused, and the copy is updated",
+      "result": "PASS",
+      "detail": "Moodle course 102 can't be mapped: The course is hidden in Moodle."
+    },
+    {
+      "name": "Moodle unreachable during mapping: refused (409), nothing stored",
+      "result": "PASS",
+      "detail": "Moodle course 106 could not be checked: Moodle did not answer in time. Nothing was changed."
+    },
+    {
+      "name": "second mapping created",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "mapping update: Moodle course changed after a live check; who and when recorded; history \"changed 101 → 102\"",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Course mapping saved.\",\"data\":{\"mapping\":{\"id\":1,\"platformCourse\":{\"id\":18,\"code\":\"L4TEST-1\",\"title\":\"NEBOSH IGC (L4 test)\",\"status\":\"\"},\"moodleCourse\":{\"id\":102,\"fullname\":"
+    },
+    {
+      "name": "mapping update to a Moodle course used by another active mapping: refused (409)",
+      "result": "PASS",
+      "detail": "409"
+    },
+    {
+      "name": "mapping deactivated without contacting Moodle; who and when recorded",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Course mapping saved.\",\"data\":{\"mapping\":{\"id\":1,\"platformCourse\":{\"id\":18,\"code\":\"L4TEST-1\",\"title\":\"NEBOSH IGC (L4 test)\",\"status\":\"\"},\"moodleCourse\":{\"id\":102,\"fullname\":"
+    },
+    {
+      "name": "a Moodle course freed by a deactivated mapping can be mapped again",
+      "result": "PASS",
+      "detail": "201"
+    },
+    {
+      "name": "reactivation onto a Moodle course now used by another active mapping: refused (409)",
+      "result": "PASS",
+      "detail": "409"
+    },
+    {
+      "name": "reactivated with another Moodle course after a live check (history: changed + reactivated)",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Course mapping saved.\",\"data\":{\"mapping\":{\"id\":1,\"platformCourse\":{\"id\":18,\"code\":\"L4TEST-1\",\"title\":\"NEBOSH IGC (L4 test)\",\"status\":\"\"},\"moodleCourse\":{\"id\":101,\"fullname\":"
+    },
+    {
+      "name": "invalid mapping updates refused (deactivate + change together 422; unknown mapping 404)",
+      "result": "PASS",
+      "detail": "422/404"
+    },
+    {
+      "name": "database: one row per platform course, one active mapping per Moodle course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the database itself refuses a duplicate mapping and an active mapping without its active key",
+      "result": "PASS",
+      "detail": "duplicate refused: true, active without key refused: true"
+    },
+    {
+      "name": "TST Platform course IDs unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "mapping list shows status, Moodle state, who and when",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "existing ACTIVE enrolment: EXISTING (active), enrolment blocked",
+      "result": "PASS",
+      "detail": "\"Moodle lists this user with an ACTIVE enrolment in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked.\""
+    },
+    {
+      "name": "user not listed but participant visibility NOT confirmed: UNKNOWN with a warning, blocked",
+      "result": "PASS",
+      "detail": "The user is not in the participant lists, but the service account is not confirmed to see every participant. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "participant visibility confirmed by the Super Admin (tied to the site and token)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "NOT_FOUND: both participant lists read completely (paged with overlaps) and consistent; the only status that would allow a later enrolment",
+      "result": "PASS",
+      "detail": "NOT_FOUND with 14 pages"
+    },
+    {
+      "name": "suspended enrolment: EXISTING (not active), blocked — never reactivated",
+      "result": "PASS",
+      "detail": "Moodle lists this user with an enrolment that is NOT active (suspended, expired, not yet started, or through a disabled enrolment method — Moodle does not say which) in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "expired enrolment: EXISTING (not active), blocked",
+      "result": "PASS",
+      "detail": "Moodle lists this user with an enrolment that is NOT active (suspended, expired, not yet started, or through a disabled enrolment method — Moodle does not say which) in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "multiple enrolment records (one active, one suspended): EXISTING (active), counted once",
+      "result": "PASS",
+      "detail": "Moodle lists this user with an ACTIVE enrolment in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "incomplete participant list (participants hidden from the account): UNKNOWN, blocked",
+      "result": "PASS",
+      "detail": "The enrolment could not be verified: moodle returned fewer participants than requested before the end of the list: some participants are hidden from the service account. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "incomplete list but the user IS listed: EXISTING (positive evidence still blocks)",
+      "result": "PASS",
+      "detail": "Moodle lists this user with an ACTIVE enrolment in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "empty course, visibility confirmed: NOT_FOUND",
+      "result": "PASS",
+      "detail": "No enrolment of this user in this course: every participant list was read completely and consistently. (Stage L4 never enrols; this only shows that a later, approved stage could.)"
+    },
+    {
+      "name": "separate-groups course listing nobody: UNKNOWN even when confirmed",
+      "result": "PASS",
+      "detail": "Moodle listed no participants in a separate-groups course. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "Moodle permission failure (nopermissions): UNKNOWN with a permission message",
+      "result": "PASS",
+      "detail": "The enrolment could not be verified: moodle refused for lack of permission (nopermissions). The enrolment service account must be able to view this course, its participants and their enrolments. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "Moodle timeout (retried once): UNKNOWN, blocked",
+      "result": "PASS",
+      "detail": "The enrolment could not be verified: moodle did not answer in time. Enrolment through the TST Platform stays blocked. (retries 1)"
+    },
+    {
+      "name": "a timeout followed by a good answer: the retry recovers and the check completes (NOT_FOUND)",
+      "result": "PASS",
+      "detail": "NOT_FOUND (retries 1)"
+    },
+    {
+      "name": "participant list changing while being read: UNKNOWN",
+      "result": "PASS",
+      "detail": "The enrolment could not be verified: the participant list changed while it was being read (the overlapping row did not match). Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "malformed participant list: UNKNOWN",
+      "result": "PASS",
+      "detail": "The enrolment could not be verified: moodle's participant list was malformed (expected a list of users with rising numeric ids). Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "course Moodle does not return: UNKNOWN, participant lists not read",
+      "result": "PASS",
+      "detail": "The enrolment could not be verified: moodle did not return course 998: it doesn't exist, or the service account can't see it. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "invalid inspection input refused (site front page, non-number, zero: 422)",
+      "result": "PASS",
+      "detail": "422,422,422"
+    },
+    {
+      "name": "re-saving the capability token switches it off; inspection UNKNOWN (not started)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the visibility confirmation lapses with the token: shown as lapsed, NOT_FOUND no longer given",
+      "result": "PASS",
+      "detail": "true UNKNOWN"
+    },
+    {
+      "name": "confirmed again for the new token: NOT_FOUND",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "an existing Moodle enrolment is never treated as platform-created (no ownership record, none written)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: no platform operation: no ownership recorded",
+      "result": "PASS",
+      "detail": "no_operation"
+    },
+    {
+      "name": "ownership: operation processing: not confirmed, no ownership recorded",
+      "result": "PASS",
+      "detail": "not_confirmed"
+    },
+    {
+      "name": "ownership: operation failed: not confirmed, no ownership recorded",
+      "result": "PASS",
+      "detail": "not_confirmed"
+    },
+    {
+      "name": "ownership: operation unknown: not confirmed, no ownership recorded",
+      "result": "PASS",
+      "detail": "not_confirmed"
+    },
+    {
+      "name": "ownership: a succeeded operation that is not a platform enrolment: refused",
+      "result": "PASS",
+      "detail": "wrong_operation"
+    },
+    {
+      "name": "ownership: an operation is never credited to another Moodle user or course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: another learner's enrolment: refused",
+      "result": "PASS",
+      "detail": "reference_mismatch"
+    },
+    {
+      "name": "ownership: course not mapped to that Moodle course: refused",
+      "result": "PASS",
+      "detail": "not_mapped"
+    },
+    {
+      "name": "ownership: confirmed successful platform enrolment: ownership recorded with every reference",
+      "result": "PASS",
+      "detail": "{\"ok\":true,\"recorded\":true,\"id\":1,\"reason\":null,\"message\":\"Ownership recorded.\"}"
+    },
+    {
+      "name": "ownership: recording the same operation again does not duplicate it",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: a second ownership for the same Moodle user and course is refused",
+      "result": "PASS",
+      "detail": "already_owned"
+    },
+    {
+      "name": "ownership: another learner's order: refused",
+      "result": "PASS",
+      "detail": "reference_mismatch"
+    },
+    {
+      "name": "ownership: the database refuses a second owned record for the same Moodle user and course",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: the database refuses ownership without an existing platform operation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: the database refuses an 'owned' record without its pair key and a 'released' record that keeps one, or a pair key of another enrolment",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: owned() finds the record; counts() report it",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership: log retention never deletes the operation an ownership record points to",
+      "result": "PASS",
+      "detail": "{\"syncLog\":0,\"healthChecks\":0,\"operations\":1}"
+    },
+    {
+      "name": "ownership: the ownership log names neither the Moodle user nor the learner",
+      "result": "PASS",
+      "detail": "Recorded platform ownership #1 of an enrolment in Moodle course 9101."
+    },
+    {
+      "name": "ownership checks rolled back: the ownership table is empty again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only read-only functions reached the fake Moodle: no account creation, no enrolment, no unenrolment",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_enrol_get_users_courses,core_course_get_courses_by_field,core_enrol_get_enrolled_users"
+    },
+    {
+      "name": "every platform table (courses, students, enrolments, orders, KPI data…) unchanged by the suite",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform analytics carry no Moodle data",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "inspections logged with the Moodle course and status only",
+      "result": "PASS",
+      "detail": "57"
+    },
+    {
+      "name": "no Moodle user ID in any log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in any response, log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no learner or teacher name or email, no service-account name in any response, log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "inspection responses never list participants (no other participant id, no user records)",
+      "result": "PASS",
+      "detail": "22 inspection responses, 0 with a participant id or user field"
+    },
+    {
+      "name": "Moodle's debuginfo is not stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability switched off again: nothing sent, inspection UNKNOWN; catalogue copy and mappings still viewable",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all five capabilities OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the L1–L3 Moodle view keeps its shape; Course enrolment is now marked \"in use\" (read-only)",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

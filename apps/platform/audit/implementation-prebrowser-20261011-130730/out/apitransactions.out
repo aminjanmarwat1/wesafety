@@ -1,0 +1,146 @@
+﻿1. Authentication and routes
+  ✓ anonymous → 401 on GET /api/transactions
+  ✓ anonymous → 401 on GET /api/transactions/stats
+  ✓ anonymous → 401 on GET /api/transactions/export?format=csv
+  ✓ anonymous → 401 on GET /api/transactions/PMT-000001
+  ✓ read-only: no POST /api/transactions
+  ✓ read-only: no PUT /api/transactions/PMT-000001
+  ✓ read-only: no DELETE /api/transactions/PMT-000001
+2. Real events through the existing modules (learners, orders, refunds, payouts, adjustments, points)
+  ✓ L1 order paid in full (with an internal staff note)
+  ✓ partial refund of PKR 5,000
+  ✓ a pending payment is rejected (failed)
+  ✓ payout PAY-000001 paid
+  ✓ payout PAY-000002 rejected
+  ✓ wallet credit adjustment
+  ✓ wallet debit adjustment
+  ✓ loyalty points added to L1
+  ✓ agent sale ORD-10083 verified
+3. No writes: reading transactions never changes the financial tables
+  ✓ orders, payments, commissions, wallets, wallet / payout ledgers and loyalty unchanged after every read and export
+4. Super Admin: everything, with totals equal to the source tables
+  ✓ Super Admin sees all 8 transaction types
+  ✓ one row per source record — 110 (no duplicates, nothing invented)
+  ✓ Course Payments card = successful payments (PKR 5537050)
+  ✓ Refunds card = paid refund rows (PKR 437000)
+  ✓ Commissions card = amount − reversed of live commissions (PKR 148080)
+  ✓ Payouts card = paid payouts (PKR 5000)
+  ✓ …the same Gross Paid as the Sales report (one definition)
+  ✓ course view: completed debits = gross paid, credits = refunds
+  ✓ commission credits = available + paid commissions (pending excluded from completed)
+  ✓ loyalty rows never add to PKR totals
+  ✓ a points adjustment is 300 points (unit points), not PKR
+  ✓ manual wallet credit 250 / debit 100 listed once each
+  ✓ wallet view = credits, debits and payouts
+  ✓ a rejected payout keeps its source status (Rejected)
+  ✓ partially refunded payment + its refund row
+  ✓ failed payment shown as failed
+  ✓ pending payment shown as pending
+5. Pagination, sorting, filters, search
+  ✓ page / pageSize / totalPages
+  ✓ pages don't overlap
+  ✓ a page past the end → the last page
+  ✓ an unsupported page size → 25
+  ✓ newest first by default
+  ✓ sort by amount ascending
+  ✓ invalid sort=password → 422
+  ✓ invalid sort=amount;DROP → 422
+  ✓ invalid view=x → 422
+  ✓ invalid type=bogus → 422
+  ✓ invalid status=paidx → 422
+  ✓ invalid role=admin → 422
+  ✓ invalid direction=up → 422
+  ✓ invalid date=forever → 422
+  ✓ invalid date=custom&from=2026-02-01&to=2026-01-01 → 422
+  ✓ a type outside the view → 422
+  ✓ status filter
+  ✓ direction filter
+  ✓ user type filter
+  ✓ user filter: all of L1's rows and only theirs (6: payment, refund, points)
+  ✓ search by learner email
+  ✓ search by order number
+  ✓ search by payout number
+  ✓ LIKE wildcards are escaped (a literal %)
+  ✓ date = today (business day)
+  ✓ custom range of today = today (end date inclusive)
+  ✓ per-type counts for the view
+  ✓ user filter options include the learners
+6. Detail
+  ✓ course_payment detail (PMT-000082) has fields, timeline and related records
+  ✓ refund detail (RFD-000079) has fields, timeline and related records
+  ✓ commission detail (COM-000018) has fields, timeline and related records
+  ✓ payout detail (PAY-000002) has fields, timeline and related records
+  ✓ wallet_credit detail (WTX-000021) has fields, timeline and related records
+  ✓ loyalty_reward detail (LTX-000006) has fields, timeline and related records
+  ✓ refund detail names the original payment
+  ✓ payment detail shows its refund
+  ✓ unknown / mismatched id PMT-999999 → 404
+  ✓ unknown / mismatched id XYZ-1 → 404
+  ✓ unknown / mismatched id PMT-ABC → 404
+  ✓ unknown / mismatched id ../../etc → 404
+  ✓ unknown / mismatched id RFD-000078 → 404
+7. Sensitive data is never in the ledger
+  ✓ internal staff notes (payment, payout, wallet) are never shown or exported
+  ✓ full payout account numbers are never shown (masked only)
+  ✓ no passwords, hashes or tokens
+8. Admin and permission-limited staff
+  ✓ Admin (all financial view permissions) sees the same ledger
+  ✓ payments.view only → course payments and refunds only
+  ✓ cards outside the access are null (not PKR 0)
+  ✓ asking for commissions → 403
+  ✓ a payout's detail → 404
+  ✓ the export holds only what they may see
+  ✓ no financial permission at all → 403
+9. Learners: their own payments only
+  ✓ learner scope: course payments and refunds
+  ✓ L1 sees exactly their payment and refund
+  ✓ no user list, no emails
+  ✓ a forged user filter for another learner is ignored (L2's order not found)
+  ✓ another learner's payment → 404
+  ✓ a payout → 404 for a learner
+  ✓ commissions → 403 for a learner
+  ✓ L2's export: only their own rows, no user columns
+  ✓ learner cards: own payments and refunds only
+10. Affiliates: their own wallet statement
+  ✓ partner scope for an affiliate
+  ✓ every own wallet entry + own pending commissions, nothing else
+  ✓ balance = the wallet's available balance
+  ✓ money in − money out = balance − owed (the statement adds up)
+  ✓ own payouts with their outcome
+  ✓ newest first
+  ✓ Affiliate A and B share no rows
+  ✓ B sees their adjustments (+250 / −100)
+  ✓ B opening A's entry → 404
+  ✓ A opening B's entry → 404
+  ✓ forged user_id / affiliate_id / owner / user / sales_agent_id are ignored
+  ✓ staff ledger ids (PAY-…) are not openable from the partner view
+  ✓ type filter
+  ✓ status filter
+  ✓ search by payout number
+  ✓ invalid type → 422
+  ✓ pagination
+  ✓ entry detail: balance change, order context, note
+  ✓ no learner email in an affiliate's view
+  ✓ export = exactly their own statement
+  ✓ staff totals → 403 for an affiliate
+11. Sales agents: their own wallet statement
+  ✓ partner scope for a sales agent
+  ✓ matches the Sales module's own ledger (same entries and totals)
+  ✓ Ali's commission on ORD-10083 is listed
+  ✓ Agent A and B share no rows
+  ✓ B opening A's entry → 404
+  ✓ forged ids don't reach Ali's statement
+  ✓ Excel export (.xlsx)
+12. Exports (staff)
+  ✓ CSV download with a file name
+  ✓ every filtered row — not just one page
+  ✓ staff columns
+  ✓ the export applies the same search (4 rows)
+  ✓ PDF export
+  ✓ unknown format → 422
+  ✓ exports are written to the audit log
+  ✓ exports don't notify anyone
+13. Reconciliation still passes
+  ✓ payments ↔ orders, commissions, wallets ↔ ledger, payouts ↔ reserved, loyalty
+  ✓ no duplicate transactions table
+132 passed, 0 failed

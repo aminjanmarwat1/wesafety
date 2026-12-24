@@ -1,0 +1,19 @@
+﻿node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+locator.selectOption: Error: Element is not a <select> element
+Call log:
+[2m  - waiting for getByLabel('Settings section', { exact: true })[22m
+[2m    - locator resolved to <button dir="ltr" type="button" role="combobox" data-state="closed" aria-invalid="false" aria-expanded="false" aria-autocomplete="none" id="settings-section-mobile" data-tsd-source="/src/components/admin/settings/SettingsBits.tsx:167:7" class="flex items-center justify-between whitespace-nowrap rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background cursor-pointer transition-[border-color,box-shadow] duration-150 hover:border-border-strong data-[placeholder]:text-subtle-foregro…>…</button>[22m
+[2m  - attempting select option action[22m
+[2m    - waiting for element to be visible and enabled[22m
+    at security (C:\xampp\htdocs\nexus-tst-loyalty-main\audit\suites\stmfa-db.mjs:72:61)
+    at async file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/stmfa-db.mjs:87:15 {
+  log: [
+    "  - waiting for getByLabel('Settings section', { exact: true })",
+    '    - locator resolved to <button dir="ltr" type="button" role="combobox" data-state="closed" aria-invalid="false" aria-expanded="false" aria-autocomplete="none" id="settings-section-mobile" data-tsd-source="/src/components/admin/settings/SettingsBits.tsx:167:7" class="flex items-center justify-between whitespace-nowrap rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background cursor-pointer transition-[border-color,box-shadow] duration-150 hover:border-border-strong data-[placeholder]:text-subtle-foregro…>…</button>',
+    '  - attempting select option action',
+    '    - waiting for element to be visible and enabled'
+  ]
+}
+Node.js v22.14.0

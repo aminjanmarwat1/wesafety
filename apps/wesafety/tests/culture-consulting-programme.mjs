@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {pdcaAction,pdcaSourceKey} from '../lib/culture-pdca.mjs';
+import {applicationCurrent} from '../lib/culture-programme-outcomes.mjs';
+const r={id:'r',kind:'programmes',title:'Accountability',alignment:'Selected',sourceFindingId:'f',sourceFindingVersion:1};
+let p={cultureEvidence:{analysisFindings:[{id:'f',version:1,status:'Approved'}],sources:[]},cultureWorkflow:{records:[r]},culturePDCA:{r:{consultingVersion:2,plan:{reviewDate:'2026-01-01'},team:{consultant:'consultant@x',clientOwner:'client@x',reviewer:'review@x'},planApproval:{email:'sponsor@x'},tasks:[{id:'t',status:'Reviewed',assignee:'client@x'}],history:[]}}};p.culturePDCA.r.sourceKey=pdcaSourceKey(p,r);
+const act=(email,operation,input)=>pdcaAction(p,{email,userId:email},'reviewer',{programme:'r',operation,...input});
+const review={date:'2026-01-02',result:'Applied',evidence:'Observation O1 and worker feedback W1',note:'Verified implementation in two teams'};
+assert.throws(()=>act('client@x','application-review',review),/separate assigned/);
+assert.throws(()=>act('review@x','application-review',{...review,date:'2026-02-30'}),/valid application/);
+assert.throws(()=>act('review@x','check',{result:'Achieved',note:'Done'}),/Verify application/);
+p=act('review@x','application-review',review);assert(applicationCurrent(p,r,p.culturePDCA.r));
+assert.throws(()=>act('review@x','check',{result:'Achieved',note:'Done'}),/measured results/);
+p.cultureConsultingDelivery={r:{analysis:{actual:'8 of 10',measurementDate:'2026-01-02',measurementSource:'O1',interpretation:'Improved against baseline'}}};
+p=act('review@x','check',{result:'Achieved',note:'Measured target met'});assert.equal(p.culturePDCA.r.check.result,'Achieved');
+p.culturePDCA.r.tasks[0].status='In progress';assert(!applicationCurrent(p,r,p.culturePDCA.r));assert.throws(()=>act('review@x','application-review',review),/task outputs/);
+console.log('PASS application review permissions, valid dates, independent evidence gate, measurement gate and stale-task invalidation');

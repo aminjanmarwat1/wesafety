@@ -1,0 +1,51 @@
+{
+  "course": "global-95",
+  "catalogue": "Global Courses / CPD",
+  "modules": 12,
+  "lessonTopics": 59,
+  "source": "13 user-supplied screenshots of module contents",
+  "images": [
+    "image(20261023-141823).png",
+    "image(20261023-141833).png",
+    "image(20261023-141845).png",
+    "image(20261023-141854).png",
+    "image(20261023-141905).png",
+    "image(20261023-141915).png",
+    "image(20261023-141933).png",
+    "image(20261023-142013).png",
+    "image(20261023-142026).png",
+    "image(20261023-142039).png",
+    "image(20261023-142054).png",
+    "image(20261023-142103).png",
+    "image(20261023-142119).png"
+  ],
+  "commercialTerms": "Existing duration and fees retained",
+  "notSupplied": [
+    "Full module PDF text",
+    "Total learning hours",
+    "Final examination method",
+    "Pass mark",
+    "Certificate issuer confirmation"
+  ],
+  "additionalSource": "https://instituteofsustainabilitystudies.com/sustainability-courses/diploma-in-business-sustainability/",
+  "checked": "2026-10-23",
+  "scope": "ISS reference facts attributed to ISS; TST fees unchanged",
+  "passRequirement": {
+    "value": "65% per assessment",
+    "source": "User confirmation, 2026-10-23"
+  },
+  "userConfirmedAwardRoute": {
+    "date": "2026-10-23",
+    "issuer": "CPD",
+    "scope": "All four CPD courses; remove other provider or university award claims"
+  },
+  "userConfirmedSubmissionPeriod": {
+    "date": "2026-10-23",
+    "value": "2 weeks per assessment"
+  },
+  "userConfirmedAssessment": {
+    "date": "2026-10-23",
+    "method": "Assignment",
+    "passRule": "Score >65% for each assignment"
+  }
+}

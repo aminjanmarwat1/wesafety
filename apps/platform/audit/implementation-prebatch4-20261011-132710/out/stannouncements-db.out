@@ -1,0 +1,12 @@
+﻿PASS genuine empty management state
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Audience', { exact: true })[22m
+    at C:\xampp\htdocs\nexus-tst-loyalty-main\audit\suites\stannouncements-db.mjs:59:55 {
+  log: [ "  - waiting for getByLabel('Audience', { exact: true })" ],
+  name: 'TimeoutError'
+}
+Node.js v22.14.0

@@ -1,0 +1,25 @@
+{
+  "reverse": false,
+  "waiters": 2,
+  "results": [
+    {
+      "users": 1,
+      "queued": 1,
+      "suppressed": 0,
+      "deferred": 0,
+      "truncated": false,
+      "disabled": false,
+      "dryRun": false
+    },
+    {
+      "users": 1,
+      "queued": 0,
+      "suppressed": 0,
+      "deferred": 0,
+      "truncated": false,
+      "disabled": false,
+      "dryRun": false
+    }
+  ],
+  "digestDelta": 1
+}

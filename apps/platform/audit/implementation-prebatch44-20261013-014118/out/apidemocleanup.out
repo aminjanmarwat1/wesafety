@@ -1,0 +1,36 @@
+﻿PASS seed fingerprint recorded from a fresh disposable seed
+PASS fingerprint covers demo staff, students and courses; no owner account and no credentials
+PASS genuine staff member created
+PASS genuine student enrolled in a demo course
+PASS genuine standalone student created
+PASS plan made
+PASS planning wrote nothing
+PASS super admin is never a candidate
+PASS genuine students are not candidates
+PASS genuine staff member is not a candidate
+PASS demo course with a genuine enrollment is held for review
+PASS confirmed demo records get hard-delete or soft-remove actions
+PASS soft removal exactly where append-only ledgers or audit history name the record; hard delete only without them
+PASS plan exports no emails, names or credentials
+PASS apply without a backup is refused
+PASS apply is refused with APP_ENV=production
+PASS dry run reports and rolls back
+PASS dry run changed nothing
+PASS a stale plan is refused: the database changed after review
+PASS the refused apply changed nothing
+PASS approved plan committed in one transaction
+plan summary {"affiliates":{"soft_remove":8},"commission_rules":{"none (needs your review)":5},"course_categories":{"hard_delete":6},"course_instructors":{"hard_delete":7},"courses":{"soft_remove":6,"hard_delete":6,"none (conflict with genuine records — review)":1},"loyalty_rewards":{"none (needs your review)":9},"student_groups":{"hard_delete":9},"students":{"hard_delete":39,"soft_remove":7},"users":{"none (needs your review)":1,"soft_remove":37,"hard_delete":42}}
+apply report {"hardDeletedRows":{"users":42,"sales_agent_profiles":2,"loyalty_accounts":37,"students":39,"enrollments":61,"orders":60,"student_group_members":37,"order_items":61,"payments":58,"referrals":2,"courses":6,"commission_rules":2,"course_instructors":7,"course_categories":6,"student_groups":9},"softRemoved":58}
+PASS post-checks passed
+PASS append-only ledgers untouched
+PASS owner Super Admin untouched
+PASS a record that no longer fully matches the seed is kept for review, not removed
+PASS owner Super Admin can still sign in
+PASS a removed demo staff account can no longer sign in
+PASS genuine staff, students and the genuine enrollment are preserved
+PASS every actioned demo student is gone or archived
+PASS student list shows genuine learners only
+PASS team list shows genuine staff only
+PASS only the demo course held for review is still live
+PASS re-planning finds nothing left to delete
+33 passed, 0 failed

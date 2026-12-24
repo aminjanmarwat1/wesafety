@@ -1,0 +1,48 @@
+{
+  "updated": "2026-10-26",
+  "courses": [
+    "confined-rescue",
+    "height-rescue"
+  ],
+  "sourceDocuments": [
+    {
+      "name": "Confined space.pdf",
+      "title": "Technical Advisory on Working Safely in Confined Spaces",
+      "edition": "2010",
+      "focusSections": [
+        "Definitions",
+        "Risk management",
+        "Hazards",
+        "Safe working",
+        "Emergency and Rescue Procedures",
+        "Training"
+      ]
+    },
+    {
+      "name": "WSH Code of Practice 2013_ebook.pdf",
+      "title": "Code of Practice for Working Safely at Heights",
+      "edition": "2013",
+      "focusSections": [
+        "Fall prevention plan",
+        "Permit-to-work",
+        "Fall control measures",
+        "Emergency Response",
+        "Rescue of Persons Using Personal Fall Arrest Systems"
+      ]
+    }
+  ],
+  "sourcePosters": [
+    "image(20261026-032658).png",
+    "image(20261026-032716).png"
+  ],
+  "theoryApproach": "Original TST course wording developed from the supplied references; references are not represented as current Vietnamese law.",
+  "practicalApproach": "TST-developed controlled simulations, individual observation, critical-error criteria and annual refresher recommendation.",
+  "durationHours": 16,
+  "theoryHoursIncludingMCQ": 8,
+  "practicalHoursIncludingAssessment": 8,
+  "mcqMinutes": 30,
+  "mcqPassPercent": 85,
+  "practicalPass": "All required criteria demonstrated; no critical safety failures",
+  "maxLearnersPerPracticalInstructor": 6,
+  "fees": "unchanged"
+}

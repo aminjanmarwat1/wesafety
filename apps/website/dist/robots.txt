@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /course-content-review/
+Disallow: /global-course-content-required.csv
+Sitemap: https://tst-safety-solutions.hushedsugar.chatgpt.site/sitemap.xml

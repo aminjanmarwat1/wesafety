@@ -1,0 +1,101 @@
+﻿  ✓ no demo support requests in the seed
+1. Authentication and Help settings
+  ✓ anonymous → 401 on /api/help
+  ✓ anonymous → 401 on /api/support/requests
+  ✓ anonymous → 401 on /api/support/inbox
+  ✓ learner Help settings
+  ✓ priorities carry no promised response times
+  ✓ no contact channels unless configured (nothing invented)
+  ✓ attachment rules from the server
+  ✓ affiliate facts from server config
+  ✓ affiliate's own rate from the database
+  ✓ sales facts
+  ✓ Admin facts and categories
+  ✓ Super Admin answers requests, doesn't send them
+  ✓ Super Admin can't create a request
+2. Creating requests
+  ✓ validation (subject, another portal's category, priority, message)
+  ✓ no CSRF token → 419
+  ✓ request created (open)
+  ✓ requester, portal and status from the session (body ignored)
+  ✓ first message in the thread
+  ✓ creation logged
+  ✓ affiliate request
+  ✓ sales agent request
+  ✓ Admin request
+  ✓ new learner request → Super Admin and Admin (support.view) notified
+  ✓ Admin's own request → only the Super Admin
+  ✓ at most 5 new requests per hour per user
+3. Ownership — no cross-user access
+  ✓ learner lists only own requests
+  ✓ another learner can't view the request (404)
+  ✓ another learner can't reply to the request (404)
+  ✓ another learner can't resolve the request (404)
+  ✓ affiliate can't open a sales agent's request
+  ✓ another affiliate sees none of KAMRAN31's requests
+  ✓ the requester endpoints never show someone else's request (even to staff)
+  ✓ learner → 403 on the staff inbox
+  ✓ affiliate → 403 on the staff inbox
+  ✓ sales agent → 403 on the staff inbox
+  ✓ nothing was written to the other request
+4. Attachments
+  ✓ real PNG attached
+  ✓ stored under a random name with a SHA-256 checksum
+  ✓ real PDF attached
+  ✓ text pretending to be a PNG refused
+  ✓ disallowed extension refused
+  ✓ file over 5 MB refused
+  ✓ upload without CSRF → 419
+  ✓ another learner can't attach to my message
+  ✓ at most 5 files per message
+  ✓ owner downloads it (as an attachment, nosniff)
+  ✓ another learner can't download it
+  ✓ an affiliate can't download it
+  ✓ inbox staff (support.view) can download it
+  ✓ unknown attachment → 404
+  ✓ attachments listed on the message
+  ✓ can't attach to someone else's message
+  ✓ B attaches to their own fresh message
+  ✓ files can't be added to a message older than 30 minutes
+5. Staff inbox: scope
+  ✓ Admin inbox: learner, affiliate and sales-agent requests
+  ✓ Admin inbox excludes Admin-sent requests (Super Admin only)
+  ✓ another Admin's request → 404 for an Admin
+  ✓ …but the Super Admin sees it
+  ✓ Super Admin inbox: everything; counts match SQL
+  ✓ status counts match SQL
+  ✓ search by request id
+  ✓ filter by portal
+  ✓ SQL in search is just text
+  ✓ inbox detail: requester and thread
+  ✓ without support.view → 403
+  ✓ …and attachments are no longer downloadable
+6. Replies, internal notes and status
+  ✓ staff add an internal note
+  ✓ reply needs text
+  ✓ invalid status refused
+  ✓ reply → waiting for the requester (default)
+  ✓ requester notified of the reply
+  ✓ requester sees the reply from “TST Support”
+  ✓ internal note never reaches the requester
+  ✓ staff names / emails not exposed to the requester
+  ✓ list shows the latest public reply, never the note
+  ✓ follow-up reopens a waiting request
+  ✓ staff notified of the follow-up
+  ✓ status → in progress; requester notified
+  ✓ same status refused
+  ✓ requester resolves their own request
+  ✓ already resolved
+  ✓ an Admin can't answer their own (Admin-sent) request
+  ✓ Super Admin answers the Admin's request; Admin notified
+  ✓ Admin sees the reply in their own request
+  ✓ support.view without support.edit can't reply
+  ✓ …but can read (canReply false)
+  ✓ affiliate gets the reply notification
+7. Append-only history and audit trail
+  ✓ every event appended in order (nothing rewritten)
+  ✓ the database refuses requester-side internal notes
+  ✓ no message or note text in the activity log
+  ✓ actions logged
+  ✓ notes never appear in notifications
+93 passed, 0 failed

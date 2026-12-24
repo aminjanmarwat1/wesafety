@@ -1,0 +1,771 @@
+{
+  "pass": 153,
+  "fail": 0,
+  "results": [
+    {
+      "name": "mock session installed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global header is rendered once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "old text-link strip is gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workspace toolbar is rendered once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Applications is inside the toolbar (no orphan button)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client selector #clientsel kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "view-as selector #who kept and marked as Demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bell link keeps /notifications target and accessible count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "status chip says Global Super Admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client selection re-renders and persists, toolbar re-decorated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scope text follows client",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "view-as lists options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav \"App Registry\" routes to #/apps-registry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav \"App Registry\" has aria-current",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "toolbar still intact after route \"App Registry\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav \"Subscriptions\" routes to #/subscriptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav \"Subscriptions\" has aria-current",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "toolbar still intact after route \"Subscriptions\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav \"Roles & RBAC\" routes to #/users-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav \"Roles & RBAC\" has aria-current",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "toolbar still intact after route \"Roles & RBAC\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TST Operations href kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct URL #/subscriptions opens with active nav",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KPI module still renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account menu opens (aria-expanded)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account menu lists profile/settings/security/sessions/sign out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account menu shows name + email",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account menu fully inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1065.125,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "Escape closes menu and returns focus to trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArrowDown opens menu and focuses first item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "End moves to last item (Sign Out)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "click outside closes menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "applications launcher opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "launcher contains Apps & Services + ecosystem links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "launcher fully inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1135,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "Apps & Services navigates to #/apps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "launcher closed after selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bell navigates to #/notifications",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav links show a focus outline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Vietnamese navigation labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Vietnamese Applications launcher label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "1920x1080 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 toolbar is a single row",
+      "ok": true,
+      "detail": "rows 1 h 58"
+    },
+    {
+      "name": "1920x1080 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1545.125,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "1920x1080 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1615,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "1600x900 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "1600x900 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1600x900 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1600x900 toolbar is a single row",
+      "ok": true,
+      "detail": "rows 1 h 58"
+    },
+    {
+      "name": "1600x900 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1225.125,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "1600x900 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1295,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "1440x900 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "1440x900 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440x900 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440x900 toolbar is a single row",
+      "ok": true,
+      "detail": "rows 1 h 58"
+    },
+    {
+      "name": "1440x900 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1065.125,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "1440x900 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1135,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "1366x768 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "1366x768 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 toolbar is a single row",
+      "ok": true,
+      "detail": "rows 1 h 58"
+    },
+    {
+      "name": "1366x768 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":991.125,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "1366x768 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":1061,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "1280x800 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "1280x800 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1280x800 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1280x800 toolbar is a single row",
+      "ok": true,
+      "detail": "rows 1 h 58"
+    },
+    {
+      "name": "1280x800 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":905.125,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "1280x800 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":975,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "1024x768 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "1024x768 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1024x768 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1024x768 toolbar is a single row",
+      "ok": true,
+      "detail": "rows 1 h 58"
+    },
+    {
+      "name": "1024x768 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":108,\"y\":55,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "1024x768 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1024x768 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":720,\"y\":55,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "1024x768 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":719,\"y\":128,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "834x1112 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "834x1112 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "834x1112 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "834x1112 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":20,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "834x1112 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "834x1112 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":530,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "834x1112 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":549,\"y\":197,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "768x1024 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "768x1024 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":20,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "768x1024 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768x1024 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":464,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "768x1024 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":483,\"y\":197,\"width\":260,\"height\":253.265625}"
+    },
+    {
+      "name": "430x932 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "430x932 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "430x932 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "430x932 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":12,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "430x932 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "430x932 filters panel expands without overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "430x932 both selectors visible in panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "430x932 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":178,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "430x932 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":17,\"y\":363,\"width\":396,\"height\":253.265625}"
+    },
+    {
+      "name": "414x896 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "414x896 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "414x896 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "414x896 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":12,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "414x896 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "414x896 filters panel expands without overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "414x896 both selectors visible in panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "414x896 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":162,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "414x896 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":17,\"y\":363,\"width\":380,\"height\":253.265625}"
+    },
+    {
+      "name": "390x844 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "390x844 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390x844 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390x844 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":12,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "390x844 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390x844 filters panel expands without overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "390x844 both selectors visible in panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390x844 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":138,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "390x844 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":17,\"y\":363,\"width\":356,\"height\":253.265625}"
+    },
+    {
+      "name": "375x812 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "375x812 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":12,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "375x812 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 filters panel expands without overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "375x812 both selectors visible in panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "375x812 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":123,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "375x812 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":17,\"y\":403.140625,\"width\":341,\"height\":253.265625}"
+    },
+    {
+      "name": "360x800 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "360x800 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360x800 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360x800 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":12,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "360x800 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360x800 filters panel expands without overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "360x800 both selectors visible in panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360x800 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":108,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "360x800 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":17,\"y\":403.140625,\"width\":326,\"height\":253.265625}"
+    },
+    {
+      "name": "320x640 header + toolbar have no horizontal overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "320x640 no overlapping controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320x640 no clipped controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320x640 nav drawer inside viewport",
+      "ok": true,
+      "detail": "{\"x\":12,\"y\":126,\"width\":240,\"height\":198.265625}"
+    },
+    {
+      "name": "320x640 drawer has 4 destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320x640 filters panel expands without overflow",
+      "ok": true,
+      "detail": "overflow 0"
+    },
+    {
+      "name": "320x640 both selectors visible in panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320x640 account menu inside viewport",
+      "ok": true,
+      "detail": "{\"x\":68,\"y\":126,\"width\":240,\"height\":329.328125}"
+    },
+    {
+      "name": "320x640 apps launcher inside viewport",
+      "ok": true,
+      "detail": "{\"x\":17,\"y\":403.140625,\"width\":286,\"height\":253.265625}"
+    },
+    {
+      "name": "no new page errors before sign-out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sign Out from the account menu lands on /login",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "server session is revoked",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "logout POST carried the CSRF token from the tst_csrf cookie",
+      "ok": true,
+      "detail": "test-csrf-token"
+    },
+    {
+      "name": "dashboard no longer reachable after sign out",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "no new page errors after sign-out (the app render wrapper at index.html:26991 fires once goToLogin has emptied the body: pre-existing, tolerated)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

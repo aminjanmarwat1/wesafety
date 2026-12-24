@@ -1,0 +1,23 @@
+TST COMPLETE WORKFLOW TEST DATA
+Fictional record; not evidence about an actual company.
+
+EXAMPLE · A1 · Workers interview
+Date: 2026-10-12
+Scope: SYNTHETIC · training centre · Workers · three fictional interviewees
+
+SYNTHETIC EXAMPLE ONLY. No actual staff were interviewed.
+Question: Describe a recent example of how these practices operate.
+Response: The fictional team described routine involvement, clear responsibilities and feedback after concerns.
+Probe: What happened under time pressure, and who can corroborate this?
+Response: The fictional supervisor described escalation and a documented follow-up.
+Scenario 3 verification points simulated in this note:
+A1D1-K6: Managers accept that they are ultimately responsible for WSH.
+A1D2-K21: To raise awareness and promote WSH, internal campaigns and competitions with incentives are organized regularly and led by management.
+A1D3-K42: WSH KPIs are reviewed by management at regular intervals followed by appropriate and timely actions for improvement.
+A1D3-K45: Incidents, near misses and accidents are investigated by management to uncover root causes and contributing factors so that enhancements can be made and lessons shared with all stakeholders.
+A1D3-K48: WSH performance of stakeholders is monitored and assessed by managers, and feedback is given on how performance could be improved.
+A1D4-K75: WSH trends and best practices reported by industry leaders are tracked by management.
+A1D4-K78: Management encourages stakeholders to voice their WSH concerns and challenge and/ or report unsafe acts.
+A1D4-K81: Managers foster a climate that encourages stakeholder communication and teamwork.
+A1D4-K84: Management response after an incident focuses on addressing the cause of the incident rather than the assignment of blame.
+Contradictions: Improvement is needed to demonstrate consistent preventive and organisation-wide practice at higher scenarios.

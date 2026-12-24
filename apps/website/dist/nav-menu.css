@@ -1,0 +1,28 @@
+/* Training mega menu in the desktop header (site-template.html, .nav-mega).
+   The panel is positioned against the sticky .site-header, so it spans the full header width; its inner
+   .container lines up with the header at every breakpoint. The summary keeps the same width and weight as
+   the neighbouring links (no chevron), so the header layout is unchanged.
+   The desktop nav itself is hidden at <=1150px (typography.css); mobile keeps its plain "Training" link. */
+.desktop-nav .nav-mega{position:static}
+.desktop-nav .nav-mega>summary{padding:12px;margin-inline:-12px;border-radius:6px;font-weight:inherit;transition:background-color .15s ease,color .15s ease}
+.desktop-nav .nav-mega>summary:hover,.desktop-nav .nav-mega[open]>summary{background:#edf5fa;color:#087caf}
+.nav-mega>.nav-mega-panel{position:absolute;top:100%;left:0;right:0;width:auto;margin:0;padding:0;background:#fff;border:0;border-top:1px solid var(--line,#dce5e8);border-bottom:1px solid var(--line,#dce5e8);border-radius:0;box-shadow:0 22px 40px #0825381a;z-index:200;max-height:calc(100vh - 120px);overflow-y:auto;font-weight:400}
+.nav-mega-inner{padding:30px 0 0}
+.desktop-nav .nav-mega-panel a{display:inline;padding:0;border:0;border-radius:0;background:none;white-space:normal}
+.desktop-nav .nav-mega-panel a:hover,.desktop-nav .nav-mega-panel a:focus{background:none;border:0}
+.desktop-nav .nav-mega-panel a.nav-mega-title{color:#587089;font-size:1.0625rem;font-weight:500}
+.desktop-nav .nav-mega-panel a.nav-mega-title:hover,.desktop-nav .nav-mega-panel a.nav-mega-title:focus-visible{color:#087caf}
+.nav-mega-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 56px;margin-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line,#dce5e8)}
+.nav-mega-heading{margin:0 0 18px;color:#4f6b87;font-size:var(--font-control,.9375rem);font-weight:750;letter-spacing:.08em;line-height:1.3;text-transform:uppercase}
+.nav-mega-group ul{display:grid;gap:15px;margin:0;padding:0;list-style:none}
+body .site-header .nav-mega-group li{margin:0;padding:0;font-size:var(--font-control,.9375rem)!important;line-height:1.45!important}
+.desktop-nav .nav-mega-group a{color:#183e58;font-weight:600;text-wrap:pretty}
+/* "®" sits in its own span straight after the name (no space, so it never wraps onto a line by itself). */
+.nav-mega-reg{margin-left:.3em}
+.desktop-nav .nav-mega-group a:hover,.desktop-nav .nav-mega-group a:focus-visible{color:#087caf;text-decoration:underline;text-underline-offset:3px}
+.nav-mega-footer{padding:16px 0 22px}
+.desktop-nav .nav-mega-panel a.nav-mega-all{color:#087caf;font-size:var(--font-control,.9375rem);font-weight:700}
+.desktop-nav .nav-mega-panel a.nav-mega-all:hover,.desktop-nav .nav-mega-panel a.nav-mega-all:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.nav-mega-panel a:focus-visible{outline:2px solid #4ab7e4;outline-offset:3px;border-radius:3px}
+@media(max-width:1250px){.nav-mega-columns{gap:24px 36px}}
+@media(prefers-reduced-motion:reduce){.desktop-nav .nav-mega>summary{transition:none}}

@@ -1,0 +1,11 @@
+{
+  "application": "WeSafety / CultureSAFE",
+  "site_version": 333,
+  "source_commit": "63c888ca77fce257fe718be3ed79ff1795678989",
+  "export_date": "2026-11-01",
+  "site_url": "https://wesafety-workflow-e2e.hushedsugar.chatgpt.site",
+  "source_modified": false,
+  "production_data_included": false,
+  "credentials_included": false,
+  "source_file_count": 500
+}

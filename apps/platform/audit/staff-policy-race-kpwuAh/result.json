@@ -1,0 +1,18 @@
+{
+  "reverse": false,
+  "waiters": 2,
+  "results": [
+    {
+      "mode": "enable",
+      "status": 422,
+      "code": "validation_failed"
+    },
+    {
+      "mode": "remove",
+      "status": 200
+    }
+  ],
+  "policy": false,
+  "enrolled": false,
+  "verifyingSessionRetained": true
+}

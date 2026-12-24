@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-10",
+  "mode": "Intercepted unauthenticated API; no database or provider",
+  "routes": 14,
+  "results": [
+    {
+      "name": "direct and refresh /login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /secure-admin-login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /student/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /affiliate/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /sales-agent/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /admin/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /student/register",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /affiliate/register",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /reset-password",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthenticated guard /dashboard",
+      "status": "FAIL",
+      "error": "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "unauthenticated guard /admin/dashboard",
+      "status": "FAIL",
+      "error": "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "unauthenticated guard /student/dashboard",
+      "status": "FAIL",
+      "error": "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "unauthenticated guard /affiliate/dashboard",
+      "status": "FAIL",
+      "error": "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "unauthenticated guard /sales-agent/dashboard",
+      "status": "FAIL",
+      "error": "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "login rejects empty submission without an authentication write",
+      "status": "FAIL",
+      "error": "0 == true"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/src/api/team.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/src/api/team.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/src/api/reports.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/src/api/team.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/src/api/team.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/src/api/team.ts"
+    },
+    {
+      "method": "GET",
+      "path": "/src/api/team.ts"
+    }
+  ],
+  "consoleAndPageErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to fetch dynamically imported module: http://127.0.0.1:2028/node_modules/@tanstack/react-start/dist/plugin/default-entry/client.tsx?t=1791638778987",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to fetch dynamically imported module: http://127.0.0.1:2028/node_modules/@tanstack/react-start/dist/plugin/default-entry/client.tsx?t=1791638778987",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to fetch dynamically imported module: http://127.0.0.1:2028/node_modules/@tanstack/react-start/dist/plugin/default-entry/client.tsx?t=1791638778987",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to fetch dynamically imported module: http://127.0.0.1:2028/node_modules/@tanstack/react-start/dist/plugin/default-entry/client.tsx?t=1791638778987",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to fetch dynamically imported module: http://127.0.0.1:2028/node_modules/@tanstack/react-start/dist/plugin/default-entry/client.tsx?t=1791638778987",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to fetch dynamically imported module: http://127.0.0.1:2028/node_modules/@tanstack/react-start/dist/plugin/default-entry/client.tsx?t=1791638778987"
+  ],
+  "pass": 9,
+  "fail": 6
+}

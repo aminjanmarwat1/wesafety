@@ -1,0 +1,75 @@
+{
+  "suite": "Stage L5 Moodle enrolments browser test",
+  "base": "http://127.0.0.1:3447",
+  "executionSwitch": "off (default)",
+  "ranAt": "2026-12-23T21:26:58.701Z",
+  "passed": 11,
+  "failed": 2,
+  "results": [
+    {
+      "name": "set-up through the platform API: connection, Course enrolment switched on after its test, catalogue, mapping, visibility (throwaway DB only)",
+      "result": "PASS",
+      "detail": "200,200,200,200,200,201,200"
+    },
+    {
+      "name": "Super Admin LMS page has a separate \"Moodle enrolments\" tab next to \"Moodle\" and \"Moodle courses\"",
+      "result": "PASS",
+      "detail": "Connection,Course mapping,Enrollment sync,Sync log,Moodle,Moodle courses,Moodle enrolments"
+    },
+    {
+      "name": "banner: execution OFF by default, it cannot be changed on this screen, nothing is sent to the enrol function",
+      "result": "PASS",
+      "detail": "Enrolment execution: OFF\nLMS traffic allowed\nCourse enrolment: ready\nConnection test: recent pass\nRole ID not set\n\nNothing is sent to Moodle's enrol function: the server switch LMS_ENROLMENT_EXECUTION_ALLOWED is off (it can't be changed here). Requests can be prepared and validated. Moodle accounts "
+    },
+    {
+      "name": "banner: LMS traffic allowed, Course enrolment ready, recent connection test, role not set; no account or enrolment changes promised",
+      "result": "PASS",
+      "detail": "Enrolment execution: OFF\nLMS traffic allowed\nCourse enrolment: ready\nConnection test: recent pass\nRole ID not set\n\nNothing is sent to Moodle's enrol function: the server switch LMS_ENROLMENT_EXECUTION_ALLOWED is off (it can't be changed here). Requests can be prepared and validated. Moodle accounts "
+    },
+    {
+      "name": "no control on the screen can change the execution switch",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "role ID: an invalid value is refused in the form with the reason under the field",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "role ID 5 saved by the Super Admin (who and when shown)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the enrolment list offers the active platform enrolments of the mapped course, with learner, course, Moodle course and order",
+      "result": "PASS",
+      "detail": "Choose a platform enrolment… | L5UIENR-S3 · L5 UI Learner S3 (L5UI-S3) · L5UI-1 → Moodle 201 · L5UIORD-S3 (paid) | L5UIENR-S2 · L5 UI Learner S2 (L5UI-S2) · L5UI-1 → Moodle 201 · L5UIORD-S2 (unpaid) | L5UIENR-S1 · L5 UI Learner S1 (L5UI-S1) · L5UI-1 → Moodle 201 · L5UIORD-S1 (paid)"
+    },
+    {
+      "name": "preparing without choices is refused in the form",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "three requests prepared: rows show \"Pending validation\", the operation ID and the order; nothing sent to Moodle",
+      "result": "FAIL",
+      "detail": "[201,null,201]"
+    },
+    {
+      "name": "preparing the same enrolment again returns the same request (same operation ID)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "browser run completed",
+      "result": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"moodle-enrolment-row-undefined\"]').getByRole('button', { name: 'Validate' })\u001b[22m\n"
+    },
+    {
+      "name": "all five capabilities OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

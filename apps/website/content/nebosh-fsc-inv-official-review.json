@@ -1,0 +1,16 @@
+{
+  "checked": "2026-10-22",
+  "FSC": {
+    "version": "3.3",
+    "published": "March 2026",
+    "hours": 56,
+    "elements": 6
+  },
+  "INV": {
+    "version": "1.1",
+    "published": "March 2026",
+    "hours": 10,
+    "topics": 4,
+    "discrepancies": "Guide IELTS5 and 20-day parchment; public page IELTS6 and40days. Both sources linked, entry discrepancy disclosed."
+  }
+}

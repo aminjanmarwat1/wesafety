@@ -1,0 +1,115 @@
+﻿0. Production seed on an empty database
+  ✓ production seed ran (no demo sections)
+  ✓ only the Super Admin and system records exist (no fictional data)
+  ✓ roles and permissions seeded
+  ✓ Super Admin creates an Admin (Team)
+  ✓ Super Admin creates a sales agent
+  ✓ the agent sets their own password
+  ✓ a partner applies publicly
+  ✓ Super Admin approves the partner
+  ✓ a learner signs up publicly
+1. Financial figures come from the backend and are zero
+  ✓ Super Admin dashboard: every money figure is 0
+  ✓ reports overview: every money figure is 0
+  ✓ wallet stats: every money figure is 0
+  ✓ payout stats: every money figure is 0
+  ✓ commission stats: every money figure is 0
+  ✓ transaction stats: every money figure is 0
+  ✓ sales report: every money figure is 0
+  ✓ commission report: every money figure is 0
+  ✓ payout report: every money figure is 0
+  ✓ learner count = the real number of learners
+  ✓ wallet count = the real number of wallets (the approved partner's)
+  ✓ loyalty points = the real ledger (only the sign-up welcome points)
+  ✓ reconciliation passes on the empty database
+2. Super Admin portal
+  ✓ /dashboard: real (empty) content, no demo names, no NaN/undefined
+  ✓ /students: real (empty) content, no demo names, no NaN/undefined
+  ✓ /courses: real (empty) content, no demo names, no NaN/undefined
+  ✓ /orders: real (empty) content, no demo names, no NaN/undefined
+  ✓ /enrollments: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliates: real (empty) content, no demo names, no NaN/undefined
+  ✓ /referrals: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agents: real (empty) content, no demo names, no NaN/undefined
+  ✓ /commissions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /wallets: real (empty) content, no demo names, no NaN/undefined
+  ✓ /payouts: real (empty) content, no demo names, no NaN/undefined
+  ✓ /transactions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /loyalty/points: real (empty) content, no demo names, no NaN/undefined
+  ✓ /loyalty/rewards: real (empty) content, no demo names, no NaN/undefined
+  ✓ /reports: real (empty) content, no demo names, no NaN/undefined
+  ✓ /analytics: real (empty) content, no demo names, no NaN/undefined
+  ✓ /notifications: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/team: real (empty) content, no demo names, no NaN/undefined
+  ✓ /settings: real (empty) content, no demo names, no NaN/undefined
+  ✓ /help: real (empty) content, no demo names, no NaN/undefined
+  ✓ /lms: real (empty) content, no demo names, no NaN/undefined
+  ✓ dashboard KPIs: PKR 0 revenue, 0 orders, PKR 0 payouts, honest empty states
+  ✓ the only non-zero amount is the real sales target in the activity feed
+  ✓ header shows the signed-in Super Admin, not a demo person
+3. Admin portal
+  ✓ /admin/dashboard: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/students: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/courses: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/orders: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/enrollments: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/affiliates: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/referrals: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/sales-agents: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/commissions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/wallets: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/payouts: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/transactions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/loyalty/points: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/reports: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/analytics: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/notifications: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/support: real (empty) content, no demo names, no NaN/undefined
+  ✓ /admin/profile: real (empty) content, no demo names, no NaN/undefined
+  ✓ Admin header / profile shows the signed-in account, not a demo person
+  ✓ Admin dashboard shows no invented revenue
+4. Affiliate portal
+  ✓ /affiliate/dashboard: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/referral-links: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/referrals: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/performance: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/commissions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/wallet: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/payouts: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/transactions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/campaigns: real (empty) content, no demo names, no NaN/undefined
+  ✓ /affiliate/profile: real (empty) content, no demo names, no NaN/undefined
+  ✓ affiliate sees their own name and a zero balance
+5. Sales agent portal
+  ✓ /sales-agent/dashboard: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/leads: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/customers: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/orders: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/enrollments: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/commissions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/wallet: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/payouts: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/performance: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/transactions: real (empty) content, no demo names, no NaN/undefined
+  ✓ /sales-agent/profile: real (empty) content, no demo names, no NaN/undefined
+  ✓ sales agent sees their own name
+6. Learner portal
+  ✓ /student/dashboard: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/courses: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/enrollments: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/orders: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/payments: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/certificates: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/loyalty: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/referrals: real (empty) content, no demo names, no NaN/undefined
+  ✓ /student/profile: real (empty) content, no demo names, no NaN/undefined
+  ✓ learner sees their own name
+7. Public pages carry no demo credentials
+  ✓ /login: no demo accounts or passwords in the page
+  ✓ /secure-admin-login: no demo accounts or passwords in the page
+  ✓ /student/register: no demo accounts or passwords in the page
+  ✓ /affiliate/register: no demo accounts or passwords in the page
+  ✓ no page errors
+  ✗ no API 5xx responses ["503 http://localhost:2027/api/learner/certificates","503 http://localhost:2027/api/learner/certificates"]
+104 passed, 1 failed
+FAILED

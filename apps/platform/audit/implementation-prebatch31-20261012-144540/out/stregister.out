@@ -1,0 +1,28 @@
+﻿- title: Create Account — TST Partner Platform
+- header: Create Account | Create your learner account and start your learning journey.
+- referral: none | entry link: true
+- labels: First Name | Last Name | Email | Phone | Password | Confirm Password | I agree to the Terms and Privacy Policy
+- legends: PERSONAL INFORMATION | ACCOUNT
+- invalid: That code isn't valid. Check it and try again.
+- affiliate: REFERRAL CODE AFF-KMR031 You were referred by a TST partner. It's linked to your account when you sign up.
+- removed: none
+- ?ref=AMIN2026: REFERRAL CODE AMIN2026 You were referred by a member. It's linked to your account when you sign up.
+- remembered on revisit: REFERRAL CODE AMIN2026 You were referred by a member. It's linked to your account when you sign up.
+- invalid ref link → falls back to remembered: REFERRAL CODE AMIN2026 You were referred by a member. It's linked to your account when you sign up.
+- empty: First name is required. / Last name is required. / Email is required. / Phone number is required. / Password is required. / Please confirm your password. / Please agree to the Terms and Privacy Policy to continue. | focus: reg-firstName
+- bad values: Use letters only in your last name. / Please enter a valid email address. / Enter a valid phone number, e.g. +92 300 1234567. / Your password needs to meet all the requirements below. / The passwords don't match. / Please agree to the Terms and Privacy Policy to continue.
+- strength: At least 10 characters Upper- and lower-case letters A number A symbol | label: Weak
+- strong: Strong | reqs: At least 10 characters Upper- and lower-case letters A number A symbol
+- busy: Creating account...
+- error: An account with this email already exists. Sign in instead | focus: reg-email
+- dialog: Privacy Policy Summary We use your details to run your account, issue certificates and sup | checkbox still: checked
+- success: Account created successfully. Welcome to TST, Ali. Your learner ID is STU-10483. Referral code AMIN2026 applied. Continue to Dashboard
+- referral cleared: null
+- dashboard: /student/dashboard | Good afternoon, Ali | shell: AR Ali Raza Learner · STU-10483
+- profile header: AR Ali Raza Active Student ID STU-10483 Email ali.raza@example.com Member since October 2026 Edit Profile
+- demo dashboard: Good afternoon, Muhammad
+- 5-tablet: overflow 0
+- 6-mobile: overflow 0
+- errors: [
+  'Failed to load resource: the server responded with a status of 422 (Unknown Status Code)'
+]

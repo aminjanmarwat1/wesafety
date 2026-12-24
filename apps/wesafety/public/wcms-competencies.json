@@ -1,0 +1,623 @@
+[
+  {
+    "id": "WC-01",
+    "number": 1,
+    "name": "Health and safety policy development",
+    "intent": "Develop OSH policy aligned with business strategy, drivers, culture, responsibilities and safe-operation arrangements",
+    "proposal": "Recruitment: policy case. Development: drafting/review. L1 understands; L2 drafts/applies; L3 reviews/alignment; L4 designs policy architecture",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-02",
+    "number": 2,
+    "name": "Principles of health and safety and other legislative frameworks",
+    "intent": "Interpret and comply with legislation and apply good practice where legislation alone is insufficient",
+    "proposal": "Recruitment: legal scenario. L1 recognises; L2 applies; L3 advises; L4 shapes legal governance",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-03",
+    "number": 3,
+    "name": "Health and safety governance",
+    "intent": "Use governance and assurance to confirm risk profile, controls and management effectiveness",
+    "proposal": "Recruitment: governance case. L1 understands; L2 supports assurance; L3 leads review; L4 designs governance",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-04",
+    "number": 4,
+    "name": "OSH management systems",
+    "intent": "Build organisational structure, plans, responsibilities, safe working practices and management procedures",
+    "proposal": "Recruitment: system scenario. L1 understands; L2 operates; L3 implements/reviews; L4 designs/integrates",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-05",
+    "number": 5,
+    "name": "Performance management",
+    "intent": "Gather and interpret performance data, evaluate control effectiveness, and use leading/lagging measures",
+    "proposal": "Recruitment: dashboard exercise. L1 reads; L2 analyses; L3 designs/reviews; L4 governs performance architecture",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-06",
+    "number": 6,
+    "name": "Health and safety auditing",
+    "intent": "Determine and implement appropriate audit, inspection and monitoring approaches",
+    "proposal": "Recruitment: audit case. L1 participates; L2 conducts; L3 leads/reviews; L4 designs audit programme",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-07",
+    "number": 7,
+    "name": "Continuous improvement",
+    "intent": "Develop and embed strategies and ways of working that improve OSH practice, integration, efficiency and performance",
+    "proposal": "Recruitment: improvement example. L1 participates; L2 implements; L3 leads; L4 designs organisation-wide CI",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-08",
+    "number": 8,
+    "name": "Quality management",
+    "intent": "Establish processes that improve consistency, efficiency, effectiveness and operational excellence",
+    "proposal": "Recruitment: process-quality case. L1 understands; L2 applies; L3 improves; L4 integrates quality/OE",
+    "category": "Technical",
+    "area": "Health and safety law"
+  },
+  {
+    "id": "WC-09",
+    "number": 9,
+    "name": "Horizon scanning",
+    "intent": "Identify emerging risks from legislation, standards, markets and organisational change",
+    "proposal": "Recruitment: emerging-risk case. L1 recognises; L2 monitors; L3 analyses; L4 designs horizon-scanning system",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-10",
+    "number": 10,
+    "name": "Risk identification and profiling",
+    "intent": "Identify, define and scale OSH risk within organisational governance",
+    "proposal": "Recruitment: risk-profile exercise. L1 identifies; L2 profiles; L3 reviews/prioritises; L4 designs enterprise approach",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-11",
+    "number": 11,
+    "name": "Risk assessment and analysis",
+    "intent": "Select appropriate methodologies and use qualitative/quantitative evidence",
+    "proposal": "Recruitment: practical risk assessment. L1 participates; L2 conducts; L3 reviews complex assessments; L4 designs methodology",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-12",
+    "number": 12,
+    "name": "Risk prioritisation",
+    "intent": "Prioritise risks/opportunities using significance, probability, scale and impact to inform controls and business cases",
+    "proposal": "Recruitment: prioritisation case. L1 understands; L2 prioritises; L3 leads; L4 integrates into strategy",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-13",
+    "number": 13,
+    "name": "Risk control, mitigation and resilience",
+    "intent": "Develop proportionate controls, mitigation strategies and organisational resilience",
+    "proposal": "Recruitment: control challenge. L1 understands controls; L2 selects/applies; L3 assures; L4 designs resilience strategy",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-14",
+    "number": 14,
+    "name": "Risk monitoring and reporting",
+    "intent": "Establish reporting, monitor changing/emerging risk and make clear recommendations",
+    "proposal": "Recruitment: reporting exercise. L1 reports; L2 monitors; L3 analyses/escalates; L4 designs reporting governance",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-15",
+    "number": 15,
+    "name": "Integrating health and safety risk into business risk processes",
+    "intent": "Connect OSH risk with operational, corporate, financial and wider business risk",
+    "proposal": "Recruitment: enterprise-risk scenario. L1 understands linkage; L2 contributes; L3 integrates; L4 influences enterprise governance",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-16",
+    "number": 16,
+    "name": "Occupational health and wellbeing",
+    "intent": "Integrate occupational health risk management and wellbeing into OSH systems",
+    "proposal": "Recruitment: OH case. L1 awareness; L2 coordinates; L3 manages; L4 integrates strategy",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-17",
+    "number": 17,
+    "name": "Business continuity",
+    "intent": "Coordinate OSH, crisis management and business continuity using scenario-based planning",
+    "proposal": "Recruitment: crisis scenario. L1 understands response; L2 participates; L3 coordinates; L4 designs/assures continuity",
+    "category": "Technical",
+    "area": "Risk management"
+  },
+  {
+    "id": "WC-18",
+    "number": 18,
+    "name": "Incident management",
+    "intent": "Apply proportionate procedures for incidents of different severity, including casualty, scene, reporting and stakeholder management",
+    "proposal": "Recruitment: response scenario. L1 supports; L2 manages routine incidents; L3 leads major response; L4 designs incident framework",
+    "category": "Technical",
+    "area": "Incident management"
+  },
+  {
+    "id": "WC-19",
+    "number": 19,
+    "name": "Incident investigation",
+    "intent": "Distinguish direct and indirect causes, identify weaknesses and improve controls/management systems",
+    "proposal": "Recruitment: investigation case. L1 participates; L2 investigates; L3 leads complex cases; L4 designs/assures methodology",
+    "category": "Technical",
+    "area": "Incident management"
+  },
+  {
+    "id": "WC-20",
+    "number": 20,
+    "name": "Incident reporting",
+    "intent": "Categorise and report incidents in line with organisational, professional and legal expectations",
+    "proposal": "Recruitment: reporting task. L1 reports; L2 prepares; L3 reviews/trends; L4 governs system",
+    "category": "Technical",
+    "area": "Incident management"
+  },
+  {
+    "id": "WC-21",
+    "number": 21,
+    "name": "Supporting a legal defence",
+    "intent": "Identify and preserve evidence and work effectively with legal teams",
+    "proposal": "Recruitment: evidence scenario. L1 awareness; L2 preserves/supports; L3 coordinates; L4 governs legal-response arrangements",
+    "category": "Technical",
+    "area": "Incident management"
+  },
+  {
+    "id": "WC-22",
+    "number": 22,
+    "name": "Proficiency with incident cost analysis",
+    "intent": "Analyse direct, indirect and reputational cost implications of incidents",
+    "proposal": "Recruitment: cost case. L1 understands impacts; L2 calculates; L3 analyses; L4 uses strategically",
+    "category": "Technical",
+    "area": "Incident management"
+  },
+  {
+    "id": "WC-23",
+    "number": 23,
+    "name": "Organisational culture",
+    "intent": "Work cross-functionally to foster positive safety culture and climate while supporting operational productivity",
+    "proposal": "Recruitment: culture case. L1 contributes; L2 influences team; L3 leads initiatives; L4 diagnoses/shapes culture",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-24",
+    "number": 24,
+    "name": "Vulnerable workers",
+    "intent": "Identify vulnerable worker groups and required additional controls or workplace adjustments",
+    "proposal": "Recruitment: scenario. L1 recognises; L2 applies adjustments; L3 assures; L4 designs inclusive control strategy",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-25",
+    "number": 25,
+    "name": "Employee welfare",
+    "intent": "Ensure appropriate welfare facilities and arrangements are provided",
+    "proposal": "Recruitment: site assessment. L1 identifies; L2 verifies; L3 manages; L4 sets standards",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-26",
+    "number": 26,
+    "name": "Understanding of worker wellbeing",
+    "intent": "Support systems that promote and protect worker physical and mental wellbeing",
+    "proposal": "Recruitment: wellbeing case. L1 awareness; L2 supports; L3 leads programmes; L4 integrates strategy",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-27",
+    "number": 27,
+    "name": "Health and safety competence",
+    "intent": "Act as a trusted advisor and support development of appropriate OSH competence across the organisation",
+    "proposal": "Recruitment: competence case. L1 understands; L2 assesses/supports; L3 builds frameworks; L4 governs WCMS",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-28",
+    "number": 28,
+    "name": "External visitors, suppliers and contractors",
+    "intent": "Manage contractor authorisation, competence, information exchange and accountability",
+    "proposal": "Recruitment: contractor case. L1 follows controls; L2 coordinates; L3 assures contractor system; L4 designs governance",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-29",
+    "number": 29,
+    "name": "Responsiveness to changes in the modern workplace",
+    "intent": "Adapt OSH systems and control strategies to technological, operational and societal change",
+    "proposal": "Recruitment: change case. L1 recognises; L2 adapts; L3 leads response; L4 anticipates/designs",
+    "category": "Technical",
+    "area": "Culture"
+  },
+  {
+    "id": "WC-30",
+    "number": 30,
+    "name": "Sustainability",
+    "intent": "Influence, support and implement strategies beneficial to organisation, employees, environment and society",
+    "proposal": "Recruitment: sustainability case. L1 understands; L2 implements; L3 leads; L4 integrates",
+    "category": "Technical",
+    "area": "Sustainability"
+  },
+  {
+    "id": "WC-31",
+    "number": 31,
+    "name": "Human capital",
+    "intent": "Support workforce development, diversity, wellbeing, progression and social contribution",
+    "proposal": "Recruitment: workforce case. L1 participates; L2 supports; L3 designs programmes; L4 integrates strategically",
+    "category": "Technical",
+    "area": "Sustainability"
+  },
+  {
+    "id": "WC-32",
+    "number": 32,
+    "name": "Community impact",
+    "intent": "Develop and deliver social-sustainability activities that positively affect communities",
+    "proposal": "Recruitment: stakeholder exercise. L1 awareness; L2 contributes; L3 manages; L4 sets strategy",
+    "category": "Technical",
+    "area": "Sustainability"
+  },
+  {
+    "id": "WC-33",
+    "number": 33,
+    "name": "Financial sustainability",
+    "intent": "Understand and manage financial implications, resources and OSH-related financial risk",
+    "proposal": "Recruitment: business case. L1 awareness; L2 contributes to budgets; L3 manages resources; L4 optimises strategic investment",
+    "category": "Technical",
+    "area": "Sustainability"
+  },
+  {
+    "id": "WC-34",
+    "number": 34,
+    "name": "Ethical business practices",
+    "intent": "Identify ethical issues and apply sound ethical decision-making",
+    "proposal": "Recruitment: ethics scenario. L1 recognises; L2 applies; L3 advises; L4 designs ethical governance",
+    "category": "Technical",
+    "area": "Sustainability"
+  },
+  {
+    "id": "WC-35",
+    "number": 35,
+    "name": "Strategy development",
+    "intent": "Contribute to and lead strategic direction while considering emerging issues, risks and opportunities",
+    "proposal": "Recruitment: strategic case. L1 understands; L2 contributes; L3 leads functional strategy; L4 shapes enterprise strategy",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-36",
+    "number": 36,
+    "name": "Business context (internal and external)",
+    "intent": "Understand the organisation, markets, customers, suppliers, sector and external environment",
+    "proposal": "Recruitment: context assessment. L1 awareness; L2 applies context; L3 analyses; L4 integrates strategically",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-37",
+    "number": 37,
+    "name": "Diversity and inclusion",
+    "intent": "Develop inclusive relationships, support diverse perspectives and challenge bias",
+    "proposal": "Recruitment: behavioural interview. L1 behaves inclusively; L2 supports; L3 leads; L4 embeds",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-38",
+    "number": 38,
+    "name": "Stakeholder management",
+    "intent": "Build networks and influence across internal and external stakeholder groups",
+    "proposal": "Recruitment: stakeholder map. L1 identifies; L2 engages; L3 manages; L4 designs strategic stakeholder architecture",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-39",
+    "number": 39,
+    "name": "Influencing",
+    "intent": "Create vision, communicate goals and influence audiences from shop floor to boardroom",
+    "proposal": "Recruitment: influence simulation. L1 communicates; L2 influences locally; L3 influences senior stakeholders; L4 acts as enterprise catalyst",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-40",
+    "number": 40,
+    "name": "Knowledge management",
+    "intent": "Collect, evaluate and disseminate information and evidence to improve OSH performance",
+    "proposal": "Recruitment: knowledge task. L1 accesses/uses; L2 maintains; L3 manages; L4 designs knowledge systems",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-41",
+    "number": 41,
+    "name": "Learning organisation",
+    "intent": "Seek and apply current thinking to educate, engage and continuously improve OSH culture and resilience",
+    "proposal": "Recruitment: learning case. L1 learns/shares; L2 facilitates; L3 leads learning; L4 creates learning architecture",
+    "category": "Core",
+    "area": "Strategy"
+  },
+  {
+    "id": "WC-42",
+    "number": 42,
+    "name": "Planning and implementation",
+    "intent": "Set objectives, timelines, budgets, resources, milestones and performance measures",
+    "proposal": "Recruitment: planning exercise. L1 supports; L2 plans; L3 leads; L4 governs portfolio",
+    "category": "Core",
+    "area": "Planning"
+  },
+  {
+    "id": "WC-43",
+    "number": 43,
+    "name": "Financial management",
+    "intent": "Manage budget, ROI, financial reporting and resource efficiency",
+    "proposal": "Recruitment: financial scenario. L1 understands; L2 manages basic budget; L3 manages function; L4 optimises investment",
+    "category": "Core",
+    "area": "Planning"
+  },
+  {
+    "id": "WC-44",
+    "number": 44,
+    "name": "Data analysis",
+    "intent": "Define data needs, analyse relationships and communicate useful insights",
+    "proposal": "Recruitment: data task. L1 interprets; L2 analyses; L3 derives insight; L4 designs analytics strategy",
+    "category": "Core",
+    "area": "Planning"
+  },
+  {
+    "id": "WC-45",
+    "number": 45,
+    "name": "Decision-making",
+    "intent": "Make evidence-based tactical and strategic decisions with appropriate judgement",
+    "proposal": "Recruitment: decision case. L1 routine; L2 independent; L3 complex; L4 high-impact strategic",
+    "category": "Core",
+    "area": "Planning"
+  },
+  {
+    "id": "WC-46",
+    "number": 46,
+    "name": "Functional management",
+    "intent": "Lead OSH functions, structures, resources, budgets and workflows",
+    "proposal": "Recruitment: management simulation. L1 understands; L2 supervises; L3 manages function; L4 transforms operating model",
+    "category": "Core",
+    "area": "Leadership and management"
+  },
+  {
+    "id": "WC-47",
+    "number": 47,
+    "name": "Visible leadership",
+    "intent": "Articulate vision, make the case for change, inspire and influence others",
+    "proposal": "Recruitment: leadership assessment. L1 demonstrates; L2 influences team; L3 leads; L4 shapes leadership culture",
+    "category": "Core",
+    "area": "Leadership and management"
+  },
+  {
+    "id": "WC-48",
+    "number": 48,
+    "name": "Teamwork",
+    "intent": "Create positive multidisciplinary team environments and high performance",
+    "proposal": "Recruitment: group exercise. L1 contributes; L2 facilitates; L3 leads teams; L4 creates cross-functional model",
+    "category": "Core",
+    "area": "Leadership and management"
+  },
+  {
+    "id": "WC-49",
+    "number": 49,
+    "name": "Project management",
+    "intent": "Manage objectives, tasks, resources, risks, budgets, timelines and governance",
+    "proposal": "Recruitment: project case. L1 supports; L2 manages project; L3 leads programme; L4 governs portfolio",
+    "category": "Core",
+    "area": "Leadership and management"
+  },
+  {
+    "id": "WC-50",
+    "number": 50,
+    "name": "Managing change",
+    "intent": "Scope, communicate and secure buy-in for change",
+    "proposal": "Recruitment: change case. L1 adapts; L2 implements; L3 leads change; L4 leads transformation",
+    "category": "Core",
+    "area": "Leadership and management"
+  },
+  {
+    "id": "WC-51",
+    "number": 51,
+    "name": "Conflict management",
+    "intent": "Resolve differences constructively and obtain agreement on the way forward",
+    "proposal": "Recruitment: role-play. L1 handles basic conflict; L2 facilitates; L3 resolves complex conflict; L4 mediates strategically",
+    "category": "Core",
+    "area": "Leadership and management"
+  },
+  {
+    "id": "WC-52",
+    "number": 52,
+    "name": "Collaboration",
+    "intent": "Understand stakeholder needs and build constructive networks and partnerships",
+    "proposal": "Recruitment: role-play. L1 cooperates; L2 collaborates; L3 leads partnerships; L4 builds strategic alliances",
+    "category": "Behavioural",
+    "area": "Stakeholder management"
+  },
+  {
+    "id": "WC-53",
+    "number": 53,
+    "name": "Being the ‘trusted advisor’",
+    "intent": "Use expertise, integrity and professional behaviour to provide credible advice",
+    "proposal": "Recruitment: advisory scenario. L1 provides credible support; L2 advises; L3 acts as senior trusted advisor; L4 advises executives",
+    "category": "Behavioural",
+    "area": "Stakeholder management"
+  },
+  {
+    "id": "WC-54",
+    "number": 54,
+    "name": "Negotiating",
+    "intent": "Work constructively toward win-win outcomes and realistic compromises",
+    "proposal": "Recruitment: negotiation simulation. L1 participates; L2 negotiates; L3 handles complex negotiation; L4 negotiates strategically",
+    "category": "Behavioural",
+    "area": "Stakeholder management"
+  },
+  {
+    "id": "WC-55",
+    "number": 55,
+    "name": "Personal responsibilities and accountabilities",
+    "intent": "Work within legal, professional, company, moral and social expectations",
+    "proposal": "Recruitment: integrity scenario. L1 understands accountability; L2 owns decisions; L3 assures others; L4 sets accountability culture",
+    "category": "Behavioural",
+    "area": "Personal performance"
+  },
+  {
+    "id": "WC-56",
+    "number": 56,
+    "name": "Self-motivation and discipline",
+    "intent": "Maintain self-awareness, self-development and continuing professional development",
+    "proposal": "Recruitment: CPD evidence. L1 maintains development; L2 self-directs; L3 models discipline; L4 cultivates learning culture",
+    "category": "Behavioural",
+    "area": "Personal performance"
+  },
+  {
+    "id": "WC-57",
+    "number": 57,
+    "name": "Prioritising work",
+    "intent": "Work autonomously and prioritise issues, tasks and activities effectively",
+    "proposal": "Recruitment: in-tray exercise. L1 manages tasks; L2 prioritises independently; L3 manages competing priorities; L4 prioritises portfolios",
+    "category": "Behavioural",
+    "area": "Personal performance"
+  },
+  {
+    "id": "WC-58",
+    "number": 58,
+    "name": "Driven by results",
+    "intent": "Generate commitment and achieve objectives while maintaining quality and continuous improvement",
+    "proposal": "Recruitment: evidence interview. L1 delivers; L2 owns outcomes; L3 mobilises teams; L4 drives enterprise results",
+    "category": "Behavioural",
+    "area": "Personal performance"
+  },
+  {
+    "id": "WC-59",
+    "number": 59,
+    "name": "Problem-solving",
+    "intent": "Investigate, assess, analyse and generate effective risk-conscious solutions",
+    "proposal": "Recruitment: case study. L1 solves routine problems; L2 uses structured methods; L3 tackles complex problems; L4 innovates systemically",
+    "category": "Behavioural",
+    "area": "Personal performance"
+  },
+  {
+    "id": "WC-60",
+    "number": 60,
+    "name": "Innovation and creativity",
+    "intent": "Identify and apply ideas, tools and methods that improve business effectiveness and productivity",
+    "proposal": "Recruitment: innovation case. L1 contributes ideas; L2 implements; L3 leads innovation; L4 creates innovation system",
+    "category": "Behavioural",
+    "area": "Personal performance"
+  },
+  {
+    "id": "WC-61",
+    "number": 61,
+    "name": "Communicating effectively",
+    "intent": "Simplify complexity and create effective two-way communication",
+    "proposal": "Recruitment: presentation/writing task. L1 communicates clearly; L2 tailors messages; L3 handles complex audiences; L4 leads enterprise communication",
+    "category": "Behavioural",
+    "area": "Communication"
+  },
+  {
+    "id": "WC-62",
+    "number": 62,
+    "name": "Advocating for safety and inspiring people",
+    "intent": "Promote safety ownership and inspire individuals/functions to take responsibility",
+    "proposal": "Recruitment: presentation/interview. L1 advocates; L2 motivates team; L3 influences organisation; L4 shapes vision",
+    "category": "Behavioural",
+    "area": "Communication"
+  },
+  {
+    "id": "WC-63",
+    "number": 63,
+    "name": "Providing constructive feedback",
+    "intent": "Give feedback that balances strengths and development needs to drive positive outcomes",
+    "proposal": "Recruitment: role-play. L1 gives/receives basic feedback; L2 coaches; L3 manages difficult feedback; L4 builds feedback culture",
+    "category": "Behavioural",
+    "area": "Communication"
+  },
+  {
+    "id": "WC-64",
+    "number": 64,
+    "name": "Active listening",
+    "intent": "Listen attentively, defer judgement and respond appropriately",
+    "proposal": "Recruitment: observed interview. L1 listens; L2 applies actively; L3 facilitates complex dialogue; L4 models listening culture",
+    "category": "Behavioural",
+    "area": "Communication"
+  },
+  {
+    "id": "WC-65",
+    "number": 65,
+    "name": "Self-awareness",
+    "intent": "Understand own values, motivations, strengths, weaknesses and impact on others",
+    "proposal": "Recruitment: behavioural assessment. L1 recognises self; L2 adapts behaviour; L3 uses self-awareness deliberately; L4 models reflective leadership",
+    "category": "Behavioural",
+    "area": "Working with others"
+  },
+  {
+    "id": "WC-66",
+    "number": 66,
+    "name": "Commercial mind-set",
+    "intent": "Apply business acumen and commercial judgement to OSH decisions and problem-solving",
+    "proposal": "Recruitment: business case. L1 understands context; L2 balances decisions; L3 builds business cases; L4 integrates strategically",
+    "category": "Behavioural",
+    "area": "Working with others"
+  },
+  {
+    "id": "WC-67",
+    "number": 67,
+    "name": "Empathy",
+    "intent": "Understand stakeholder perspectives and respond respectfully and constructively",
+    "proposal": "Recruitment: interview/role-play. L1 recognises; L2 responds; L3 uses empathy to influence; L4 embeds human-centred leadership",
+    "category": "Behavioural",
+    "area": "Working with others"
+  },
+  {
+    "id": "WC-68",
+    "number": 68,
+    "name": "Professional integrity",
+    "intent": "Demonstrate honesty, transparency, clarity and ethical behaviour",
+    "proposal": "Recruitment: integrity interview/references. L1 complies; L2 demonstrates; L3 safeguards standards; L4 shapes ethical culture",
+    "category": "Behavioural",
+    "area": "Working with others"
+  },
+  {
+    "id": "WC-69",
+    "number": 69,
+    "name": "Coaching and mentoring",
+    "intent": "Develop others through support, challenge, feedback and role-modelling",
+    "proposal": "Recruitment: coaching observation. L1 supports peers; L2 coaches; L3 mentors professionals; L4 builds organisational coaching capability",
+    "category": "Behavioural",
+    "area": "Working with others"
+  }
+]

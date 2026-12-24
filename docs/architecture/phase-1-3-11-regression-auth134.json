@@ -1,0 +1,620 @@
+{
+  "ranAt": "2026-12-21T07:00:38.332Z",
+  "base": "http://127.0.0.1:3151",
+  "pass": 102,
+  "fail": 0,
+  "results": [
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "GET /api/permissions/catalogue (Super Admin) -> 200, every stored permission described once",
+      "result": "PASS",
+      "detail": "status 200, 121/121"
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "Announcements and Materials are in the catalogue (the old browser list dropped them on save)",
+      "result": "PASS",
+      "detail": "[\"students\",\"courses\",\"enrollments\",\"orders\",\"payments\",\"leads\",\"customers\",\"performance\",\"sales_payouts\",\"sales_agents\",\"affiliates\",\"affiliate_links\",\"referrals\",\"campaigns\",\"materials\",\"commissions\",\"commission_rules\",\"wallets\",\"payouts\",\"transactions\",\"financial_reports\",\"reports\",\"loyalty\",\"support\",\"announcements\",\"team\",\"roles\",\"enquiries\"]"
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "Team and Roles are flagged reserved (Super Admin only)",
+      "result": "PASS",
+      "detail": "[\"roles\",\"team\"]"
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "each permission carries scope, sensitive, enforced and requires",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "portal scope: students.view admin only; leads.create sales only; orders.create both",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "sensitive flags: payouts.approve and students.delete yes, students.edit no",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "the catalogue is Super Admin only: Admin -> 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Central catalogue (definitions in one place, served by the API)",
+      "name": "GET /api/permissions keeps its shape and adds the catalogue flags (known, enforced, scope)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "GET /api/roles -> all 8 roles with permissions, version, applicable list and manageable flag",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "each role lists exactly its stored permissions",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "Admin holds the Announcements and Materials permissions it was seeded with",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "Super Admin role: read-only (protected), every permission",
+      "result": "PASS",
+      "detail": "Super Admin always has every permission. It's a protected system role and can't be changed."
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "Affiliate and Student: read-only, nothing applies (their portals scope records themselves)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "Admin, Support, Finance, Marketing and Sales Agent are manageable",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "applicable lists follow the portal: Sales Agent has leads.create, not students.view; Support the reverse",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "no role but the Super Admin can be given team.* or roles.*",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Super Admin views permissions per role",
+      "name": "defaults are shown for Restore defaults (Support: 8)",
+      "result": "PASS",
+      "detail": "[\"students.view\",\"students.edit\",\"enrollments.view\",\"enrollments.edit\",\"orders.view\",\"support.view\",\"support.create\",\"support.edit\"]"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "Support starts without wallets.view: Wallets API 403 forbidden",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "Super Admin grants wallets.view to Support -> 200, listed",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "the SAME Support session (no new sign-in) opens Wallets -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "/api/auth/me now lists wallets.view",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "grant audited: actor, role target, permission, added",
+      "result": "PASS",
+      "detail": "{\"permission\":\"wallets.view\",\"added\":[\"wallets.view\"],\"removed\":[],\"sensitiveAdded\":[]}"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "granting it again -> 409 already_granted",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "Super Admin revokes wallets.view -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "the same session is refused at once -> 403 forbidden",
+      "result": "PASS",
+      "detail": "status 403 forbidden"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "revoke audited with removed list",
+      "result": "PASS",
+      "detail": "{\"permission\":\"wallets.view\",\"added\":[],\"removed\":[\"wallets.view\"]}"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "revoking what the role lacks -> 409 not_granted",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "GET /api/roles/support/history: newest first, actor named, added/removed",
+      "result": "PASS",
+      "detail": "status 200 [{\"id\":76,\"action\":\"roles.permission_revoked\",\"description\":\"Revoked wallets.view from Support\",\"actor\":\"Sec Test sa\",\"at\":\"2026-12-21T06:58:56Z\",\"added\":[],\"removed\":[\"wallets.view\"]},{\"id\":75,\"action\":\"roles.permission_granted\",\"description\":\"Granted wallets.view to Support\",\"actor\":\"Sec Test sa\",\"at\":\"2026-12-21T06:58:55Z\",\"added\":[\"wallets.view\"],\"removed\":[]}]"
+    },
+    {
+      "section": "Grant and revoke one permission: effective at once, audited",
+      "name": "history is Super Admin only: Admin -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "granting payments.create also grants the payments.view it needs",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "revoking payments.view while payments.create depends on it -> 409 permission_required",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "…unwinds in order: payments.create then payments.view -> 200",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "sensitive grant (payouts.approve) without confirmation -> 409 confirmation_required, nothing stored",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "…with confirm: true -> 200 (payouts.view added with it), audited as sensitive",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "Support can now list payouts (live) -> 200",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Dependencies and sensitive permissions",
+      "name": "…revoked again: payouts 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "saving an unchanged list -> 200, no audit row",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "save with the current version: +transactions.view −support.create -> 200",
+      "result": "PASS",
+      "detail": "status 200 "
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "audited: roles.permissions_updated with added, removed and version before/after",
+      "result": "PASS",
+      "detail": "{\"added\":[\"transactions.view\"],\"removed\":[\"support.create\"],\"sensitiveAdded\":[],\"before\":8,\"after\":8,\"version\":[\"67752c888b09d6d4\",\"888dd862edbc4d48\"]}"
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "the change is live: Transactions 200 for Support",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "a save based on the old version -> 409 permissions_changed, nothing changed",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "adding a sensitive permission without confirm -> 409 confirmation_required",
+      "result": "PASS",
+      "detail": "status 409"
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "a View is added for what needs it (payments.create -> payments.view)",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "restore the original list -> 200, identical to the start",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Full save (PUT): version check, confirmation, audit",
+      "name": "a malformed list -> 422",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "Admin: GET /api/roles, POST grant and PUT save -> 403 (Super Admin only)",
+      "result": "PASS",
+      "detail": "403/403/403"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "Support: GET /api/roles, POST grant and PUT save -> 403 (Super Admin only)",
+      "result": "PASS",
+      "detail": "403/403/403"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "Sales Agent: GET /api/roles, POST grant and PUT save -> 403 (Super Admin only)",
+      "result": "PASS",
+      "detail": "403/403/403"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "Super Admin without the CSRF token -> 419",
+      "result": "PASS",
+      "detail": "status 419"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "Super Admin role: grant / revoke / save -> 403 protected_role",
+      "result": "PASS",
+      "detail": "403/403/403"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "team.view / roles.edit to another role -> 422 reserved_permission",
+      "result": "PASS",
+      "detail": "422/422"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "outside the role's portal -> 422 permission_not_applicable (students.view to Sales Agent, leads.create to Support, anything to Affiliate / Student, bulk too)",
+      "result": "PASS",
+      "detail": "422/422/422/422/422"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "unknown permission -> 404 / 422 unknown_permission",
+      "result": "PASS",
+      "detail": "404/422/404"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "unknown role -> 404",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "own role: a Super Admin who holds Support can't change it -> 403 own_role (grant, revoke, save)",
+      "result": "PASS",
+      "detail": "403 own_role/403 own_role/403 own_role"
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "…and the role shows read-only with the reason",
+      "result": "PASS",
+      "detail": "You hold the Support role, so you can't change its permissions."
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "…released: the role is manageable again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Refusals: privilege escalation and invalid changes",
+      "name": "no refused request changed anything",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "students.view stored for Sales Agent (bypassing the API): /api/students still 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "…not in the agent's effective permissions",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "…the Super Admin sees it as ineffective",
+      "result": "PASS",
+      "detail": "[\"students.view\"]"
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "…and can remove it (revoking is always allowed) -> 200",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "team.view / roles.edit stored for Admin: /api/team 403, not effective",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "payouts.view stored for Affiliate: not effective, /api/payouts 403",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Backend enforcement: stored grants outside the portal stay inert",
+      "name": "client-sent permission/role values are ignored (Support DELETE student -> 403)",
+      "result": "PASS",
+      "detail": "200/403"
+    },
+    {
+      "section": "Super Admin keeps unrestricted authority",
+      "name": "with every Super Admin role_permissions row deleted: still every permission and every module",
+      "result": "PASS",
+      "detail": "121/121 200/200/200/200"
+    },
+    {
+      "section": "Super Admin keeps unrestricted authority",
+      "name": "staff never inherit it: Admin /me has no team.* / roles.*",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "Support + Finance: effective = union of both roles",
+      "result": "PASS",
+      "detail": "22"
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "Wallets (Finance) and Students (Support) both 200",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "wallets.view granted to Support, revoked from Finance: still 200 through Support",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "…a Finance-only account loses it -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "…revoked from both -> 403",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "…granted back to Finance -> 200 for both accounts",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "Finance role disabled: Support + Finance keeps only Support's permissions (Wallets 403, Students 200)",
+      "result": "PASS",
+      "detail": "8"
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "…a Finance-only account gets nothing (Wallets refused)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "…a permission granted to the disabled role takes no effect while it is disabled",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "…re-enabled: Wallets 200 again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Multiple roles: permissions aggregate; a revoke on one role keeps the other",
+      "name": "additional role removed: Support back to its own permissions",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Suspended users",
+      "name": "a suspended Support account's live session -> 401, whatever its role grants",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "Suspended users",
+      "name": "granting its role more does not revive it (401) and it can't sign in",
+      "result": "PASS",
+      "detail": "401/403"
+    },
+    {
+      "section": "Application access stays separate from permissions",
+      "name": "a permission grant changes no application: role_applications and /me applications unchanged",
+      "result": "PASS",
+      "detail": "[\"admin\"]"
+    },
+    {
+      "section": "Application access stays separate from permissions",
+      "name": "Admin portal revoked for the user: the granted permission opens nothing (403 application_access_denied)",
+      "result": "PASS",
+      "detail": "200/403"
+    },
+    {
+      "section": "Application access stays separate from permissions",
+      "name": "…application reset: Wallets 200 again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Sales Agent portal: role permissions enforced live",
+      "name": "agent POST /api/sales/customers with an empty form -> 422 (allowed, form invalid)",
+      "result": "PASS",
+      "detail": "status 422"
+    },
+    {
+      "section": "Sales Agent portal: role permissions enforced live",
+      "name": "customers.create revoked from Sales Agent: the same session -> 403 forbidden",
+      "result": "PASS",
+      "detail": "200/403"
+    },
+    {
+      "section": "Sales Agent portal: role permissions enforced live",
+      "name": "…Customers list still 200 (customers.view kept)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Sales Agent portal: role permissions enforced live",
+      "name": "…granted back -> 422 again",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "admin: signs in (200), own module /api/students 200",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "support: signs in (200), own module /api/students 200",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "finance: signs in (200), own module /api/payouts 200",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "marketing: signs in (200), own module /api/affiliates 200",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "affiliate: signs in (200), own module /api/affiliates/me 200",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "agent: signs in (200), own module /api/sales/dashboard 200",
+      "result": "PASS",
+      "detail": "200/200"
+    },
+    {
+      "section": "Existing sign-in and portal access unchanged",
+      "name": "a session created before this change keeps working",
+      "result": "PASS",
+      "detail": "status 200"
+    },
+    {
+      "section": "Static consistency: code and catalogue agree",
+      "name": "every permission the PHP code checks exists in the catalogue",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "section": "Static consistency: code and catalogue agree",
+      "name": "…and none of them is flagged \"not used yet\"",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "section": "Static consistency: code and catalogue agree",
+      "name": "every permission flagged enforced is checked somewhere in the PHP code",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "section": "Static consistency: code and catalogue agree",
+      "name": "every permission name in the React code exists in the catalogue",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "section": "Static consistency: code and catalogue agree",
+      "name": "the browser no longer defines the permission list (no PERMISSION_MODULES / DEFAULT_PERMISSIONS)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "every role's permissions are back to the starting list",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "every role is active again",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "no API response contained a password hash, token hash or internal error text",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ]
+}

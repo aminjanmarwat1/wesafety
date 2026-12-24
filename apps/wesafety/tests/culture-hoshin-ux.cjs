@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),T=require('../scripts/culture-vm.cjs'),p=structuredClone(require('../public/culture-step3-complete-example.json'));
+T.setStep3Example(p);T.getState().projects.push({id:p.id,service:'culture',exampleData:true,cultureWorkflow:{records:[]}});Object.assign(T.govUi(p.id),{open:true,dimension:'A2D1'});T.hsUi(p.id).view='actions';
+let html=T.govRender(p);assert(html.includes('hw-refined'));assert(html.includes('hw-table'));assert(html.includes('Needs my input'));assert(html.includes('data-hw-filter="owner"'));assert(!html.includes('<summary>Trial the safety'));
+const first=p.cultureGovernanceTools.hoshin.actions[0],second=p.cultureGovernanceTools.hoshin.actions[1];
+T.govUi(p.id).actor='reviewer@simulation.invalid';T.hsWorkUi(p.id).mine=true;assert.equal(T.hsWorkRows(p).length,1);assert.equal(T.hsWorkRows(p)[0].id,first.id);assert(T.hsWorkDetail(p,first).includes('data-hs-op="verify"'));assert(!T.hsWorkDetail(p,first).includes('data-hs-op="deliver"'));
+T.govUi(p.id).actor='client.owner@simulation.invalid';assert.equal(T.hsWorkRows(p)[0].id,second.id);assert(T.hsWorkDetail(p,second).includes('data-hs-op="deliver"'));assert(T.hsWorkDetail(p,first).includes('Next:'));
+Object.assign(T.hsWorkUi(p.id),{mine:false,query:'NO MATCH'});assert.equal(T.hsWorkRows(p).length,0);assert(T.hsActions(p).includes('No actions match'));T.hsWorkUi(p.id).query='';
+for(let i=0;i<25;i++)p.cultureGovernanceTools.hoshin.actions.push({...second,id:'UX-'+i,title:'Bulk action '+i});html=T.hsActions(p);assert(html.includes('Page 1 of 3'));T.hsWorkUi(p.id).page=3;html=T.hsActions(p);assert(html.includes('Page 3 of 3'));assert(html.includes('Bulk action 24'));
+T.hsUi(p.id).view='targets';html=T.govRender(p);assert(html.includes('hw-month'));assert(html.includes('Monthly view'));assert(html.includes('display:none'));T.hsWorkUi(p.id).annual=true;assert(T.govRender(p).includes('hw-year'));
+T.hsUi(p.id).focus=p.cultureGovernanceTools.objectives[0].id;assert(T.hsFocus(p).includes('ready for delivery'));p.cultureGovernanceTools.objectives[0].status='Draft';T.govUi(p.id).actor='sponsor@simulation.invalid';assert(T.hsFocus(p).includes('Approve agreed objective'));
+console.log('PASS compact workspace, role-aware next actions, filters, 27-action pagination, monthly/full-year views and direct approval workflow.');
+
+T.hsUi(p.id).focusKind='priority';T.hsUi(p.id).focus='HP-SIM-0';const priority=T.hsFocus(p);assert(priority.includes('IMPROVEMENT PRIORITY'));assert(priority.includes('Linked annual objectives'));assert(priority.includes('data-act="hs-linked-action"'));console.log('PASS priority details display all linked objectives and actionable records.');

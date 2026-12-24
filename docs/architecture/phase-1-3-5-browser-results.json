@@ -1,0 +1,104 @@
+{
+  "suite": "Stage 1.3.5 portal integration (browser)",
+  "base": "http://127.0.0.1:3139",
+  "ranAt": "2026-12-20T09:55:53.377Z",
+  "pass": 19,
+  "fail": 0,
+  "results": [
+    {
+      "name": "admin: signs in to /admin/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/admin/dashboard | /admin/dashboard | /admin/dashboard"
+    },
+    {
+      "name": "admin: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "affiliate: signs in to /affiliate/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/affiliate/dashboard | /affiliate/dashboard | /affiliate/dashboard"
+    },
+    {
+      "name": "affiliate: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "agent: signs in to /sales-agent/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/sales-agent/dashboard | /sales-agent/dashboard | /sales-agent/dashboard"
+    },
+    {
+      "name": "agent: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "learner: signs in to /student/dashboard, stays after a reload, and a NEW TAB opens the portal (restored from the API session)",
+      "result": "PASS",
+      "detail": "/student/dashboard | /student/dashboard | /student/dashboard"
+    },
+    {
+      "name": "learner: Sign out from the portal menu -> /login, both cookies gone, /api/auth/me 401, the portal URL then goes to /login",
+      "result": "PASS",
+      "detail": "menu true, /login, cookies [], me 401, then /login"
+    },
+    {
+      "name": "Super Admin: signs in to the WeSafety shell (/dashboard); a Super Admin page in a new tab is restored, not sent to sign-in",
+      "result": "PASS",
+      "detail": "/dashboard | /audit-logs"
+    },
+    {
+      "name": "13 portal, Super Admin and gated URLs without a session all end on /login (no portal content)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a stale cookie pair (session already ended): the restore asks once, gets 401, goes to /login and the cookies are cleared",
+      "result": "PASS",
+      "detail": "/login []"
+    },
+    {
+      "name": "affiliate: /admin/dashboard, /sales-agent/dashboard, /student/dashboard, /audit-logs opened in a new tab -> restored as affiliate, back on /affiliate/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "agent: /affiliate/dashboard, /admin/team opened in a new tab -> restored as agent, back on /sales-agent/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "learner: /admin/dashboard, /sales-agent/leads opened in a new tab -> restored as learner, back on /student/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "admin: /student/dashboard, /affiliate/dashboard, /audit-logs opened in a new tab -> restored as admin, back on /admin/dashboard with \"You don't have access to that page.\", no error",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Affiliate: the session expires while the portal is open -> on focus, /login with \"Your session has ended\" (it used to stay signed in)",
+      "result": "PASS",
+      "detail": "/login toast true"
+    },
+    {
+      "name": "Learner: access to the Learner application revoked while open -> the no-access screen on focus",
+      "result": "PASS",
+      "detail": "revoke 200, screen true"
+    },
+    {
+      "name": "Sales Agent: sign-out while the API is unreachable -> /login with a warning; the CSRF cookie is removed so a new tab does NOT restore the session",
+      "result": "PASS",
+      "detail": "menu true, /login, warned true, cookies [tst_session], tab /login"
+    },
+    {
+      "name": "no JavaScript errors on any page",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

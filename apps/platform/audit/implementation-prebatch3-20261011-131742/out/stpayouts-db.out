@@ -1,0 +1,89 @@
+﻿setup: Kamran payout PAY-000001 201 SAFE available 111280.00
+Affiliate: payout page with real balances and empty history
+  ✓ Available = wallet balance from MySQL
+  ✓ summary cards + empty history (no fake payouts)
+Affiliate: request form validates against the live balance
+  ✓ saved payout details shown masked
+  ✓ below minimum → inline error
+  ✓ more than available → inline error
+  ✓ nothing reserved by invalid input
+  ✓ submitted → toast
+  ✓ DB: pending, available − 15,000, reserved + 15,000
+  ✓ history row (amount, method, status)
+  ✓ summary updated (available 96,280; pending payouts 15,000)
+Affiliate: detail drawer and cancel
+  ✓ drawer: timeline, ledger, masked account
+  ✓ available before → after the request
+  ✓ cancel → toast
+  ✓ DB: cancelled, 6,000 back in available
+  ✓ status tab filter (server-side)
+  ✓ amount filter (server-side)
+Affiliate: wallet shows the reservation; others' payouts are hidden
+  ✓ wallet: In Payouts 15,000, available 96,280
+  ✓ Request Payout enabled on the wallet page
+  ✓ another affiliate's payout → 404
+  ✓ can't cancel another affiliate's payout
+  ✓ staff payout API → 403
+  ✓ /payouts → redirected
+  ✓ /admin/payouts → redirected
+Super Admin: KPIs and table from MySQL
+  ✓ KPI: Total Requested
+  ✓ KPI: Pending
+  ✓ KPI: Under Review
+  ✓ KPI: Approved
+  ✓ KPI: Processing
+  ✓ KPI: Paid
+  ✓ KPI: Failed
+  ✓ KPI: Cancelled
+  ✓ KPI: Total Paid Amount
+  ✓ pending count from MySQL
+  ✓ one row per payout
+  ✓ columns
+  ✓ list never shows a full account number
+Super Admin: filters (search, method, tabs)
+  ✓ search by partner code
+  ✓ method filter (JazzCash)
+  ✓ Closed tab → the cancelled payout
+Super Admin: details, approve → processing → paid, ledger
+  ✓ detail: full account (payouts.process), wallet before / requested / remaining
+  ✓ approved
+  ✓ processing
+  ✓ reference required
+  ✓ paid; lifetime paid +15,000 (DB)
+  ✓ ledger: reserve + paid with reference; batch shown
+Super Admin: reject, cancel and fail return the money
+  ✓ reject → rejected, 7,500 back to Kamran's available
+  ✓ fail → failed, 8,000 back
+  ✓ timeline + ledger show the reversal
+  ✓ cancel approved → cancelled, 9,000 back
+  ✓ nothing pending any more
+Super Admin: dashboard pending payouts are real
+  ✓ Pending Payouts card from the API (no mock 284,500)
+Admin: view-only list, detail and settings
+  ✓ KPIs (total paid 15,000)
+  ✓ all payouts listed
+  ✓ row menu: view details only
+  ✓ detail: paid reference, account masked
+  ✓ no action buttons
+  ✓ API refuses Admin actions (403)
+  ✓ unknown payout → not found
+  ✓ settings: real limits + methods, view-only access
+Sales agent: payouts unavailable
+  ✓ Sales agent: own payouts → 403
+  ✓ Sales agent: can't request
+  ✓ Sales agent: staff payout API → 403
+  ✓ Sales agent: /payouts → redirected
+  ✓ Sales agent: /admin/payouts → redirected
+  ✓ Sales agent: /affiliate/payouts → redirected
+Learner: payouts unavailable
+  ✓ Learner: own payouts → 403
+  ✓ Learner: can't request
+  ✓ Learner: staff payout API → 403
+  ✓ Learner: /payouts → redirected
+  ✓ Learner: /admin/payouts → redirected
+  ✓ Learner: /affiliate/payouts → redirected
+  ✓ every wallet reconciles after the UI flows
+page errors: none
+api 5xx: none
+  ✓ no page errors / server errors
+73 passed, 0 failed

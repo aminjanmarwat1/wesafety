@@ -1,0 +1,22 @@
+﻿System
+  âœ“ health ok
+  âœ“ unknown route 404
+  âœ“ team requires auth
+Auth
+  âœ“ login validation 422
+  âœ“ admin-login rejects non super admin with 403
+  âœ“ common login hides super admin (generic 401)
+  âœ“ wrong password 401
+  âœ“ foreign origin refused
+  âœ“ non-JSON body rejected
+  âœ— super admin login {"success":false,"message":"Something went wrong. Please try again.","code":"server_error:29d6c120"}
+  âœ“ CORS echoes the allowed origin only
+  âœ“ no hash in response
+  âœ— session + csrf cookies set 
+file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apitest.mjs:63
+ok(Array.isArray(r.json.data.user.permissions) && r.json.data.user.permissions.includes("team.create"), "permissions returned");
+                             ^
+TypeError: Cannot read properties of undefined (reading 'user')
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apitest.mjs:63:30
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Node.js v22.14.0

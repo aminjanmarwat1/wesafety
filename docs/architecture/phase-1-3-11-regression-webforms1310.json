@@ -1,0 +1,1006 @@
+{
+  "suite": "Stage 1.3.10 website forms",
+  "run": "96becc",
+  "date": "2026-12-21T07:32:26.209Z",
+  "database": "tst_web_p1311",
+  "pass": 166,
+  "fail": 0,
+  "results": [
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "intake on and configured: accepting, test site key, action, notice version, message limit",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Enquiry form settings retrieved.\",\"data\":{\"accepting\":true,\"markets\":{\"vn\":{\"label\":\"Vietnam\",\"currencies\":[\"VND\",\"USD\"],\"defaultCurrency\":\"VND\",\"defaultLanguage\":\"vi\"},\"pk\":{\"label\":\"Pakistan\",\"currencies\":[\"PKR\"],\"defaultCurrency\":\"PKR\",\"defaultLanguage\":\"en\"}},\"turnstil"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "markets: Vietnam (VND, USD) and Pakistan (PKR)",
+      "result": "PASS",
+      "detail": "{\"vn\":{\"label\":\"Vietnam\",\"currencies\":[\"VND\",\"USD\"],\"defaultCurrency\":\"VND\",\"defaultLanguage\":\"vi\"},\"pk\":{\"label\":\"Pakistan\",\"currencies\":[\"PKR\"],\"defaultCurrency\":\"PKR\",\"defaultLanguage\":\"en\"}}"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "no secret, hash key or server detail in the answer; not cached; no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Enquiry form settings retrieved.\",\"data\":{\"accepting\":true,\"markets\":{\"vn\":{\"label\":\"Vietnam\",\"currencies\":[\"VND\",\"USD\"],\"defaultCurrency\":\"VND\",\"defaultLanguage\":\"vi\"},\"pk\":{\"label\":\"Pakistan\",\"currencies\":[\"PKR\"],\"defaultCurrency\":\"PKR\",\"defaultLanguage\":\"en\"}},\"turnstil"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "intake switched off: accepting false, no site key or notice version",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Enquiry form settings retrieved.\",\"data\":{\"accepting\":false,\"markets\":{\"vn\":{\"label\":\"Vietnam\",\"currencies\":[\"VND\",\"USD\"],\"defaultCurrency\":\"VND\",\"defaultLanguage\":\"vi\"},\"pk"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "intake on but no site key: accepting false (forms keep the email draft)",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Enquiry form settings retrieved.\",\"data\":{\"accepting\":false,\"markets\":{\"vn\":{\"label\":\"Vietnam\",\"currencies\":[\"VND\",\"USD\"],\"defaultCurrency\":\"VND\",\"defaultLanguage\":\"vi\"},\"pk"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "website origin: CORS allowed for GET, without credentials",
+      "result": "PASS",
+      "detail": "{\"host\":\"127.0.0.1:8396\",\"date\":\"Mon, 21 Dec 2026 07:29:50 GMT\",\"connection\":\"close\",\"x-content-type-options\":\"nosniff\",\"x-frame-options\":\"DENY\",\"referrer-policy\":\"no-referrer\",\"content-security-policy\":\"default-src 'none'; frame-ancestors 'none'\",\"cache-control\":\"no-store\",\"access-control-allow-origin\":\"https://www.tst.test\",\"vary\":\"Origin\",\"content-type\":\"application/json; charset=utf-8\"}"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "preflight from the website origin allows GET only",
+      "result": "PASS",
+      "detail": "204 GET, OPTIONS"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "other origins get no CORS header",
+      "result": "PASS",
+      "detail": "null"
+    },
+    {
+      "section": "A. Form settings endpoint (GET /api/public/enquiries/config)",
+      "name": "the settings endpoint is read-only (POST refused)",
+      "result": "PASS",
+      "detail": "403 / 405"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "contact: untouched (no online mode, no added fields, original button \"Prepare my enquiry ↗\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare my enquiry ↗\",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "contact (intake off): the existing email draft is prepared, nothing is sent to the API",
+      "result": "PASS",
+      "detail": "Your email enquiry is ready to review.No message has been sent. Open your email application or copy the text and send it"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "course interest: untouched (no online mode, no added fields, original button \"Prepare enquiry email\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare enquiry email\",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "consultant: untouched (no online mode, no added fields, original button \"Prepare application email ↗\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare application email ↗\",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "partner: untouched (no online mode, no added fields, original button \"Prepare application email ↗\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare application email ↗\",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "careers candidate: untouched (no online mode, no added fields, original button \"Prepare email to TST\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare email to TST \",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "careers (intake off): the existing mailto draft opens, nothing is sent to the API",
+      "result": "PASS",
+      "detail": "[\"mailto:support@tst.edu.vn?subject=TST%20Careers%20%7C%20candidates%20%7C%20HSE%20Officer&body=TST%20Careers%20%E2%80%94%20candidates%0A%0AName%3A%20Web%20Test"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "careers expert: untouched (no online mode, no added fields, original button \"Prepare email to TST\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare email to TST \",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "careers employer: untouched (no online mode, no added fields, original button \"Prepare email to TST\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare email to TST \",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "B. Intake off: forms keep the existing email draft (no API submission, no Turnstile)",
+      "name": "quotation: untouched (no online mode, no added fields, original button \"Prepare registration enquiry ↗\"), no Turnstile",
+      "result": "PASS",
+      "detail": "{\"mode\":null,\"added\":0,\"website\":false,\"button\":\"Prepare registration enquiry ↗\",\"ts\":0,\"config\":1}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): 202, success message shown, one row: contact / vn / VND / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"contact\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/contact/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): consent recorded with notice 2026-12-web-test; marketing consent given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:12\",\"v\":\"2026-12-web-test\",\"m\":1}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): details kept (role, service), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"role\":\"HSE Manager\",\"service\":\"WeSafety demo\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-u\",\"sid\":\"2cba07a7-1cb8-4a36-bdfc-4d66332c7a74\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (EN, Vietnam): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): 202, success message shown, one row: contact / pk / PKR / vi, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"contact\",\"market\":\"pk\",\"currency\":\"PKR\",\"language\":\"vi\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/contact/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:16\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): details kept (role, service), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"role\":\"HSE Manager\",\"service\":\"WeSafety demo\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-7\",\"sid\":\"08c69115-0d61-4eab-a910-acb269d063d4\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"vi\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "contact (VI, country Pakistan → Pakistan office): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "Vietnamese page: the confirmation is shown in Vietnamese",
+      "result": "PASS",
+      "detail": "Cảm ơn bạn. Chúng tôi đã nhận được yêu cầu của bạn."
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): 202, success message shown, one row: course_interest / pk / PKR / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"course_interest\",\"market\":\"pk\",\"currency\":\"PKR\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/course-calendar/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:20\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): details kept (month, location, format), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"month\":\"2027-03\",\"location\":\"Karachi\",\"format\":\"Classroom\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-w\",\"sid\":\"930f34a5-da47-4039-a84e-efa3355200f1\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (EN, Karachi → Pakistan office): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): 202, success message shown, one row: course_interest / vn / vi, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"course_interest\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"vi\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/course-calendar/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): consent recorded with notice 2026-12-web-test; marketing consent given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:23\",\"v\":\"2026-12-web-test\",\"m\":1}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): details kept (month, location, format), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"month\":\"2027-03\",\"location\":\"Ho Chi Minh City\",\"format\":\"Classroom\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-g\",\"sid\":\"a6953f75-5295-4179-bc0d-876da1f17669\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"vi\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "course interest (VI, Vietnam): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): 202, success message shown, one row: quotation / vn / USD / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"quotation\",\"market\":\"vn\",\"currency\":\"USD\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/global-courses/iosh-managing-safely-ms/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:27\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): details kept (format, preferred_date, payment_method), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"format\":\"eLearning\",\"preferred_date\":\"2027-04-12\",\"payment_method\":\"Online payment\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-6\",\"sid\":\"2fadea2b-92b9-4492-8c14-2ba4faa92f9e\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, USD, company invoice): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation: course, organisation (invoice company), listed fee and invoice details reach the enquiry",
+      "result": "PASS",
+      "detail": "{\"c\":\"IOSH Managing safely\",\"o\":\"Web Test Company Ltd\",\"m\":\"Listed fee: $312.00\\n\\nCompany invoice requested.\\nTax code: 0101234567\\nBilling address: 1 Test Street\\nInvoice email: ap.96becc@web-test.invalid\\n\\nNote:\\nTwo learner\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation: \"Close\" closes the registration dialog",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation in PKR: no PKR fee is invented — the course fee reads \"Contact for quotation\" (VI: \"Liên hệ báo giá\")",
+      "result": "PASS",
+      "detail": "Học phíLiên hệ báo giáTST sẽ cung cấp tên công ty thụ hưởng, thông tin ngân hàng và nội dung chuyển khoản trong báo giá bằng văn bản.TST xác nhận số tiền cuối cùng, thuế và thông tin hóa đơn trước khi"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): 202, success message shown, one row: quotation / pk / PKR / vi, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"quotation\",\"market\":\"pk\",\"currency\":\"PKR\",\"language\":\"vi\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/global-courses/gwo-basic-safety-training-for-onshore-gwoonshore/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:32\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): details kept (format, preferred_date, payment_method), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"format\":\"Blended learning + onsite practical\",\"preferred_date\":\"2027-04-12\",\"payment_method\":\"Company bank transfer\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-x\",\"sid\":\"fb29ff8c-fa40-4ce3-b434-04f3296ef2ff\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"vi\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (VI, GWO, PKR → Pakistan office): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation in PKR: recorded as a company bank transfer (no PKR online payment), course kept",
+      "result": "PASS",
+      "detail": "{\"d\":{\"format\":\"Blended learning + onsite practical\",\"preferred_date\":\"2027-04-12\",\"payment_method\":\"Company bank transfer\"},\"c\":\"GWO Basic Safety Training for Onshore\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): 202, success message shown, one row: quotation / vn / VND / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"quotation\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/global-courses/iosh-managing-safely-ms/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:35\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): details kept (format, preferred_date, payment_method), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"format\":\"eLearning\",\"preferred_date\":\"2027-04-12\",\"payment_method\":\"Online payment\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-a\",\"sid\":\"9075c2f6-ea3d-4b8d-b9bf-3106efbe8016\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "quotation (EN, VND): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): 202, success message shown, one row: consultant / vn / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"consultant\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/consultants/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:38\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): details kept (location, specialism, experience, availability), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"location\":\"Hanoi\",\"specialism\":\"Environmental management\",\"experience\":\"3–5 years\",\"availability\":\"Training delivery\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-w\",\"sid\":\"d3f9f7d2-2a30-4de7-abc2-7e0f8d74c54e\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a consultant (EN): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "consultant: CV / profile URL field removed online (owner decision D7 pending)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): 202, success message shown, one row: partner / pk / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"partner\",\"market\":\"pk\",\"currency\":\"PKR\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/partners/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:41\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): details kept (location, role, audience, market), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"role\":\"Commission-based partner\",\"location\":\"Lahore\",\"audience\":\"Individual professionals\",\"market\":\"Construction companies\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-k\",\"sid\":\"c439536c-ff8c-4593-ace8-489493f040e3\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "become a partner (EN, Lahore → Pakistan office): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): 202, success message shown, one row: careers_candidate / vn / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"careers_candidate\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/hse-careers-candidates/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:45\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): details kept (role, location, experience), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"role\":\"HSE Officer\",\"location\":\"Da Nang\",\"experience\":\"1–3 years\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-4\",\"sid\":\"dcbb3f03-44e3-43d3-b7eb-5da755a4225e\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 1 — candidates (EN): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): 202, success message shown, one row: careers_expert / pk / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"careers_expert\",\"market\":\"pk\",\"currency\":\"PKR\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/hse-careers-experts/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:48\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): details kept (specialism, location, experience), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"location\":\"Islamabad\",\"specialism\":\"Fire engineering\",\"experience\":\"1–3 years\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-r\",\"sid\":\"be789155-fada-4b7e-bf8c-8c443d736447\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 2 — experts (EN, Islamabad → Pakistan office): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): 202, success message shown, one row: careers_employer / vn / vi, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"careers_employer\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"vi\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/hse-careers-employers/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:52\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): details kept (role, location), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"role\":\"Site HSE Lead\",\"location\":\"Da Nang\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-t\",\"sid\":\"8bcf88b8-3352-439c-8c5c-76a3d6dca98f\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"vi\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "HSE careers form 3 — employers (VI): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): 202, success message shown, one row: careers_candidate / pk / en, status new, unassigned, no lead",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"ok\":true,\"rows\":1,\"type\":\"careers_candidate\",\"market\":\"pk\",\"currency\":\"PKR\",\"language\":\"en\",\"st\":\"new\",\"agent\":null,\"lead\":null,\"src\":\"website\",\"page\":\"/en/hse-careers-candidates/\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): consent recorded with notice 2026-12-web-test; marketing consent not given (separate)",
+      "result": "PASS",
+      "detail": "{\"c\":\"2026-12-21 07:30:56\",\"v\":\"2026-12-web-test\",\"m\":0}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): details kept (role, location, experience), no CV / profile link",
+      "result": "PASS",
+      "detail": "{\"role\":\"HSE Officer\",\"location\":\"Hanoi\",\"experience\":\"1–3 years\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): request — JSON, no cookie, honeypot empty, Turnstile token, UUID submission id, consent true",
+      "result": "PASS",
+      "detail": "{\"cookie\":null,\"ct\":\"application/json\",\"website\":\"\",\"token\":\"ok-6\",\"sid\":\"35b79241-8f4e-400f-93b3-7075613ab121\"}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): response holds no submitted data and sets no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): Turnstile rendered once with the configured site key and action, script from challenges.cloudflare.com",
+      "result": "PASS",
+      "detail": "{\"renders\":[{\"sitekey\":\"1x00000000000000000000AA\",\"action\":\"enquiry\",\"language\":\"en\",\"size\":\"flexible\"}],\"ts\":[\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tstEnquiryTurnstileReady\"]}"
+    },
+    {
+      "section": "C. Valid submissions: all eight forms reach the central inbox, unassigned",
+      "name": "careers candidate (EN, Hanoi, office changed by hand to Pakistan): nothing about the enquiry kept in browser storage",
+      "result": "PASS",
+      "detail": "{}{}tst_session=site-cookie-must-not-be-sent"
+    },
+    {
+      "section": "D. Privacy notice, consent wording, honeypot and language",
+      "name": "VI page: consent, privacy notice and button in Vietnamese",
+      "result": "PASS",
+      "detail": "{\"c\":\"Tôi đồng ý để TST sử dụng các thông tin \",\"b\":\"Gửi yêu cầu ↗\"}"
+    },
+    {
+      "section": "D. Privacy notice, consent wording, honeypot and language",
+      "name": "privacy notice links to the privacy policy and shows the notice version",
+      "result": "PASS",
+      "detail": "{\"href\":\"/privacy-policy/\",\"version\":\"Phiên bản thông báo: 2026-12-web-test\"}"
+    },
+    {
+      "section": "D. Privacy notice, consent wording, honeypot and language",
+      "name": "enquiry consent required; marketing consent optional, separate and unticked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Privacy notice, consent wording, honeypot and language",
+      "name": "honeypot field \"website\" is hidden from people, keyboard and screen readers",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Privacy notice, consent wording, honeypot and language",
+      "name": "no remaining \"opens your email app\" wording in online mode",
+      "result": "PASS",
+      "detail": "Thông tin của bạn được gửi an toàn đến TST. Bạn không cần dùng ứng dụng email."
+    },
+    {
+      "section": "D. Privacy notice, consent wording, honeypot and language",
+      "name": "EN page: privacy link goes to the English privacy policy",
+      "result": "PASS",
+      "detail": "/en/privacy-policy/"
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "missing required field: the browser stops the form, nothing is sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "server validation (422): the message is shown under the field, which is marked invalid and focused; nothing stored",
+      "result": "PASS",
+      "detail": "{\"status\":422,\"invalid\":\"true\",\"msg\":\"Enter a valid email address.\",\"focused\":true}"
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "422 answer has no stored data and no cookie",
+      "result": "PASS",
+      "detail": "{\"success\":false,\"message\":\"Please check the highlighted fields.\",\"errors\":{\"email\":\"Enter a valid email address.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "corrected and re-sent: accepted once; the same (still unused) security token and submission id are reused",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "\"Send another enquiry\" returns to an empty form",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "message over 2000 characters: clear error, nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Invalid and missing fields",
+      "name": "quotation: server error on the name returns to step 1 with the field marked",
+      "result": "PASS",
+      "detail": "{\"status\":422,\"step1\":true,\"invalid\":\"true\"}"
+    },
+    {
+      "section": "F. Consent validation",
+      "name": "contact without consent: blocked (required), nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Consent validation",
+      "name": "course interest without consent (added checkbox): blocked, nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Consent validation",
+      "name": "quotation without consent: the dialog shows the consent message, nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Consent validation",
+      "name": "quotation: Enter on step 1 never sends from step 1 (goes to the review step where the browser submits implicitly)",
+      "result": "PASS",
+      "detail": "review step shown: true"
+    },
+    {
+      "section": "G. Turnstile: invalid token, unfinished check, verification outage, script blocked",
+      "name": "invalid token: 403, \"could not confirm\" message, nothing stored, widget reset for a new check",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "G. Turnstile: invalid token, unfinished check, verification outage, script blocked",
+      "name": "after a new check the same application is accepted once",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "G. Turnstile: invalid token, unfinished check, verification outage, script blocked",
+      "name": "security check not completed: \"Please complete the security check\", nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "G. Turnstile: invalid token, unfinished check, verification outage, script blocked",
+      "name": "Cloudflare verification outage: 503, \"temporarily unavailable\" message, nothing stored",
+      "result": "PASS",
+      "detail": "503"
+    },
+    {
+      "section": "G. Turnstile: invalid token, unfinished check, verification outage, script blocked",
+      "name": "Turnstile script blocked: the visitor is told and offered the email draft; nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Honeypot",
+      "name": "honeypot filled (as a bot would): same 202 answer, nothing stored, Turnstile not even called",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "I. Duplicate submissions",
+      "name": "triple click while sending: one request, one enquiry; button disabled with \"Sending…\"",
+      "result": "PASS",
+      "detail": "{\"requests\":1,\"busy\":{\"disabled\":true,\"text\":\"Sending… ↗\"}}"
+    },
+    {
+      "section": "I. Duplicate submissions",
+      "name": "the same enquiry sent again (new submission id): same thank-you, still one row, duplicate counted",
+      "result": "PASS",
+      "detail": "{\"status\":202,\"rows\":1,\"dup\":1}"
+    },
+    {
+      "section": "J. Network failures",
+      "name": "connection lost before reaching TST: clear message, details kept in the form, email-draft option offered, nothing stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Network failures",
+      "name": "trying again: accepted once with the same submission id",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "J. Network failures",
+      "name": "answer lost after TST stored the enquiry: the retry gets the thank-you and is NOT stored twice",
+      "result": "PASS",
+      "detail": "{\"lost\":202,\"afterLost\":1,\"status\":202,\"rows\":1}"
+    },
+    {
+      "section": "J. Network failures",
+      "name": "intake unavailable (503): message plus \"Prepare an email instead\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "J. Network failures",
+      "name": "fallback: the original email draft opens, without the online-only fields; no second API request",
+      "result": "PASS",
+      "detail": "TST Careers — candidates\n\nName: Web Test fallback 96becc\nEmail: fallback.29.96becc@web-test.invalid\nPhone: +84 92440029\nLocation: Da Nang\nRole / expertise: HSE Officer\nExperience: 1–3 years\nWork arran"
+    },
+    {
+      "section": "K. Rate limiting",
+      "name": "third enquiry within the hour from one address: 429 with Retry-After; \"too many\" message with the time to retry",
+      "result": "PASS",
+      "detail": "{\"statuses\":[{\"status\":202},{\"status\":202},{\"status\":429,\"retry\":\"3598\"}],\"at\":\"13:31\"}"
+    },
+    {
+      "section": "K. Rate limiting",
+      "name": "only the two accepted enquiries were stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "L. Website origin not configured on the API",
+      "name": "origin missing from ENQUIRY_ALLOWED_ORIGINS / FRONTEND_ORIGINS: refused (403), visitor offered the email draft, nothing stored",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "contact (VI): no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "contact (VI): sent from a phone, confirmation visible and fits",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "course interest: no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "consultant: no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "partner (VI): no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "careers candidates: no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "careers experts (VI): no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "careers employers: no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "quotation: no horizontal overflow; consent, notice, security check and button fit the screen; checkboxes beside their text",
+      "result": "PASS",
+      "detail": "{\"block\":true,\"ts\":true,\"button\":true,\"consent\":true,\"inline\":true}"
+    },
+    {
+      "section": "M. Mobile (390 × 844)",
+      "name": "quotation: sent from a phone, confirmation visible and fits",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "every accepted website enquiry (22) is in the Super Admin inbox under \"unassigned\"",
+      "result": "PASS",
+      "detail": "login 200, list 200, items 22, missing: "
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "inbox items: status new, no agent, no lead, type and market as submitted",
+      "result": "PASS",
+      "detail": "[{\"id\":\"07da4e1a-4027-401b-a9dd-ebeaa7d7861b\",\"number\":\"ENQ-00022\",\"type\":\"quotation\",\"typeLabel\":\"Course registration / quotation\",\"market\":\"vn\",\"marketLabel\":\"Vietnam\",\"currency\":\"USD\",\"language\":\"en\",\"name\":\"Web Test mobile 96becc\",\"email\":\"mobile.41.96becc@web-test.invalid\",\"phone\":\"+84 92440041\",\"organisation\":null,\"country\":\"VN\",\"courseInterest\":\"IOSH Managing safely\",\"preferredContact\":null,\"messagePreview\":\"Listed fee: $312.00\\n\\nNote:\\nTwo learners, morning sessions preferred.\",\"consent\":{\"given\":true,\"at\":\"2026-12-21T07:32:19Z\",\"version\":\"2026-12-web-test\"},\"marketingConsent\":{\"given"
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "stored enquiries = accepted submissions (no extra rows from retries, duplicates, honeypot or refusals)",
+      "result": "PASS",
+      "detail": "22 vs 22"
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "no CRM lead, user account or email created by the website forms",
+      "result": "PASS",
+      "detail": "{\"leads\":[0,0],\"users\":[81,82],\"outbox\":[0,0]}"
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "siteverify always received the server-side secret (never from the page)",
+      "result": "PASS",
+      "detail": "25 calls"
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "no JavaScript errors on any page visited",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "N. Central enquiry inbox (Super Admin) and side effects",
+      "name": "cleanup: test enquiries exported to the stage backup folder and removed; temporary accounts removed",
+      "result": "PASS",
+      "detail": "22 rows exported"
+    }
+  ]
+}

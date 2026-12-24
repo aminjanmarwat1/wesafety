@@ -1,0 +1,64 @@
+﻿- management section: MANAGEMENT PARTNERS
+- management items: MANAGEMENT Team Students Courses Orders Enrollments PARTNERS
+- url: /admin/team | title: Team — TST Partner Super Admin
+- active link: Team
+- header: Team Manage team members, roles, permissions, and account status. Add Team Member
+- kpis: TOTAL TEAM MEMBERS 26 Excluding Super Admin ACTIVE 20 Can sign in INACTIVE 3 Sign-in disabled PENDING 3 Invited, not signed in yet
+- tabs: Team Members 26 Roles & Permissions
+- columns: MEMBER | Email | ROLE | DEPARTMENT | STATUS | LAST LOGIN | JOINED DATE | ACTIONS
+- first row: AK Ahmed Khan ahmed.khan@tstpartner.com Admin / Manager Admin Manager Management Active 2 h ago 10 Feb 2025
+- summary: 26 members · sorted by name | rows: 10
+- 'sara' → Sara Ali | /admin/team?q=sara
+- email search → Hina Malik
+- Finance → Bilal Ahmed | Imran Haider | Shoaib Anwar | Zainab Qureshi
+- Finance+Active → Bilal Ahmed | Imran Haider | Zainab Qureshi
+- Pending → Iqra Hussain | Laiba Kamran | Shoaib Anwar
+- Pending+Support → er Support Pending Reset No team members match Try a different name, role, department or status. Clear filters
+- sort joined desc → Ali Raza | Nadia Hussain | Laiba Kamran | /admin/team?sort=joined
+- sort last login → Hina Malik | Hira Saleem | Ahmed Khan | aria-sort: LAST LOGIN
+- sort name → Ahmed Khan | Ali Raza | Asad Mirza
+- page 2 → Imran Haider | Iqra Hussain | /admin/team?page=2 | Showing 11–20 of 26 10 per page 1 2 3
+- drawer: Close AK Ahmed Khan Admin Manager · Management Active Edit PROFILE Name Ahmed Khan Email ahmed.khan@tstpartner.com Phone +92 300 1112233 Role Admin / Manager Department Management Status Active ACCOUNT INFORMATION Username ahmed_khan Account created 10 Feb 2025, 02:05 Last login 13 Oct 2026, 00:35 Last activity 1 h ago Account status Can sign in ACTIVITY Logged in Chrome on Windows 2 h ago Account created Created Ahmed Khan as Admin / Manager · by TST Super Admin 2 years ago | /admin/team?member=4ab40da3-921e-4818-a394-8bf1a4d92fdf
+- pending drawer activity: ACTIVITY Account created Created Iqra Hussain as Sales Agent · by TST Super Admin 6 days ago
+- form: PERSONAL INFORMATION | WORK INFORMATION | ACCOUNT | role options:
+-    Admin / Manager | Sales Agent | Support | Finance | Marketing
+- empty errors: Full name is required. / Email is required. / Phone number is required. / Choose a department. / Job title is required. / Choose a role. / Username is required. / Set a temporary password. / Confirm the temporary password. | focus: tm-name
+- username suggestion: sara_ali
+- live errors: Enter a valid phone number, e.g. +92 300 1234567. / Choose a department. / Job title is required. / Choose a role. / The password needs to meet all the requirements below. / The passwords don't match.
+- username now: noor_fatima
+- toast: Team member created Noor Fatima was added as Support.
+- kpis: TOTAL TEAM MEMBERS 27 Excluding Super Admin ACTIVE 20 Can sign in INACTIVE 3 Sign-in disabled PENDING 4 Invited, not signed in yet
+- new row: NF Noor Fatima noor.fatima@tstpartner.com Support Support Specialist Customer Support Pending Never 13 Oct 2026
+- edit username field: usman_shah | password fields: 0
+- toast: Changes saved Usman Shah's details were updated.
+- row: US Usman Shah usman.shah@tstpartner.com Sales Agent Senior Sales Agent Sales Active 6 h ago 6 Sept 2025
+- confirm: Deactivate team member Are you sure you want to deactivate this team member? Bilal Ahmed won't be able to sign in until you activate them ag
+- toast: Team member deactivated Bilal Ahmed can no longer sign in.
+- row: BA Bilal Ahmed bilal.ahmed@tstpartner.com Finance Finance Officer Finance Inactive 20 h ago 12 Oct 2025
+- toast: Team member activated Bilal Ahmed can sign in now.
+- row: BA Bilal Ahmed bilal.ahmed@tstpartner.com Finance Finance Officer Finance Active 20 h ago 12 Oct 2025
+- confirm: Reset password? Hina Malik will be signed out everywhere and must choose a new password the next time they sign in. Their current password stops worki
+- success: Password reset Share the temporary password with Hina securely — no email was sent to hina.malik@tstpartner.com. They'll have to choose a new password when they sign in. M*#KeugmC2xN Copy Done Close
+- clipboard: M*#KeugmC2xN
+- confirm: Delete Team Member This action will remove the team member from the platform. Ayesha Noor will lose access immediately. Cancel Delete Member
+- toast: Team member deleted Ayesha Noor Undo
+- still listed: 0 | 26 members · sorted by name
+- after undo: 1 | 27 members · sorted by name
+- url: /admin/team?tab=roles
+- roles: Super Admin Protected Full access to every module. A separate account  || Admin / Manager 5 Runs day-to-day operations across the platform. Stud || Sales Agent 8 Works leads and customers, and places orders. Orders Enr || Support 6 Helps learners with accounts, orders and enrollments. Studen || Finance 4 Handles commissions, wallets, payouts and reporting. Orders  || Marketing 4 Manages affiliates, referrals and campaigns. Affiliates Re
+- matrix header: ROLE | MODULE | VIEW | CREATE | EDIT | DELETE
+- finance title: Permissions · Finance
+- edit implies view: checked
+- save bar: You have unsaved changes.
+- toast: Permissions saved Finance permissions were updated.
+- finance card: Finance 4 Handles commissions, wallets, payouts and reporting. Orders Commissions Payouts Transactions Reports Financial Reports
+- restored: Permissions saved Finance permissions were updated.
+- manager opens /admin/team → /admin/dashboard
+- signed out opens /admin/team → /login
+- 0-wide: overflow 0 | table visible: true | cards: 10
+- 1b-desktop: overflow 0 | table visible: true | cards: 10
+- 7-laptop: overflow 0 | table visible: true | cards: 10
+- 8-tablet: overflow 0 | table visible: true | cards: 10
+- 9-mobile: overflow 0 | table visible: false | cards: 10
+- mobile sheet width: 390
+- errors: none

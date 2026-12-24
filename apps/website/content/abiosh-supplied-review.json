@@ -1,0 +1,20 @@
+{
+  "checked": "2026-10-22",
+  "files": [
+    "ABI-5010-WTM.pdf",
+    "ABI9010ver2.pdf",
+    "ABI12110-CERTIFICATE-IN-SPILL-RESPONSE-AND-MANAGEMENTver2.pdf"
+  ],
+  "profiles": [
+    "training:hazop",
+    "training:investigation",
+    "training:spill"
+  ],
+  "notes": [
+    "ABI5010 Rev2 February2025: HH1/HH2 written route 8 questions, 2h,100marks,45%; eportfolio alternative subject to provider. HH3 min1000words,max40pages,21days,50%.",
+    "ABI9010 Version2 September2024: MCQ80%, practical investigation required; duration, question count and prerequisites blank. Do not silently import six-day older webpage or ICIN assessment into Version2.",
+    "Existing training URLs and pricing preserved.",
+    "ABIOSH awarding arrangements subject to confirmation; no automatic membership claim.",
+    "ABI12110 Version2 Sept2024: no prerequisite;1week;Part1/2 each2h written or eportalproject;Part3 individualpractical. No pass percentages invented."
+  ]
+}

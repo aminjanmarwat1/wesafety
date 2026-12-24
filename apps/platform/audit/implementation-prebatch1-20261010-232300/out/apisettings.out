@@ -1,0 +1,104 @@
+﻿1. Authentication and CSRF
+  ✓ anonymous → 401 on GET /api/account/security
+  ✓ anonymous → 401 on GET /api/account/preferences
+  ✓ anonymous → 401 on GET /api/account/profile
+  ✓ anonymous → 401 on GET /api/settings/platform
+  ✓ anonymous → 401 on GET /api/settings/programme
+  ✓ anonymous → 401 on GET /api/notifications/preferences
+  ✓ anonymous → 401 on POST /api/account/sessions/revoke
+  ✓ no CSRF token → refused on POST /api/account/sessions/revoke
+  ✓ anonymous → 401 on PUT /api/account/preferences
+  ✓ no CSRF token → refused on PUT /api/account/preferences
+  ✓ anonymous → 401 on PUT /api/account/profile
+  ✓ no CSRF token → refused on PUT /api/account/profile
+2. Role access
+  ✓ Super Admin: platform values (read-only config)
+  ✓ Admin: platform values (read-only config)
+  ✓ Affiliate: platform values → 403
+  ✓ Affiliate: staff profile → 403 (they have their own profile endpoints)
+  ✓ Affiliate: programme rules
+  ✓ Sales agent: platform values → 403
+  ✓ Sales agent: staff profile → 403 (they have their own profile endpoints)
+  ✓ Sales agent: programme rules
+  ✓ Learner: platform values → 403
+  ✓ Learner: staff profile → 403 (they have their own profile endpoints)
+  ✓ Learner: programme rules
+  ✓ platform values carry no secrets, cookies, origins or database settings
+  ✓ values are the server configuration (default rate, min payout, password policy)
+3. Preferences: per portal, validated, persisted, own account only
+  ✓ admin: sections general, display
+  ✓ admin: sections general, display
+  ✓ sales_agent: sections sales, display
+  ✓ student: sections learning
+  ✓ affiliate: sections (none)
+  ✓ Admin saves display preferences
+  ✓ only known fields are stored (extra ignored)
+  ✓ forged userId / user_id in the body changes nothing for that user
+  ✓ saved preferences follow the account to another device
+  ✓ Admin start page saved
+  ✓ saving the same values logs nothing new
+  ✓ unknown option → 422
+  ✓ string for a switch → 422
+  ✓ missing field → 422
+  ✓ start page outside the Admin panel → 422
+  ✓ another portal's section → 422
+  ✓ no value → 422
+  ✓ learner saves learning preferences
+  ✓ affiliate has no stored preference sections (unsupported choices aren't saved)
+  ✓ sales agent saves sales preferences
+4. Notification preferences (existing NotificationService store)
+  ✓ affiliate preferences, email delivery reported as off
+  ✓ affiliate turns campaigns off
+  ✓ stored in notification_preferences (no second table)
+  ✓ only one notification preference table
+  ✓ invalid notification preferences → 422
+5. Security and sessions
+  ✓ security: 2FA reported as not available
+  ✓ own sessions, the current one first
+  ✓ opaque session references
+  ✓ browser / OS / device from the user agent
+  ✓ no tokens, hashes, row ids or IPs in the response
+  ✓ sign-in history without IPs
+  ✓ a wrong password shows in the history
+  ✓ the session in use can't be revoked here
+  ✓ bad ids [] → refused or nothing revoked
+  ✓ bad ids "all" → refused or nothing revoked
+  ✓ bad ids ["SES-0","SES-1","SES-2","SES- → refused or nothing revoked
+  ✓ bad ids [123] → refused or nothing revoked
+  ✓ another user's session reference is ignored (forged id)
+  ✓ …and that session still works
+  ✓ own other session revoked (security refreshed)
+  ✓ the revoked device is signed out
+  ✓ sign-out logged (auth.sessions_revoked)
+  ✓ "others" signs out every other session (2)
+  ✓ …both are signed out
+  ✓ …this one keeps working
+6. Password change (existing /api/auth/change-password)
+  ✓ wrong current password → 422 on current
+  ✓ weak new password → 422 on next
+  ✓ password changed
+  ✓ security: change date recorded, other sessions ended
+  ✓ the other device was signed out
+  ✓ new password signs in
+  ✓ no password hash anywhere in /api/auth/me
+7. Forced password change
+  ✓ Super Admin resets a team member's password
+  ✓ a forced change blocks settings until a new password is set
+  ✓ forced change completed
+  ✓ settings open again afterwards
+8. Staff profile
+  ✓ own profile with the role's real permissions
+  ✓ phone and city saved
+  ✓ name, email, job title, role and department can't be changed here
+  ✓ forged userId ignored
+  ✓ invalid phone / city → 422
+  ✓ non-image photo → 422
+  ✓ photo stored as a file
+  ✓ photo removed
+  ✓ own activity (no IPs)
+9. Sales endpoint shares the session service
+  ✓ sales profile sessions: opaque ids, no IP
+  ✓ sales revoke works with the shared references
+  ✓ …that device is signed out
+  ✓ non-agents can't use the sales endpoint
+94 passed, 0 failed

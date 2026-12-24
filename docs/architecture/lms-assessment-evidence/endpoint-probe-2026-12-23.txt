@@ -1,0 +1,61 @@
+LMS endpoint probe — read-only evidence (sanitised)
+Run: 23 Dec 2026 ~10:02–10:10 UTC from the development machine (Windows, curl 8.22.0 Schannel). Generic user agent; no token, no parameters, no personal data.
+Only HEAD / OPTIONS / GET were sent. No POST was sent to the LMS. Set-Cookie headers, session keys and page bodies are omitted.
+
+Note: the first three attempts (HEAD, OPTIONS, GET at 10:02:11 UTC) failed to connect (curl HTTP 000) after a slow TLS handshake;
+the same requests succeeded moments later. The TLS log showed the server requesting renegotiation. Network: owner's machine (VPN in use).
+
+=== GET     /local/customuserview/webhookgetresponse.php  (the endpoint)
+    HTTP/1.1 404 Not Found
+    Server: nginx/1.18.0 (Ubuntu)
+    Content-Type: text/html; charset=utf-8
+    Content-Language: en
+    Cache-Control: private, pre-check=0, post-check=0, max-age=0, no-transform
+    X-Frame-Options: sameorigin
+    body bytes: 55759
+=== OPTIONS /local/customuserview/webhookgetresponse.php  (the endpoint)
+    HTTP/1.1 404 Not Found
+    Server: nginx/1.18.0 (Ubuntu)
+    Content-Type: text/html; charset=utf-8
+    Content-Language: en
+    Cache-Control: private, pre-check=0, post-check=0, max-age=0, no-transform
+    X-Frame-Options: sameorigin
+    body bytes: 55759
+=== GET     /local/customuserview/no-such-file-assessment.php  (control: made-up file, same folder)
+    HTTP/1.1 404 Not Found
+    Server: nginx/1.18.0 (Ubuntu)
+    Content-Type: text/html; charset=UTF-8
+    body bytes: 16
+=== GET     /local/no-such-plugin-assessment/index.php  (control: made-up plugin)
+    HTTP/1.1 404 Not Found
+    Server: nginx/1.18.0 (Ubuntu)
+    Content-Type: text/html; charset=UTF-8
+    body bytes: 16
+=== GET     /login/index.php  (control: standard Moodle page)
+    HTTP/1.1 200 OK
+    Server: nginx/1.18.0 (Ubuntu)
+    Content-Type: text/html; charset=utf-8
+    Content-Language: en
+    Cache-Control: no-store, no-cache, must-revalidate, no-transform
+    X-Frame-Options: sameorigin
+    body bytes: 43768
+=== GET     /webservice/rest/server.php  (standard Moodle REST web service, no token)
+    HTTP/1.1 200 OK
+    Server: nginx/1.18.0 (Ubuntu)
+    Content-Type: application/xml; charset=utf-8
+    Cache-Control: private, must-revalidate, pre-check=0, post-check=0, max-age=0
+    body bytes: 192
+
+=== Extracted content
+    Endpoint (GET and OPTIONS): Moodle error page, <title>Error | tst-education</title>, message: "A required parameter (token) was missing"
+    Endpoint error page 'More information' link: http://docs.moodle.org/500/en/error/moodle/missingparam
+    Controls (made-up files): body "File not found." (web server / PHP-FPM, not Moodle)
+    Moodle REST web service body:
+        <?xml version="1.0" encoding="UTF-8" ?>
+        <EXCEPTION class="core\exception\moodle_exception">
+        <ERRORCODE>invalidtoken</ERRORCODE>
+        <MESSAGE>Invalid token - token not found</MESSAGE>
+        </EXCEPTION>
+
+    HEAD on the endpoint: HTTP/1.1 404 Not Found, Server nginx/1.18.0 (Ubuntu), Moodle response headers (Content-Script-Type, X-UA-Compatible, Accept-Ranges: none).
+    The words 'debuginfo' / 'Stack trace' in the page are interface strings in Moodle's JavaScript bundle, not debugging output.

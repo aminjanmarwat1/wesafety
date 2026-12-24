@@ -1,0 +1,183 @@
+{
+  "ranAt": "2026-12-23T09:34:58.706Z",
+  "base": "http://127.0.0.1:3171",
+  "pass": 35,
+  "fail": 0,
+  "results": [
+    {
+      "name": "admin: /login lands on /admin/dashboard",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/dashboard"
+    },
+    {
+      "name": "admin: sidebar shows exactly Management, Partners, Financial, Loyalty, Analytics, Communication, System",
+      "result": "PASS",
+      "detail": "[\"Management\",\"Partners\",\"Financial\",\"Loyalty\",\"Analytics\",\"Communication\",\"System\"]"
+    },
+    {
+      "name": "admin: dashboard renders without the access-denied panel",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "admin: permitted module /admin/students opens",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/students"
+    },
+    {
+      "name": "admin: the Super Admin WeSafety dashboard is not served",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "name": "admin: no JavaScript errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "support: /login lands on /admin/dashboard",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/dashboard"
+    },
+    {
+      "name": "support: sidebar shows exactly Management, Communication, System",
+      "result": "PASS",
+      "detail": "[\"Management\",\"Communication\",\"System\"]"
+    },
+    {
+      "name": "support: dashboard renders without the access-denied panel",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "support: permitted module /admin/students opens",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/students"
+    },
+    {
+      "name": "support: /admin/payouts shows the access-denied panel",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/payouts"
+    },
+    {
+      "name": "support: the Super Admin WeSafety dashboard is not served",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "name": "support: no JavaScript errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "finance: /login lands on /admin/dashboard",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/dashboard"
+    },
+    {
+      "name": "finance: sidebar shows exactly Management, Financial, Analytics, Communication, System",
+      "result": "PASS",
+      "detail": "[\"Management\",\"Financial\",\"Analytics\",\"Communication\",\"System\"]"
+    },
+    {
+      "name": "finance: dashboard renders without the access-denied panel",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "finance: permitted module /admin/payouts opens",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/payouts"
+    },
+    {
+      "name": "finance: /admin/students shows the access-denied panel",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/students"
+    },
+    {
+      "name": "finance: the Super Admin WeSafety dashboard is not served",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "name": "finance: no JavaScript errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "marketing: /login lands on /admin/dashboard",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/dashboard"
+    },
+    {
+      "name": "marketing: sidebar shows exactly Partners, Analytics, Communication, System",
+      "result": "PASS",
+      "detail": "[\"Partners\",\"Analytics\",\"Communication\",\"System\"]"
+    },
+    {
+      "name": "marketing: dashboard renders without the access-denied panel",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "marketing: permitted module /admin/affiliates opens",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/affiliates"
+    },
+    {
+      "name": "marketing: /admin/orders shows the access-denied panel",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/admin/orders"
+    },
+    {
+      "name": "marketing: the Super Admin WeSafety dashboard is not served",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login"
+    },
+    {
+      "name": "marketing: no JavaScript errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "affiliate: /login lands on its own portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/affiliate/dashboard"
+    },
+    {
+      "name": "affiliate: opening /admin/students sends it back to its own portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/affiliate/dashboard"
+    },
+    {
+      "name": "affiliate: no JavaScript errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "agent: /login lands on its own portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/sales-agent/dashboard"
+    },
+    {
+      "name": "agent: opening /admin/students sends it back to its own portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/sales-agent/dashboard"
+    },
+    {
+      "name": "agent: no JavaScript errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Super Admin: /login opens the WeSafety central dashboard (one request, no fallback)",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/dashboard#/apps"
+    },
+    {
+      "name": "Super Admin: no JavaScript errors from the React sign-in",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+﻿PASS maintenance starts off
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#ps-maintenance-card').locator('#ps-maintenance-enabled')[22m
+    at toggle (C:\xampp\htdocs\nexus-tst-loyalty-main\audit\suites\stmaintenance-db.mjs:58:49)
+    at C:\xampp\htdocs\nexus-tst-loyalty-main\audit\suites\stmaintenance-db.mjs:79:9 {
+  log: [
+    "  - waiting for locator('#ps-maintenance-card').locator('#ps-maintenance-enabled')"
+  ],
+  name: 'TimeoutError'
+}
+Node.js v22.14.0

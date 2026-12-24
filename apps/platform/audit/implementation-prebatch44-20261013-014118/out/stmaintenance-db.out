@@ -1,0 +1,10 @@
+﻿PASS maintenance starts off
+PASS UI enable persisted in database
+PASS privileged settings persist and remain reachable
+PASS ordinary user sees honest lockout and recovery path
+PASS check-again does not invent restored service
+PASS new privileged login can reach recovery while mode is on
+PASS UI recovery disables persisted mode
+PASS existing learner session recovers without relogin
+PASS no uncaught page errors
+9 passed, 0 failed

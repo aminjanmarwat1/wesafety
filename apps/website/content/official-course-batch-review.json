@@ -1,0 +1,35 @@
+{
+  "checked": "2026-10-22",
+  "updatedCourseIds": [
+    "global-2",
+    "global-5",
+    "global-7",
+    "global-8",
+    "global-10",
+    "global-11",
+    "global-20",
+    "global-iosh-certificate-3",
+    "global-iosh-diploma-6",
+    "global-othm-4",
+    "global-othm-8",
+    "global-othm-9",
+    "global-othm-10",
+    "global-othm-11",
+    "global-othm-12",
+    "global-othm-13",
+    "global-qualifi-1",
+    "global-qualifi-2",
+    "global-qualifi-3",
+    "global-qualifi-5",
+    "global-qualifi-6",
+    "global-qualifi-7"
+  ],
+  "newCourses": [
+    "global-iosh-certificate-3",
+    "global-iosh-diploma-6"
+  ],
+  "totalCatalogueCourses": 63,
+  "localePagesChecked": 44,
+  "prices": "Retained; new courses0",
+  "registration": "NEBOSH separate route; IOSH normal route; behaviour verified without submission"
+}

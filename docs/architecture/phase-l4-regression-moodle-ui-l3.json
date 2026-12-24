@@ -1,0 +1,139 @@
+{
+  "suite": "Stage L3 Moodle Analytics browser test",
+  "base": "http://127.0.0.1:3446",
+  "ranAt": "2026-12-23T20:11:46.433Z",
+  "passed": 26,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Super Admin analytics has a separate \"Moodle LMS\" tab next to the platform tabs",
+      "result": "PASS",
+      "detail": "Overview,Revenue,Students,Courses,Orders,Affiliates,Sales Agents,Commissions,Moodle LMS"
+    },
+    {
+      "name": "section labelled \"Source: Moodle LMS\" and kept separate from platform figures",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no data yet: a clear \"No Moodle figures yet\" state (nothing estimated)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sync Now is disabled while the KPI reporting capability is off, with the reason",
+      "result": "PASS",
+      "detail": "Moodle LMS\nSource: Moodle LMS\n\nAggregate totals read from the TST LMS. Kept separate from TST Platform figures; the period and filters of the other tabs don't apply here.\n\nSync Now\n\nSwitch on the KPI reporting capability first (LMS → Moodle). It can be switched on only after its own test passes. Set"
+    },
+    {
+      "name": "the platform period filters are not shown in the Moodle section",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "URL keeps the section (?section=moodle)",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3446/analytics?section=moodle"
+    },
+    {
+      "name": "KPI reporting switched on after its own passing test (throwaway DB only)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "the capability row says it is used by Analytics → Moodle LMS",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the same report for two metrics is refused, with the reason under the field",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "report IDs saved; nothing sent to Moodle by saving",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "each metric shows its report source and definition",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sync Now succeeded through the platform API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "learner totals shown: 1,250 registered / 1,200 active / 50 suspended",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "course totals shown: 32 / 30 / 2; enrolments 4,800",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "completions not confirmed: shown as \"Unavailable / Not verified\", not as 0",
+      "result": "PASS",
+      "detail": "Course completions\n\nUnavailable\nNot verified: completion data not confirmed\n\nMoodle report 108"
+    },
+    {
+      "name": "last successful sync, reporting period and Moodle version shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "consistency checks shown (learners add up)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "zero value: confirmed completions show \"0\" (status ok), not \"Unavailable\"",
+      "result": "PASS",
+      "detail": "Course completions\n\n0\n\nMoodle report 108"
+    },
+    {
+      "name": "failed sync: clear error state (\"The last Moodle sync failed\") naming the rejected report",
+      "result": "PASS",
+      "detail": "The last Moodle sync failed (24 Dec 2026, 01:11)\n\n1 of 8 reports could not be used. Registered learners: Report 101 has 2 columns. A metric report must have exactly one column: a count. The previous snapshot is still shown.\n\nRegistered learners (report 101): Report 101 has 2 columns. A metric report"
+    },
+    {
+      "name": "failed sync: the previous successful snapshot is still shown (1,250) and labelled as such",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the learner name and email in the rejected report never reach the page or any API response",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "switching back to Overview shows the platform analytics again (filters back, Moodle section gone)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the browser never sent a request to Moodle (all Moodle traffic is server-side)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in the page or any Moodle API response",
+      "result": "PASS",
+      "detail": "responses=32"
+    },
+    {
+      "name": "only read-only calls reached the fake Moodle",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_reportbuilder_list_reports,core_reportbuilder_retrieve_report"
+    },
+    {
+      "name": "all five capabilities OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

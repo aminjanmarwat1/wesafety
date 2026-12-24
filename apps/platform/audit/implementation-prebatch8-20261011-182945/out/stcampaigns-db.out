@@ -1,0 +1,13 @@
+﻿PASS empty state has working create action
+PASS UI campaign and selected link persisted
+PASS description is plain text
+PASS membership survives reload
+PASS mobile has no horizontal overflow
+PASS other affiliate cannot see owner campaign
+PASS UI end status persists
+PASS ending group does not disable link
+PASS search genuine empty state
+PASS failure is not empty success
+PASS retry loads real persisted campaign
+PASS no runtime page errors
+12 passed, 0 failed

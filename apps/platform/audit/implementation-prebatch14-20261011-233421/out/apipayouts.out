@@ -1,0 +1,121 @@
+﻿1. Authentication / authorization
+  ✓ anonymous → 401 on /api/payouts
+  ✓ anonymous → 401 on /api/affiliates/me/payouts
+  ✓ learner → 403 on the staff payout list
+  ✓ affiliate → 403 on the staff payout list
+  ✓ sales agent → 403 on the staff payout list
+  ✓ learner → 403 on own payouts
+  ✓ sales agent payouts unavailable (403)
+  ✓ sales agent can't request a payout
+  ✓ learner → 403 on payout options
+  ✓ admin can view payouts (payouts.view)
+  ✓ admin: view only (no create/review/approve/process/cancel)
+  ✓ super admin options: all actions, min 5000 PKR, 3 methods, 8 statuses
+  ✓ finance holds payouts view/create/edit/approve/process/cancel
+  ✓ admin holds payouts.view only
+2. Options / eligibility (affiliate)
+  ✓ affiliate options: eligible, real available balance, masked account
+  ✓ below-minimum balance → not eligible with a reason
+3. Request validation
+  ✓ below minimum → 422
+  ✓ more than available → 422
+  ✓ above the single-payout maximum → 422
+  ✓ non-numeric amount → 422
+  ✓ negative amount → 422
+  ✓ 3 decimal places → 422
+  ✓ missing CSRF token → rejected
+  ✓ rejected requests changed nothing
+  ✓ no payout details → 422
+4. Request reserves the money (frontend ids/balances ignored)
+  ✓ affiliate request → 201 pending
+  ✓ available − 10,000, reserved + 10,000
+  ✓ supplied wallet/affiliate ids ignored (own wallet used)
+  ✓ wallet ledger `payout` debit + payout ledger `reserve` (deterministic refs)
+  ✓ payout ledger before/after balances recorded
+  ✓ detail: available before / after the request
+  ✓ affiliate response never contains the full account number
+  ✓ payouts.requested logged
+  ✓ account number never logged
+5. Idempotency
+  ✓ keyed request → 201
+  ✓ same key → 200, same payout, no second reservation
+  ✓ reserved counted once
+6. Staff list / stats / filters / details
+  ✓ server-side filter + pagination
+  ✓ search + amount filter
+  ✓ method filter
+  ✓ stats from the database
+  ✓ super admin (payouts.process) sees the full account to send money; reconciliation ok
+  ✓ admin sees it masked with no actions
+  ✓ unknown payout → 404
+7. Ownership
+  ✓ another affiliate's payout → 404
+  ✓ can't cancel another affiliate's payout
+  ✓ affiliate list only shows own payouts
+  ✓ own list + summary
+  ✓ affiliate can't call approve
+  ✓ affiliate can't call process
+  ✓ affiliate can't call complete
+  ✓ admin can't approve (403)
+8. Approve → process → paid
+  ✓ can't mark a pending payout paid
+  ✓ can't process before approval
+  ✓ review → under_review
+  ✓ approve → approved
+  ✓ approve twice → no-op
+  ✓ process → processing
+  ✓ paid needs a bank reference
+  ✓ complete → paid with reference
+  ✓ reserved → lifetime paid; available unchanged
+  ✓ complete twice → lifetime paid increases exactly once
+  ✓ ledgers: reserve + paid (no extra wallet row)
+  ✓ a paid payout can't be cancelled
+  ✓ a paid payout can't fail
+  ✓ every step logged
+9. Reject / cancel / fail restore the money
+  ✓ reject needs a reason
+  ✓ reject → rejected
+  ✓ rejected amount back in available
+  ✓ payout_reversal posted once (both ledgers)
+  ✓ reject twice → no second reversal
+  ✓ a rejected payout can't be approved
+  ✓ affiliate cancels own pending request → cancelled, reversed
+  ✓ affiliate can't cancel an approved payout
+  ✓ staff cancel approved → money back
+  ✓ a processing payout can't be cancelled
+  ✓ fail → failed, money back
+  ✓ fail twice → no second reversal
+10. Wallet / affiliate status guards
+  ✓ wallet put on hold
+  ✓ on-hold wallet can't request
+  ✓ on-hold wallet blocks approval
+  ✓ on-hold wallet can still be rejected (money released)
+  ✓ suspended affiliate can't be paid out
+  ✓ staff creates a payout for an affiliate (payouts.create)
+  ✓ admin can't create payouts
+11. Concurrency — parallel requests never over-reserve
+  ✓ 6 parallel requests of 24100 against 96280: 3 succeed, 3 rejected
+  ✓ available never negative, reserved exactly the winners
+  ✓ parallel duplicates of one key → at most one payout
+12. Rollback — a failure mid-request leaves no trace
+  ✓ ledger insert fails → 5xx without internals
+  ✓ wallet, payout, ledgers and payout details all rolled back
+  ✓ request with new payout details saves them (masked in the response)
+13. Append-only / immutable
+  ✓ payout_transactions can't be updated
+  ✓ payout_transactions can't be deleted
+  ✓ payout requests can't be deleted
+  ✓ a payout's amount can't change
+  ✓ a payout's wallet can't change
+  ✓ paid requires paid_at + reference (CHECK)
+  ✓ reserved balance can't go negative (CHECK)
+14. Reconciliation
+  ✓ every wallet reconciles (wallet ledger + payout ledger)
+  ✓ reconciliation endpoint clean
+  ✓ tampered reserved balance → detected
+  ✓ restored → reconciles again
+15. Commissions untouched
+  ✓ no commission changed (none marked paid)
+  ✓ stats match the database
+  ✓ affiliate detail: ledger + timeline, no staff names or actions
+105 passed, 0 failed

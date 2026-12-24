@@ -1,0 +1,27 @@
+﻿PASS ordinary admin cannot toggle maintenance
+PASS maintenance validates boolean
+PASS maintenance toggle requires CSRF
+PASS Super Admin enables persistent maintenance
+PASS database readback confirms mode
+PASS ordinary business access denied with retry semantics
+PASS account session remains usable for security/recovery
+PASS ordinary business access denied with retry semantics
+PASS account session remains usable for security/recovery
+PASS ordinary business access denied with retry semantics
+PASS account session remains usable for security/recovery
+PASS ordinary business access denied with retry semantics
+PASS account session remains usable for security/recovery
+PASS public state is honest and new registrations disabled
+PASS public account creation blocked server-side
+PASS public account creation blocked server-side
+PASS public referral tracking write blocked server-side
+PASS maintenance does not bypass authentication
+PASS private recovery settings remain available
+PASS fresh private session can recover by disabling maintenance
+PASS existing ordinary session resumes without login reset
+PASS existing ordinary session resumes without login reset
+PASS existing ordinary session resumes without login reset
+PASS existing ordinary session resumes without login reset
+PASS original registration policy restored
+PASS public referral tracking resumes after maintenance
+26 passed, 0 failed

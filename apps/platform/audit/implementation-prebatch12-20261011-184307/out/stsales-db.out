@@ -1,0 +1,56 @@
+﻿setup: ORD-10080 ORD-10081 ORD-10082 available 24000
+Agent: dashboard KPIs from the database
+  ✓ sales total shown
+  ✓ recent sales / leads are the real ones
+  ✓ no mock figures
+Agent: leads pipeline and Add Lead form
+  ✓ pipeline shows the agent's leads
+  ✓ lead created through the form (owner = the agent)
+  ✓ new lead appears in the pipeline
+Agent: customers are students
+  ✓ customer list from students
+  ✓ customer profile shows the real order
+Agent: orders, enrollments, commissions
+  ✓ orders page lists the agent's orders
+  ✓ enrollments page shows real seats
+  ✓ commission rows are real
+Agent: performance and targets
+  ✓ performance renders
+  ✓ monthly target set by the admin is shown
+Agent: wallet balance and payout request
+  ✓ wallet shows the real available balance
+  ✓ payout reserved through the shared payout system
+  ✓ payouts page lists it
+  ✓ transactions are the wallet ledger
+Agent: profile from the Team account
+  ✓ agent code and name
+Agent: no staff data
+  ✓ roster API → 403
+  ✓ student directory → 403
+Admin: roster from real orders
+  ✓ agent listed with their code
+  ✓ month metrics include the paid sales
+Admin: agent profile tabs
+  ✓ profile renders
+  ✓ leads tab shows real leads
+  ✓ orders tab shows real orders
+  ✓ admin records the payout account in the dialog
+  ✓ the full account number is never shown
+Admin: commission and performance pages
+  ✓ commission overview from sales commissions
+  ✓ team report renders
+Admin: add a sales agent
+  ✓ Team user + agent profile created
+Super Admin: sales agents roster and payout queue
+  ✓ real roster, no mock agents or tiers
+  ✓ the sales agent's payout is in the finance queue with the payee name
+Affiliate: no sales data
+  ✓ sales portal APIs → 403
+  ✓ no agent customers or orders shown
+Learner: no sales data
+  ✓ sales APIs → 403
+page errors: 0
+api 5xx: 0
+  ✓ no uncaught page errors
+  ✓ no API 5xx
+37 passed, 0 failed

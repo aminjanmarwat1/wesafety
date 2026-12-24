@@ -1,0 +1,15 @@
+{
+  "name": "Password-only login versus enrollment",
+  "reverse": false,
+  "waitedWorkers": 2,
+  "results": [
+    {
+      "status": 200
+    },
+    {
+      "status": 200
+    }
+  ],
+  "sessionDelta": 1,
+  "boundary": "Enrollment leaves only the factor-verified enrolling session active"
+}

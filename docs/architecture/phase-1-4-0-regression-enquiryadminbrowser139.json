@@ -1,0 +1,319 @@
+{
+  "suite": "Stage 1.3.9 enquiry admin browser",
+  "base": "http://127.0.0.1:3171",
+  "ranAt": "2026-12-23T09:11:40.626Z",
+  "pass": 61,
+  "fail": 1,
+  "results": [
+    {
+      "name": "Super Admin sidebar lists \"Enquiries\" (Communication)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "loading state: a skeleton shows while the inbox loads",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "header, counts (27 unassigned · 0 assigned · 2 closed · 1 spam) and the intake-off notice",
+      "result": "PASS",
+      "detail": "Enquiries Website enquiries from Vietnam and Pakistan. Assign each one to a sales agent as a CRM lead, or close it. Course mapping UNASSIGNED 27 Waiting for a sales agent ASSIGNED 0 Now CRM leads CLOSED 2 No follow-up needed SPAM 1 Not genuine enquiries The public enquiry intake is swi"
+    },
+    {
+      "name": "columns: contact, email & phone, market, enquiry type, submitted, status",
+      "result": "PASS",
+      "detail": "contact|email & phone|market|enquiry type|submitted|status|actions"
+    },
+    {
+      "name": "first row (newest): name, email, phone, market, type, date and status",
+      "result": "PASS",
+      "detail": "Fx Alpha Tran ENQ-00031 · Saigon Build Co alpha.8d742d@enq-test.invalid +84 9865 001 101 Vietnam VND Course interest IOSH Managing Safely · Not in catalogue 22 Dec 2026 Yesterday Unassigned "
+    },
+    {
+      "name": "Active / Closed / All tabs with counts (27 / 3 / 30)",
+      "result": "PASS",
+      "detail": "Active 27 Closed 3 All 30"
+    },
+    {
+      "name": "search by name narrows the list (2 × Fx Kilo Hoang)",
+      "result": "PASS",
+      "detail": "Fx Kilo Hoang|Fx Kilo Hoang"
+    },
+    {
+      "name": "the search text is not put in the page address (it can be an email or phone)",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/enquiries"
+    },
+    {
+      "name": "search by phone number",
+      "result": "PASS",
+      "detail": "Fx Delta Ahmed"
+    },
+    {
+      "name": "empty state when nothing matches, with \"Clear filters\"",
+      "result": "PASS",
+      "detail": "No enquiries match Try a different search, status, market, enquiry type or course filter. Clear filters"
+    },
+    {
+      "name": "market filter: Pakistan rows only; kept in the address",
+      "result": "PASS",
+      "detail": "13 http://127.0.0.1:3171/enquiries?market=pk"
+    },
+    {
+      "name": "enquiry type filter combines with market",
+      "result": "PASS",
+      "detail": "Callback request|Callback request"
+    },
+    {
+      "name": "click \"Contact\": sorted A–Z (aria-sort ascending)",
+      "result": "PASS",
+      "detail": "Fx Alpha Tran|Fx Bravo Khan|Fx Charlie Le|Fx Delta Ahmed"
+    },
+    {
+      "name": "click again: Z–A (aria-sort descending)",
+      "result": "PASS",
+      "detail": "Fx Member 16|Fx Member 15|Fx Member 14"
+    },
+    {
+      "name": "sorting is kept in the address",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/enquiries?sort=name&dir=desc"
+    },
+    {
+      "name": "pagination: 10 per page, \"1–10 of 27\", next page shows other rows (page=2 in the address)",
+      "result": "PASS",
+      "detail": "Showing 1–10 of 27 10 per page 1 2 3 http://127.0.0.1:3171/enquiries?page=2&size=10"
+    },
+    {
+      "name": "Closed tab: closed and spam enquiries only (3), separate from active",
+      "result": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "anonymised enquiry: \"Anonymised contact\", explanation, no actions",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "drawer: complete enquiry (contact, organisation, course, seats, language, source page)",
+      "result": "PASS",
+      "detail": "Close ENQ-00031 Unassigned Fx Alpha Tran Course interest · Vietnam · submitted 22 Dec 2026 (Yesterday) Assign to sales agent Close enquiry Mark as spam ASSIGNMENT Not assigned yet. Assigning creates a CRM lead for a sales agent. COURSE Not in catalogue Course IOSH Managing Safely Fee Quotation P"
+    },
+    {
+      "name": "consent: given, recorded time, privacy-notice version, marketing consent with its time, submission time",
+      "result": "PASS",
+      "detail": "CONSENT AND SUBMISSION Consent to be contacted Given Consent recorded 22 Dec 2026, 14:08 GMT+5 Privacy notice 2026-12-test Marketing consent Yes 22 Dec 2026, 14:08 GMT+5 Submitted 22 Dec 2026, 14:08 GMT+5"
+    },
+    {
+      "name": "history and assignment status shown (submitted; not assigned yet)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Stage 1.3.11: Notifications section present; nobody notified yet for a fixture enquiry",
+      "result": "PASS",
+      "detail": "NOTIFICATIONS No one has been notified about this enquiry."
+    },
+    {
+      "name": "the open enquiry is addressed by its public id only (no personal data in the address)",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/enquiries?enquiry=81bccde2-1943-418a-8b7d-e7836e9cb5cd"
+    },
+    {
+      "name": "assign dialog lists eligible agents; the confirm button stays disabled until one is chosen",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the confirmation names what will happen (one CRM lead, source Website, the agent, agent notified)",
+      "result": "PASS",
+      "detail": "Creates one CRM lead (source: Website) for Fx Alpha Tran and assigns it to Sec Test agent. The enquiry moves to Assigned and the agent is notified according to their settings."
+    },
+    {
+      "name": "assignment confirmation shows the CRM lead reference (= the stored lead)",
+      "result": "PASS",
+      "detail": "LD-00007 7"
+    },
+    {
+      "name": "exactly one lead created, source Website, for the chosen agent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a success toast names the enquiry and lead",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "drawer now shows the assignment: agent, CRM lead and its status, assigned by and when",
+      "result": "PASS",
+      "detail": "Sales agent Sec Test agentAGT-0140 CRM lead LD-00007New Lead course No course Assigned by Sec Test sa Assigned 23 Dec 2026, 14:09 GMT+5"
+    },
+    {
+      "name": "history gains \"Assigned as new lead\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Stage 1.3.11: Notifications section shows the agent was told in the platform (not read yet; no email while email is off), no addresses",
+      "result": "PASS",
+      "detail": "NOTIFICATIONS Assigned → Sec Test agent (Sales agent) No email In the platform 23 Dec 2026, 14:09 GMT+5 · not read yet Email delivery is off, the recipient's email switch is off, or this event is not emailed."
+    },
+    {
+      "name": "no assign / close actions remain on an assigned enquiry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "counts update (26 unassigned · 1 assigned)",
+      "result": "PASS",
+      "detail": "UNASSIGNED 26 Waiting for a sales agent ASSIGNED 1 Now CRM leads CLOSED 2 No follow-up needed SPAM 1 Not genuine enquiries"
+    },
+    {
+      "name": "second enquiry of the same contact warns about the open lead",
+      "result": "PASS",
+      "detail": "This contact already has an open CRM lead LD-00008 · New · Sec Test agent (AGT-0140) Assigning links this enquiry to that lead instead of creating a duplicate."
+    },
+    {
+      "name": "assign dialog offers only \"link to the existing lead\" (no agent list, no new lead)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "linked: same lead reference, still one lead for the contact",
+      "result": "PASS",
+      "detail": "Linked to the existing lead ENQ-00042 is now assigned. The sales agent follows it up in the CRM and is notified according to their notification settings. CRM lead LD-00008 Sales agent Sec Test agent A"
+    },
+    {
+      "name": "a lead created meanwhile: the API refuses a duplicate, the dialog explains and switches to \"link\"",
+      "result": "PASS",
+      "detail": "201 This contact already has an open lead. Link the enquiry to it instead of creating another lead. Link to LD-00009"
+    },
+    {
+      "name": "closing asks for confirmation first",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Cancel leaves the enquiry unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "confirmed: closed with its reason; history shows who closed it and why",
+      "result": "PASS",
+      "detail": "HISTORY Submitted on the website Consent to be contacted given (privacy notice 2026-12-test) 19 Dec 2026, 14:06 GMT+5 Closed Reason: Answered by phone Sec Test sa · 23 Dec 2026, 14:10 GMT+5"
+    },
+    {
+      "name": "the closed enquiry leaves the Active list",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "marking as spam asks for confirmation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "…then it is spam",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Closed tab now holds the closed and spam enquiries (5)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reopening asks for confirmation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reopened: back to unassigned and out of the Closed tab",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Audit Logs page shows the enquiry status changes",
+      "result": "PASS",
+      "detail": "Audit Logs Who did what and when: administrator changes, financial operations, sign-ins and system events. Admin Actions Financial Logs All Admin Actions Financial Logs TOTAL EVENTS LOGGED 276 Ke"
+    },
+    {
+      "name": "…and the assignment (\"Website enquiry assigned\")",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no enquiry email or phone is kept in browser storage",
+      "result": "PASS",
+      "detail": "3907762 bytes"
+    },
+    {
+      "name": "error state with \"Try again\" when the API fails",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "\"Try again\" recovers once the API answers",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "access-denied state when the server refuses (403); no rows rendered",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "phone: cards instead of the table, with the sort menu",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "phone: the details open full width",
+      "result": "PASS",
+      "detail": "{\"x\":0,\"y\":0,\"width\":390,\"height\":844}"
+    },
+    {
+      "name": "Admin: /enquiries sends them back to their own portal; no enquiry data requested or shown",
+      "result": "PASS",
+      "detail": "/admin/dashboard  shown= own=0"
+    },
+    {
+      "name": "Admin: no \"Enquiries\" item in their navigation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales agent: /enquiries sends them back to their own portal; no enquiry data requested or shown (only their own assigned leads)",
+      "result": "PASS",
+      "detail": "/sales-agent/dashboard  shown= own=3"
+    },
+    {
+      "name": "Sales agent: no \"Enquiries\" item in their navigation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "signed-out visitor: /enquiries redirects to sign-in; nothing loaded",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3171/login "
+    },
+    {
+      "name": "no JavaScript errors on any page",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no missing files (404) other than expected",
+      "result": "FAIL",
+      "detail": "http://127.0.0.1:3171/api/customers | http://127.0.0.1:3171/api/culture/workspace"
+    },
+    {
+      "name": "test data exported and removed (fixture enquiries deleted, leads soft-deleted, accounts removed)",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

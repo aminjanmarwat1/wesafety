@@ -1,0 +1,119 @@
+{
+  "suite": "Stage L1 Moodle tab browser smoke test",
+  "base": "http://127.0.0.1:3448",
+  "ranAt": "2026-12-24T04:55:48.671Z",
+  "passed": 22,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Super Admin LMS page shows a Moodle tab",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "section shown: Moodle connection",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "section shown: Moodle site address",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "section shown: Capabilities",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "section shown: Sync status and errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle version field shown",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "banner: LMS traffic is not allowed on this server",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability listed: Contact subscription",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability listed: Learner lookup",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability listed: Course enrolment",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability listed: KPI reporting",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability listed: WeSafety reporting",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "five capability switches, all off",
+      "result": "PASS",
+      "detail": "count=5"
+    },
+    {
+      "name": "every switch is locked (no passing connection test, traffic not allowed)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "save through the UI succeeds",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "token input is empty after saving",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "page shows only the masked token (bullets + last 4)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "full token is nowhere in the page",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "full token is in no Moodle API response",
+      "result": "PASS",
+      "detail": "responses=5"
+    },
+    {
+      "name": "token is stored encrypted (v1: AES-GCM, not plain)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Test connection button is disabled while traffic is not allowed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "switches stay locked after saving a token",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

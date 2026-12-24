@@ -1,0 +1,19 @@
+{
+  "updated": "2026-10-26",
+  "sourceFile": "FMEA.docx",
+  "course": "training:fmea",
+  "sourceOutlineTopics": 21,
+  "sourceModules": [
+    "Introduction to FMEA",
+    "Probabilistic Risk Assessment (PRA)",
+    "Design FMEA",
+    "Process FMEA",
+    "Group Activities"
+  ],
+  "outcomes": 5,
+  "duration": "2 days",
+  "learningMethod": "70% practical group learning / 30% facilitated instruction",
+  "issuer": "TST Education",
+  "assessmentOrigin": "Retained TST assessment policy: MCQ85%, project65%; source document does not specify assessment marks.",
+  "fees": "unchanged"
+}

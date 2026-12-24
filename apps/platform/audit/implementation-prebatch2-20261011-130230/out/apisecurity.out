@@ -1,0 +1,130 @@
+﻿1. 401 — every group refuses anonymous callers
+  ✓ anonymous GET → 401 on 40 endpoints
+  ✓ anonymous writes → 401 on 7 endpoints
+  ✓ forged session cookie → 401
+2. CSRF and Origin
+  ✓ write without X-CSRF-Token → 419
+  ✓ write with a wrong CSRF token → 419
+  ✓ write from a foreign Origin (with valid cookies) → 403, no CORS grant
+  ✓ foreign Origin never gets Access-Control-Allow-Origin
+  ✓ login CSRF from a foreign Origin → 403
+3. 403 — wrong role / wrong portal
+  ✓ learner → 403 on 14 staff endpoints
+  ✓ affiliate → 403 on 12 staff endpoints
+  ✓ sales agent → 403 on 7 staff endpoints
+  ✓ Admin (not Super Admin) → 403 on 5 Super Admin endpoints
+  ✓ Admin cannot change LMS settings → 403
+  ✓ Super Admin (own sign-in) reaches the team → 200
+  ✓ learner has no affiliate profile → 403/404
+  ✓ sales agent has no affiliate profile → 403/404
+  ✓ affiliate has no learner portal → 403/404
+  ✓ sales agent can't use the affiliate wallet endpoints → 403
+  ✓ learner cannot post a wallet adjustment → 403
+  ✓ affiliate cannot approve a commission → 403
+  ✓ sales agent cannot approve payouts → 403
+4. Affiliates — 404 on another affiliate's records, forged ids ignored
+  ✓ victim has a link
+  ✓ other affiliate's link → 404
+  ✓ edit other affiliate's link → 404
+  ✓ deactivate other affiliate's link → 404
+  ✓ victim has a commission
+  ✓ other affiliate's commission → 404
+  ✓ other affiliate's commission as a transaction → 404
+  ✓ victim has a referral
+  ✓ other affiliate's referral → 404
+  ✓ victim's wallet id from their own wallet
+  ✓ other affiliate's wallet → 404
+  ✓ forged affiliate_id / user_id on a new link → created for the caller only
+  ✓ forged affiliate_id in the commission list → still own commissions only
+  ✓ forged wallet_id in /api/wallet → own wallet
+5. Payouts — owner only; forged wallet / affiliate / amount fields
+  ✓ victim saves payout details
+  ✓ victim requests a payout of their own
+  ✓ other affiliate's payout → 404
+  ✓ cancel other affiliate's payout → 404
+  ✓ affiliate payout through the sales endpoint → 404
+  ✓ cancel an affiliate payout as a sales agent → 404
+  ✓ victim's payout untouched by the attempts
+  ✓ forged wallet_id / affiliate_id on a payout → drawn on the caller's wallet only
+  ✓ payout amount negative → 422
+  ✓ payout amount zero → 422
+  ✓ payout amount non-numeric → 422
+  ✓ payout amount above the balance → 422
+6. Sales agents — another agent's records → 404; forged sales_agent_id ignored
+  ✓ victim agent creates a lead
+  ✓ other agent's lead → 404
+  ✓ edit other agent's lead → 404
+  ✓ move other agent's lead → 404
+  ✓ mark other agent's lead lost → 404
+  ✓ follow-up on other agent's lead → 404/422
+  ✓ a non-agent order (real ORD id) → 404
+  ✓ mark someone else's order paid → 404
+  ✓ an enrollment that isn't the agent's (real ENR id) → 404
+  ✓ an affiliate commission through the sales endpoint (real COM id) → 404
+  ✓ an affiliate commission as a sales transaction → 404
+  ✓ an affiliate commission through the staff endpoint (agent scope) → 404
+  ✓ the staff commission list is scoped to the agent (no affiliate rows)
+  ✓ forged sales_agent_id on a lead → owned by the caller
+  ✓ forged sales_agent_id in the lead list → own leads only
+  ✓ forged ids in the commission list → own (none)
+  ✓ empty lead → 422
+  ✓ invalid lead → 422
+  ✓ sales payout with a negative amount → 422
+7. Learners — another learner's orders / enrollments / courses → 404; forged student_id ignored
+  ✓ a course only another learner is enrolled in → 404
+  ✓ launch another learner's course → 404
+  ✓ forged student_id on /api/learner/orders → own data only
+  ✓ forged student_id on /api/learner/enrollments → own data only
+  ✗ forged student_id on /api/learner/certificates → own data only 503
+  ✓ forged student_id on /api/learner/activity → own data only
+  ✓ the victim sees their own order (control)
+  ✓ forged ids on a profile update never touch another learner
+8. Loyalty, notifications, support, transactions — owner only
+  ✓ victim has no notifications to probe (skipped)
+  ✓ forged user_id on notifications → own only
+  ✓ empty loyalty redemption → 422
+  ✓ forged user_id on /api/me/loyalty → own account
+  ✓ unknown / foreign redemption → 404
+  ✓ victim opens a support request
+  ✓ another learner's support request → 404
+  ✓ reply on another learner's request → 404
+  ✓ empty support request → 422
+  ✓ learner opening an affiliate's commission as a transaction → 403/404
+9. Admin-side writes validate input (422) and unknown ids (404)
+  ✓ empty student → 422
+  ✓ empty order → 422
+  ✓ empty course → 422
+  ✓ empty enrollment → 422
+  ✓ empty commission rule → 422
+  ✓ empty loyalty reward → 422
+  ✓ unknown students id → 404
+  ✓ unknown orders id → 404
+  ✓ unknown enrollments id → 404
+  ✓ unknown commissions id → 404
+  ✓ unknown payouts id → 404
+  ✓ unknown affiliates id → 404
+  ✓ unknown referrals id → 404
+  ✓ invalid wallet adjustment → 422
+10. Sign-up cap per network (checked directly against the test database)
+  ✓ 4th sign-up in an hour from one network → 429
+  ✓ below the cap, and other networks, are not affected
+11. Reconciliation (read-only) — clean, then detects tampering
+  ✓ reconcile-all: every ledger reconciles
+  ✓ a tampered payment status is reported (exit 1)
+  ✓ a commission moved to the wrong beneficiary is reported (exit 1)
+  ✓ restored: reconciles again
+  ✓ the Reports reconciliation endpoint includes the new checks
+12. Scheduled jobs (CLI only; safe to run repeatedly)
+  ✓ release-commissions.php runs and re-runs cleanly
+  ✓ lms-sync.php runs and re-runs cleanly
+  ✓ notify-due.php runs and re-runs cleanly
+  ✓ expire-loyalty.php runs and re-runs cleanly
+  ✓ job scripts aren't reachable over HTTP
+13. Response headers and error hygiene
+  ✓ API security headers present
+  ✓ unknown route → clean 404 JSON
+  ✓ SQL-looking id → 404, no SQL error
+  ✓ injected sort / direction are ignored (whitelisted)
+  ✓ /api/auth/me exposes no secrets
+114 passed, 1 failed
+FAILED

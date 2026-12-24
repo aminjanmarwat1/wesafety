@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-10",
+  "mode": "Intercepted unauthenticated API; no database or provider",
+  "routes": 14,
+  "results": [
+    {
+      "name": "direct and refresh /login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /secure-admin-login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /student/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /affiliate/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /sales-agent/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /admin/login",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /student/register",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /affiliate/register",
+      "status": "PASS"
+    },
+    {
+      "name": "direct and refresh /reset-password",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthenticated guard /dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthenticated guard /admin/dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthenticated guard /student/dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthenticated guard /affiliate/dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthenticated guard /sales-agent/dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "login rejects empty submission without an authentication write",
+      "status": "PASS"
+    },
+    {
+      "name": "password visibility toggles without submitting",
+      "status": "PASS"
+    },
+    {
+      "name": "remember-me checkbox toggles",
+      "status": "PASS"
+    },
+    {
+      "name": "unavailable recovery dialog opens and closes without sending mail",
+      "status": "PASS"
+    },
+    {
+      "name": "learner registration link and back-forward navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "injected login rejection displays error and does not enter a dashboard",
+      "status": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/notifications/preferences"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/preferences"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/unread-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/learner/profile"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/unread-count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/preferences"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/preferences"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/meta"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/public"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/public"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    }
+  ],
+  "consoleAndPageErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "pass": 20,
+  "fail": 0
+}

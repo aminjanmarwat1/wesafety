@@ -1,0 +1,79 @@
+﻿Super Admin affiliates: list from MySQL
+  ✓ first page shows 10 affiliates
+  ✓ server pagination
+  ✓ real commission card
+  ✓ page 2
+Super Admin affiliates: search, filter, sort
+  ✓ search by email (server)
+  ✓ status filter
+  ✓ sorted by name
+Super Admin affiliates: approve / suspend / activate
+  ✓ approve toast
+  ✓ approved in MySQL
+  ✓ suspended with reason
+  ✓ row shows Suspended
+  ✓ re-activated
+Super Admin affiliates: copy link, details, attributed orders
+  ✓ copied link
+  ✓ links count
+  ✓ attributed orders with referral ids
+Super Admin affiliates: add + edit
+  ✓ created toast
+  ✓ created in MySQL
+  ✓ edit form loaded; code locked
+  ✓ updated toast
+  ✓ edit saved
+Super Admin affiliates: performance + preserved panels
+  ✓ performance from MySQL
+  ✓ commission rules panel still renders (not migrated)
+  ✓ marketing panel is honest: not available yet, no invented assets or download counts
+Super Admin referrals
+  ✓ real referral total
+  ✓ student-to-student mock replaced
+  ✓ converted tab
+  ✓ pending stage buttons
+  ✓ referral details dialog with timeline
+  ✓ rewards tab shows the real referral commissions (Phase 3)
+Admin affiliates list + profile
+  ✓ rows from MySQL
+  ✓ search
+  ✓ profile → attributed orders
+  ✓ commissions tab: real commissions
+  ✓ links tab
+Admin referrals list + review
+  ✓ ?status=pending (sidebar link) works
+  ✓ rejected in MySQL
+  ✓ detail shows rejected
+  ✓ restored → converted
+Affiliate dashboard
+  ✓ real KPIs + commission earned
+Affiliate referral links: create + copy + turn off
+  ✓ link created
+  ✓ copied full URL on this origin
+  ✓ turned off in MySQL
+Affiliate referrals + performance + profile
+  ✓ own referrals, no learner emails
+  ✓ performance renders
+  ✓ profile shows partner code
+Affiliate can't open staff pages
+  ✓ /affiliates → redirected (/affiliate/dashboard)
+  ✓ /admin/affiliates → redirected (/affiliate/dashboard)
+  ✓ /admin/referrals → redirected (/affiliate/dashboard)
+Learner: referral link → click recorded → sign-up attributed
+  ✓ click recorded
+  ✓ HttpOnly visitor cookie
+  ✓ referral card (no discount claim)
+  ✓ learner attributed to the link
+Create order: attribution is read-only and kept on the order
+  ✓ picker shows the referral
+  ✓ attributed affiliate shown read-only
+  ✓ source locked to Affiliate
+  ✓ order attributed in MySQL
+Affiliate application page
+  ✓ client validation
+  ✓ pending application in MySQL
+  ✓ no horizontal overflow on mobile
+page errors: none
+api 5xx: none
+  ✓ no page errors / server errors
+60 passed, 0 failed

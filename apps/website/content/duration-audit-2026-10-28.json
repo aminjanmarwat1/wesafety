@@ -1,0 +1,245 @@
+{
+  "rule": "TST: exact whole 8-hour days only; otherwise retain hours. Selected international partners: published teaching days or explicitly planned teaching-day schedule. TQT, independent study and assessment are not used as taught-day counts.",
+  "references": [
+    "https://www.nebosh.org.uk/qualifications/international-general-certificate/",
+    "https://www.nebosh.org.uk/qualifications/nebosh-hse-certificate-in-process-safety-management/",
+    "https://iosh.com/media/wagdf4t5/awarding-organisation-level-3-handbook.pdf",
+    "https://iosh.com/qualifications-and-courses/qualifications/iosh-diploma",
+    "https://www.isepglobal.org/learn/courses/foundation-certificate-in-sustainability-and-environmental-management/",
+    "https://www.isepglobal.org/learn/courses/certificate-in-sustainability-and-environmental-management/",
+    "https://www.globalwindsafety.org/standards/basic-safety-training-standard"
+  ],
+  "courses": [
+    {
+      "id": "global-1",
+      "title": "NEBOSH Health and Safety at Work Award (HSA)",
+      "original": "3 days",
+      "display": "3 days",
+      "basis": "published"
+    },
+    {
+      "id": "global-2",
+      "title": "NEBOSH HSE Introduction to Incident Investigation (INV)",
+      "original": "10 notional learning hours",
+      "display": "1 day",
+      "basis": "teaching plan; 6 taught hours plus reading and assessment"
+    },
+    {
+      "id": "global-5",
+      "title": "NEBOSH International General Certificate in Occupational Health and Safety (GIC)",
+      "original": "112 notional learning hours",
+      "display": "10 days",
+      "basis": "NEBOSH intensive option; 63 taught hours plus study and assessment"
+    },
+    {
+      "id": "global-7",
+      "title": "NEBOSH HSE Certificate in Process Safety Management (PSM)",
+      "original": "49.5 notional learning hours",
+      "display": "4 days",
+      "basis": "teaching plan; minimum 28 taught hours"
+    },
+    {
+      "id": "global-8",
+      "title": "NEBOSH Certificate in Fire Safety (FSC)",
+      "original": "56 notional learning hours",
+      "display": "4 days",
+      "basis": "teaching plan; minimum 28 taught hours"
+    },
+    {
+      "id": "global-9",
+      "title": "NEBOSH HSE Certificate in Health and Safety Leadership Excellence (HSL)",
+      "original": "1 day",
+      "display": "1 day",
+      "basis": "published"
+    },
+    {
+      "id": "global-10",
+      "title": "NEBOSH Level 6 International Diploma for Occupational Health and Safety Management Professionals (DI)",
+      "original": "409 notional learning hours",
+      "display": "25 days · planned",
+      "basis": "planned; minimum 185 taught hours; independent study and assessment separate"
+    },
+    {
+      "id": "global-11",
+      "title": "NEBOSH Environmental Management Certificate (EMC)",
+      "original": "67 notional learning hours",
+      "display": "5 days",
+      "basis": "teaching plan; minimum 34 taught hours"
+    },
+    {
+      "id": "global-20",
+      "title": "IOSH Managing safely",
+      "original": "3 days",
+      "display": "3 days",
+      "basis": "published IOSH full course"
+    },
+    {
+      "id": "global-25",
+      "title": "Exemplar Global ISO 9001:2026 Quality Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-26",
+      "title": "Exemplar Global ISO 45001:2018 Occupational Health and Safety Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-27",
+      "title": "Exemplar Global ISO 14001:2026 Environmental Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-29",
+      "title": "Exemplar Global ISO/IEC 27001:2022 Information Security Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-33",
+      "title": "Exemplar Global ISO/IEC 20000-1:2018 Information Technology Service Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-34",
+      "title": "Exemplar Global ISO 22301:2019 Business Continuity Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-41",
+      "title": "CQI & IRCA ISO 45001:2018 Occupational Health and Safety Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-42",
+      "title": "CQI & IRCA ISO 14001:2026 Environmental Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-43",
+      "title": "CQI & IRCA ISO 9001:2026 Quality Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-44",
+      "title": "CQI & IRCA ISO 22000:2018 Food Safety Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-45",
+      "title": "CQI & IRCA ISO/IEC 27001:2022 Information Security Management System Lead Auditor",
+      "original": "5 days",
+      "display": "5 days",
+      "basis": "existing TST course listing supplied in price list; approved intake scope to be confirmed"
+    },
+    {
+      "id": "global-55",
+      "title": "GWO Basic Safety Training for Offshore",
+      "original": "5 modules; timetable confirmed",
+      "display": "5 days",
+      "basis": "planned; BST V20 five-module initial training total 36 h 10 min"
+    },
+    {
+      "id": "global-56",
+      "title": "GWO Basic Safety Training for Onshore",
+      "original": "4 modules; timetable confirmed",
+      "display": "4 days",
+      "basis": "planned; BST V20 four-module initial training total 28 h 20 min"
+    },
+    {
+      "id": "global-57",
+      "title": "GWO Sea Survival",
+      "original": "7 h 25 min contact time",
+      "display": "1 day",
+      "basis": "planned; BST V20 initial Sea Survival 7 h 25 min"
+    },
+    {
+      "id": "global-114",
+      "title": "ECSI Standard First Aid, CPR, and AED",
+      "original": "Approximately 4–8 hours",
+      "display": "1 day · planned",
+      "basis": "proposed delivery plan; original programme estimate 4–8 hours; Education Center confirmation required"
+    },
+    {
+      "id": "global-115",
+      "title": "ECSI Advanced First Aid, CPR, and AED",
+      "original": "Approximately 36–40 hours",
+      "display": "5 days · planned",
+      "basis": "proposed delivery plan; original programme estimate 36–40 hours; Education Center confirmation required"
+    },
+    {
+      "id": "global-116",
+      "title": "ECSI Basic Life Support (BLS) for the Health Care Provider CPR (Professional)",
+      "original": "Approximately 4–5 hours",
+      "display": "1 day · planned",
+      "basis": "proposed delivery plan; original programme estimate 4–5 hours; Education Center confirmation required"
+    },
+    {
+      "id": "global-iosh-certificate-3",
+      "title": "IOSH Level 3 Certificate in Occupational Safety and Health Principles and Practice",
+      "original": "122 TQT hours",
+      "display": "10 days",
+      "basis": "planned; 80 guided learning hours; total qualification time 122 hours"
+    },
+    {
+      "id": "global-iosh-diploma-6",
+      "title": "IOSH Level 6 Diploma in Occupational Safety and Health Leadership and Management",
+      "original": "380 TQT hours",
+      "display": "20 days · planned",
+      "basis": "planned; 155 guided learning hours; total qualification time 380 hours; calendar longer"
+    },
+    {
+      "id": "global-isep-foundation",
+      "title": "ISEP Foundation Certificate in Sustainability and Environmental Management",
+      "original": "40 guided learning hours",
+      "display": "5 days",
+      "basis": "published; 40 guided learning hours"
+    },
+    {
+      "id": "global-isep-certificate",
+      "title": "ISEP Certificate in Sustainability and Environmental Management",
+      "original": "120 guided learning hours",
+      "display": "15 days",
+      "basis": "published; 120 guided learning hours"
+    },
+    {
+      "id": "global-isep-managers",
+      "title": "ISEP Environmental Sustainability Skills for Managers",
+      "original": "14 guided learning hours",
+      "display": "2 days",
+      "basis": "published specification; 14 guided learning hours"
+    },
+    {
+      "id": "global-exemplar-27701",
+      "title": "Exemplar Global ISO/IEC 27701:2025 Privacy Information Management System Lead Auditor",
+      "original": "Schedule agreed with TST",
+      "display": "5 days · planned",
+      "basis": "proposed TST plan; no universal five-day scheme duration verified; confirm registered course"
+    },
+    {
+      "id": "global-exemplar-42001",
+      "title": "Exemplar Global ISO/IEC 42001:2023 Artificial Intelligence Management System Lead Auditor",
+      "original": "Schedule agreed with TST",
+      "display": "5 days · planned",
+      "basis": "proposed TST plan; no universal five-day scheme duration verified; confirm registered course"
+    }
+  ]
+}

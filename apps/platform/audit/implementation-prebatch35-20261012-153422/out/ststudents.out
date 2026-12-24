@@ -1,0 +1,86 @@
+﻿Super Admin: All Students from the database
+  ✓ KPI shows 46 students
+  ✓ first page has 10 rows
+  ✓ server pagination footer
+  ✓ columns
+Super Admin: search, filters, sort, pagination
+  ✓ search by name (server)
+  ✓ search by learner number
+  ✓ status filter
+  ✓ group filter
+  ✓ sort by name (server)
+  ✓ next page
+Super Admin: quick preview drawer
+  ✓ drawer shows API detail + activity
+Super Admin: Add Student — validation + create
+  ✓ client validation
+  ✓ server duplicate email shown on the field
+  ✓ created STU-10483
+  ✓ profile shows saved data
+  ✓ row exists in MySQL
+  ✓ enrollment saved
+Super Admin: Edit + status
+  ✓ form prefilled, learner number locked
+  ✓ saved
+  ✓ suspended
+  ✓ login account suspended too
+  ✗ FAILED: locator.click: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for getByRole('button', { name: /Reactivate Student/ })[22m
+      [2m    - locator resolved to <button data-tsd-source="/src/routes/_shell.students.$id.tsx:165:13" class="relative inline-flex items-center justify-center whitespace-nowrap font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/25 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-border bg-card text-foreground hover:border-border-strong hover:bg-surface …>…</button>[22m
+      [2m  - attempting click action[22m
+      [2m    2 × waiting for element to be visible, enabled and stable[22m
+      [2m      - element is visible, enabled and stable[22m
+      [2m      - scrolling into view if needed[22m
+      [2m      - done scrolling[22m
+      [2m      - <div data-description="" class="group-[.toast]:text-muted-foreground">Student Noor Fatima (STU-10483) has been updated.</div> from <section tabindex="-1" aria-live="polite" aria-atomic="false" aria-relevant="additions text" aria-label="Notifications alt+T">…</section> subtree intercepts pointer events[22m
+      [2m    - retrying click action[22m
+      [2m    - waiting 20ms[22m
+      [2m    2 × waiting for element to be visible, enabled and stable[22m
+      [2m      - element is visible, enabled and stable[22m
+      [2m      - scrolling into view if needed[22m
+      [2m      - done scrolling[22m
+      [2m      - <div data-description="" class="group-[.toast]:text-muted-foreground">Student Noor Fatima (STU-10483) has been updated.</div> from <section tabindex="-1" aria-live="polite" aria-atomic="false" aria-relevant="additions text" aria-label="Notifications alt+T">…</section> subtree intercepts pointer events[22m
+      [2m    - retrying click action[22m
+      [2m      - waiting 100ms[22m
+      [2m    58 × waiting for element to be visible, enabled and stable[22m
+      [2m       - element is visible, enabled and stable[22m
+      [2m       - scrolling into view if needed[22m
+      [2m       - done scrolling[22m
+      [2m       - <div data-description="" class="group-[.toast]:text-muted-foreground">Student Noor Fatima (STU-10483) has been updated.</div> from <section tabindex="-1" aria-live="polite" aria-atomic="false" aria-relevant="additions text" aria-label="Notifications alt+T">…</section> subtree intercepts pointer events[22m
+      [2m     - retrying click action[22m
+      [2m       - waiting 500ms[22m
+      
+Super Admin: Student Groups
+  ✓ duplicate group name rejected by API
+  ✓ group created
+  ✓ student added to group
+  ✓ membership removed in MySQL
+Super Admin: Import — server preview + import
+  ✓ preview with valid / duplicate / invalid rows
+  ✓ preview saved nothing
+  ✓ 7 students imported into MySQL
+Super Admin: archive from the table
+  ✓ confirmation explains archive
+  ✓ archived student gone from list
+  ✓ soft-deleted, row kept
+Admin: students list, filters, profile, enroll
+  ✓ list from API
+  ✓ search
+  ✓ pending filter
+  ✓ profile + learning summary
+  ✓ enrollment in MySQL
+  ✓ groups page from API
+  ✓ admin import preview from server
+Permission-based UI (Admin/Manager)
+  ✓ Add student hidden without students.create
+  ✓ Import hidden without students.import
+  ✓ Delete hidden without students.delete
+  ✓ API refuses the hidden action too
+  ✓ admin permissions restored
+Session expiry on the Students page
+  ✓ expired session → /login with message
+Mobile layout
+  ✓ no horizontal page overflow at 390px
+  ✓ no page errors
+46 passed, 1 failed

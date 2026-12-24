@@ -1,0 +1,3990 @@
+{
+  "captured": "2026-10-11T19:11:57.496Z",
+  "head": "654725a5df9393cfcef7e4c37a3efdddaf2fb781",
+  "branch": "main",
+  "status": " M api/.env.example\n M api/README.md\n M api/app/Controllers/AuthController.php\n M api/app/Middleware/AuthMiddleware.php\n M api/app/Models/User.php\n M api/app/Services/AccountService.php\n M api/app/Services/AffiliateService.php\n M api/app/Services/AuthService.php\n M api/app/Services/LearnerPortalService.php\n M api/app/Services/Lms/LmsException.php\n M api/app/Services/Lms/LmsHttp.php\n M api/app/Services/Lms/LmsProvider.php\n M api/app/Services/Lms/MockLmsProvider.php\n M api/app/Services/LmsIntegrationService.php\n M api/app/Services/NotificationService.php\n M api/app/Services/OrderService.php\n M api/app/Services/PlatformSettingsService.php\n M api/app/Services/SalesOrderService.php\n M api/bootstrap.php\n M api/config/app.php\n M api/database/migrate.php\n M api/database/seeds/DatabaseSeeder.php\n M api/deploy/README.md\n M api/deploy/crontab.txt\n M api/deploy/register-windows-tasks.ps1\n M api/routes/api.php\n M package.json\n M src/api/auth.ts\n M src/api/client.ts\n M src/api/lms.ts\n M src/api/sales.ts\n M src/api/settings.ts\n M src/components/account/AccountSecurity.tsx\n M src/components/activity/ActivityFilters.tsx\n M src/components/activity/ActivityTimeline.tsx\n M src/components/admin/dashboard/AdminKpiCard.tsx\n M src/components/admin/lms/LmsIntegrationPage.tsx\n M src/components/admin/lms/LmsSyncCard.tsx\n M src/components/admin/lms/lmsMeta.ts\n M src/components/admin/notifications/NotificationBell.tsx\n M src/components/admin/notifications/NotificationCenterPage.tsx\n M src/components/admin/notifications/NotificationDrawer.tsx\n M src/components/admin/profile/ProfilePage.tsx\n M src/components/admin/profile/SecuritySection.tsx\n M src/components/admin/reports/ReportsOverview.tsx\n M src/components/admin/settings/NotificationSettings.tsx\n M src/components/admin/settings/PersonalSettings.tsx\n M src/components/admin/settings/ProgrammeSettings.tsx\n M src/components/admin/students/StudentForm.tsx\n M src/components/affiliate/dashboard/AffiliateDashboardPage.tsx\n M src/components/affiliate/settings/SettingsSections.tsx\n M src/components/auth/SecureAdminLogin.tsx\n M src/components/auth/common/CommonLoginForm.tsx\n M src/components/auth/student/StudentRegisterForm.tsx\n M src/components/common/DataTable.tsx\n M src/components/common/StatCard.tsx\n M src/components/courses/CourseForm.tsx\n M src/components/layout/Header.tsx\n M src/components/quick-actions/QuickActionActivity.tsx\n M src/components/sales-agent/customers/CustomerActions.tsx\n M src/components/sales-agent/customers/customerMeta.ts\n M src/components/sales-agent/enrollments/EnrollmentDrawer.tsx\n M src/components/sales-agent/enrollments/EnrollmentProgress.tsx\n M src/components/sales-agent/enrollments/enrollmentMeta.ts\n M src/components/sales-agent/orders/CreateOrderDrawer.tsx\n M src/components/sales-agent/profile/ProfileSecurity.tsx\n M src/components/sales-agent/settings/SettingsPage.tsx\n M src/components/sales-agent/useSalesPreferences.ts\n M src/components/student/StudentShell.tsx\n M src/components/student/certificates/CertificatesPage.tsx\n M src/components/student/courses/MyCoursesPage.tsx\n M src/components/student/dashboard/StudentDashboardPage.tsx\n M src/components/student/payments/StudentPaymentsPage.tsx\n M src/components/student/settings/StudentSettingsPage.tsx\n M src/components/students/StudentForm.tsx\n M src/components/super-admin/settings/PlatformSettingsForms.tsx\n M src/components/super-admin/team/MemberFormSheet.tsx\n M src/config/affiliateNavigation.ts\n M src/config/navigation.ts\n M src/config/salesAgentNavigation.ts\n M src/config/studentNavigation.ts\n M src/hooks/useLms.ts\n M src/hooks/useQuickActionPrefs.ts\n M src/hooks/useStudentPortal.ts\n M src/lib/format.ts\n M src/lib/portalAuth.ts\n M src/lib/studentAuth.ts\n M src/lib/superAdminAuth.ts\n M src/routeTree.gen.ts\n M src/routes/__root.tsx\n M src/routes/_shell.affiliates.index.tsx\n M src/routes/_shell.announcements.index.tsx\n M src/routes/_shell.audit-logs.index.tsx\n M src/routes/_shell.dashboard.index.tsx\n M src/routes/_shell.enrollments.index.tsx\n M src/routes/_shell.loyalty.points.index.tsx\n M src/routes/_shell.loyalty.redemptions.index.tsx\n M src/routes/_shell.notifications.index.tsx\n M src/routes/_shell.payouts.index.tsx\n M src/routes/_shell.referrals.index.tsx\n M src/routes/_shell.settings.index.tsx\n M src/routes/_shell.wallets.index.tsx\n M src/routes/admin._shell.affiliates.materials.tsx\n M src/routes/admin._shell.announcements.index.tsx\n M src/routes/affiliate._shell.campaigns.$id.tsx\n M src/routes/affiliate._shell.campaigns.index.tsx\n M src/services/adminProfileApi.ts\n M src/services/adminSettingsApi.ts\n M vite.config.ts\n?? DASHBOARD_STATIC_AUDIT_REPORT.md\n?? api/app/Controllers/AnnouncementController.php\n?? api/app/Controllers/CampaignController.php\n?? api/app/Controllers/MailController.php\n?? api/app/Controllers/MaterialController.php\n?? api/app/Controllers/MfaController.php\n?? api/app/Helpers/FreshResetGuard.php\n?? api/app/Services/AnnouncementService.php\n?? api/app/Services/CampaignService.php\n?? api/app/Services/Mail/\n?? api/app/Services/MaintenanceMode.php\n?? api/app/Services/MaterialService.php\n?? api/app/Services/MfaCrypto.php\n?? api/app/Services/MfaService.php\n?? api/app/Services/PasswordResetService.php\n?? api/database/audit-readonly.php\n?? api/database/mail-readiness.php\n?? api/database/migrations/021_mail.sql\n?? api/database/migrations/022_lms_unknown_status.sql\n?? api/database/migrations/023_announcements.sql\n?? api/database/migrations/024_affiliate_campaigns.sql\n?? api/database/migrations/025_marketing_materials.sql\n?? api/database/migrations/026_user_mfa.sql\n?? api/database/migrations/027_notification_email_events.sql\n?? api/database/schedule-notifications.php\n?? api/database/send-mail.php\n?? api/lib/\n?? api/storage/materials/\n?? audit/\n?? src/api/announcements.ts\n?? src/api/campaigns.ts\n?? src/api/mail.ts\n?? src/api/materials.ts\n?? src/api/mfa.ts\n?? src/components/account/MfaSettings.tsx\n?? src/components/affiliate/campaigns/\n?? src/components/announcements/\n?? src/components/auth/ForgotPasswordDialog.tsx\n?? src/components/auth/MaintenanceBoundary.tsx\n?? src/components/auth/ResetPasswordPage.tsx\n?? src/components/materials/\n?? src/components/super-admin/settings/MailSettingsPanel.tsx\n?? src/hooks/useMail.ts\n?? src/routes/_shell.materials.tsx\n?? src/routes/affiliate._shell.announcements.tsx\n?? src/routes/affiliate._shell.materials.tsx\n?? src/routes/reset-password.tsx\n?? src/routes/sales-agent._shell.announcements.tsx\n?? src/routes/student._shell.announcements.tsx\n?? tests/\n",
+  "source": [
+    {
+      "file": "api/app/Controllers/AnnouncementController.php",
+      "sha256": "9c69a6c0d00f9ddcc1d1afd12ce923bb77968259592f0dfc1fad8145aa6a07cb"
+    },
+    {
+      "file": "api/app/Controllers/CampaignController.php",
+      "sha256": "a891fbda1c4962ab31902536b9e0265180a87f0b3793427a9a2e9ba67aeeb32f"
+    },
+    {
+      "file": "api/app/Controllers/MailController.php",
+      "sha256": "d418dcd9097d24adacf2da1ad639f730d4af183a77c6685c7572136b48c2b374"
+    },
+    {
+      "file": "api/app/Controllers/MaterialController.php",
+      "sha256": "349c8e504d72e80820ada23d729bed07fdb34fea5033b546e7c27f255cfbdcdf"
+    },
+    {
+      "file": "api/app/Controllers/MfaController.php",
+      "sha256": "2d6fa7d093c2e727f5a966bf526ff476dc149ff432afceafeb85cf4b70ac968c"
+    },
+    {
+      "file": "api/app/Helpers/FreshResetGuard.php",
+      "sha256": "2e30b2d953df8f2195acc2cfbd9bb55186b1ceccb4fe49d1bf7fb42650f64cac"
+    },
+    {
+      "file": "api/app/Services/AnnouncementService.php",
+      "sha256": "a5e989f511d326b034ae7fbb713f2ed90e9220546b0d38560741c466f0bd2db3"
+    },
+    {
+      "file": "api/app/Services/CampaignService.php",
+      "sha256": "cefc490f433f6f63d71df45fedb78e395d98951c222521056f5c5a02be982e29"
+    },
+    {
+      "file": "api/app/Services/Mail/EmailNotifier.php",
+      "sha256": "b185f07c217b1d37bbdcbfe5a1938bbeed190794f035de553319b4964c07a0a8"
+    },
+    {
+      "file": "api/app/Services/Mail/MailCrypto.php",
+      "sha256": "8477c56304c0d318bb0f4c741858d8144001c97b99847d487263939f147fcc3e"
+    },
+    {
+      "file": "api/app/Services/Mail/MailOutbox.php",
+      "sha256": "fe5ca176459ae6aa7b88860851cd2d554208928c949a429adeae35f796678cf3"
+    },
+    {
+      "file": "api/app/Services/Mail/MailSettingsService.php",
+      "sha256": "5b5ba8ffefa71c229bda5b621c7370b04e7c95e59d5e2e54b04adbe81c77b7e8"
+    },
+    {
+      "file": "api/app/Services/Mail/MailTemplates.php",
+      "sha256": "9fceeb7966b831f5222c0764c6cef62dbc70bf7b391fce20c3e9013611d76169"
+    },
+    {
+      "file": "api/app/Services/Mail/MailTransport.php",
+      "sha256": "456227c919f6572bd84da1998087f6f69207c0f09666bd7e5d97b51ecbafe721"
+    },
+    {
+      "file": "api/app/Services/Mail/NotificationEmailSchedule.php",
+      "sha256": "8546462a89dda1cf26b715daf1f35c9045f6dd3ecbbe6dea212d13c56728330c"
+    },
+    {
+      "file": "api/app/Services/Mail/NotificationSchedulePolicy.php",
+      "sha256": "116bf415a02f200ba43a8a739668b84bb944b3c32187738d7fae6c778e5529a7"
+    },
+    {
+      "file": "api/app/Services/Mail/SmtpTransport.php",
+      "sha256": "228c18749335afb31a65c888620423a130355d9978d38dc37fc24460dc49a4eb"
+    },
+    {
+      "file": "api/app/Services/Mail/TrackedSmtp.php",
+      "sha256": "ba87959e914da8cdc61207b62badb32b4ab455e320b68ce7986c64d3b0332656"
+    },
+    {
+      "file": "api/app/Services/MaintenanceMode.php",
+      "sha256": "c1beddffb0fde9bc1998e9f453ebbe41d659d2d28360a234c6c66feaab6f599f"
+    },
+    {
+      "file": "api/app/Services/MaterialService.php",
+      "sha256": "abec7f5c5acf6cd5e26a3b47aee858051d0cba11c2b393027b06a72e5b3d2f83"
+    },
+    {
+      "file": "api/app/Services/MfaCrypto.php",
+      "sha256": "562ab903f22d2f31269245c42881a234ff1afc1d19deab7891a1982a6f714205"
+    },
+    {
+      "file": "api/app/Services/MfaService.php",
+      "sha256": "9e395227959c34081af1c5d636c8dfa6d45daefba226562bdd8f41f12fa357c0"
+    },
+    {
+      "file": "api/app/Services/PasswordResetService.php",
+      "sha256": "b33064560f42878a8d66ac958f0808964931f303fccca377ecba6c1c3e8fac06"
+    },
+    {
+      "file": "api/database/audit-readonly.php",
+      "sha256": "dfe2b39719fca001a8105efac9cccf1cf0c2ae1bdab2ee91ce9cde100eff3336"
+    },
+    {
+      "file": "api/database/mail-readiness.php",
+      "sha256": "f381a64b311a2148e0353f86ea7cec7bca71e940daff9ecec49d6ee78964d4e4"
+    },
+    {
+      "file": "api/database/migrations/021_mail.sql",
+      "sha256": "4c8263284b3d13629580ce346795bc849a1eff9eaba42b76e8e82bde0962fc33"
+    },
+    {
+      "file": "api/database/migrations/022_lms_unknown_status.sql",
+      "sha256": "cd091c557b901112d35b92bba29133cea61537bc2abe3e7fc81a923673b532db"
+    },
+    {
+      "file": "api/database/migrations/023_announcements.sql",
+      "sha256": "6d69df4059351950d9c4a370694ba6269d0103f932505d5a4b8df2a6ccc8848c"
+    },
+    {
+      "file": "api/database/migrations/024_affiliate_campaigns.sql",
+      "sha256": "c0eda0cfadcc964c0b2e28974b905048b78bf3dc4da1dabf226c7ceffa28cecd"
+    },
+    {
+      "file": "api/database/migrations/025_marketing_materials.sql",
+      "sha256": "0eb80181f8bdfd748920b0fa41dbdc6560bc7d41264e9fa06a2a199b6c43a377"
+    },
+    {
+      "file": "api/database/migrations/026_user_mfa.sql",
+      "sha256": "d6dfbc96ac16360da6656957e2ecc92904007827607e419c2fa36f89154a4cf3"
+    },
+    {
+      "file": "api/database/migrations/027_notification_email_events.sql",
+      "sha256": "ea5750f45db91e4294c516423e7febaeb08c4bee87cabf76774f992eb3d97b53"
+    },
+    {
+      "file": "api/database/schedule-notifications.php",
+      "sha256": "d27b8ebb5450fe49dab22cb6d77c1bb4200f951d63d41e5f7373d245724f49d5"
+    },
+    {
+      "file": "api/database/send-mail.php",
+      "sha256": "63158300ddcc86ce63fd5798fd616eea9102ec43ee8452189da730017eafd2ae"
+    },
+    {
+      "file": "api/lib/PHPMailer/src/Exception.php",
+      "sha256": "eeee4055f266e8370208f8cb6102f5fbf9085a1655ac2b89762ba6123289d580"
+    },
+    {
+      "file": "api/lib/PHPMailer/src/PHPMailer.php",
+      "sha256": "d2c9d0a0b06d00d472a6d238b4dcdd2d5fc9fac66ec73405db5a7a12d5e551c2"
+    },
+    {
+      "file": "api/lib/PHPMailer/src/SMTP.php",
+      "sha256": "7b9d165c897518947bfcfb6436544c0b28cbf6b59ce4e32e1799b8e3b89bd421"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/Algorithm.php",
+      "sha256": "0a696e1cbf0607ab04fc12e912867df2c245ac5ff0332d4bebc28457da5d84fb"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/Providers/Qr/IQRCodeProvider.php",
+      "sha256": "122522334bed542431a2cc0263c6a6b68d1496600d90b0514e00ee184c4a95f3"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/Providers/Rng/CSRNGProvider.php",
+      "sha256": "aeecfb2b86bdd398dc5f3edf313f53e2aed0a0a03ac29f96a7a315940fdc69a8"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/Providers/Rng/IRNGProvider.php",
+      "sha256": "716ddeffa1feaa26d7d4141b6e64389770337e4eb182c72fb59b78f1c7b486e8"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/Providers/Time/ITimeProvider.php",
+      "sha256": "f94374daa6b3fa3a23814538d7d59505777a20fe07cd7579fe93207b65db894a"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/Providers/Time/LocalMachineTimeProvider.php",
+      "sha256": "7d0b5b0186e47902b6de88371a8aee9b1c52633fcff81da8ad64ab9351f67c34"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/TwoFactorAuth.php",
+      "sha256": "c8d951c900fd26f7f923bc467b1cc5a6f83e227d6a5e9404d33e8e9023318c23"
+    },
+    {
+      "file": "api/lib/TwoFactorAuth/lib/TwoFactorAuthException.php",
+      "sha256": "13f60c2bdb2703df421fa5533863fb0cb63ca624f216fbeb1a4144dd2eaa6c2f"
+    },
+    {
+      "file": "src/api/announcements.ts",
+      "sha256": "cf75870e6bf5d27692cdfacdf839dc907e3e40acdd82b097e6dc0312d42f62f8"
+    },
+    {
+      "file": "src/api/campaigns.ts",
+      "sha256": "d827dce97b630fc2c50fe0801f0011c19db16cab786a8c723b0696592717bc5f"
+    },
+    {
+      "file": "src/api/mail.ts",
+      "sha256": "ee2192115072c6844218f224e1e1486e22df546bf84709259060ac241f6254d0"
+    },
+    {
+      "file": "src/api/materials.ts",
+      "sha256": "a413b2b04eb76d883ae4353c6dd56080d4b6b520e4f387c05d1c31635f91a2da"
+    },
+    {
+      "file": "src/api/mfa.ts",
+      "sha256": "4ed67f25a7abdd420516b403953cdbce014a802a73f56108f269285cd47f03b0"
+    },
+    {
+      "file": "src/components/account/MfaSettings.tsx",
+      "sha256": "a2e8ed2a6544a3beea079aea5f5d089bc7ee4a67554ef9cccdc21ef2b4e0cec7"
+    },
+    {
+      "file": "src/components/affiliate/campaigns/CampaignsPage.tsx",
+      "sha256": "e2204d722aecdba075ad08e4f6781405cbeb6ef44e51029edc75b437b3f3fcd1"
+    },
+    {
+      "file": "src/components/announcements/AnnouncementsPage.tsx",
+      "sha256": "6999a4b4bf90010fff3d50b178fb90134e75040294f00646f501522d02fbd6f9"
+    },
+    {
+      "file": "src/components/auth/ForgotPasswordDialog.tsx",
+      "sha256": "02b3d61d27c01478d24d960fc49f5a7cb292cc664ed5adfd4517eefcd7b3550e"
+    },
+    {
+      "file": "src/components/auth/MaintenanceBoundary.tsx",
+      "sha256": "b5418b80550fa52a8fba60600f6b573fb845d7e5a6001c90b4f28e086f39a614"
+    },
+    {
+      "file": "src/components/auth/ResetPasswordPage.tsx",
+      "sha256": "ea6c3d556ec9c38df6d1fc4a93b1dba6aae77fc0384fdfcd5897fb509fb210de"
+    },
+    {
+      "file": "src/components/materials/MaterialsPage.tsx",
+      "sha256": "3d708c695a0996b28848623a8a1044d2949238328aaf392d96cc1974ee6fd13d"
+    },
+    {
+      "file": "src/components/super-admin/settings/MailSettingsPanel.tsx",
+      "sha256": "b9d76b62a068bdedbe075dca7b2842f0cc10bc72b6b93e5c061a06d4cb8b7261"
+    },
+    {
+      "file": "src/hooks/useMail.ts",
+      "sha256": "782eafad94d2d6349c81e15d18e66c7af04215fb8d7fa1ad02a3d20f6490fc70"
+    },
+    {
+      "file": "src/routes/_shell.materials.tsx",
+      "sha256": "a1e04e266d4727b60d81e0737a291fa175c913ad002aebb75ed34058fa1053c9"
+    },
+    {
+      "file": "src/routes/affiliate._shell.announcements.tsx",
+      "sha256": "dd334d607dab6f3737e77209dc7e3477fd0702f3863b98aec038c2fc6ba5fe4e"
+    },
+    {
+      "file": "src/routes/affiliate._shell.materials.tsx",
+      "sha256": "b33a4723417d2fe22e72168dd76d1767551d80aa18b0e257f237fc12f9da219e"
+    },
+    {
+      "file": "src/routes/reset-password.tsx",
+      "sha256": "074c0ec7c6142fa51662e37ba42a2adc2c7f057029c3e20431b97dc96115e08d"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.announcements.tsx",
+      "sha256": "ec5b4998c3a43dc3f3f5ffa369915d9efc5ddc619e684a2e30b09cc6ab12281d"
+    },
+    {
+      "file": "src/routes/student._shell.announcements.tsx",
+      "sha256": "713c54e060f09303ba469f5aea09ea75defa91926cbe1dd288fecc48e8acd3d3"
+    },
+    {
+      "file": "tests/admin-ui-regressions.test.cjs",
+      "sha256": "01770720c215fed5273384ef1146e3634ad5677dfb5f360c96a27c404f479dae"
+    },
+    {
+      "file": "tests/compare-eslint.cjs",
+      "sha256": "011f1986987eccc1f129406a840d0e44f63529f0ab8f6deb886bfba9524773fc"
+    },
+    {
+      "file": "tests/dashboard-regressions.test.cjs",
+      "sha256": "57e824cae1920a4054cdaa8d5a31e944c7569bb032fc6ec1d62b5d41a35e7050"
+    },
+    {
+      "file": "tests/data-table-mode.test.cjs",
+      "sha256": "ccdf4c4b9cb6c0ed32ee8688ff58845cf973162fd1da4b7c1070d3b8a04acd07"
+    },
+    {
+      "file": "tests/fresh-reset-guard.test.cjs",
+      "sha256": "e8543c1bc671f9c6e3de5668ffefbf9f049cbe1b1fb9dd14ea827f16bbe4f815"
+    },
+    {
+      "file": "tests/fresh-reset-guard.test.php",
+      "sha256": "f7329361fe21dab71d0e8a1ec4b879e4f0db1de65f797bcd540c9607eb07a039"
+    },
+    {
+      "file": "tests/learner-certificate-authority.test.cjs",
+      "sha256": "f09113d3314bc0dda14d9b95f7ac570f5e1a16332254f835e3617e364171b8f7"
+    },
+    {
+      "file": "tests/learner-certificate-authority.test.php",
+      "sha256": "44789578c84fc1ad0e6c2138cadaf7b706566e9dff9b214b0d369f1547b82ade"
+    },
+    {
+      "file": "tests/lms-http-fixture.php",
+      "sha256": "2f91062384bc081d4d40e7fbea9239f15f62538adbc4af73b9db9ac1f2ef7fbd"
+    },
+    {
+      "file": "tests/lms-http.test.cjs",
+      "sha256": "3761c4dd0b057f6f89958b726a75339b95038908dd84c6c8c5e77c3101722f04"
+    },
+    {
+      "file": "tests/lms-reconcile.test.cjs",
+      "sha256": "7f8364f5d30812eb02c2b53cc4b467cbb998901e5da773f566ff69e6c6ba2591"
+    },
+    {
+      "file": "tests/lms-reconcile.test.php",
+      "sha256": "82efc12bc25728d6d85bd36ab8c57e196b16b1e8c80b0fae9a2202dceb8d68b7"
+    },
+    {
+      "file": "tests/mail-audit.test.cjs",
+      "sha256": "f7ff8ac76c02dcd7a8ca7891f72acd84adb10087ad930f51971ba0fb649d7f88"
+    },
+    {
+      "file": "tests/mail-audit.test.php",
+      "sha256": "191e6281a5b70b2cee7b8ee8fcca49f7fa810aad8e89601fb06d20f9caca48c9"
+    },
+    {
+      "file": "tests/mail-hardening.test.php",
+      "sha256": "69c074c8b3e05a7bafe5baa629a732a614785682ae256f17ad4411dee4ef8bc9"
+    },
+    {
+      "file": "tests/mail-smtp.test.cjs",
+      "sha256": "79f049141e12880a45a2c2b49d31faf6a67f889b23e9a2761f3a676bb163dc3e"
+    },
+    {
+      "file": "tests/maintenance-policy.test.cjs",
+      "sha256": "e16779344f90b90053978cb37f0f837403302042e103d77bc33b306d1175590d"
+    },
+    {
+      "file": "tests/maintenance-policy.test.php",
+      "sha256": "92689e4f935496e1b514a2c3c75ff107cfa20578f9bdb0f2bbdf80d63259a99d"
+    },
+    {
+      "file": "tests/material-validation.test.cjs",
+      "sha256": "a87c9a3bd99bd70d6bd70ca166e19acfb8460017978670431eadbe0e8f43c69c"
+    },
+    {
+      "file": "tests/material-validation.test.php",
+      "sha256": "5e3003d3754e4d3526c2db4bc6abad6dfc4afecbe500697393fdf7f14e0d34ca"
+    },
+    {
+      "file": "tests/mfa-encryption.test.cjs",
+      "sha256": "733f99ef8b146b1b2e4dcac797ab8925ab0fd41f1389decc5f894e6aa30732a7"
+    },
+    {
+      "file": "tests/mfa-encryption.test.php",
+      "sha256": "6f6bbc5c37e11ab716ad9d65e34cfb6479317f9cd6c49a4e51612ecfb7cc6539"
+    },
+    {
+      "file": "tests/notification-preferences.test.php",
+      "sha256": "be0add064b8bb81fc7530c07827fbf93a678fb72a67ee83559be57a7529b63dd"
+    },
+    {
+      "file": "tests/notification-schedule-policy.test.cjs",
+      "sha256": "77aa0f933a5493f46a1beecb59ae2d88eff796162422792b10fa3260a87b6541"
+    },
+    {
+      "file": "tests/notification-schedule-policy.test.php",
+      "sha256": "0eab948ecadacaa073d7deb2bca3e8285d58fc09c45f20ffd0311fb3ddae4107"
+    },
+    {
+      "file": "tests/order-concurrency-db.test.php",
+      "sha256": "30974e7556a2eb4e629123409684b6d7752ffaec62aa84ba2864b4b4afdcc20a"
+    },
+    {
+      "file": "tests/order-transitions.test.cjs",
+      "sha256": "bf123200231ac4ca9357cf8fbc23188e6016df6918a5cd3890b39b3acfd97a88"
+    },
+    {
+      "file": "tests/order-transitions.test.php",
+      "sha256": "6dbd326898b47742debc7a9fee83cb962b20c5ad33ec789a8fbf57d30e637988"
+    },
+    {
+      "file": "tests/partner-learner-regressions.test.cjs",
+      "sha256": "4306225704c6df80f549943bed9b857dd17d215126b8bfb57272d9b44a6be328"
+    },
+    {
+      "file": "tests/production-seeder.test.php",
+      "sha256": "bce2267768265de2f7fc1f9a76a134fde58c2a926bfa08e3501c4591eecbf19c"
+    },
+    {
+      "file": "tests/sales-enrollment-status.test.php",
+      "sha256": "bfd412e2c020d54e821ac038c6ba6fe4f911b7953804acb3206274d1a09027d8"
+    },
+    {
+      "file": "tests/smtp-fixture.php",
+      "sha256": "f17dcdf4661195b024abc9412014ead98dc9a1dc4e73305ce740752d1cee20c5"
+    },
+    {
+      "file": "tests/system-fixes-regressions.test.cjs",
+      "sha256": "93d84b84fb9bac17edad71afdbedcef696960004b14ddaf926fb2305f99e913e"
+    },
+    {
+      "file": "api/app/Controllers/AccountController.php",
+      "sha256": "80fc3c6176542722ca95cbc1b7ba52909818fbdb4391c7782ffd9d10a050adf9"
+    },
+    {
+      "file": "api/app/Controllers/AffiliateController.php",
+      "sha256": "2e23a4104809a6e1ea711043af33dd2ac0e838dc9bbc94a65fad67724c6614b2"
+    },
+    {
+      "file": "api/app/Controllers/AffiliateLinkController.php",
+      "sha256": "e2a5d7f9bfc0140842f7a3b274c8de633fad7e19335f3d33b6190705b2f61b2f"
+    },
+    {
+      "file": "api/app/Controllers/AnalyticsController.php",
+      "sha256": "42fe3548e0d2e291b7edc5409319fe765fa88338771153da8e62805b8b2e8898"
+    },
+    {
+      "file": "api/app/Controllers/AuthController.php",
+      "sha256": "ea50b2dfb013b755077570d267cce09317c84d5ad806e9f6a9fc781901509c1f"
+    },
+    {
+      "file": "api/app/Controllers/CommissionController.php",
+      "sha256": "1afb21164dc550100b1da2c0c5e5d9da0d5d37b031a00ee6f2c85932cd3748bd"
+    },
+    {
+      "file": "api/app/Controllers/CommissionRuleController.php",
+      "sha256": "489c3a05aa3f0dc9d91f9d405dcf5e5dec59a1bf872346f7d67c16a48015e81d"
+    },
+    {
+      "file": "api/app/Controllers/CourseController.php",
+      "sha256": "b5236e64e5be11ff2d2fb0dec42e1bd89cba981670af20bc0148b225385094ef"
+    },
+    {
+      "file": "api/app/Controllers/EnrollmentController.php",
+      "sha256": "03c305d0a2d872af2de02fd39b232d7585d4d999fb9a687cc870ab7e399a0f99"
+    },
+    {
+      "file": "api/app/Controllers/LearnerController.php",
+      "sha256": "2c904df0d02cc44e106dac68511fbd2a28977acebe9d0be5c606d6558cfa8490"
+    },
+    {
+      "file": "api/app/Controllers/LmsController.php",
+      "sha256": "01a851ad81a1052dcd678dcbbc976e149ae8ec012afd968f709b2125b4c18bcc"
+    },
+    {
+      "file": "api/app/Controllers/LoyaltyController.php",
+      "sha256": "9cf5a829ba368295d7231d18bc823cc865f971dc97eaec1cf835b99cc3831a0c"
+    },
+    {
+      "file": "api/app/Controllers/NotificationController.php",
+      "sha256": "32b1ff76bfa5ffea7eb64fa06f728f9403e8e14233c0741baff2c336130d41fd"
+    },
+    {
+      "file": "api/app/Controllers/OrderController.php",
+      "sha256": "9e2de01d43e0a0131b5f0647772e7389ba857d80420006185f71b2aa4197a89a"
+    },
+    {
+      "file": "api/app/Controllers/PaymentController.php",
+      "sha256": "99bc0cbbd06b89b6b439a425ceeb4ece6f40854e4c751e4d8f986ad27471eaab"
+    },
+    {
+      "file": "api/app/Controllers/PayoutController.php",
+      "sha256": "8977e319ee3b2ea5dcdd63e29fdb47682a64a60faac7ec4bc976fbd8b27be1c2"
+    },
+    {
+      "file": "api/app/Controllers/ReferralController.php",
+      "sha256": "b4c94f164f88f2299078d7d656bccabd37255be9412d113a3e26cad2c43eb55d"
+    },
+    {
+      "file": "api/app/Controllers/ReportController.php",
+      "sha256": "7a53fcd26939847b3c3d9dc2ca37481fa2c25dcb3131e1394d118deb630cc7e9"
+    },
+    {
+      "file": "api/app/Controllers/RoleController.php",
+      "sha256": "29f46dc7cdaa57ec5d5d0691e713fd0944b269c7d8b94d686f6126f81468f2a7"
+    },
+    {
+      "file": "api/app/Controllers/SalesAgentController.php",
+      "sha256": "a1565c42a67b0239110b0e665ed708f5c4dff016651dd117e15d186a55d47a9f"
+    },
+    {
+      "file": "api/app/Controllers/SalesController.php",
+      "sha256": "3fe5d87ae21dacded35bd72bde077c55ae988154dd87ca7e678ab8dad7293fbc"
+    },
+    {
+      "file": "api/app/Controllers/StudentController.php",
+      "sha256": "2ada04375071e9790fa677b11017b75c8224ef8b6a2e26d5c093ac6eae5c53c8"
+    },
+    {
+      "file": "api/app/Controllers/StudentGroupController.php",
+      "sha256": "45ba3589517c5a0163a894d121ecebc328523c9b9daa01ee3d8ee92b18cfd1df"
+    },
+    {
+      "file": "api/app/Controllers/SupportController.php",
+      "sha256": "d43a6324266a4701ab0f31538fc92ea8b16e37c6054aaf573241de7b70cbdb5c"
+    },
+    {
+      "file": "api/app/Controllers/SystemController.php",
+      "sha256": "abc508d7fd849ad5962fabe8463cae262915cceba5f6bb21bf99ba9bb73a866c"
+    },
+    {
+      "file": "api/app/Controllers/TeamController.php",
+      "sha256": "6125de5222fd2443f7290907c062590d004efd9198636ff815ed0a74fd61651c"
+    },
+    {
+      "file": "api/app/Controllers/TransactionController.php",
+      "sha256": "548146e7d450fd3baaa3f9479fbfef7ecaa0249ef1112267dc672b831f6c66aa"
+    },
+    {
+      "file": "api/app/Controllers/WalletController.php",
+      "sha256": "022ce22aec12141ae35f5905caf7dac69a6fd42da1c1b50f11e4cd8698e88bb7"
+    },
+    {
+      "file": "api/app/Core/Config.php",
+      "sha256": "2e15bbb935361bb275e41bb2df1a5b8969e3f3c8d0f2b956a7c899ca155c27b1"
+    },
+    {
+      "file": "api/app/Core/Database.php",
+      "sha256": "c478067a3c7afede19ac76298bd16ce69de3c582e9dd82d588381900887f8afd"
+    },
+    {
+      "file": "api/app/Core/Env.php",
+      "sha256": "a515c6b439c24c081237431b5eb4a7544fbe01945a2aba8325a8f6edd3d3d696"
+    },
+    {
+      "file": "api/app/Core/HttpException.php",
+      "sha256": "bc30c349fca6cb49afcb5a0e58ba00e8edb529f5a6895f48acc6fdfc800302a8"
+    },
+    {
+      "file": "api/app/Core/Request.php",
+      "sha256": "c3f703d7a2c94adbe05eaf40c99a27554e5adb820a9b6b104c69ce7d50607c9c"
+    },
+    {
+      "file": "api/app/Core/Router.php",
+      "sha256": "d638eea04185061fa1b05664388a8529e7abc7beba2ff3e6cc49205a39a6664c"
+    },
+    {
+      "file": "api/app/Helpers/Compare.php",
+      "sha256": "be8b4f89986d643e193e7801592cd3034f91612ab9c7303ec2725f2a174a0f60"
+    },
+    {
+      "file": "api/app/Helpers/Cookie.php",
+      "sha256": "0aa6a88f22af70bd6d225df36011905996894155b40c940db307bbfb6b603c70"
+    },
+    {
+      "file": "api/app/Helpers/Dates.php",
+      "sha256": "3fcddf30cdaa5dc44d6a1897d197601a90b6a56aafdd7bb469383d08004b64ce"
+    },
+    {
+      "file": "api/app/Helpers/Intakes.php",
+      "sha256": "bb9446b0f9b30c7f98cdd8a79b19d9c30fa654f38a9f950f984ea181af695416"
+    },
+    {
+      "file": "api/app/Helpers/Money.php",
+      "sha256": "dc60b65e2d4e285e95557203ee3ddbadd15613a5182f9865165a3b8ba92c54e2"
+    },
+    {
+      "file": "api/app/Helpers/Period.php",
+      "sha256": "cf4ef61bb7f0f062148311a1b27b7bb5abca17e27a228391735b56640b66e293"
+    },
+    {
+      "file": "api/app/Helpers/SimplePdf.php",
+      "sha256": "d8a176827a7f916cc926bed274585af21a758620c60e8f45132a27e425756af9"
+    },
+    {
+      "file": "api/app/Helpers/Spreadsheet.php",
+      "sha256": "4645ab2bc32ee1dc0f8aacb21764565b882dfca8d66657d9a899907c63353b0d"
+    },
+    {
+      "file": "api/app/Helpers/SqlParams.php",
+      "sha256": "fe415c559fb88021f9d6cfb7c4e29114b0f8e20841c67a29d51866f6ceca2b15"
+    },
+    {
+      "file": "api/app/Helpers/Str.php",
+      "sha256": "f3e5a4f6044d52ea7c02f00696d320476fbb2d81dac8e9a606aa924a39ca5f58"
+    },
+    {
+      "file": "api/app/Helpers/Validator.php",
+      "sha256": "4ca9cfe1a3261d60909ca457afdc7d4bf1b5d5807520894c5c92b0584a80283f"
+    },
+    {
+      "file": "api/app/Middleware/AuthMiddleware.php",
+      "sha256": "48b0c9b8afe5a0ada8cd3fb207d9e239cdf3ede3426da21f87f805aa47c575cf"
+    },
+    {
+      "file": "api/app/Middleware/CorsMiddleware.php",
+      "sha256": "00ac7fde302b3edb8ecb77aa010b4f08fda0b3b494d80cb69fdd581db4e7a80a"
+    },
+    {
+      "file": "api/app/Middleware/CsrfMiddleware.php",
+      "sha256": "5f0de45cac9ae305817ebbb144729bc6c76386870b1dd26f3d5f11cc9d726dba"
+    },
+    {
+      "file": "api/app/Middleware/PermissionMiddleware.php",
+      "sha256": "51f4a510a374fdc038d56c52b78777b1429a3df9427ebf99644a658466414b60"
+    },
+    {
+      "file": "api/app/Models/ActivityLog.php",
+      "sha256": "daf4cd422cd019a0e6d740777c1e94ef8d6a520b948803b6b4ccbcf0f0e8e157"
+    },
+    {
+      "file": "api/app/Models/Department.php",
+      "sha256": "fe5d7ebe1e795f5da0109a59124f65e69806c83ba7eb0d6f43c400df8d083bfa"
+    },
+    {
+      "file": "api/app/Models/LoginAttempt.php",
+      "sha256": "4e25628345cdfaef7ada83eb8fc120f298d5e5b3634e3a83634599a7ba8eb6c9"
+    },
+    {
+      "file": "api/app/Models/Permission.php",
+      "sha256": "4fc54453e8cb28f33bc45cc334953370406c88ad11d231475a831317b644ce0b"
+    },
+    {
+      "file": "api/app/Models/Role.php",
+      "sha256": "88278bd22d38e47d78d45905dae24e3093ba5e4db157c3a6f3bcd68e94478aee"
+    },
+    {
+      "file": "api/app/Models/Session.php",
+      "sha256": "de85cd183cbe3bbf28400d7ba82d18adc79f7c46f68ffb24cadaf77c635845df"
+    },
+    {
+      "file": "api/app/Models/User.php",
+      "sha256": "7b05b0fe3f11c8884ce35e0212876ebdaf3a1def65c28a080198e61e3056a1af"
+    },
+    {
+      "file": "api/app/Responses/ApiResponse.php",
+      "sha256": "07f202ee1d48103fd26291bff84907799180f866ded564d4ad90a566585bbad8"
+    },
+    {
+      "file": "api/app/Services/AccountService.php",
+      "sha256": "390dfb8b14b28450531833722e1596683c64384e5781ed2c1b30fae7b0078056"
+    },
+    {
+      "file": "api/app/Services/ActivityLogger.php",
+      "sha256": "3619ce57b8f35e45534e4452877d867b39e99d9d739d7125d6ec59bbcbd7c34c"
+    },
+    {
+      "file": "api/app/Services/ActivityService.php",
+      "sha256": "38faa7e9e43e24a4f8db06a5719d0a81f0fc7ebf243cfe7a357cc0877cd0c7f2"
+    },
+    {
+      "file": "api/app/Services/AffiliateLinkService.php",
+      "sha256": "46d9b729921cd91d045082c2dd79ffdf12a6a16741d2ce22a5f26b67e1cd851a"
+    },
+    {
+      "file": "api/app/Services/AffiliateService.php",
+      "sha256": "d1730782ab31fea23d55d4e4d6d063079f4601f211715e969887dbc66d2241e8"
+    },
+    {
+      "file": "api/app/Services/AnalyticsService.php",
+      "sha256": "0b7e7f535893a33fe07588ff621e4b92e6556dab5e2051f34133bf5aaca747dc"
+    },
+    {
+      "file": "api/app/Services/AuthService.php",
+      "sha256": "9fbeed13b853ac293c52856cdcbc42c3fb904f0f017f190eee6faf0f981a1a9d"
+    },
+    {
+      "file": "api/app/Services/CommissionRuleService.php",
+      "sha256": "98b8fbe424e9bb50b565dfd96d2fe668cdf93adb949f2916e634925eeadc2ed7"
+    },
+    {
+      "file": "api/app/Services/CommissionService.php",
+      "sha256": "e5004c505a7695b16736150d1a21cc96f2214b094a797f71e5ad202811d7de53"
+    },
+    {
+      "file": "api/app/Services/CourseCategoryService.php",
+      "sha256": "a5e1a690d71650b0bc0d73985567784928fda152680772f4867345e77aca2223"
+    },
+    {
+      "file": "api/app/Services/CourseInstructorService.php",
+      "sha256": "66e6a0017c89be22a6eafe61708a45c9f7bce55a50bcde35a08a2bd08a5b03a6"
+    },
+    {
+      "file": "api/app/Services/CourseService.php",
+      "sha256": "5d6a0511b81e16457f8722ccce5a1f39fdc2b5fe59f98682cd695feaaa8f2b52"
+    },
+    {
+      "file": "api/app/Services/DashboardService.php",
+      "sha256": "59af7c8c24fb42231a4b7e9c9f574ad29068ef2d020aa7774c5587cf4496e796"
+    },
+    {
+      "file": "api/app/Services/EnrollmentService.php",
+      "sha256": "420143836f833fb8a76050649b10a4a76e03baa5ca04be8b5f57de6b0e228fa8"
+    },
+    {
+      "file": "api/app/Services/HelpService.php",
+      "sha256": "e86d48215c6c26617fb1e8bff3fc5c20ba4af755eb6b5e6c9579e98589e83e78"
+    },
+    {
+      "file": "api/app/Services/LearnerPortalService.php",
+      "sha256": "c005671d9810e2e360c14651bd18e2f82f4f1e8132fda372fb3908806ba28b70"
+    },
+    {
+      "file": "api/app/Services/LearnerProfileService.php",
+      "sha256": "0e4ed77581d81d4a677e7e3cdc88b695f42d337e7c2bae741a02e340256643d4"
+    },
+    {
+      "file": "api/app/Services/Lms/LmsCrypto.php",
+      "sha256": "92f37e97ed3cbbc28696d57f4fdabb531aca45c2ebe3efff570c80573795e895"
+    },
+    {
+      "file": "api/app/Services/Lms/LmsException.php",
+      "sha256": "d4512925d956b477e6a6271bbf1ee8582d6733eccba21d1e8750f2c2ff931031"
+    },
+    {
+      "file": "api/app/Services/Lms/LmsHttp.php",
+      "sha256": "5d417f86d74f1f1eb4d55502fe54d6c5834bbc6e5f8fafceeb0652510dcff475"
+    },
+    {
+      "file": "api/app/Services/Lms/LmsProvider.php",
+      "sha256": "3865df6e361af58aab5bc5b41a539896a785c6173de17774c557f2875273721e"
+    },
+    {
+      "file": "api/app/Services/Lms/LmsProviders.php",
+      "sha256": "71e6a3aee9ddef525ab0442dedf0d4d3d6bc5b4d6ca425835e2d7b605f75b2ca"
+    },
+    {
+      "file": "api/app/Services/Lms/MockLmsProvider.php",
+      "sha256": "b7a2b4bf09c8f1d81da686eb35f54f10e1b83705148deb2c2e453d260de18197"
+    },
+    {
+      "file": "api/app/Services/LmsIntegrationService.php",
+      "sha256": "718fa851471834e43981330d1facc1fd5916313a189a8b014026e839a252500c"
+    },
+    {
+      "file": "api/app/Services/LoyaltyReconciliationService.php",
+      "sha256": "81b15ad5ee887759d9fd6400c2eb7b6e6cc7ab8e04cc76b2326ba639120bb624"
+    },
+    {
+      "file": "api/app/Services/LoyaltyService.php",
+      "sha256": "a83f3e66166f6aea3793c8a08294e83b93a0c9f8a34c05377c267ce12fa6c4a6"
+    },
+    {
+      "file": "api/app/Services/NotificationService.php",
+      "sha256": "456495e88973486f83fa974d996ffcc87ea7fcfa9c4c903e29f1da47865a0199"
+    },
+    {
+      "file": "api/app/Services/OrderService.php",
+      "sha256": "ad8f50381783488db45b9ce4d0ec4c5391884e73d4fc331d77cb689b7991ce80"
+    },
+    {
+      "file": "api/app/Services/PartnerLedgerService.php",
+      "sha256": "0537c1aa47b550bdf7a54a591ca81f6f9013d63a3ced96e5a71e9a7d4d88f263"
+    },
+    {
+      "file": "api/app/Services/PayoutService.php",
+      "sha256": "1bb4be98df324e1d939acf13bfd47a54765b9a12ff5646d14e751616fde18707"
+    },
+    {
+      "file": "api/app/Services/PhotoStorage.php",
+      "sha256": "0fbad52723f8d62064bd13add023cecca9f94d4f935b0d3fdd3257eb74862b0b"
+    },
+    {
+      "file": "api/app/Services/PlatformSettingsService.php",
+      "sha256": "f66456b41204730d622194de75a76955cb400d7c87b979a891df8120482f05ca"
+    },
+    {
+      "file": "api/app/Services/ReconciliationReportService.php",
+      "sha256": "e171756a7620bce147ef50cc80abf040ee9967255ecc16446a805ff71c4c7a2d"
+    },
+    {
+      "file": "api/app/Services/ReferralRewardService.php",
+      "sha256": "2eed9d40bf552875583815054151c6153589357d37452da8879347a173965c0a"
+    },
+    {
+      "file": "api/app/Services/ReferralService.php",
+      "sha256": "5d2026a7d8533210e927e95724f19e86425e41ef37a3b96173131268c0d52163"
+    },
+    {
+      "file": "api/app/Services/ReportContext.php",
+      "sha256": "353efca0035f4ea4ff9588a26133495cfb1ee9bae365985d6f221de73728bb18"
+    },
+    {
+      "file": "api/app/Services/ReportExportService.php",
+      "sha256": "43bd6bbdcce0bd79d0c026882e1c5a6578629aeae0e4eacc9c770578ff27fe57"
+    },
+    {
+      "file": "api/app/Services/ReportService.php",
+      "sha256": "6280d099c2a3b73d6ce755732d2c4999b02dc3681498ec600cd74720e73cd384"
+    },
+    {
+      "file": "api/app/Services/RoleService.php",
+      "sha256": "22e5f60e1346a9f6ccdd783da369a603e0fecd9d32fddcfaa5a6dc355ada1483"
+    },
+    {
+      "file": "api/app/Services/SalesAgentService.php",
+      "sha256": "5754aefb643b6e89d9642dd802689c9da8401f9c1bf1c73897c179dd9f0c45ef"
+    },
+    {
+      "file": "api/app/Services/SalesCommissionService.php",
+      "sha256": "8fc82148f99259b10bfc52e392707fc5a13fe621c63a8e88abcb8403b182f666"
+    },
+    {
+      "file": "api/app/Services/SalesInsightsService.php",
+      "sha256": "2525a8ed93ab8163f895be791060e37efbd390d5f3fc14077b629bfa0eb02a11"
+    },
+    {
+      "file": "api/app/Services/SalesLeadService.php",
+      "sha256": "106f4fdacdebbbfa1678b5f1b624cdeb4aa4ba94ad947ab8c4c0413c10aba6d8"
+    },
+    {
+      "file": "api/app/Services/SalesOrderService.php",
+      "sha256": "041686339faf4ee92620003d76fb0b14c0028e0f6d2af0f0edf77be4966aebf9"
+    },
+    {
+      "file": "api/app/Services/SalesService.php",
+      "sha256": "c60595c6e41ce0194ddff832ab8f1154e142c5da9ca67a183146550216cc2d90"
+    },
+    {
+      "file": "api/app/Services/SalesWalletService.php",
+      "sha256": "21de210e26ea93a8abe9bdca325d5190c4a777ac54625174e6edcc53208be641"
+    },
+    {
+      "file": "api/app/Services/StudentGroupService.php",
+      "sha256": "033029c8f5c1ee1c2c5b034ae1a34c214d7cfed313ef03f1e55ece84b3559e4d"
+    },
+    {
+      "file": "api/app/Services/StudentImportService.php",
+      "sha256": "70d65024b8942b2abbab1885ce207063595be8a2e064666182cbe21e452d5dc8"
+    },
+    {
+      "file": "api/app/Services/StudentService.php",
+      "sha256": "9ece4ed7a6e64e23eb84a99d0ccb61b309812944f61894a692756320b514d199"
+    },
+    {
+      "file": "api/app/Services/SupportService.php",
+      "sha256": "8a76a70b1b3f26cec916394d1c647e259f0ab750c9ab46a8eae9365d80422fc8"
+    },
+    {
+      "file": "api/app/Services/TeamService.php",
+      "sha256": "3d5c196e81c7861becbe31e10341e1d23f1f0aefaa1bd5670a5f700e7d4b269e"
+    },
+    {
+      "file": "api/app/Services/TransactionDetails.php",
+      "sha256": "36e7264c8101dfe114c17e957d5c25c3e93182e705ecb4362d785eeef75e7b13"
+    },
+    {
+      "file": "api/app/Services/TransactionService.php",
+      "sha256": "a715c4ffe4f0780e8ca7e201b45374cc79a371bae9e93ee3ec819e7f57af6fe7"
+    },
+    {
+      "file": "api/app/Services/WalletReconciliationService.php",
+      "sha256": "f8905d3e11835ea7775966f21fac3a0cb53fde72b6780bcb6b27521980015d40"
+    },
+    {
+      "file": "api/app/Services/WalletService.php",
+      "sha256": "265dc75932a000165f30c5efa9b3a1e397ee35d49be70f49fdab31861e3ada60"
+    },
+    {
+      "file": "api/bootstrap.php",
+      "sha256": "41706576ddb0780074b3a3a3940f6e6271881c8c4af4f6a921369ea26b9a0f7e"
+    },
+    {
+      "file": "api/config/app.php",
+      "sha256": "628ea9878320f882fd2a027db33f4a1ec905d7cd632386770a57816840aaee29"
+    },
+    {
+      "file": "api/config/database.php",
+      "sha256": "465ff4a5aab5b42c6b00d68f00024b7cac6965fba8de6bf7ae4624b4ce63d36f"
+    },
+    {
+      "file": "api/database/expire-loyalty.php",
+      "sha256": "64755535ca68790056ecb4db19e7fe9f439c2bc601b8a4fee2c5109c0634e6bf"
+    },
+    {
+      "file": "api/database/lms-sync.php",
+      "sha256": "fde04e12efdf762b829322daa8087660ac5bf8efec06f1f0052cfb5428927afa"
+    },
+    {
+      "file": "api/database/migrate.php",
+      "sha256": "fd2536421c0591a4f6c88003be89f0ef27bfe4d864eb517a10a0d818d9e7e846"
+    },
+    {
+      "file": "api/database/migrations/001_core.sql",
+      "sha256": "89f2528033bdadd2e571d706f2b5419273d13f334a56f7d84c4da890d695ed5b"
+    },
+    {
+      "file": "api/database/migrations/002_platform.sql",
+      "sha256": "4bcae2bee3c094f1bfbedd1f6dcbfbc292d31fbedcd95c1728121eca8c4cf79b"
+    },
+    {
+      "file": "api/database/migrations/003_student_management.sql",
+      "sha256": "7ca11c062fa89c1a8b642b4b233ffa85444aebd28c6ba3915565bd537c730d62"
+    },
+    {
+      "file": "api/database/migrations/004_courses.sql",
+      "sha256": "a97c87130d1dd7225452aaf40b3bb9c4c0430bba4579259f22a984f8c4e88770"
+    },
+    {
+      "file": "api/database/migrations/005_enrollments.sql",
+      "sha256": "6291580b17ba83cbe138c3d9067507ac39529f0e77bdd71f3039279a83609ffc"
+    },
+    {
+      "file": "api/database/migrations/006_orders_payments.sql",
+      "sha256": "62e1a54d373337e41e174de79f20c870705207c9470c68c08cb8950bcb85b44c"
+    },
+    {
+      "file": "api/database/migrations/007_affiliates_referrals.sql",
+      "sha256": "0c8ec889bbc028f12c50f1f977e6396e5823c5b9f862a791158de964a3f37928"
+    },
+    {
+      "file": "api/database/migrations/008_commissions.sql",
+      "sha256": "c78e5a15a4eb2fb357449d827165e74b80abb60b86cb6754b7c09c4ddd97d30a"
+    },
+    {
+      "file": "api/database/migrations/009_wallets.sql",
+      "sha256": "566e4d8a392dbfa1214c6a3bf12d6b210f75015e99ec7ce8ef25efbddfbbd8de"
+    },
+    {
+      "file": "api/database/migrations/010_payouts.sql",
+      "sha256": "bf7917a05ca6de4b3669118630751c91b598a4d6356b396213fe20600210454f"
+    },
+    {
+      "file": "api/database/migrations/011_loyalty.sql",
+      "sha256": "aa96148b95be86a2ed80eff228c53a7475269e9974c09045a57aa4cf1e6243da"
+    },
+    {
+      "file": "api/database/migrations/012_sales.sql",
+      "sha256": "99669a792fb0a8808911d81c1c8ca690ba45241636d8f099d1e93269c8d3ac98"
+    },
+    {
+      "file": "api/database/migrations/013_notifications.sql",
+      "sha256": "c953f3c2a5b320f6a7e6ec8a51e6c788602d951baafc30bc7297bafa95153660"
+    },
+    {
+      "file": "api/database/migrations/014_learner_progress.sql",
+      "sha256": "0e437d2a82124297f998617d2ab4e3b415b7560225a78fe75bb1b5d9423bb505"
+    },
+    {
+      "file": "api/database/migrations/015_user_preferences.sql",
+      "sha256": "43007817702a6ced71e5cd84c34ad87798853d13222981ce788fb4567f9b91b2"
+    },
+    {
+      "file": "api/database/migrations/016_lms_integration.sql",
+      "sha256": "dc908ce8d83e317502fbce75aa661b8aca4874b6ed07e9d3a87f50b2120fc50d"
+    },
+    {
+      "file": "api/database/migrations/017_retire_local_lms_progress.sql",
+      "sha256": "e8d9a4afff616caa75c72e0d7bb0e36490dee5696093ce11731772ddcf0381e3"
+    },
+    {
+      "file": "api/database/migrations/018_support_requests.sql",
+      "sha256": "f792a4257c45dfac2f5b215701c833c4b7dd8ece6e880402a6e2c1da672cf1de"
+    },
+    {
+      "file": "api/database/migrations/019_performance_indexes.sql",
+      "sha256": "ee63bf44a6aeed831e8a2c65c25c0d7030bd1bf87b8eb0c3e2cf2409f3fea54c"
+    },
+    {
+      "file": "api/database/migrations/020_platform_settings.sql",
+      "sha256": "634f75b084bf81f69ceeeeb3b4b26c66d905af4d2651f54015e44b51324905ee"
+    },
+    {
+      "file": "api/database/notify-due.php",
+      "sha256": "f86f8377ed0514f67f8230f504851751f106411e2c42203b8a9c20c7584e6b44"
+    },
+    {
+      "file": "api/database/reconcile-all.php",
+      "sha256": "c24367d8320c3b2e67809eba3c12393b626cc1b3c03f11a35be9590a86b9b1e5"
+    },
+    {
+      "file": "api/database/reconcile-loyalty.php",
+      "sha256": "ae86ad3d97b93779cf598846179dad9acc90e3f25e33d14f89272437533e40d5"
+    },
+    {
+      "file": "api/database/reconcile-wallets.php",
+      "sha256": "fadb08bb5114ee062ca3a3696d14c252c292a748bcb6d7bbb3e846428eece462"
+    },
+    {
+      "file": "api/database/release-commissions.php",
+      "sha256": "890668d49502151e817a3dec896d6728a70c31f56b393dee2aeee1239497a870"
+    },
+    {
+      "file": "api/database/seeds/DatabaseSeeder.php",
+      "sha256": "d708d9141dfa5e9feea2078e64c4ae00f505280224daf9de23fa186d14e3e224"
+    },
+    {
+      "file": "api/public/index.php",
+      "sha256": "70287fb5be025719f74b36c3a21dbf33940614d99a5b9aae2f98cd1896cb9fed"
+    },
+    {
+      "file": "api/routes/api.php",
+      "sha256": "4354471696924f8f5a0d1a5d31e5f490013d31759af59d776bfef5fe867f84f2"
+    },
+    {
+      "file": "src/api/activity.ts",
+      "sha256": "92bd3eac1f384119f111e6ea36a1e60abecb7ce55496b37483bee8c38e1f3b4a"
+    },
+    {
+      "file": "src/api/affiliate-links.ts",
+      "sha256": "0e735a1d7497cb8457279771d66c3c847faaec961a734daacdfcc1adbc8c13bd"
+    },
+    {
+      "file": "src/api/affiliates.ts",
+      "sha256": "f682a624ebb4538f4baa646732c44a1a38335b0d0d9151cd7042469952268719"
+    },
+    {
+      "file": "src/api/analytics.ts",
+      "sha256": "754ec901f0ff70373edbb2130a56182fc4c2e673a716ae9b788bb4290e43d7be"
+    },
+    {
+      "file": "src/api/auth.ts",
+      "sha256": "734113f750b3b9db45ad0e897ee1abb4c20c8704dc14761fdef38d2f6ead31c3"
+    },
+    {
+      "file": "src/api/client.ts",
+      "sha256": "74109b5b6b04cf16f644c40f2652322d1c8b7a9bd5b30e0727291158efefe9be"
+    },
+    {
+      "file": "src/api/commission-rules.ts",
+      "sha256": "70bdb3d47e1797b1bab1e6537413b9864222a9376484e27578185c330597684f"
+    },
+    {
+      "file": "src/api/commissions.ts",
+      "sha256": "4240d330fad336af4c1290416fe1d2204e868d881e067815f5543119b285b730"
+    },
+    {
+      "file": "src/api/course-categories.ts",
+      "sha256": "9029740c0dd9b5482e7b0746240d04d113cea7b101a8b07f2f86dd58a4239af0"
+    },
+    {
+      "file": "src/api/course-instructors.ts",
+      "sha256": "19cf763d3f032cef5f6c55c56e711338e80212167a81119dc8eeabe45471b0c1"
+    },
+    {
+      "file": "src/api/courses.ts",
+      "sha256": "424185d612a078b167abce6bff744f168106bbcc115d592fe0e2d163a807a849"
+    },
+    {
+      "file": "src/api/enrollments.ts",
+      "sha256": "10a7090c6536cc6f0bbcff358609a343320b95f3f2d70dafa957a64a4a2df205"
+    },
+    {
+      "file": "src/api/help.ts",
+      "sha256": "449d071a7dfe64ffad4bfd02ac2254db002a7fef6ccc6e81ab445f907c16b9c8"
+    },
+    {
+      "file": "src/api/learner.ts",
+      "sha256": "4a86a8b281ac1d280adfc2ba27baf4edda9121743e0faea6f7b833d42475db5a"
+    },
+    {
+      "file": "src/api/lms.ts",
+      "sha256": "629252c0182290bae5934c5a072e5e4de67f56d875382b09fc5fea9944c2694f"
+    },
+    {
+      "file": "src/api/loyalty.ts",
+      "sha256": "98f58f4649b827af0ae94e52c5d78c2e7080aefac7ea133dc3dfac0fe222563d"
+    },
+    {
+      "file": "src/api/notifications.ts",
+      "sha256": "3ffd7199fc4ea8ffd35a1cda60db39e9e8506fb73dd6778c771453e169549f1d"
+    },
+    {
+      "file": "src/api/orders.ts",
+      "sha256": "67514f609eb335f1543e70b4e62088969d3d42f78e9df34feb35fa217b4b30ef"
+    },
+    {
+      "file": "src/api/payments.ts",
+      "sha256": "e45f04f5d61eede8a6cdd719ece7cfc587cf0e1780ea0425e960a9c1cbe4654b"
+    },
+    {
+      "file": "src/api/payouts.ts",
+      "sha256": "db0f3cb3c68da5ed482e9e5597cb007d6fd0c6429f491408df1510e5d5a5c52d"
+    },
+    {
+      "file": "src/api/permissions.ts",
+      "sha256": "fc416c03d3f0484a3759971ff7b7061d93346bacda5a87f886176deac2ebda6e"
+    },
+    {
+      "file": "src/api/referrals.ts",
+      "sha256": "1917887052e60f6fe3a48060568e1ea035d81633452bce7a8a3ce047beb5f502"
+    },
+    {
+      "file": "src/api/reports.ts",
+      "sha256": "b03e749c5565c4df4044743e7b3f91f35dc6ca140ae6e1162318457af8f8a3b1"
+    },
+    {
+      "file": "src/api/roles.ts",
+      "sha256": "918eeb6ca5df41aaf2128fb43f68cb13fec65244e4bd80dce7b2e746c98b63b8"
+    },
+    {
+      "file": "src/api/sales.ts",
+      "sha256": "fe786cabe02b40cfb9d98a1f0ea15e917f660610b59f5a76559ee5155315c601"
+    },
+    {
+      "file": "src/api/salesAgents.ts",
+      "sha256": "32d5dbc4a7d8949f90093271c0665a0d5e90838ae7276163b7bca5606b1acfdd"
+    },
+    {
+      "file": "src/api/settings.ts",
+      "sha256": "f2b275ffe560675d412288892b3f8f54330e689a820d3d04db32fd0bcc615ea4"
+    },
+    {
+      "file": "src/api/student-groups.ts",
+      "sha256": "790eae4533afbe200bfe8d570cc11282a91fd0b22d6b90a8ea2d61ac41a49035"
+    },
+    {
+      "file": "src/api/students.ts",
+      "sha256": "87d29d11941a21187665b5b93b5deac90f925fb8996d2a4beb75c194db313ddb"
+    },
+    {
+      "file": "src/api/team.ts",
+      "sha256": "66453f85276603cd0ade8a56c2cf3f17765ef26b07b7ba3d7c6429991e079c8e"
+    },
+    {
+      "file": "src/api/transactions.ts",
+      "sha256": "4a4c14d1c76f66185307bfec9ca511b3e5c2f2a73d3e0f48f3c53e5f122ea547"
+    },
+    {
+      "file": "src/api/wallet.ts",
+      "sha256": "7d0f8bcfcb3bfeafc1819f8754da1b2a52197da73f4b33fd350afab24374daca"
+    },
+    {
+      "file": "src/components/account/AccountSecurity.tsx",
+      "sha256": "b54e5ce1a7d678611360ec5386c060b412198c324bb333561733df0bff7836d5"
+    },
+    {
+      "file": "src/components/activity/ActivityDetailDrawer.tsx",
+      "sha256": "c0f2140b3cea2ba68fa44690bafbdfae2eeb26db77b478edbde31a2688f93adb"
+    },
+    {
+      "file": "src/components/activity/ActivityExportDropdown.tsx",
+      "sha256": "4edb758794fde7564c016812a0b279f8cc80ee19a9682dcefb0ae89ab5226b86"
+    },
+    {
+      "file": "src/components/activity/ActivityFilters.tsx",
+      "sha256": "3b884ee8fc7b5cddc8b5b129b242a93a50eab8791e058f09a83f795d6ae3629e"
+    },
+    {
+      "file": "src/components/activity/ActivityStats.tsx",
+      "sha256": "8323ceb36c847d957484f055484f10330c48ff02f9b3125c73e8f1563b9410f4"
+    },
+    {
+      "file": "src/components/activity/ActivityTable.tsx",
+      "sha256": "8cda86f829acda4ad7deea7b049443d4b74bd82525028c4e1b77033e0805ea90"
+    },
+    {
+      "file": "src/components/activity/ActivityTimeline.tsx",
+      "sha256": "09090307029e086293018f8c1f0168a3faff97ae0401a29bb504290cc7b8638e"
+    },
+    {
+      "file": "src/components/activity/ActivityTimelineItem.tsx",
+      "sha256": "e0421024e88bef495a4d1e2a8746a3c9170d35cb4c140a21288b095b6ac04903"
+    },
+    {
+      "file": "src/components/activity/ActivityViewSwitcher.tsx",
+      "sha256": "90fdf53c020e93403082308a10e6c3e96ff80a73d65f613ab50fed5fce08dad7"
+    },
+    {
+      "file": "src/components/activity/activityIcons.tsx",
+      "sha256": "9088e55fb72e7d3d231bcd292519fafb95f9dea2bdd7e8cc3dd4e0d9628f049c"
+    },
+    {
+      "file": "src/components/activity/activityTypes.ts",
+      "sha256": "19a345518d0ef81d02220eb8bd8e67163bf3e9fa1e2ac4ade1d332ba247fea0f"
+    },
+    {
+      "file": "src/components/admin/AdminShell.tsx",
+      "sha256": "5bd8633cb056f8300d5afdb010147806e7fdf091c25caf4213824b77d4543970"
+    },
+    {
+      "file": "src/components/admin/ModuleTabs.tsx",
+      "sha256": "0454ad358d80ac3739c082224fe24c358c267353880526efb667a3eba9c84e98"
+    },
+    {
+      "file": "src/components/admin/activity/ActivityBadges.tsx",
+      "sha256": "42bcc61a4b5097ac04a17e93a596de32c385e9ed795a84e0c675c0f41eb39f45"
+    },
+    {
+      "file": "src/components/admin/activity/ActivityDetailDrawer.tsx",
+      "sha256": "f430f8db4445026156c6e0ee3c207bc360f74f9b7dfbd45f2c58c32f69475ef9"
+    },
+    {
+      "file": "src/components/admin/activity/ActivityFilterBar.tsx",
+      "sha256": "bdc988b4729fbcd6857d41784a629fff4b5b6ec6b9968eb7f4941b1484140a92"
+    },
+    {
+      "file": "src/components/admin/activity/ActivityTable.tsx",
+      "sha256": "7da2ee11b813d677032d05a53edb38b01f04217b01832cc5e9d86dafee618e07"
+    },
+    {
+      "file": "src/components/admin/activity/ActivityTimeline.tsx",
+      "sha256": "de7b44ff24f05f9bc542244f9efdd3908c7c1c2d1ede2bcd78961cf41a607019"
+    },
+    {
+      "file": "src/components/admin/activity/AdminActivityPage.tsx",
+      "sha256": "fd817ab85f0677f32fac89c292125af65d062ae30914520b9647573dc7009640"
+    },
+    {
+      "file": "src/components/admin/activity/activityMeta.ts",
+      "sha256": "2831811ca4af582fd099766872d677f9f195355e6679bb0c4c8c5122bbcb4e48"
+    },
+    {
+      "file": "src/components/admin/activity/activityTypes.ts",
+      "sha256": "c7d1716039f5c41707c432aac6c7c6f7bae55ea57ca467593e0594495ac23600"
+    },
+    {
+      "file": "src/components/admin/affiliates/AddAffiliatePage.tsx",
+      "sha256": "d2e6772ded8536b9f8f2db794d499e540c2284caa77d32b31eb2f4b2b296bff0"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliateBits.tsx",
+      "sha256": "9b2787d30e927ac9208ecad4228f9aa18c7251ad9060cd6e332a9f885e18de72"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliateCharts.tsx",
+      "sha256": "8986b32f4bc3ff8acd3d1ab955dbd8016ac61d7b2d38709fb4d12a5da5543644"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliateDialogs.tsx",
+      "sha256": "ba9d48403b99f63fb9b95d1dd702a88ae57b8ad297150a9ac26346d54f06d1ea"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliatePerformance.tsx",
+      "sha256": "24e669f4cf5a53d5e33d044c013e11ce18f9dc74809b50f32bd34570d27cf241"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliatePerformancePage.tsx",
+      "sha256": "7af8cd99941c1b9ec93eeff8ab6e6f89c87925be8ccf7c315ff1b756b74a8a1b"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliateProfilePage.tsx",
+      "sha256": "0cc2a15cc663ce19934af95c55092387d5c6c64a73825fcfa67cdaba3defbf88"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliateProfileTabs.tsx",
+      "sha256": "dce80c433faabc786b0e43d89af911becf2589ae070bf354c5aea893afcac0ad"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliatesListPage.tsx",
+      "sha256": "001ab207979d342687a7d01b5be43c17fd079255071567939297e9912ad9b7d1"
+    },
+    {
+      "file": "src/components/admin/affiliates/AffiliatesTable.tsx",
+      "sha256": "f9ce6ce6aaf49b857be3036e75b978c0026fdb01b64d397fae77fa30cd45c512"
+    },
+    {
+      "file": "src/components/admin/affiliates/CommissionRulesPage.tsx",
+      "sha256": "ae94066077c80a74c3dc09bae838a77c386bccda8daf3971ef4da086e2afc400"
+    },
+    {
+      "file": "src/components/admin/affiliates/affiliateMeta.ts",
+      "sha256": "f1654a834d416d7f1af71154bd41458935a3f9cd3cbc08b99be8b958c934efbb"
+    },
+    {
+      "file": "src/components/admin/affiliates/useAffiliateActions.tsx",
+      "sha256": "c659d91c27fa25429bc0d73790ce07e5e23b5206e16496244d6581dee5e8d276"
+    },
+    {
+      "file": "src/components/admin/analytics/AnalyticsCharts.tsx",
+      "sha256": "022fc1b3040235ccd66187b86dfa190435707132cec5a997214a2c0479d65ad3"
+    },
+    {
+      "file": "src/components/admin/analytics/AnalyticsFilterBar.tsx",
+      "sha256": "b2a3b83fe5fcd877e68072f9345bfd6ed13496689d391bdf5849930736fbbc3a"
+    },
+    {
+      "file": "src/components/admin/analytics/AnalyticsPage.tsx",
+      "sha256": "72cd77a48f68d193aba6d213d4060dfe060129d576695cbc91f45a49847d3c2e"
+    },
+    {
+      "file": "src/components/admin/analytics/AnalyticsSections.tsx",
+      "sha256": "84f189e207905b593d12b7f6e77c6d5f291a01c28f60e354c790aec4961a5a69"
+    },
+    {
+      "file": "src/components/admin/analytics/analyticsMeta.ts",
+      "sha256": "20f5f93e67c7479155d221d924f41db642a669f442b676c8a2a0a83424fef34a"
+    },
+    {
+      "file": "src/components/admin/breadcrumbContext.ts",
+      "sha256": "2d91d0c0ce3810724995ce71d7cdaf75d6de8367c8b9cc22622e57442a58ef5b"
+    },
+    {
+      "file": "src/components/admin/commissions/CommissionBits.tsx",
+      "sha256": "00fc3503b101c6f76312e7e88755c3173a9cfae147e622070439ae449792cf7c"
+    },
+    {
+      "file": "src/components/admin/commissions/CommissionDetailPage.tsx",
+      "sha256": "ecdc59cf5ea03e5d240c24ee37a14e4222c74f016e5baa2b927144aafb6942b3"
+    },
+    {
+      "file": "src/components/admin/commissions/CommissionRulesListPage.tsx",
+      "sha256": "edd219fa1c808e5df048b31876a5e8991b1720d2e4d0790e5d4a57c8a1d10e8e"
+    },
+    {
+      "file": "src/components/admin/commissions/CommissionRulesManager.tsx",
+      "sha256": "af965c24767ce22c5faa53cc2c9516c6e9f7ffe8725c96486d84dd9ce4f2cd6f"
+    },
+    {
+      "file": "src/components/admin/commissions/CommissionsListPage.tsx",
+      "sha256": "4d64cc3ac31848d3f7ef1db857b4a6960e9afc5c0e4ad2ad2c6a0df9fd5688e5"
+    },
+    {
+      "file": "src/components/admin/commissions/CommissionsTable.tsx",
+      "sha256": "2c57f4e2ab3f7e9149e3c3c298481ca3df9336883a3e6f2291ba415214e44345"
+    },
+    {
+      "file": "src/components/admin/commissions/RuleDialog.tsx",
+      "sha256": "52917b98e193a578b598310315c8be89ec1f21f7c7f8c2ce8bf5186854129d2d"
+    },
+    {
+      "file": "src/components/admin/commissions/commissionMeta.ts",
+      "sha256": "5f3f4a8184ee7a8e02adec5d5d700ce997cd9c55ebc6729075b0214dab1b2cd2"
+    },
+    {
+      "file": "src/components/admin/commissions/useCommissionActions.tsx",
+      "sha256": "81b667d2740099ec19d19373ddccd154542f2665684854144acf4fe08dd07a3f"
+    },
+    {
+      "file": "src/components/admin/common/AdminPagination.tsx",
+      "sha256": "24f581f228d892bf7ef0a0f563a98881db63560ed4a6e445bb2e1377584ce417"
+    },
+    {
+      "file": "src/components/admin/common/ConfirmDialog.tsx",
+      "sha256": "4e14d4d74926d27b7dbc014575cf5dc6f30c761ea56abd76967e8c12f6741390"
+    },
+    {
+      "file": "src/components/admin/common/DateRangeFilter.tsx",
+      "sha256": "da2f5272bbbaaaabc41cbc071d03fffd8c4b1a39ab3b1d9b431878d8ad128d53"
+    },
+    {
+      "file": "src/components/admin/common/FormBits.tsx",
+      "sha256": "e224d7dc767eff5a511a2c9a0cb3b402333da5904adab28c685028b5810dd8da"
+    },
+    {
+      "file": "src/components/admin/common/SelectCheckbox.tsx",
+      "sha256": "257afa569323b94674db717e48fe43a66575823007dd54d7861211124ef20e4b"
+    },
+    {
+      "file": "src/components/admin/common/formUtils.ts",
+      "sha256": "55824424836a96857e7ed863a28717ac161faa87b2e7a15ea6db660264f947fc"
+    },
+    {
+      "file": "src/components/admin/courses/CourseBits.tsx",
+      "sha256": "ad09327776b19d33e903679597318d51f959014625d0e5fc41f0da014ac03427"
+    },
+    {
+      "file": "src/components/admin/courses/CourseCategoriesPage.tsx",
+      "sha256": "862ca78da575976f5a99209a62f11cc4f7a66be906969670fbe1620e916154b9"
+    },
+    {
+      "file": "src/components/admin/courses/CourseForm.tsx",
+      "sha256": "249ef006d49a51e18e924ca0bf559fba6c4da8296f661ded6c7272c1eef3a3d1"
+    },
+    {
+      "file": "src/components/admin/courses/CourseFormPages.tsx",
+      "sha256": "30ca3c1b15d25ddd5476a48ddda3de20a6c30f74a87a77ea082023ab380c693e"
+    },
+    {
+      "file": "src/components/admin/courses/CourseProfilePage.tsx",
+      "sha256": "25d0f75808708a93093a614fc82e568402d5924d7cfc3ae531c1108eb835a944"
+    },
+    {
+      "file": "src/components/admin/courses/CoursesListPage.tsx",
+      "sha256": "3417e5375e5086a4d5e181514150bee6a968d1b2e2cd349e3bcfc33b73b7e448"
+    },
+    {
+      "file": "src/components/admin/courses/CoursesTable.tsx",
+      "sha256": "268dc4f75efe75ef25c94a641d1a4fa66fd05f8561ee96fa0146672a42da84c7"
+    },
+    {
+      "file": "src/components/admin/courses/InstructorsPage.tsx",
+      "sha256": "1d5d73b395e846338d4cf6d7587c36b49f0c6ab9bbf086e0728916570a012ce2"
+    },
+    {
+      "file": "src/components/admin/courses/courseAdapters.ts",
+      "sha256": "457fff01847fc63e2a8254f9576819c1caa65350497fd6c89f5a4d86852c2608"
+    },
+    {
+      "file": "src/components/admin/courses/courseMeta.ts",
+      "sha256": "836d46af1ac9793db4d00afaeb06fa912de2e2c58cfe7e98522814db0828d8bf"
+    },
+    {
+      "file": "src/components/admin/courses/courseTypes.ts",
+      "sha256": "92b43e746638018775a006854c1cd66ea8a1691d299deb44f27bd8149cb87cce"
+    },
+    {
+      "file": "src/components/admin/courses/useCourseActions.tsx",
+      "sha256": "db98780fdf5f5bb4ce583b80b06f419ead06242754d6b2c22636b5b6a936b2ba"
+    },
+    {
+      "file": "src/components/admin/dashboard/AdminCharts.tsx",
+      "sha256": "0734d3ad851e1ebab5b8cf9c11134bdee02d1b42a210851ef043388b4b3a4379"
+    },
+    {
+      "file": "src/components/admin/dashboard/AdminDashboardPage.tsx",
+      "sha256": "bf15cdc61167f3e6d08abf4f42f256bfe28a2d70f22f09457a3a154bb2161b9a"
+    },
+    {
+      "file": "src/components/admin/dashboard/AdminKpiCard.tsx",
+      "sha256": "952efc1cd1f93bf287babaae35365052820c516f21f71ef1816d13e3d5e9d2d4"
+    },
+    {
+      "file": "src/components/admin/dashboard/DashboardRangeFilter.tsx",
+      "sha256": "d0828ed7f456fcbc7f1c1fe46b4cee0c40d6847bc92a1b42aaaded8964e9f441"
+    },
+    {
+      "file": "src/components/admin/dashboard/DashboardSections.tsx",
+      "sha256": "6693e52156613c740d2df1bfa637a877e82515adcc883140ef65c210e97dd7ca"
+    },
+    {
+      "file": "src/components/admin/dashboard/DashboardTabs.tsx",
+      "sha256": "18bb67ce273ce5249e47277d04c46becfe940486b61a2110976c5d6cdafea7d4"
+    },
+    {
+      "file": "src/components/admin/enrollments/CancelEnrollmentDialog.tsx",
+      "sha256": "a3f08a898f18e177dd7acfa53ab8eed486e3434d4a1998802634dc0ac4eecab5"
+    },
+    {
+      "file": "src/components/admin/enrollments/CreateEnrollmentDialog.tsx",
+      "sha256": "3e10038af033de138bb3235147c672d4caf17b03961e9b1cb8353085a33d6af1"
+    },
+    {
+      "file": "src/components/admin/enrollments/EditEnrollmentDialog.tsx",
+      "sha256": "4a9e7c9d83232713789f75b532a1f442b413cc66cfd3b982e2bb85e1de624312"
+    },
+    {
+      "file": "src/components/admin/enrollments/EnrollmentBits.tsx",
+      "sha256": "279c468b2d19806d844b3ef069376d748daef04fb9ccb3f528e1ba200f67587a"
+    },
+    {
+      "file": "src/components/admin/enrollments/EnrollmentDetailPage.tsx",
+      "sha256": "5fd2cb0cb77f30477c1200ee0a56fe32f9796b6fc733d76c1971fd7bc46d621e"
+    },
+    {
+      "file": "src/components/admin/enrollments/EnrollmentsListPage.tsx",
+      "sha256": "fe6a84f0b1b6b3d3bf1a9ea221f37dcd15af0f16fb18e9e33269dd6720a73838"
+    },
+    {
+      "file": "src/components/admin/enrollments/EnrollmentsTable.tsx",
+      "sha256": "40d27763e4895ab81c00c5b38590a9a5ce3ab21585c4bbc63a260a58e316d983"
+    },
+    {
+      "file": "src/components/admin/enrollments/enrollmentMeta.ts",
+      "sha256": "692a9c180c18e0041b4a8d51da5878f4fb31a428e0a10e41425f69794a0cdb2f"
+    },
+    {
+      "file": "src/components/admin/enrollments/enrollmentTypes.ts",
+      "sha256": "d4294a88651a29226018b09953b436d5fc51d52598bef5c09ce39722e6826705"
+    },
+    {
+      "file": "src/components/admin/enrollments/useEnrollmentActions.tsx",
+      "sha256": "8e2304e94decb6206adbf6733323c9bd78cd7e2350a945e86e9d9419b085dbc1"
+    },
+    {
+      "file": "src/components/admin/help/ArticleReader.tsx",
+      "sha256": "59bfa73c045a2f7c4a060faabda1c6ab65a3031ae0bacdac3d8c3362dd1bf4e5"
+    },
+    {
+      "file": "src/components/admin/help/ContactView.tsx",
+      "sha256": "b5174363beabad4ca221f821e7a88168d1a79843cf699be4cc548afee7b51094"
+    },
+    {
+      "file": "src/components/admin/help/HelpBits.tsx",
+      "sha256": "59953d2da1772d70a6cb33764bdda4382c2d45c3391a5f6d14bf8cd8be8fbd30"
+    },
+    {
+      "file": "src/components/admin/help/HelpPage.tsx",
+      "sha256": "d7c7856b087b55abb89113c61c6476e41809db3cb54469875b054b860500c258"
+    },
+    {
+      "file": "src/components/admin/help/HelpViews.tsx",
+      "sha256": "c1e6e92a698e0d8840435eaf2f574ca49c63de55979f7ce73f104f7dd770eb53"
+    },
+    {
+      "file": "src/components/admin/help/SupportForm.tsx",
+      "sha256": "d8750c9c2a49f2eca7baf83f6eb8fed38f599bbb96e38193ca0c52e4559c0679"
+    },
+    {
+      "file": "src/components/admin/help/helpMeta.ts",
+      "sha256": "2a545492ff1fbdae6cbb82684ac41379d1c8ce0cce77c5c552cdc5a1be5358cb"
+    },
+    {
+      "file": "src/components/admin/lms/LmsIntegrationPage.tsx",
+      "sha256": "c28923a0b79f02deb2f1c85d84ef94051496467ca9f743d321ca580151dbee87"
+    },
+    {
+      "file": "src/components/admin/lms/LmsSyncCard.tsx",
+      "sha256": "51eab95d057523f85d86f8cdfe832b67c4f7713c35c7c0cc61de04bc59887294"
+    },
+    {
+      "file": "src/components/admin/lms/lmsMeta.ts",
+      "sha256": "3c355aca37d8753aed8cea44cc6f7d38198d318e90bb05a9175eb7fb6717292f"
+    },
+    {
+      "file": "src/components/admin/loyalty/AdjustPointsDialog.tsx",
+      "sha256": "31fe8392038bb210c47046ed0a2257450efa689af30929a669831ffc6d7bf709"
+    },
+    {
+      "file": "src/components/admin/loyalty/EarningRulesPage.tsx",
+      "sha256": "a38b31a639bf29ef3a506d648d56df4e8043c6ffe93a9e6332e5fce03b059e71"
+    },
+    {
+      "file": "src/components/admin/loyalty/LoyaltyBits.tsx",
+      "sha256": "cd3fd3d44f47b2007093b96929632e046136ca8847aafe06adbea25e04a65e80"
+    },
+    {
+      "file": "src/components/admin/loyalty/PointsActivityPage.tsx",
+      "sha256": "f4d8a7dd9b16d9690b1d4732c74992fd26c286b9645f9719ffc0b37f1594bfb6"
+    },
+    {
+      "file": "src/components/admin/loyalty/PointsOverviewPage.tsx",
+      "sha256": "39df4529d13a4cdddb724f30a721b3edf26f2d1a8f3bd30f5d52a8a2a98ee234"
+    },
+    {
+      "file": "src/components/admin/loyalty/RedemptionConfirmDialog.tsx",
+      "sha256": "f974279b18cf500dc175564bc46426cedd5d5825d722718012b6286a8c034731"
+    },
+    {
+      "file": "src/components/admin/loyalty/RedemptionDrawer.tsx",
+      "sha256": "88fea191a03f2a59afdb7eb7dd641a48e3e67a088296ac2b45330c94c64803ab"
+    },
+    {
+      "file": "src/components/admin/loyalty/RedemptionsPage.tsx",
+      "sha256": "578721c661276e03f162aad6d838d4dd56de1a8d9b4ec18accbcdcf60fb57845"
+    },
+    {
+      "file": "src/components/admin/loyalty/RewardFormPage.tsx",
+      "sha256": "2be80b30f39949a00bf88a7e75647c000c79ec95e84bcfc2e9cfa8d8ac9dd0c5"
+    },
+    {
+      "file": "src/components/admin/loyalty/RewardRulesPage.tsx",
+      "sha256": "dce95bc69fa17d46149484b218bc200c69045daca77497eb2b316cc7e1504708"
+    },
+    {
+      "file": "src/components/admin/loyalty/RewardsListPage.tsx",
+      "sha256": "5d5b138f625aed08f223cfc8b6afa807a1a5432228d8c0b1cf5179de8ef8ac2e"
+    },
+    {
+      "file": "src/components/admin/loyalty/loyaltyMeta.ts",
+      "sha256": "6752bb793ff520be3fc31dfd9659abfc509e9572b70999b4369decb6b7098c94"
+    },
+    {
+      "file": "src/components/admin/loyalty/useRedemptionActions.tsx",
+      "sha256": "7624c3469123be8fb3b739103e1b19742bf244a9455a39f7cdad4e02339e5bea"
+    },
+    {
+      "file": "src/components/admin/loyalty/useRewardActions.tsx",
+      "sha256": "2be9eaf0c03e2bc3a94e0acf1066a9d9a97349d50402155f55db01f9e5fba29e"
+    },
+    {
+      "file": "src/components/admin/notifications/NotificationBell.tsx",
+      "sha256": "97732324a5fd7e5a74142a843564f69d19eeb4cb1f05a6ead5b7f8a88cb344e8"
+    },
+    {
+      "file": "src/components/admin/notifications/NotificationBits.tsx",
+      "sha256": "3b78de46896bc3ee776af8de8a93f9b259bfb586617adb217369703695c382bc"
+    },
+    {
+      "file": "src/components/admin/notifications/NotificationCenterPage.tsx",
+      "sha256": "1cc61b27fc56ed5300ba9c55fdd7674bac287a15aa9e573263046f01199e8739"
+    },
+    {
+      "file": "src/components/admin/notifications/NotificationDrawer.tsx",
+      "sha256": "12fb94710fba9be4ab7e3444d8299d2f11c9b40bb00441357d85114f197d3dce"
+    },
+    {
+      "file": "src/components/admin/notifications/notificationMeta.ts",
+      "sha256": "8c949351869a3f40aeec878a4a0bb084552926c06bb3b64d048677fcaa9780fc"
+    },
+    {
+      "file": "src/components/admin/notifications/notificationTypes.ts",
+      "sha256": "009a76e7dd0804f4af3e47b1d2fdd7ad95cb7bb8ecb89f6ac378f1417e45c8bd"
+    },
+    {
+      "file": "src/components/admin/orders/OrderDetailsPage.tsx",
+      "sha256": "52654788045146a4ad8ecc0e085ac7947a3bcf98fb4c661cbba1a73f9ef531f2"
+    },
+    {
+      "file": "src/components/admin/orders/OrderDialogs.tsx",
+      "sha256": "c98132bfa71f25fa4de4d39ede90a27b4180cc17601f2456604290c7c638913c"
+    },
+    {
+      "file": "src/components/admin/orders/OrderStatusBadge.tsx",
+      "sha256": "e6be621bc3c6b247f0a0691aa11cc319becc362dfdc151849057129e96584b2b"
+    },
+    {
+      "file": "src/components/admin/orders/OrdersListPage.tsx",
+      "sha256": "5b032630ea4d559c2349f1e48914e2f57a6ba4b5885fe3a3ee90fc25ea192004"
+    },
+    {
+      "file": "src/components/admin/orders/OrdersTable.tsx",
+      "sha256": "051481d6a26c5746cb5f36780e588ce8ca3d0e6e96d2c14c93f2c3e23f9db688"
+    },
+    {
+      "file": "src/components/admin/orders/orderMeta.ts",
+      "sha256": "cc7f520d7e201db048135b2e47a06af7a208ac51a48f6aea9224695978473449"
+    },
+    {
+      "file": "src/components/admin/orders/orderTypes.ts",
+      "sha256": "0f3500cffe9157d3ee9b7166570a17c9521f7fa47064f8200978639e386d255b"
+    },
+    {
+      "file": "src/components/admin/orders/useOrderActions.tsx",
+      "sha256": "9b2fdd6c73ef8dc417e2bb6907dc58e9e2415ef3967d05b34c9515402d17704e"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutActionDialog.tsx",
+      "sha256": "a4df29242e61af2eea2345ada9b28a2a0819a8da86865e2b1f9da80ea81b0c0c"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutBits.tsx",
+      "sha256": "f4553cee78207cfcaa0d17c3dbcceb432a33e1417c51f38d117c50e06a4c5752"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutDetailPage.tsx",
+      "sha256": "d7a40514777547d5ef7bb933b2bcb982287eefb706aee1b32a8735c93e8c7dad"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutDetailView.tsx",
+      "sha256": "2e25692756ae13782cb36f4287a666dec4022459cb0caa07b5b10c2f359eb3b0"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutSettingsPage.tsx",
+      "sha256": "a66e0ddfc9d87bc1b289ff3d63aa0e976cc06003f24247c9c4106fa6918c38c5"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutsListPage.tsx",
+      "sha256": "4b2569b2f2ecea77440a51ab1d08e3369df67cc23a79c8f75f620f2910b64975"
+    },
+    {
+      "file": "src/components/admin/payouts/PayoutsTable.tsx",
+      "sha256": "639b48d86b0fe293d328023f59307d17a376931f9f696ed829d9e1e417533053"
+    },
+    {
+      "file": "src/components/admin/payouts/payoutMeta.ts",
+      "sha256": "7af2374e584645f226ed99e4d98d7cc1bd174a49ac6bab0eba03f701551642b3"
+    },
+    {
+      "file": "src/components/admin/payouts/usePayoutActions.tsx",
+      "sha256": "724d354459260221a154f398f8536ae36c3dfe8f3587c7ede61ab850ee4a3bb8"
+    },
+    {
+      "file": "src/components/admin/profile/ProfileAvatar.tsx",
+      "sha256": "e4fadd4cd7ff4a716b7b5906dbaa9fd4cf68d292498830e98257ad8301245dac"
+    },
+    {
+      "file": "src/components/admin/profile/ProfilePage.tsx",
+      "sha256": "6ae3c4859da1413c510a802b7a942e71e1e668ece1c637a49ef27d0b23e6aecc"
+    },
+    {
+      "file": "src/components/admin/profile/ProfileSections.tsx",
+      "sha256": "f9ad7ebcdb4037ab2b4db532b69bbaa491b7d81b1660a276c8f22ce7c6680806"
+    },
+    {
+      "file": "src/components/admin/profile/SecuritySection.tsx",
+      "sha256": "df7c831f7f21ceaaf488c287a8c386ce1177c1f0d1821c8f8b614e4ba819336a"
+    },
+    {
+      "file": "src/components/admin/profile/photoUtils.ts",
+      "sha256": "db361a55356f5d8b7463979b2ca7cb1a9400b666d4ac2bb65c7ce94e7a1d3eca"
+    },
+    {
+      "file": "src/components/admin/profile/profileMeta.ts",
+      "sha256": "dd1fe4e432db3d3905797ed438ff509b10fb9f517318b85275e4d818eab08b57"
+    },
+    {
+      "file": "src/components/admin/quick-actions/AdminQuickActionsPage.tsx",
+      "sha256": "5d32470062619244fc39d7c08402ec4e8728c27c63e78e561ce4e1ae1095a09e"
+    },
+    {
+      "file": "src/components/admin/quick-actions/QuickActionCards.tsx",
+      "sha256": "c62417ca50233d5ccc0634fabcea9211ee5eefb3857696d2528f4904a431e5e3"
+    },
+    {
+      "file": "src/components/admin/quick-actions/adminQuickActions.ts",
+      "sha256": "c2cf4fff4c44892ae28794b966d98047f9a3f50feb4d0e2e0731157e6290655f"
+    },
+    {
+      "file": "src/components/admin/referrals/ReferralDetailPage.tsx",
+      "sha256": "59e77e9cfaa9d4038b5b1deee808b5c5d42004cec96bcf8d5bd39799e4321c09"
+    },
+    {
+      "file": "src/components/admin/referrals/ReferralRewardsPage.tsx",
+      "sha256": "a2130932f8c39231b5a2fef7ce72c62a141553b45fc14d337ad6ba6fb3e3df0b"
+    },
+    {
+      "file": "src/components/admin/referrals/ReferralsListPage.tsx",
+      "sha256": "8b4b672a3f02fbd2f7bb0160cf0f5b23de885005ca9268fa33cfb009491cf07b"
+    },
+    {
+      "file": "src/components/admin/referrals/ReferralsTable.tsx",
+      "sha256": "b83768435becb9044cb98e5299f5c287ca993d57978480a60c8b59518d52db25"
+    },
+    {
+      "file": "src/components/admin/referrals/referralMeta.ts",
+      "sha256": "799a4912ecfc0219e42d7e316cd4e0eabc057b87123f517697c013afa92d74ac"
+    },
+    {
+      "file": "src/components/admin/referrals/useReferralActions.tsx",
+      "sha256": "e34843723ccfa9d4dc483831419184afde32287df6e2cd3edab28ccfe5967ef6"
+    },
+    {
+      "file": "src/components/admin/reports/ExportMenu.tsx",
+      "sha256": "0a1f38895ecddb1764362dd4dee734a2ad77170c61a50449041853cea177e52d"
+    },
+    {
+      "file": "src/components/admin/reports/ReportBits.tsx",
+      "sha256": "f6fa0036002273e5e71e089a51445734872ece2e7780c95c0a203b00cf03941b"
+    },
+    {
+      "file": "src/components/admin/reports/ReportFilterBar.tsx",
+      "sha256": "8dc9646574c11b27e63e7f82727cd5a7a497fc2de3bd75c85d41593a0b92aac8"
+    },
+    {
+      "file": "src/components/admin/reports/ReportTableCard.tsx",
+      "sha256": "40919b673f577c18fb6fdf41997824a35b37679a82cbab41265e455257be178e"
+    },
+    {
+      "file": "src/components/admin/reports/ReportView.tsx",
+      "sha256": "db52ff3061f518f7e78b365be0db054d14e8f1417ca3e96b261aeeba6bc6cce9"
+    },
+    {
+      "file": "src/components/admin/reports/ReportsOverview.tsx",
+      "sha256": "2e82160170a10bfe9c9f4435719f017114ec81e4924a321f047eab66ad5a26f6"
+    },
+    {
+      "file": "src/components/admin/reports/ReportsPage.tsx",
+      "sha256": "0d91daa35c8229a0536f5a1fe1ed99ba32476b1b35973f0497b42b4ebe6b4674"
+    },
+    {
+      "file": "src/components/admin/reports/reportMeta.ts",
+      "sha256": "406c9c23f47729df21645303559fa8277468b2f4d8df213423d42c4bf83851be"
+    },
+    {
+      "file": "src/components/admin/reports/reportPortal.ts",
+      "sha256": "f5b1f1801a9e8eb569ad6fe6c34617cbfed3baf17c8ff11c92eb39de15ce6e61"
+    },
+    {
+      "file": "src/components/admin/sales-agents/AddSalesAgentPage.tsx",
+      "sha256": "4616a020555690ae58129ec727802f16c274f1141d7b06a143b846bc4c28a0fe"
+    },
+    {
+      "file": "src/components/admin/sales-agents/AgentBits.tsx",
+      "sha256": "1955b24e9980bf342ce5ccfb13c65c4ec66e87d238305aa309cad6426f11eb35"
+    },
+    {
+      "file": "src/components/admin/sales-agents/AgentDialogs.tsx",
+      "sha256": "49ae00dc07676327b8aec4f85e466f1b9a29878e664a7e31a280511006c979d1"
+    },
+    {
+      "file": "src/components/admin/sales-agents/AgentProfileTabs.tsx",
+      "sha256": "0458132ecc5f8bd3f8b468fcd250db3490dc459f9b9cc70d36c69bb5a658c8bf"
+    },
+    {
+      "file": "src/components/admin/sales-agents/SalesAgentProfilePage.tsx",
+      "sha256": "46d6de1d1f9d5e2e3b5557bd29e0c2889b497d6b1473ac97ff89e212054bdb32"
+    },
+    {
+      "file": "src/components/admin/sales-agents/SalesAgentsListPage.tsx",
+      "sha256": "27d2cbe4808ebeb7c2b840f8331355aac74fa939c28ac71f0f6343bd6ed75b68"
+    },
+    {
+      "file": "src/components/admin/sales-agents/SalesAgentsTable.tsx",
+      "sha256": "58b45835484bf60c9658c14a4f28cfaef0cc53ac583eae731f27429ffe5d3b24"
+    },
+    {
+      "file": "src/components/admin/sales-agents/SalesCommissionPage.tsx",
+      "sha256": "e6872a2c9dff1580355a3e45f2fc4a82ce000617974b2304a6c31be443fa492d"
+    },
+    {
+      "file": "src/components/admin/sales-agents/SalesPerformancePage.tsx",
+      "sha256": "66025a037f560a1ee33862542149682d2a476d56ba7e47c7450ab0c9ce8fa04a"
+    },
+    {
+      "file": "src/components/admin/sales-agents/agentMeta.ts",
+      "sha256": "2973f3f005bb2824d47d378b9318d79b64e4929e1fa98cd955d3a5c3bab49463"
+    },
+    {
+      "file": "src/components/admin/sales-agents/useAgentActions.tsx",
+      "sha256": "21b394820ac5355d62fccaac30b814f1245e55843b9e88cf3a4595a5cc3132ef"
+    },
+    {
+      "file": "src/components/admin/settings/NotificationSettings.tsx",
+      "sha256": "63709088846ea79470d53f1dfa0c7f119fee0d40306eef868b3cdee05af31afd"
+    },
+    {
+      "file": "src/components/admin/settings/PersonalSettings.tsx",
+      "sha256": "6931ac669f2fe35d02b0b6f04b9c6c038da02090e162c3ecc48babab1539e6d7"
+    },
+    {
+      "file": "src/components/admin/settings/ProgrammeSettings.tsx",
+      "sha256": "23492867e0c5686e2c100c69b06cd04e8889887c6347cac2375a83ab6e9681c4"
+    },
+    {
+      "file": "src/components/admin/settings/SettingsBits.tsx",
+      "sha256": "98b1bfedcb8079393e706bd068e5bd92aa5bf22f9a65624e896c0fef7b779ade"
+    },
+    {
+      "file": "src/components/admin/settings/SettingsPage.tsx",
+      "sha256": "15e00d57c0b7c58cb9c5eb20af8b70be580613ca50287be2f425b5d1b0cb1502"
+    },
+    {
+      "file": "src/components/admin/settings/settingsMeta.ts",
+      "sha256": "df52057bccaddcf202a57a17d0e960e8397ecef1a1876f9965f3b2631d9ea3aa"
+    },
+    {
+      "file": "src/components/admin/settings/useDisplayPreferences.ts",
+      "sha256": "e6ca205401199e39254c19f075a1ac389acbf3051b90aeb6e4f7f51d86c278b1"
+    },
+    {
+      "file": "src/components/admin/settings/useSettingsForm.ts",
+      "sha256": "d6feda87deb921403fe8e40a74ba38b74fb5cc2a165d15eacbb6503460074454"
+    },
+    {
+      "file": "src/components/admin/sidebar/AdminSidebar.tsx",
+      "sha256": "674d6a3e6d872106b43c683abd1b76e698ba7650805e5cd4fbad14874aa3fe58"
+    },
+    {
+      "file": "src/components/admin/students/ImportStudentsPage.tsx",
+      "sha256": "ca22a36aa2683204791c2a21fb74d6918b664533e3dc9365735cfaf4f35233d2"
+    },
+    {
+      "file": "src/components/admin/students/StudentBits.tsx",
+      "sha256": "f2f008f09b6887dac8723722a495752b63fbd0adcfd836170b65b1d45ea7eea3"
+    },
+    {
+      "file": "src/components/admin/students/StudentDialogs.tsx",
+      "sha256": "b9ee0cac0718957614878bc5cbf2fcf21ae866ec2e29f5dd02aafdb71706a5a5"
+    },
+    {
+      "file": "src/components/admin/students/StudentForm.tsx",
+      "sha256": "b368de881092bcdb62f8836165e3014fe2ecbe550f11f99e2979983e39777d31"
+    },
+    {
+      "file": "src/components/admin/students/StudentFormPages.tsx",
+      "sha256": "ebaa626d3a4fe272a169f71ad5fe8e9e27dd869c82cddb093bafd62146d9db80"
+    },
+    {
+      "file": "src/components/admin/students/StudentGroupsPage.tsx",
+      "sha256": "6e06daa358df2bb99d7974e435e3214506b47d1ed95f41ba8fd9a82685b2a6d6"
+    },
+    {
+      "file": "src/components/admin/students/StudentProfilePage.tsx",
+      "sha256": "fe6653a189c3bc0b353442bf31557b0c40e3662b0a0383fa910af57bf7900341"
+    },
+    {
+      "file": "src/components/admin/students/StudentsListPage.tsx",
+      "sha256": "b13b6079adb281bbae1ccd8bab2b5f03bb8530876a4b953fc0d82808b27446d4"
+    },
+    {
+      "file": "src/components/admin/students/StudentsTable.tsx",
+      "sha256": "9d0890f1623524f1dab9e75627a2d19131c3f16c61949294403ad02ec3e13f31"
+    },
+    {
+      "file": "src/components/admin/students/importCsv.ts",
+      "sha256": "0a332e1dc68d64fabeb8f1bd1a9d02e9eebbc541902c4cb76a36763d222858c4"
+    },
+    {
+      "file": "src/components/admin/students/sampleCsv.ts",
+      "sha256": "c81c58686d95219ef02437df620310ebbc1193a613894d751c365333ebe56c4c"
+    },
+    {
+      "file": "src/components/admin/students/studentAdapters.ts",
+      "sha256": "c588c625b092dd75ced99538e3944824808d736633a0f6696b69e7e68ddebf83"
+    },
+    {
+      "file": "src/components/admin/students/studentMeta.ts",
+      "sha256": "10c8693fd0b2f01c4b9d333c85bf28b1c2f50fa8bfb76f5b8c1a831318497995"
+    },
+    {
+      "file": "src/components/admin/transactions/TransactionBits.tsx",
+      "sha256": "27cf21fe706e559c4af7d38c9a7a4e5d3d38bad213b81dac9861d0f1d22511a0"
+    },
+    {
+      "file": "src/components/admin/transactions/TransactionDrawer.tsx",
+      "sha256": "23385a23a7b2b200f15471bae65133729d25d30bd1d457122f10e9e3e2a42791"
+    },
+    {
+      "file": "src/components/admin/transactions/TransactionsPage.tsx",
+      "sha256": "12dfaf33f2c8d466a4e2664d3aab97bcdd115d8d1b3e71a14f5c1640d2f6a081"
+    },
+    {
+      "file": "src/components/admin/transactions/TransactionsTable.tsx",
+      "sha256": "0a13c2ca17a9b21c2cad19418f4aa4f8b4d3980af2d18a270186031956e07fc6"
+    },
+    {
+      "file": "src/components/admin/transactions/UserFilter.tsx",
+      "sha256": "8c551a83401ae3edfb6dbae9e524c983f1c26a21ec93d25b387a464e98d8a804"
+    },
+    {
+      "file": "src/components/admin/transactions/ledgerPortal.ts",
+      "sha256": "83af649b0ec48037cca693c3bc6c95246a13a2e0950c2406a9df46fa74f7fba6"
+    },
+    {
+      "file": "src/components/admin/transactions/transactionMeta.ts",
+      "sha256": "5e4c9253a6f0064ab52804c1bc505fbf17f4cc7cc6c45bf063286e97a98a9ac1"
+    },
+    {
+      "file": "src/components/admin/transactions/transactionSearch.ts",
+      "sha256": "d4c7925408e0982b1ef678de843077296f33636e8ce54c171ca1aa37bb1c4730"
+    },
+    {
+      "file": "src/components/admin/wallets/AdjustmentDialog.tsx",
+      "sha256": "2122edbaf9b09a7532e4ec9e817521e627fbba242d2237d87fe590bde342bb9d"
+    },
+    {
+      "file": "src/components/admin/wallets/WalletBits.tsx",
+      "sha256": "ccaac8576b7f7109ce894b69db760066d7756de14a01852c8c761f1b6a90f004"
+    },
+    {
+      "file": "src/components/admin/wallets/WalletDetailPage.tsx",
+      "sha256": "6171a28dc2bf9e6419818a1dd5535c374754681a2f2e427b9caf3327b418ec34"
+    },
+    {
+      "file": "src/components/admin/wallets/WalletsPage.tsx",
+      "sha256": "f201d6528a253d5875fe5ce7b43b504dc648d6509f3c895db7f41425aefa89d2"
+    },
+    {
+      "file": "src/components/admin/wallets/walletMeta.ts",
+      "sha256": "79d6f68e89982d6e765accf856c8c6e82971b10c7079541947f0a09d4c2d28a5"
+    },
+    {
+      "file": "src/components/affiliate/AffiliateShell.tsx",
+      "sha256": "02cd544bf19e28c86818b07f85fffbf4e390c97d68b4791840ce7f77694b2742"
+    },
+    {
+      "file": "src/components/affiliate/commissions/CommissionDrawer.tsx",
+      "sha256": "0648160e3ec95ec52779ec90abd3d4c29188b4948ecce64d293ba494eb789ca4"
+    },
+    {
+      "file": "src/components/affiliate/commissions/CommissionsPage.tsx",
+      "sha256": "d777dd0361996a692d3fa7efeb42a4df8b18e9d8e6b3813cc1de33170471f4d7"
+    },
+    {
+      "file": "src/components/affiliate/commissions/StatusFlow.tsx",
+      "sha256": "78a7a5a0e5f220a18f1c0196f957279f5e132ecf3ef0c46ea94ed8f3ca672dd4"
+    },
+    {
+      "file": "src/components/affiliate/commissions/commissionMeta.ts",
+      "sha256": "a2f4ab9b1727b4f1bb0a741f78c675e45e0e064f3629792cae2acc7d9cd7d5ce"
+    },
+    {
+      "file": "src/components/affiliate/dashboard/AffiliateCharts.tsx",
+      "sha256": "d1e64d0338200b217aba47f8ede265b7699202f502a415aa15766dea04391b8a"
+    },
+    {
+      "file": "src/components/affiliate/dashboard/AffiliateDashboardPage.tsx",
+      "sha256": "134e32de3053c2bae1e9202ac4c7302ffe128ddb3ff4aaf3b56f5011be85cff8"
+    },
+    {
+      "file": "src/components/affiliate/dashboard/AffiliateRangeFilter.tsx",
+      "sha256": "12bb187681fd07563637ec5de1fad44d357abe8630c590d9566748cb5586c248"
+    },
+    {
+      "file": "src/components/affiliate/dashboard/AffiliateTables.tsx",
+      "sha256": "918936d7bd81c4a70755342ead6993812adbec38d9ce4f12f00cb27e9e111ac6"
+    },
+    {
+      "file": "src/components/affiliate/dashboard/affiliateMeta.ts",
+      "sha256": "351cdeeb48795167d98e5fdca6a233498e37e86edd876d3b457dcdac7939fe6e"
+    },
+    {
+      "file": "src/components/affiliate/dashboard/txnIcons.ts",
+      "sha256": "3011a9b29fac7611eba71bab99a8c4d4ec17c5100326edd4eec59b8ee5e6f780"
+    },
+    {
+      "file": "src/components/affiliate/help/AffiliateHelpPage.tsx",
+      "sha256": "db2c1b84dae340c360d52bec9d5087ddcfb8a7f1d101d4c64598cc6a885f6781"
+    },
+    {
+      "file": "src/components/affiliate/help/ContactSupport.tsx",
+      "sha256": "c5ba4fbe4a9a917e462ba12ff885d9bdc5cf49de154d63912c5c5e2bdffa6cba"
+    },
+    {
+      "file": "src/components/affiliate/help/HelpViews.tsx",
+      "sha256": "ac38c766823fa6d51fd3ee49585e4bff25c041e925ac348456aff6b5c311863d"
+    },
+    {
+      "file": "src/components/affiliate/help/helpMeta.ts",
+      "sha256": "b8df3aa8e192164e8f9ca42bb912d960a30574f38aaf71084255884ff854ba04"
+    },
+    {
+      "file": "src/components/affiliate/links/LinkAnalyticsDrawer.tsx",
+      "sha256": "56d4d817c822e0bd7e6dc05721438003d0e89ac63097f0c345ed2035696e686c"
+    },
+    {
+      "file": "src/components/affiliate/links/ReferralLinkDrawer.tsx",
+      "sha256": "488805f71bf1993fa56c7f4f9dcbfeb70e2157881e22974505d6524a62fb21b7"
+    },
+    {
+      "file": "src/components/affiliate/links/ReferralLinksPage.tsx",
+      "sha256": "fc45728a95baf04fdecdf7d376e7d79cbe9ae434c772e70185e47a427ad75863"
+    },
+    {
+      "file": "src/components/affiliate/notifications/NotificationsPage.tsx",
+      "sha256": "23f8b081923d3c36cfbb47e90beb68125baa9a5d69f0c5b89838411c6b9ebcd6"
+    },
+    {
+      "file": "src/components/affiliate/notifications/notificationMeta.ts",
+      "sha256": "56207086691939fb75a635d03eb739cc475a299bd62a2d4845c7c0d151cf927b"
+    },
+    {
+      "file": "src/components/affiliate/payouts/PayoutDrawer.tsx",
+      "sha256": "e301aefc4bcd1430e124f2755d620ac6eb7f2ebe195f4bf6e865485e6a8650f3"
+    },
+    {
+      "file": "src/components/affiliate/payouts/PayoutsPage.tsx",
+      "sha256": "8c62b330c2c4fa5aa007624151b8a9afa8dd608964650c466cc4345dcc0694c4"
+    },
+    {
+      "file": "src/components/affiliate/payouts/RequestPayoutDrawer.tsx",
+      "sha256": "b0dde3e66fdf67273e99e06c787df68f17240b0d85dbbbcdc376071500eeb1dd"
+    },
+    {
+      "file": "src/components/affiliate/payouts/payoutMeta.ts",
+      "sha256": "02a53732410dc224ebf67d6d7de7630a849c2a41f5e1f72a2db48d3447f9fbe5"
+    },
+    {
+      "file": "src/components/affiliate/performance/PerformancePage.tsx",
+      "sha256": "02bee7c2e6aac5a37abdc5f9922247b6acfa5bb03e42a80ec0bab77d6814b3b1"
+    },
+    {
+      "file": "src/components/affiliate/profile/ProfilePage.tsx",
+      "sha256": "37b3c0d973fc762d13347261841c4057f7868c6ac017d942ae302617a6a548c0"
+    },
+    {
+      "file": "src/components/affiliate/referrals/ReferralDrawer.tsx",
+      "sha256": "ff112021313278f30bb52d34eadcd309c3156abb5b381fffa8559b8ff5ef9884"
+    },
+    {
+      "file": "src/components/affiliate/referrals/ReferralsPage.tsx",
+      "sha256": "f3c42f613cbe8fe6edf887ed791e57285eafb8e231a302e73e2a3fcdecc38686"
+    },
+    {
+      "file": "src/components/affiliate/settings/AffiliateSettingsPage.tsx",
+      "sha256": "dab7ecb8117e0e89f38317896ab9e343c6a3dff08d9a5ef025c573155ca62a04"
+    },
+    {
+      "file": "src/components/affiliate/settings/SettingsSections.tsx",
+      "sha256": "5870d36af3792e7da5428751fd8781a461a78a412ec954aea1cccb115073a67c"
+    },
+    {
+      "file": "src/components/affiliate/settings/settingsMeta.ts",
+      "sha256": "ab23dca6b891c8e67d3b18ec07c82bcdb6d9215fccacce0a57eddafd62e046b9"
+    },
+    {
+      "file": "src/components/affiliate/settings/useAffiliateSettingsForm.ts",
+      "sha256": "584e1c39295410fa4c90b68397cfd36cbbcaeede7315b5841564894da8afdced"
+    },
+    {
+      "file": "src/components/affiliate/transactions/TransactionDrawer.tsx",
+      "sha256": "778608c6526597a83e0fab18d89437200e09f3c723a0f41dccad11f9cefd7744"
+    },
+    {
+      "file": "src/components/affiliate/transactions/TransactionsPage.tsx",
+      "sha256": "4ad3f0d5c3098894db47c14f1b9b56880e0d181178d7d70e153f35a56628efc1"
+    },
+    {
+      "file": "src/components/affiliate/transactions/transactionBits.tsx",
+      "sha256": "f96a22573f2753f8624ab6e517c9bb67f2bd9b53fe3d3ee19fd6fc889ccfb00d"
+    },
+    {
+      "file": "src/components/affiliate/transactions/transactionMeta.ts",
+      "sha256": "31c90cf6519b54f745c864daab5ca88237682b886281680e67edb241163388cd"
+    },
+    {
+      "file": "src/components/affiliate/wallet/WalletPage.tsx",
+      "sha256": "a077bdab5acc5a082620c7b81cbfd9fc4bb8991ed5e4159f93990dda20020002"
+    },
+    {
+      "file": "src/components/affiliate/wallet/walletTabs.ts",
+      "sha256": "6e1a6dfe3fdfecdf9354f68c50f5940d3863420b08cc7bca19bebfbc03544fdb"
+    },
+    {
+      "file": "src/components/auth/ApiSessionSync.tsx",
+      "sha256": "20477aa271242d4b83c047cd9167e16c239290e9731a9ec6df6555ffadff1710"
+    },
+    {
+      "file": "src/components/auth/ChangePasswordForm.tsx",
+      "sha256": "460378bf0ffaa1401976b47f3891947f097993df4eadcde92ee11aa9c687b305"
+    },
+    {
+      "file": "src/components/auth/ChangePasswordPage.tsx",
+      "sha256": "dad188247855b3e3c50f8e935d62c69ebde9d197784a8d219ac0bf20c4e99703"
+    },
+    {
+      "file": "src/components/auth/LoginFooter.tsx",
+      "sha256": "12bbb91169b1c1ffa60b25cdd0ee970931179b3acce701eb541efd2526db05ba"
+    },
+    {
+      "file": "src/components/auth/LoginInput.tsx",
+      "sha256": "d1c05b42721113fe58d56212e844aa422e66725194c76842374d0bfcb75e29fb"
+    },
+    {
+      "file": "src/components/auth/PasswordInput.tsx",
+      "sha256": "71fd93810ac725d954876435d1c7017b28cf0889710aecbe1d34a3a827513002"
+    },
+    {
+      "file": "src/components/auth/ReferralTracker.tsx",
+      "sha256": "1292c02a4198f6881636625d02a89bfefe738fa51c30aecffdbebde5a0b5fc1b"
+    },
+    {
+      "file": "src/components/auth/SecureAdminLogin.tsx",
+      "sha256": "7b766beb0ed0511cbbe3e65fad28fc5af7a765f60597e9576b96bcd480e31d28"
+    },
+    {
+      "file": "src/components/auth/SignupClosed.tsx",
+      "sha256": "ed8f8959e2fa4a6f31813d55fac64d48f9423f155e6b8163baa6c2faf125df2a"
+    },
+    {
+      "file": "src/components/auth/affiliate/AffiliateApplyForm.tsx",
+      "sha256": "10aca396e87aa0ce686a2ca8a2b835d17731be0caffd07870df16e14ae226687"
+    },
+    {
+      "file": "src/components/auth/common/CommonLogin.tsx",
+      "sha256": "2a465f8cff768f02a43f43e2528cc7899d8742615cfde5b60f74c694dff4260b"
+    },
+    {
+      "file": "src/components/auth/common/CommonLoginBrandPanel.tsx",
+      "sha256": "fedcde868871d2ab98ddbf2072bcc7b799240f32dc0d46619192b82c94815351"
+    },
+    {
+      "file": "src/components/auth/common/CommonLoginForm.tsx",
+      "sha256": "90f94514ce7ab3f1d2d0d1bf9fb8360315215e701780368f322e3dfb590b3846"
+    },
+    {
+      "file": "src/components/auth/student/StudentLoginBrandPanel.tsx",
+      "sha256": "0f56708965a27be4771e85a38b63e89c54149bfd19cf3f81e09a0265fa0bbe5e"
+    },
+    {
+      "file": "src/components/auth/student/StudentRegisterForm.tsx",
+      "sha256": "3f918255420b19645563f0658794cdfac0f7699957ba77d2aa138a806703639c"
+    },
+    {
+      "file": "src/components/common/DataTable.tsx",
+      "sha256": "8ae6942174ee338e61807bea296e821357e4a5cf0c4fb12c168b8098c4b5945c"
+    },
+    {
+      "file": "src/components/common/FeatureUnavailable.tsx",
+      "sha256": "767f60d7ca15ad90da54345844ede29c6fac9aacafec768dcb5abd0ab659647f"
+    },
+    {
+      "file": "src/components/common/ModulePlaceholder.tsx",
+      "sha256": "014abb9aff5a93c17d4be308571db7f9637a67c5d8e6c89ddbeb45c493435f28"
+    },
+    {
+      "file": "src/components/common/StatCard.tsx",
+      "sha256": "931b3349b1bd24871dc0af9231199473b3a59e3b9a3914126636bf02e9c55644"
+    },
+    {
+      "file": "src/components/common/StatusBadge.tsx",
+      "sha256": "a635296dbf672037eda303dbf8a73887b1d5dcf841a9383f71d058168bd1a04f"
+    },
+    {
+      "file": "src/components/common/financial.tsx",
+      "sha256": "00d31fe3cb684c9d824065f408ae99d326180aafe92c2a91cdf224bee1ed6384"
+    },
+    {
+      "file": "src/components/common/states.tsx",
+      "sha256": "e1e6d1009acf4009269f8363febcfed7b0349ca361395f069ce4a2a785704d14"
+    },
+    {
+      "file": "src/components/courses/CourseForm.tsx",
+      "sha256": "827a17d16b144b58bafac3da4d1e1cf946818fe8767ce6da6880049201742e5a"
+    },
+    {
+      "file": "src/components/courses/courseAdapters.ts",
+      "sha256": "441eee1dc739e92eba7a256caa7b1d9ae5df26e76a45cc576642383f6119b7b1"
+    },
+    {
+      "file": "src/components/dashboard/RevenueCharts.tsx",
+      "sha256": "00da7357204abefa0e4c2c66864e130e0a0c6c6b5d60ba91930574b5267001c6"
+    },
+    {
+      "file": "src/components/layout/AppShell.tsx",
+      "sha256": "fb56f8032af6cd034ba52b8ff4cf19eac9851c8968afe4d70816f44801a06bfa"
+    },
+    {
+      "file": "src/components/layout/Header.tsx",
+      "sha256": "394715f4d48fd36af94a0d41e1e99223109d9d320d9ca289c5078eddeb0d6adf"
+    },
+    {
+      "file": "src/components/layout/HeaderSearch.tsx",
+      "sha256": "d40d800567fc7071b3607a27b452929364f013f46dccc318dde45612c1053f0c"
+    },
+    {
+      "file": "src/components/layout/PageContainer.tsx",
+      "sha256": "b1d4d122fdda1a16e6d08349e4d803b2de7ca7003f3dfd419f62b5b85ccd2cba"
+    },
+    {
+      "file": "src/components/layout/PageTabs.tsx",
+      "sha256": "ed4918ebc7e3cb077e3b3f20cac0e607ec920736dc938539f535a1261e928ba3"
+    },
+    {
+      "file": "src/components/layout/Sidebar.tsx",
+      "sha256": "1c1aa63cf077ed8b1b5b41491142a6a96f685c79b0d485aeb00e1fae432b4769"
+    },
+    {
+      "file": "src/components/layout/SuperAdminGate.tsx",
+      "sha256": "e120abec3375e2721ffd8c53121dd9867e01647a711df32e04de68fbfcb0248b"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarBadge.tsx",
+      "sha256": "6d73a6dd439a0a39f0e4468c95b9b2964c97a9853bff70ebd01c8e95f21de24d"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarCollapsedPopover.tsx",
+      "sha256": "c12b616c8a37bc40fe11b606a5cb67562491e10805c8a5d90060f30d57c02f7a"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarCollapsedSectionPopover.tsx",
+      "sha256": "96ff0fdc4114ab3818a629ea010ec6e6138638afe15a857c9e3765b78f8d8f9f"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarItem.tsx",
+      "sha256": "6e43125a7a3bcfaa3fc5930b32434653b5a988c1f07a5c0b7a492887a80c8684"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarParentItem.tsx",
+      "sha256": "c6d99b20047e8143695521885078d479b581a76021a188dbe2ab3cb617b01abe"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarProfile.tsx",
+      "sha256": "7347ad64b9e4bc72724d844571bfeb3d8fdba85f5dde36d3699428d05d191ceb"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarSection.tsx",
+      "sha256": "96b90e0925fb6ebedecd13d1457865f1b76dd1a78bb9dc1405535d1773917173"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarSubmenu.tsx",
+      "sha256": "bc1efeea8a534aa574dbb9f748d37b107137ba57078a872691550c16def4f1db"
+    },
+    {
+      "file": "src/components/layout/sidebar/SidebarSubmenuItem.tsx",
+      "sha256": "74893f48d65cf0a0bb2243bebd9a212bbb09bd641dacb970c9324f2df2298b02"
+    },
+    {
+      "file": "src/components/orders/CreateOrderDialog.tsx",
+      "sha256": "a2aef3dce9e694b3045203695d4194fa2c09ee6f9ee67edd939a97e306facf3a"
+    },
+    {
+      "file": "src/components/quick-actions/FavoriteActions.tsx",
+      "sha256": "b9e0de591ae3705326b3b22640b0e47bb92188bcf308f8cc61c0e566441aef0b"
+    },
+    {
+      "file": "src/components/quick-actions/QuickActionActivity.tsx",
+      "sha256": "2640de35fcadbc7f2aa350cb5ce3831228cabdc6396698a83e89afa8a07df2d6"
+    },
+    {
+      "file": "src/components/quick-actions/QuickActionCard.tsx",
+      "sha256": "52e03d4ffb23701e0c16104a012fd9bf9a1c5952d939fc753841c4517956ac67"
+    },
+    {
+      "file": "src/components/quick-actions/QuickActionCategoryGroup.tsx",
+      "sha256": "e1c5573bf5230b285a3b212873884409387fb069983192ee066353c5bafa7f07"
+    },
+    {
+      "file": "src/components/quick-actions/QuickActionSearch.tsx",
+      "sha256": "912df7ef4dc2b696479b0b4eff68807a23c50939a02dab1939b84e5125e1698d"
+    },
+    {
+      "file": "src/components/quick-actions/RecentlyUsedActions.tsx",
+      "sha256": "c53c939db6f887ae1f551746f086b6e241176f21d6daa5478028e2605d71c2d0"
+    },
+    {
+      "file": "src/components/quick-actions/modals/ApproveCommissionModal.tsx",
+      "sha256": "1b6df5d4e968b8d5436a65903e85e6f410bdfd07b6fa2c9716ab8e5438776527"
+    },
+    {
+      "file": "src/components/quick-actions/modals/CreateOrderModal.tsx",
+      "sha256": "e264212fc5b83e6feee0f59f66fd66885c119240531962823d40b5cc2dab9f54"
+    },
+    {
+      "file": "src/components/quick-actions/modals/ProcessPayoutModal.tsx",
+      "sha256": "ee1ceca888ac8bc00990d57132f4d72c9e0137156d159b6bf56ff2efa6f1bdc8"
+    },
+    {
+      "file": "src/components/quick-actions/quickActionIcons.tsx",
+      "sha256": "66ae4f68168687d6cd126a616b91cc8d19a1bcc31f8afcc37e433644b2a97a88"
+    },
+    {
+      "file": "src/components/sales-agent/PageViewTabs.tsx",
+      "sha256": "271610b07570b3b1b757dc07b519faaf1e1f4bdff990ee7b3e446065821e0b9e"
+    },
+    {
+      "file": "src/components/sales-agent/SalesAgentShell.tsx",
+      "sha256": "aac36bea6d696ede4cbeba590d038c30f67131c96cb780539e8e0dd28c84bd29"
+    },
+    {
+      "file": "src/components/sales-agent/commissions/CommissionDrawer.tsx",
+      "sha256": "98031fd68a66dcef88fd9877f93e1ad254ec34649a053c00bac6fbd391afe397"
+    },
+    {
+      "file": "src/components/sales-agent/commissions/CommissionFlow.tsx",
+      "sha256": "700ea8b66455641a9ecdee5f067a6b70f323fba0cd1ad08ce804da4bc7120a76"
+    },
+    {
+      "file": "src/components/sales-agent/commissions/CommissionsPage.tsx",
+      "sha256": "8c9f711be678db9287a186c380db36ced50c061368f8a0c27a5939d9c3c43b5e"
+    },
+    {
+      "file": "src/components/sales-agent/customers/CustomerActions.tsx",
+      "sha256": "985ab5cedc3d72f7de984199dbca35541558443ae07b4956f367518498f92e41"
+    },
+    {
+      "file": "src/components/sales-agent/customers/CustomerProfilePage.tsx",
+      "sha256": "a6a40bc1e611ae81d0fdbe00fa62da134e250ea1dd30227d7ba0e4d7bcf06d8f"
+    },
+    {
+      "file": "src/components/sales-agent/customers/CustomersPage.tsx",
+      "sha256": "198f947081c2a6e9c0321479289a9a733931f0f2a180a045c6f29f0402fd4b10"
+    },
+    {
+      "file": "src/components/sales-agent/customers/customerMeta.ts",
+      "sha256": "ad769b27af90d5b9a3ca7cf2e337bc67cffc7173f1ec1ef2363e4aa2be25e7f3"
+    },
+    {
+      "file": "src/components/sales-agent/dashboard/QuickActionDrawer.tsx",
+      "sha256": "f936f26e67a16fb278044b393dc8223997ff28ec96beb55c3d088c3ae5671d05"
+    },
+    {
+      "file": "src/components/sales-agent/dashboard/SalesDashboardPage.tsx",
+      "sha256": "c0ee9840c65fe89fb5a863417b4c4a314d7221476e30654dad267ac6faf82132"
+    },
+    {
+      "file": "src/components/sales-agent/dashboard/SalesWidgets.tsx",
+      "sha256": "a2404e256f593f97aad5b1e808decb357a5f822b55ec992ed4136ae256151f91"
+    },
+    {
+      "file": "src/components/sales-agent/dashboard/salesMeta.ts",
+      "sha256": "3f2b2ed0f543a81e816029ccbdd5a79539fe50b97324eefde59030bf6ecaa3b1"
+    },
+    {
+      "file": "src/components/sales-agent/enrollments/EnrollmentDrawer.tsx",
+      "sha256": "61e2bf19f97b5daef07f1ce54dc9dabd4e2183902d542cff0c966f5eb18607fb"
+    },
+    {
+      "file": "src/components/sales-agent/enrollments/EnrollmentProgress.tsx",
+      "sha256": "5185bad9e8bc03e7bbec14bc98c9710f12a5dd84c7aa6e0794d00d5eab83b424"
+    },
+    {
+      "file": "src/components/sales-agent/enrollments/EnrollmentsPage.tsx",
+      "sha256": "e1df0536db19db93a9b05823e68be8100f8e78fefc382badf0d51b4890ebce85"
+    },
+    {
+      "file": "src/components/sales-agent/enrollments/enrollmentMeta.ts",
+      "sha256": "854126fb53429e861172a16fb9a3e4599abe63ed3cd7b754e550a43442f2c028"
+    },
+    {
+      "file": "src/components/sales-agent/help/ContactSupport.tsx",
+      "sha256": "d7aa431b50f696c9e5a095b6522bbfac4489a163bfa8daaf57c6c53f863ebebb"
+    },
+    {
+      "file": "src/components/sales-agent/help/HelpViews.tsx",
+      "sha256": "6580839acd925c7f74f4ce0a1effafdfcbc3a58dffb8dad24885b0f3fe88d359"
+    },
+    {
+      "file": "src/components/sales-agent/help/SalesHelpPage.tsx",
+      "sha256": "05234790f3b7f5ca77d4a65a2d030a332234df6b6e55b93fbcd219a176dc9aaf"
+    },
+    {
+      "file": "src/components/sales-agent/help/helpMeta.ts",
+      "sha256": "ca89483a1e2f7afaa225759943ab1b5906524d86f6299ab083d8aa529e88504d"
+    },
+    {
+      "file": "src/components/sales-agent/leads/ActivityTimeline.tsx",
+      "sha256": "66682bb81ad29e8c768760bf08ab963bb67853ed7c1ff518b289144cfa96a4b1"
+    },
+    {
+      "file": "src/components/sales-agent/leads/LeadDrawer.tsx",
+      "sha256": "b1be7d94c8e418ae14db0a292e99be783e54a845ec7bef96109cb223f52e8fb7"
+    },
+    {
+      "file": "src/components/sales-agent/leads/LeadForm.tsx",
+      "sha256": "439b4d4478bb621b9057355ec932bc8e53ac8576b6f266de52ab8bad465ac822"
+    },
+    {
+      "file": "src/components/sales-agent/leads/LeadPipeline.tsx",
+      "sha256": "79ee5cf02cd527a599df3acd9d2ef428579ea5d7ca38cfdf253fdd0663648b4f"
+    },
+    {
+      "file": "src/components/sales-agent/leads/LeadTable.tsx",
+      "sha256": "5aba74d383cc7be35f91ab789b797954cf449dc979066258f06280d11606a6d2"
+    },
+    {
+      "file": "src/components/sales-agent/leads/LeadsPage.tsx",
+      "sha256": "e44e46c726b8b2f6cea5c735a083ac987ec6112556687f08634d997fe843c9c2"
+    },
+    {
+      "file": "src/components/sales-agent/leads/leadsMeta.ts",
+      "sha256": "bc60815131dbaa6083e70ecb1704bb3871e92543aa4a2c89949553d97a6b0579"
+    },
+    {
+      "file": "src/components/sales-agent/notifications/NotificationsPage.tsx",
+      "sha256": "039370d102b35d05c099aaef19fafd4afe560b52314c3b0cdd44f78bc0a7c3dd"
+    },
+    {
+      "file": "src/components/sales-agent/notifications/notificationMeta.ts",
+      "sha256": "a215840a01a6caf4d3660aabeab5c7de62735bbede39732614ef699c92849372"
+    },
+    {
+      "file": "src/components/sales-agent/notifications/useNotificationLink.ts",
+      "sha256": "9180f42c2ded41b796c790623fbbf464aa98b5813673f0b638a7b91d8bc5377a"
+    },
+    {
+      "file": "src/components/sales-agent/orders/CreateOrderDrawer.tsx",
+      "sha256": "64da9d4104c2b3d030d4f77239780886b08a2141a6da275cce5cba8b89d41791"
+    },
+    {
+      "file": "src/components/sales-agent/orders/OrderDrawer.tsx",
+      "sha256": "56edf9734f7e1508cf28e60c30f6a3b51e20f3513063676e5a8d9fb13fd02890"
+    },
+    {
+      "file": "src/components/sales-agent/orders/OrdersPage.tsx",
+      "sha256": "fa354a0f2215c3d9f926dad74aa8209678cfa89a783bc6c400221bcae2d60c81"
+    },
+    {
+      "file": "src/components/sales-agent/orders/orderMeta.ts",
+      "sha256": "500f2a27cc4059d16da1ebe61a9016f75f75be80c43b5930d03cb37bec7e7f04"
+    },
+    {
+      "file": "src/components/sales-agent/payouts/PayoutDrawer.tsx",
+      "sha256": "69906e2ab7f6923ea8a4b3ad70dc148a73ba5d842859fc61700ae310609d6952"
+    },
+    {
+      "file": "src/components/sales-agent/payouts/PayoutsPage.tsx",
+      "sha256": "36ee9d55244e5f3ee47f1cf035b924176d73b4ddad115c98702d3c47edd8b600"
+    },
+    {
+      "file": "src/components/sales-agent/payouts/payoutMeta.ts",
+      "sha256": "260585e9d519785459637d768aa5999ae52735bd05d5318d28ef8f268698275f"
+    },
+    {
+      "file": "src/components/sales-agent/performance/PerformanceCharts.tsx",
+      "sha256": "b87b7500ae7631920ac16b28f49e73b362125bbd98a177cb71e50b3b4248ea6f"
+    },
+    {
+      "file": "src/components/sales-agent/performance/PerformancePage.tsx",
+      "sha256": "e2c44328d90c5c7e6be38e5753fe6a003e716346cdeceacaaf0fe87e454bed0a"
+    },
+    {
+      "file": "src/components/sales-agent/performance/PerformanceRangeFilter.tsx",
+      "sha256": "08fbcea1947af85575360c3cf379123d52595593c47d4a98d26dd645f7de15c0"
+    },
+    {
+      "file": "src/components/sales-agent/profile/AgentAvatar.tsx",
+      "sha256": "0f7e0e45c35bd54242c772860ad957646128c9f860f3164ebe816a5c9c8b8a2e"
+    },
+    {
+      "file": "src/components/sales-agent/profile/ProfilePage.tsx",
+      "sha256": "124c175c2986b55f0bdb2804cbbf7a88a61259aa9982684b1ec4f268df1c0f77"
+    },
+    {
+      "file": "src/components/sales-agent/profile/ProfileSecurity.tsx",
+      "sha256": "2192ca359614bd3ca0fa3ae06cf9958a04617af8cf9e2821cb9b8999b52b9947"
+    },
+    {
+      "file": "src/components/sales-agent/settings/SettingsPage.tsx",
+      "sha256": "8181c824dec56e07d9c0d134a4b5c947e333f8661d024a6162b052137bf37ec4"
+    },
+    {
+      "file": "src/components/sales-agent/settings/settingsMeta.ts",
+      "sha256": "cc6de2b1a230b2b554ac46d0e2cba89df9c7bc2195dc1f5da1cff99c307348ef"
+    },
+    {
+      "file": "src/components/sales-agent/targets/TargetsPage.tsx",
+      "sha256": "3a1591846226d373e2131b7524d022d64540d98656edb727506fbc3861e0c858"
+    },
+    {
+      "file": "src/components/sales-agent/targets/targetMeta.ts",
+      "sha256": "cdd826828a6b7215f0c7f0ec618eb0f41d719415776eb24191ee433779bc87e1"
+    },
+    {
+      "file": "src/components/sales-agent/transactions/TransactionDrawer.tsx",
+      "sha256": "281607826dfd8df989f1c7dad4eb183c2199275a5d1fda36ca15300b1c164ee6"
+    },
+    {
+      "file": "src/components/sales-agent/transactions/TransactionsPage.tsx",
+      "sha256": "312d2c563b3b409b84e6674361ddff0c53ef85c21a4bf8ab546d3ef450536199"
+    },
+    {
+      "file": "src/components/sales-agent/transactions/ledgerMeta.ts",
+      "sha256": "d571825e67f81d41f899320497b12ec8e4faf1f10402fc118389cee12374cd1c"
+    },
+    {
+      "file": "src/components/sales-agent/useSalesPreferences.ts",
+      "sha256": "797816083d420d7aa937c4a44a33ddcb5038caf644ad14f748a33a0d23f27d95"
+    },
+    {
+      "file": "src/components/sales-agent/wallet/RequestPayoutSheet.tsx",
+      "sha256": "46c6318c868bcc293a30d33d0a7ab7e8d6f2a583120f3f80188c04f881513ca1"
+    },
+    {
+      "file": "src/components/sales-agent/wallet/WalletPage.tsx",
+      "sha256": "652216779893060d55703a0e8a26596e4f0096a21e734b8ef7e122059812f824"
+    },
+    {
+      "file": "src/components/student/FilterSelect.tsx",
+      "sha256": "c3b9d0dbaf096c8218a09dc7b8770731d1b9748750836cdb37713e2f1aac2371"
+    },
+    {
+      "file": "src/components/student/ProgressBar.tsx",
+      "sha256": "7422a6e0e3eead4226cf23880ee6b3629afe8a7d367d0f4768c9afe5d57b35aa"
+    },
+    {
+      "file": "src/components/student/StudentShell.tsx",
+      "sha256": "18326c3f1476198a53aab65c456dcd60ff9f2c910620e12fb19b18409a5bec7c"
+    },
+    {
+      "file": "src/components/student/certificates/CertificateArt.tsx",
+      "sha256": "7e4d0a3c7563c0bca323779f22a24f317549afbc08f4ef55db34ad355d6715df"
+    },
+    {
+      "file": "src/components/student/certificates/CertificateDetailDialog.tsx",
+      "sha256": "1ecc69bf7d51940cd387319ae243665b6edb46d15b2917adad678f3f3853f4d6"
+    },
+    {
+      "file": "src/components/student/certificates/CertificatesPage.tsx",
+      "sha256": "c198023f666322abb10d95961a97a0f733fcde5aa3afb8736f69ef7966ef61a9"
+    },
+    {
+      "file": "src/components/student/certificates/certificateMeta.ts",
+      "sha256": "a69fe9caec6d700b211764afe196aee5dcb1000d5ae15a2f2c1677d17e22093b"
+    },
+    {
+      "file": "src/components/student/courses/MyCoursesPage.tsx",
+      "sha256": "b34548afedfcdebe60f393b430d2773e4b3ccd55d433e1459a5bc124b5d7e828"
+    },
+    {
+      "file": "src/components/student/dashboard/CourseCover.tsx",
+      "sha256": "af518e3f87adaa4af044823cf2cdc954ac7350fdbd18616e8c5353e456de473e"
+    },
+    {
+      "file": "src/components/student/dashboard/StudentDashboardPage.tsx",
+      "sha256": "d851026928ed99c1467c2d9d4e2e3235ae207cc25432f64405a975aa2e0ee490"
+    },
+    {
+      "file": "src/components/student/enrollments/StudentEnrollmentDrawer.tsx",
+      "sha256": "19ddcd99cd875b717b1bfe5f840693c112cd9889ad66fb8c172497641bbfdd45"
+    },
+    {
+      "file": "src/components/student/enrollments/StudentEnrollmentsPage.tsx",
+      "sha256": "ac500b54c82646accf46529fc9732843a60c7aca38e3c2e81f098ab6813e1df2"
+    },
+    {
+      "file": "src/components/student/help/ContactSupportForm.tsx",
+      "sha256": "d2c730fdeb029585abff218364193f1820bc636a7663737544ab01cd5946e9cc"
+    },
+    {
+      "file": "src/components/student/help/StudentHelpPage.tsx",
+      "sha256": "ba143cee552c6a2b2823b889fa8287e0010fc4e3fe45e40f752bf6cb9856f5fc"
+    },
+    {
+      "file": "src/components/student/help/helpMeta.ts",
+      "sha256": "d8f1c283977c484896c128e285630e9a2dae558664cbd22d74bc97e57213f862"
+    },
+    {
+      "file": "src/components/student/loyalty/LoyaltyPage.tsx",
+      "sha256": "f2343bec419c40bb030208457dffa25121adb4a660c911382377e9f8a5770fd6"
+    },
+    {
+      "file": "src/components/student/loyalty/RedeemRewardDialog.tsx",
+      "sha256": "1c2bd647762388873b4b811e14b0f93981bc3a41524e2b1506898267af861676"
+    },
+    {
+      "file": "src/components/student/loyalty/loyaltyMeta.ts",
+      "sha256": "b928ffee062334409d7c335fe4698bb030b2a3374614bbee71fcfca22a1ef49f"
+    },
+    {
+      "file": "src/components/student/notifications/NotificationsPage.tsx",
+      "sha256": "937456a08671114769d4e918c8d177ab4806f1096d1dac1eb33a8e2786d0e66f"
+    },
+    {
+      "file": "src/components/student/notifications/notificationMeta.ts",
+      "sha256": "7db1aa1e0f8617026254ea378051d018f1de712078a65b760bc1b380e77acdc5"
+    },
+    {
+      "file": "src/components/student/orders/StudentOrderDrawer.tsx",
+      "sha256": "9bbf7a03118c9d03fc955b9c862e17a26c5634a6c8d44b3e2e8247d77c55446e"
+    },
+    {
+      "file": "src/components/student/orders/StudentOrdersPage.tsx",
+      "sha256": "14a8787dddaff7aca9df239d704d2eda16c5937a734ee7b68e53063f611ded2d"
+    },
+    {
+      "file": "src/components/student/payments/StudentPaymentDrawer.tsx",
+      "sha256": "7e38041c67da67fcf6a685a2639630615a4002111fbc9591a20869efa73a251c"
+    },
+    {
+      "file": "src/components/student/payments/StudentPaymentsPage.tsx",
+      "sha256": "aaf847e65917ec64e8a2a22537a9aa777b4071e461afe55817386fee94fd5de1"
+    },
+    {
+      "file": "src/components/student/payments/paymentMeta.ts",
+      "sha256": "dceb96e5128eb98f37ac87ea29408d645716f4d784c3252f811b9e6e3193ba57"
+    },
+    {
+      "file": "src/components/student/player/CoursePlayerPage.tsx",
+      "sha256": "d16762f2d9154a7bb37fd1919d3d97f6eeaaa307da91f215f9ae1ecf1cf57093"
+    },
+    {
+      "file": "src/components/student/profile/EditProfileSheet.tsx",
+      "sha256": "aabd1a46f2730fe761322d4cf9fb99fa2204177224d14fec60f0a0676d1c1eab"
+    },
+    {
+      "file": "src/components/student/profile/ProfilePage.tsx",
+      "sha256": "5eea2a0d66fb9e79734ba5e9d4aaeeca8fe0b0d210527276fdc94c0216083705"
+    },
+    {
+      "file": "src/components/student/profile/photo.ts",
+      "sha256": "67bf3252d85a073e5c68c2430c1f86ffd40e28a72fdfde3f2207296595251d6a"
+    },
+    {
+      "file": "src/components/student/profile/profileMeta.ts",
+      "sha256": "a81ae243f56152c39ddd648216a5e5a31f811dd9bf7fe96736f336e90010d708"
+    },
+    {
+      "file": "src/components/student/referrals/ReferralsPage.tsx",
+      "sha256": "b2fe241ce22f10486f175aa04f0f645691097db9ce95d851ca67ead262e27d5d"
+    },
+    {
+      "file": "src/components/student/settings/StudentSettingsPage.tsx",
+      "sha256": "95c4fceac24907e5c977f0aad7e8a877d3dbf4a3d2a52fcc409da5672f08aa70"
+    },
+    {
+      "file": "src/components/student/settings/settingsMeta.ts",
+      "sha256": "028b835a13b34a53c6dc34a1c5dcd72796142975af4c842ca4ad346a8437d5a6"
+    },
+    {
+      "file": "src/components/student/studentMeta.ts",
+      "sha256": "5355a98c71ef776992a8e828b0bbbf8daa7a8c8f54c18da5074ff504b0f4cc76"
+    },
+    {
+      "file": "src/components/students/AssignGroupModal.tsx",
+      "sha256": "10af6df494333f022e451a05ad5ff5469c80c71bfc38475b099fe105938b706a"
+    },
+    {
+      "file": "src/components/students/ImportStudentsWizard.tsx",
+      "sha256": "55634901091845c9f8fa25ee10dac3d967699037424eae5cf6a77eed73c42d16"
+    },
+    {
+      "file": "src/components/students/StudentDeleteModal.tsx",
+      "sha256": "31e4877168f3780abc7de2e0280f8de2e1473b4fcaaec14a9a895fe654b42667"
+    },
+    {
+      "file": "src/components/students/StudentDetailsDrawer.tsx",
+      "sha256": "54c6b592ee8a873c3c08e1340b4f9cd1fc3868b114e7df87e377bf691c614519"
+    },
+    {
+      "file": "src/components/students/StudentFilters.tsx",
+      "sha256": "7f39c2e0da42d43c7eb0fe39905419c68a03ebd79d0893009e7673147bfef7d0"
+    },
+    {
+      "file": "src/components/students/StudentForm.tsx",
+      "sha256": "eee626f29468ab77e5ae91ec03a216c3c1657f807a9407a6e16f036024b53d2f"
+    },
+    {
+      "file": "src/components/students/StudentGroupDetailsDrawer.tsx",
+      "sha256": "324c88a2a0d163e437ce91ddf07e30382471d4426bca4798e17819776899127c"
+    },
+    {
+      "file": "src/components/students/StudentProfileTabs.tsx",
+      "sha256": "c32a9c77836055a1dbdc3b27db36083ea3c7653b93e40bb7dbcb24a891b66d32"
+    },
+    {
+      "file": "src/components/students/StudentStats.tsx",
+      "sha256": "0dd30a079ded7e303ee247d384c64f1a6b15bce18872f6b76e412112d1f558c7"
+    },
+    {
+      "file": "src/components/students/StudentTable.tsx",
+      "sha256": "b6c4e17077a262e29021001267b676f8402426cddd8f7522fc39d1f9a317e9cd"
+    },
+    {
+      "file": "src/components/super-admin/settings/PlatformSettingsForms.tsx",
+      "sha256": "daba8f68df26baee0e76d5d5fef5118e4525979090a2926a323f32b3f14e9d0d"
+    },
+    {
+      "file": "src/components/super-admin/team/MemberAvatar.tsx",
+      "sha256": "fdc57bde3ed8dbe6a1c02ecad8670fc98fbef1a1632cc12cd2eb32946a971b70"
+    },
+    {
+      "file": "src/components/super-admin/team/MemberDrawer.tsx",
+      "sha256": "28266444a9dbd69c6841bcff3bf1ee6f5dd829965db8a1f1778d79e6295a8af2"
+    },
+    {
+      "file": "src/components/super-admin/team/MemberFormSheet.tsx",
+      "sha256": "4e328e3e38f0d7e820586c3eddd6cd4d2b745720e542ca538902429b33bf3e9f"
+    },
+    {
+      "file": "src/components/super-admin/team/ResetPasswordDialog.tsx",
+      "sha256": "d053876bc6c1aba2d433e6fd3dd674cfce7f50640a9e0b803a55636248ee32ce"
+    },
+    {
+      "file": "src/components/super-admin/team/RolesPermissionsTab.tsx",
+      "sha256": "c686823c33362fe61946400a1e039b74863f84a62c86077605213e02cac26a92"
+    },
+    {
+      "file": "src/components/super-admin/team/TeamMembersTab.tsx",
+      "sha256": "dc733e3a06b9a0bb3f3c56ad522adfee783a973e60fbdeb82aa6bdc98ec64550"
+    },
+    {
+      "file": "src/components/super-admin/team/TeamPage.tsx",
+      "sha256": "ee7ce4d296b7dac2d5cb481fea52ff0f39db0e333de8862d0c1f98f409779dce"
+    },
+    {
+      "file": "src/components/super-admin/team/teamMeta.ts",
+      "sha256": "d5c2aff5eb998b8b01668e7e1fe8485a56d534458481c3e339d4d564fb31eea8"
+    },
+    {
+      "file": "src/components/support/AttachmentPicker.tsx",
+      "sha256": "bfe0110a3a3aa43831332af59bc12355be7701e6bcbd59f608df70a6a5b37b45"
+    },
+    {
+      "file": "src/components/support/PartnerContactView.tsx",
+      "sha256": "b69b314a06b4c1b9fb26977972458803a27d1ad4caaa2a91c67d544d799aefba"
+    },
+    {
+      "file": "src/components/support/RequestDrawer.tsx",
+      "sha256": "0b82b2afd37c29ce004de2f76f73ff27892065a5ec79e5ce7d192e5a1c04a520"
+    },
+    {
+      "file": "src/components/support/RequestThread.tsx",
+      "sha256": "4d2cbcc8655102ca630207c18d444c117c2045cd749b78d1b1ecc82758baed60"
+    },
+    {
+      "file": "src/components/support/SupportInbox.tsx",
+      "sha256": "a75561c4db822aa96eee5338ae7edaf7b4b9af01f7066da5f90da10be40948b1"
+    },
+    {
+      "file": "src/components/support/supportMeta.ts",
+      "sha256": "12edd44f10a76d032cc20560ec089d5c6c458ec78d2ec8bb6e2f267b51a5ec6b"
+    },
+    {
+      "file": "src/components/ui/accordion.tsx",
+      "sha256": "0903efcd7b746eef0a10c954a541b0dfa7aa1172f3c380a1a88f4e19a317fda3"
+    },
+    {
+      "file": "src/components/ui/alert-dialog.tsx",
+      "sha256": "ee4d7f3341a1e5592787b7dac8e924bd226189492819f6704d8a7faf8fe64d20"
+    },
+    {
+      "file": "src/components/ui/alert.tsx",
+      "sha256": "e7f4c2e6f78c59270905b4152b7d3ef4d5c6b9e3b2d370daa7b301aa7cbd27b3"
+    },
+    {
+      "file": "src/components/ui/aspect-ratio.tsx",
+      "sha256": "d72c73d629e37995a0a71647d851d68d6fdcd7ec120797f36ab83a8ee89f2cab"
+    },
+    {
+      "file": "src/components/ui/avatar.tsx",
+      "sha256": "0326c9041c5a0b1ba31ff29822c51950b6aeac485cd0985e7df714741a54e7f4"
+    },
+    {
+      "file": "src/components/ui/badge.tsx",
+      "sha256": "6519775252fe729f21c60b92c7c9feefd1fe7d0a8c2cf16d6f1c2fa7e153fe75"
+    },
+    {
+      "file": "src/components/ui/breadcrumb.tsx",
+      "sha256": "d5224e87344b3ac0f8b002e5dda6a71ff8fee296db8a5fbe6b034d06bd5c2ae1"
+    },
+    {
+      "file": "src/components/ui/button.tsx",
+      "sha256": "6321f8f2262202407bf17d0c80b8628977862e76c2ad4fe7fdb3dd8130af1f1b"
+    },
+    {
+      "file": "src/components/ui/calendar.tsx",
+      "sha256": "e883f2245873fdf360764f77fc8f391426bef5776c6397537012c46970ebd6ee"
+    },
+    {
+      "file": "src/components/ui/card.tsx",
+      "sha256": "f1dd9bb7a2b64e08457b45a0acebe31e15f15b90009ec06ade34f525dd9f910a"
+    },
+    {
+      "file": "src/components/ui/carousel.tsx",
+      "sha256": "568e00e8edbfab8af67ee902ca9ef5ceb6d5ed6f3045e7f9b3c15b4f7ef9e974"
+    },
+    {
+      "file": "src/components/ui/chart.tsx",
+      "sha256": "81b1f692f9334ba3030213ff37eeaf2dd762b644e5d96e51ada7072109f07430"
+    },
+    {
+      "file": "src/components/ui/checkbox.tsx",
+      "sha256": "c44d02535d5c9c92807576804407dd63d01e7189dbde526e925b53885e645fd4"
+    },
+    {
+      "file": "src/components/ui/collapsible.tsx",
+      "sha256": "5f0a45d8f6ca72d37ed10bf0a85306158b67d7cbc386319186ce013ead9bc0a6"
+    },
+    {
+      "file": "src/components/ui/command.tsx",
+      "sha256": "14d223630591143779efee58516805a56c9a59aa676ef8688a2c97ea1614d9c7"
+    },
+    {
+      "file": "src/components/ui/context-menu.tsx",
+      "sha256": "b299f50a0a7840b136db5670f2b2e7eec6fc62b3c06bc2ad0015800959cc381b"
+    },
+    {
+      "file": "src/components/ui/dialog.tsx",
+      "sha256": "d00a4f6f7aa8c64819bac31919f8b148dce634a11cce4efc3876853faa00bd28"
+    },
+    {
+      "file": "src/components/ui/drawer.tsx",
+      "sha256": "478c487f66245641d5fa0f0d1c53a07d68bd60c4b3c497ec4c41ce08b482e14b"
+    },
+    {
+      "file": "src/components/ui/dropdown-menu.tsx",
+      "sha256": "3dce63f5fb0b22cd771d68b52102eb7d887050f7e5e0b037c3564c7ba11265b8"
+    },
+    {
+      "file": "src/components/ui/form.tsx",
+      "sha256": "1ed53d4ab564a64708938643de590f2bef3718b0b2a309c1019c57e9c1fde23f"
+    },
+    {
+      "file": "src/components/ui/hover-card.tsx",
+      "sha256": "69dc172ece56ac77bf3a044a1cd60ed601b0041945d16b5da4c6cc4f42116988"
+    },
+    {
+      "file": "src/components/ui/input-otp.tsx",
+      "sha256": "45b7c4fd518616f76dd611b9da13bc60bece1352e050878bf943e1cc6a4ed678"
+    },
+    {
+      "file": "src/components/ui/input.tsx",
+      "sha256": "e4bd6899338eb0bba5435ce9ec2429183ec3d39b4986f053e59f597d757b5f5a"
+    },
+    {
+      "file": "src/components/ui/label.tsx",
+      "sha256": "9f72e2ecf16206593aa9e3c4fbc14cd8e81aa8488d57d92d4a950b30935a9fa9"
+    },
+    {
+      "file": "src/components/ui/menubar.tsx",
+      "sha256": "5bd157c3a446ea1e451867e63724b2e87ad6bba6251c8b5f1b267d1df7bd4e0e"
+    },
+    {
+      "file": "src/components/ui/navigation-menu.tsx",
+      "sha256": "755aecc77b7911ab61159c9fbb9b25254009eb4c32c95b1430b6b5b7d37ed8f0"
+    },
+    {
+      "file": "src/components/ui/pagination.tsx",
+      "sha256": "cbe8559c578ee2d34c7daef5ee75dc3afeb795851e294b111dec375ba44a9a2d"
+    },
+    {
+      "file": "src/components/ui/popover.tsx",
+      "sha256": "6067b156fcb400ae767f578f40f5d3e6674d7659414a78c561c60cd1198cbde9"
+    },
+    {
+      "file": "src/components/ui/progress.tsx",
+      "sha256": "418f612946a520d1380b7a0d058185bb6a6d09846846dd6d6904a0016152dd4a"
+    },
+    {
+      "file": "src/components/ui/radio-group.tsx",
+      "sha256": "8c55aa0496b00a27fc4f609ca8b43a7e82c6802f6bf613998438b7632899fa96"
+    },
+    {
+      "file": "src/components/ui/resizable.tsx",
+      "sha256": "f0399fec7bc334f06433b41b6ebf34255942ce4916b99173898893fa7fcc8281"
+    },
+    {
+      "file": "src/components/ui/scroll-area.tsx",
+      "sha256": "b607f562455152a079d70a22538c95072b0267e0d59a1a1cf16a905a2e373a6f"
+    },
+    {
+      "file": "src/components/ui/select.tsx",
+      "sha256": "d420fc04ab04a3aa747325493c4022ded9adbdfd287c13bade86684079cb051d"
+    },
+    {
+      "file": "src/components/ui/separator.tsx",
+      "sha256": "bf5838b692e5f74fde7083280b99492dd402bce6966e912e79f5e23f14bc98eb"
+    },
+    {
+      "file": "src/components/ui/sheet.tsx",
+      "sha256": "a8bd3f5284f43fe96c34da801d9fb91969ace31ad8b52696856665330facbbc0"
+    },
+    {
+      "file": "src/components/ui/sidebar.tsx",
+      "sha256": "9f44f4523271f965adec608ae1c3b8a2f350f2f45ba1401a2c7ee33bc5eda238"
+    },
+    {
+      "file": "src/components/ui/skeleton.tsx",
+      "sha256": "f4c42257d73925b0b856a3500e2cbdd918fe6744fcd6be87ef28bb88e7eb7366"
+    },
+    {
+      "file": "src/components/ui/slider.tsx",
+      "sha256": "d307cf3ff05b54be4a04389ef4379f9e8b4dc49720197937991ce843a8d4b5ec"
+    },
+    {
+      "file": "src/components/ui/sonner.tsx",
+      "sha256": "3ad40f66c339e799b1a57c00e10b4627294c7d580d99d8a48ae0d8d4c13cf931"
+    },
+    {
+      "file": "src/components/ui/switch.tsx",
+      "sha256": "c3c298df4ffb56695e4a8f0ff3e37eee08437dec542a677153ec16bed0820107"
+    },
+    {
+      "file": "src/components/ui/table.tsx",
+      "sha256": "1e945e564c2cc5ca3ef33019ba7da7a8b94cbc73feb3cbc2b7b33c36ea648d92"
+    },
+    {
+      "file": "src/components/ui/tabs.tsx",
+      "sha256": "92d5315c6fe82333929bd16d72d10032340df75dbed34f389cad41e1bdd445f3"
+    },
+    {
+      "file": "src/components/ui/textarea.tsx",
+      "sha256": "6b41ed8d0a45f090b0412fe3886791e327f13cb46a07eb6b04ad2cf10323f21c"
+    },
+    {
+      "file": "src/components/ui/toggle-group.tsx",
+      "sha256": "d59cd3937c967a3e221fdfcfe4ea5cd57eb97cbe37e1ac98126664c9c7db49c1"
+    },
+    {
+      "file": "src/components/ui/toggle.tsx",
+      "sha256": "62e6e21993f1ab633b9f830cbbf0c181f3d161bae3a7792dbf2d842d42a2f09c"
+    },
+    {
+      "file": "src/components/ui/tooltip.tsx",
+      "sha256": "bab8fc08e4ead6aadd9ad1e6922742354e5438450e5000e4782f323f039286f1"
+    },
+    {
+      "file": "src/config/adminNavigation.ts",
+      "sha256": "444cbc268e7b28d21ce763785db1279499b34f6100425152dec804a7dc4123a4"
+    },
+    {
+      "file": "src/config/affiliateNavigation.ts",
+      "sha256": "2616afa0548d4f1247c0ebed9c654b39eb95f1a8b370ea888b42e17419e73027"
+    },
+    {
+      "file": "src/config/navigation.ts",
+      "sha256": "f731219cc2c9a0b9c26b327e83b65f049e3787b4385eb85ae64125b83cceb0ef"
+    },
+    {
+      "file": "src/config/salesAgentNavigation.ts",
+      "sha256": "7b8dd64e3d5bbcd1b4b078e276d9a50eb413bf6579d7e9823014ee4a8e861141"
+    },
+    {
+      "file": "src/config/studentNavigation.ts",
+      "sha256": "0acc1b70a7c0a20cab13360425df9f40e53651993a43e6aced2c74df1d2a9786"
+    },
+    {
+      "file": "src/content/help/adminHelp.ts",
+      "sha256": "3d667d1fba05fac4406b6b841a2b4b320a1572b99f401e29be92ba6c1b138624"
+    },
+    {
+      "file": "src/content/help/affiliateHelp.ts",
+      "sha256": "d1cbbd95c2de0189e34c02a3c729d21cbcfcd46115cbd658b60cbed0796a8e89"
+    },
+    {
+      "file": "src/content/help/salesHelp.ts",
+      "sha256": "7a5dd0c81b0c0e48b2120c7f4d8a55a91fdaf23b5586cdfda63064ccbb3990fb"
+    },
+    {
+      "file": "src/content/help/studentHelp.ts",
+      "sha256": "c67e784478965b6705ec5affdd848bee9fcd79a7f0b07d46dc178513986ae4b6"
+    },
+    {
+      "file": "src/data/quickActions.ts",
+      "sha256": "113a4df77692bd354323bb4ca05db84acb415cff1e5c4bf0e64af54f4070254d"
+    },
+    {
+      "file": "src/data/students.ts",
+      "sha256": "d1d7f5d6ad209983e62bec69cbc1ed53efdb8ef7590763b50f456bc2f2916d10"
+    },
+    {
+      "file": "src/hooks/use-mobile.tsx",
+      "sha256": "21eff740f9e5c965c7f0782925a7e8f67ddfcdf0f58b6613550f99c3e1c454e9"
+    },
+    {
+      "file": "src/hooks/useAccountSettings.ts",
+      "sha256": "9d895a4368fb09b32064352ea0e197b626a322d1d3db5a15114c00865f40ed37"
+    },
+    {
+      "file": "src/hooks/useActivity.ts",
+      "sha256": "d9de9a43dc62efb419b2191ef1bbfc5a607d9b76f1a2fd12d69398506b639510"
+    },
+    {
+      "file": "src/hooks/useAdminActivity.ts",
+      "sha256": "96413fbe13b864f9a8ea350a7c0ac98a9404fecfb641c8c96c3584cff2150091"
+    },
+    {
+      "file": "src/hooks/useAdminCourses.ts",
+      "sha256": "38261230c5f02e742edbaf800d5c44d5af890a69ce352dda0ac4f54c8f12c32d"
+    },
+    {
+      "file": "src/hooks/useAdminEnrollments.ts",
+      "sha256": "0cdb6145c5bd5d1f44795c02bd61392af92ba5f486abb63d7098cea009bfe441"
+    },
+    {
+      "file": "src/hooks/useAdminHelp.ts",
+      "sha256": "7f34c3f37108bea9e2c1538ebab97a2e1c3a89e0a83dafafa6a48309043e1f28"
+    },
+    {
+      "file": "src/hooks/useAdminNotifications.ts",
+      "sha256": "6333b839bb55b9775c94bf059ae8ef16f07068ba2fc9fb6bd7f288c066fc263f"
+    },
+    {
+      "file": "src/hooks/useAdminOrders.ts",
+      "sha256": "168ebfae02f1b060ffb33d5ad3787651b45ad14c15c906f2b293b78a27777f25"
+    },
+    {
+      "file": "src/hooks/useAdminProfile.ts",
+      "sha256": "7b302a88140245f50e5b73331fb44915985f83edcf840fbb3786f3202b4ec6de"
+    },
+    {
+      "file": "src/hooks/useAdminReferrals.ts",
+      "sha256": "9f69269913757f71cd92aa29cb6b4b6594c575a399c3ddfdc830d6348897ed88"
+    },
+    {
+      "file": "src/hooks/useAdminSalesAgents.ts",
+      "sha256": "f3973001d54a83c23643f4fae5920bf8a66270133dd9aeb6e83095cd45f3d280"
+    },
+    {
+      "file": "src/hooks/useAdminSettings.ts",
+      "sha256": "485dd19d77d9c47ae1f97bc7d0a229bb00803a52921ce85c0069a90db128ce5e"
+    },
+    {
+      "file": "src/hooks/useAdminStudents.ts",
+      "sha256": "de2c98001c761bef31fe1348409b0c54b93615daf35fe38f86f3acd42a10cd88"
+    },
+    {
+      "file": "src/hooks/useAffiliateHelp.ts",
+      "sha256": "48b2f4198c26b0bbed7bd924f565275edb9b23b1276b43867cf88fe67b70085b"
+    },
+    {
+      "file": "src/hooks/useAffiliatePortal.ts",
+      "sha256": "037fb5019182b8319b1fc98158cc5cbd59140e0f64f46b713204e4a1d2a76b65"
+    },
+    {
+      "file": "src/hooks/useAffiliates.ts",
+      "sha256": "d4fce406c60b0267c831cd579ef22bea1d92bf0254a13c39d32133529b10c016"
+    },
+    {
+      "file": "src/hooks/useAnalytics.ts",
+      "sha256": "86f932e58498829dae78b6d7a9b3d71d00936f9ab8f3bf6d416ee15e28e88437"
+    },
+    {
+      "file": "src/hooks/useCan.ts",
+      "sha256": "0de72f5d5c4a20234f9d601b3740ae9e9f23425f2958517d12333e612c617385"
+    },
+    {
+      "file": "src/hooks/useCommissions.ts",
+      "sha256": "c55f65c811b0d02b511b133507f673ccfd539c753c4bf8ce3821ac6912a03de0"
+    },
+    {
+      "file": "src/hooks/useCourses.ts",
+      "sha256": "c029a2c2c6e4fa1a6bc9715ae70fe1d6d553d725cc846a9b81e144bd13438915"
+    },
+    {
+      "file": "src/hooks/useEnrollments.ts",
+      "sha256": "be0c839968545362c08cd691d72f1a8da0f61695d3bf88fcb0b35d1656c6f419"
+    },
+    {
+      "file": "src/hooks/useHelp.ts",
+      "sha256": "26694173b2d19336647c9f890e28284d51ce3c1d8c64771645b150136db9d418"
+    },
+    {
+      "file": "src/hooks/useLms.ts",
+      "sha256": "0b8b240ef4e07f11a3e0814d3d3327a730d749a9dd0a1cf6ffbf84c029a6f7d3"
+    },
+    {
+      "file": "src/hooks/useLoyalty.ts",
+      "sha256": "ffc32c2635a016e50025684143f7982bc396a3bce2e0a6716acde4d515772e4a"
+    },
+    {
+      "file": "src/hooks/useNotifications.ts",
+      "sha256": "fca3d66625a590581bb182db51a91ff3478686ed30ac9ea905460dea36126992"
+    },
+    {
+      "file": "src/hooks/usePayouts.ts",
+      "sha256": "efa4111518eb76ce71be3daeb2ef930be812f75e2f92f95b63df4a8059b96b34"
+    },
+    {
+      "file": "src/hooks/useQuickActionPrefs.ts",
+      "sha256": "439210b2fa8864dd14b2638265e3eab906ef776e1a49c579c88830221da5e616"
+    },
+    {
+      "file": "src/hooks/useReports.ts",
+      "sha256": "e3ca2472ce1a514c8853c0d2d50c42b1abe9977a7e41a512af1d73f46400228a"
+    },
+    {
+      "file": "src/hooks/useSalesAgentHelp.ts",
+      "sha256": "f33b37498a03b8873b7fd4dc43b63bd121bbcd950b2a36ce3e9f06220b417473"
+    },
+    {
+      "file": "src/hooks/useSalesAgentPortal.ts",
+      "sha256": "405874fc8bf3345b51d138ec3c0e4d14f971b594ea2f52678a8daf1e225d10e1"
+    },
+    {
+      "file": "src/hooks/useStudentPortal.ts",
+      "sha256": "47725ebf97aa0d02456be74fb444ecf3f7e0ef2349c04fa1c93017f95e917ab3"
+    },
+    {
+      "file": "src/hooks/useStudents.ts",
+      "sha256": "263140f00ccd67202cead3cc38f0d2ff793ca9e49ac7fb91e3f23629bab3a02d"
+    },
+    {
+      "file": "src/hooks/useTeam.ts",
+      "sha256": "91497f6354fd8f68c9fec335820dc90a861f713f1b79ac0c6dca72911cf77785"
+    },
+    {
+      "file": "src/hooks/useTransactions.ts",
+      "sha256": "4dd76b8a9071b45f7875831cc6ca8e47db79cc3a4b05d4d42ff7f8752e1fb918"
+    },
+    {
+      "file": "src/hooks/useWallet.ts",
+      "sha256": "09ef76211eddda6779a1febc1764adde07b5b55d41e8a1f32befaec1b1143a07"
+    },
+    {
+      "file": "src/lib/adminAuth.ts",
+      "sha256": "4cc25fe43c3a16c92c7b77ce9ebac80be1b138fbba0be9536ae359a67dac4b7c"
+    },
+    {
+      "file": "src/lib/adminSearch.ts",
+      "sha256": "b80acaa8d86603fe4bf5c1f467405d27534bd4a04ffddab3f305ff4ccc43cc8c"
+    },
+    {
+      "file": "src/lib/affiliateAuth.ts",
+      "sha256": "bcaca864bcffe61b436e85c51d0ec39cc7cc7a2b5c07f8f5632a71fb8bf28f80"
+    },
+    {
+      "file": "src/lib/affiliatePortal.ts",
+      "sha256": "fbd3881071b5afb64ab835dbee1019877c17c3a8d237167991ec8fb2679d1b0d"
+    },
+    {
+      "file": "src/lib/dateRange.ts",
+      "sha256": "0573f318c09bad4c8b6f0ebfa33f781a750326963dec70b018ac13d79a97e054"
+    },
+    {
+      "file": "src/lib/error-capture.ts",
+      "sha256": "d6fa7756cbc4c399f4e891b174c2dce8160e2354972c2ae68413dfd1db843088"
+    },
+    {
+      "file": "src/lib/error-page.ts",
+      "sha256": "635915886f5d44a18b6add2a53959dbe2e8ba1bb3f7e597fc714650e74157bb6"
+    },
+    {
+      "file": "src/lib/error-reporting.ts",
+      "sha256": "4b6ba70583fbf4748efbc1f9c83eab4f4e2693df67260ac354ae093a64a6f281"
+    },
+    {
+      "file": "src/lib/format.ts",
+      "sha256": "485b7f8215c9b29b367dc619f5af15bfc03a539aad75ae27e7ceb294e3e4eaa9"
+    },
+    {
+      "file": "src/lib/intakes.ts",
+      "sha256": "c398c0feefba1038a23e2921f1b55f97313696705ad17b2eddb7fffdd1db532c"
+    },
+    {
+      "file": "src/lib/passwordChange.ts",
+      "sha256": "7c0e73d73db6734ee8d6563e755f6a7b459a52202ded344484f26a6f5d224470"
+    },
+    {
+      "file": "src/lib/permissions.ts",
+      "sha256": "7ed0476e628389eaf39397507c9f31adf6c523a5c08b7482b64265593680f21e"
+    },
+    {
+      "file": "src/lib/portalAuth.ts",
+      "sha256": "1c52936bb2ba048f5c252f146f2aa2b2c19ab38601f3f749053494213ab9d012"
+    },
+    {
+      "file": "src/lib/referralMeta.ts",
+      "sha256": "3eb64ea8ffb7358a12a33fb726c32a7760580e99fd36990f0eaaf24cdfa5015f"
+    },
+    {
+      "file": "src/lib/roles.ts",
+      "sha256": "941ebbc1e7a72d8713cc2cea9e0c7ad38708c589e35f90f04e68025db8673837"
+    },
+    {
+      "file": "src/lib/salesAgentAuth.ts",
+      "sha256": "a9ceb461f03d80e1b7dac82e27bcc00cfebce2ca71cf9870148e9b2ea22a49f3"
+    },
+    {
+      "file": "src/lib/studentAuth.ts",
+      "sha256": "cd140ac55832c324fc9803fe309d21098b4b3e818ce6c6598818f35ac8d20337"
+    },
+    {
+      "file": "src/lib/superAdminAuth.ts",
+      "sha256": "ae6f0d3211e6b12a941c8f1fa3a7308e62b3e4d912e391fdd4677956cf8a52ea"
+    },
+    {
+      "file": "src/lib/utils.ts",
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    {
+      "file": "src/routeTree.gen.ts",
+      "sha256": "d780e6393e6806d9c380257a1b2b7066a659cb0a09c5d68996513fb753b1f0fb"
+    },
+    {
+      "file": "src/router.tsx",
+      "sha256": "72b68964d3f55ba4f7dcf2a04aad9d97d7c61fabad13aec1d298f1e39ee59fcc"
+    },
+    {
+      "file": "src/routes/__root.tsx",
+      "sha256": "a20dbf30f0da566dabb4a2eb30842f7e21858c921b7acdaa2fa9896354ec6e52"
+    },
+    {
+      "file": "src/routes/_shell.admin.team.tsx",
+      "sha256": "693acc504edbe6d7bcc550a65d5427572dc3f3ea47ca9629b6dfc3bfc84ca461"
+    },
+    {
+      "file": "src/routes/_shell.affiliates.index.tsx",
+      "sha256": "b963b8829d3447d638dc9838d05da61a542f8a8674fb76509f95f70d43097adb"
+    },
+    {
+      "file": "src/routes/_shell.affiliates.tsx",
+      "sha256": "56790de38daeac020167ef9c9c62a1534669925cd7bf674a541a45cc21dc48b6"
+    },
+    {
+      "file": "src/routes/_shell.analytics.index.tsx",
+      "sha256": "f320bca6d92df0a7fcc5ab06f1cf1a1c925af8d14e0c74aae1fc9ccd69a16365"
+    },
+    {
+      "file": "src/routes/_shell.analytics.tsx",
+      "sha256": "97982ea6e00241c8426e6b38685f9b966e900b083fba8bac5f1b23b114940bf5"
+    },
+    {
+      "file": "src/routes/_shell.announcements.index.tsx",
+      "sha256": "0fb2818573e3c0e5807c026061e70ef2e8e8ef9765904d658e863baa3eae9e61"
+    },
+    {
+      "file": "src/routes/_shell.announcements.tsx",
+      "sha256": "da22038ff3b05e646802ed3ab38e448116ee9e1697897f0e6651e2233fe09feb"
+    },
+    {
+      "file": "src/routes/_shell.audit-logs.index.tsx",
+      "sha256": "aa9eda21cea1981936ce167b997830598c0a4a77b8261accac957eb98504f48a"
+    },
+    {
+      "file": "src/routes/_shell.audit-logs.tsx",
+      "sha256": "0cc3586d644c8399a8ad5f0f57a702b6e32531698418d3a4885311270bf1f169"
+    },
+    {
+      "file": "src/routes/_shell.commissions.index.tsx",
+      "sha256": "50b4de175d42d68a83bf2ebe6b5baf369a94712bd2b634dcce8580b51676ba02"
+    },
+    {
+      "file": "src/routes/_shell.commissions.tsx",
+      "sha256": "14c9dda075185ddfdd58c53b1e190f7bedde5d8b15d96471cfb0720c0abe8218"
+    },
+    {
+      "file": "src/routes/_shell.courses.index.tsx",
+      "sha256": "047727fbecd0e63e16669c6503ac27c8ef6958513f9f3e84cea4e4ca63795651"
+    },
+    {
+      "file": "src/routes/_shell.courses.tsx",
+      "sha256": "4f5315909c248cfe9db85b4a6765d4d543ff419d29057e4a32df87da81f97ac1"
+    },
+    {
+      "file": "src/routes/_shell.dashboard.index.tsx",
+      "sha256": "647d85cd82bd05f4e797473bd2bf02ccf36433cc832bcc7bc4982d6ef1c1fac5"
+    },
+    {
+      "file": "src/routes/_shell.dashboard.tsx",
+      "sha256": "ae803af28fcab4bd226d67eb17b01fee988d3b0776c91561d2dac5343dc511d7"
+    },
+    {
+      "file": "src/routes/_shell.enrollments.index.tsx",
+      "sha256": "7107f2178d43e618573183f5782ecd883c21cd676b7470d77193870f796d7864"
+    },
+    {
+      "file": "src/routes/_shell.enrollments.tsx",
+      "sha256": "b5b9046207779b8d75e72d1908802bc50dde9d655d60ed337bb3b9f4a71a1547"
+    },
+    {
+      "file": "src/routes/_shell.help.tsx",
+      "sha256": "12fc409fd70215f233499b033efba28d50439207c4834d040eb7e2dfcaa6e7db"
+    },
+    {
+      "file": "src/routes/_shell.lms.tsx",
+      "sha256": "6cdfb0ab595c6a0de05800eb1c67608240ed7e3d388528f1337aaa0b24f3afa6"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.points.index.tsx",
+      "sha256": "344911f885be7d2778d3122ce035e9cbf7036a36f98556f766916bf4304cd612"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.points.tsx",
+      "sha256": "c2f82ebee7f89a40bd74b949b5a5cb8636750d5e36192b2b48d173d9e98bcd98"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.redemptions.index.tsx",
+      "sha256": "4c896da59b1d80b9b84c60dda2daf73e72a8ca0ba78eb8a7491c017d69454223"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.redemptions.tsx",
+      "sha256": "c81fceb3e5b1d16077072ca5772fa5c6e66c8eabed10d9c9e2fc93f59d8fae32"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.rewards.index.tsx",
+      "sha256": "aa3cf8a87559b393f5037ac9af008ff17c1343695f5c1fc349de5db135984ca6"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.rewards.tsx",
+      "sha256": "da4e9bf7d748c42abe6a0086919cd5db67401c86d4190f07170433d457ae66d3"
+    },
+    {
+      "file": "src/routes/_shell.loyalty.tsx",
+      "sha256": "e879c8d9442f0a25e2731a6ebd12b0e752fa9c030780340f4b31dc521df70afe"
+    },
+    {
+      "file": "src/routes/_shell.notifications.index.tsx",
+      "sha256": "5d37bcc0ddc7221e3eaec38b89c40b5a58ea3395827a109fd3beae51457bc398"
+    },
+    {
+      "file": "src/routes/_shell.notifications.tsx",
+      "sha256": "229ee46bd625686dbe5d8d831b6047cc015160e006774dadab637071058ba37f"
+    },
+    {
+      "file": "src/routes/_shell.orders.index.tsx",
+      "sha256": "e21f3cf8ab6e2e57c17e8aefc93d469e70bd5fe7957681bc12fdeffb613689d6"
+    },
+    {
+      "file": "src/routes/_shell.orders.tsx",
+      "sha256": "a7cf42165190f8abb64c02d890bc7c5e4ed0eca17c6e0fe83bf7f2514acb2b42"
+    },
+    {
+      "file": "src/routes/_shell.payouts.index.tsx",
+      "sha256": "587bde7254594864c9c4af9526729f6808a41409b1e402a0f5a87d7b32a57198"
+    },
+    {
+      "file": "src/routes/_shell.payouts.tsx",
+      "sha256": "5f88ba37fc03274e3a117253fc17e1ba5f22172bbd454f0787507f89e6962e08"
+    },
+    {
+      "file": "src/routes/_shell.referrals.index.tsx",
+      "sha256": "039e9985fb9244c794c691653d4a8041f32b5e586a7163a5d9c480f749b7772e"
+    },
+    {
+      "file": "src/routes/_shell.referrals.tsx",
+      "sha256": "c0a3ff519be2846e5dac1ce71e884d223b28cf39c2cad9e88cae9036108bf632"
+    },
+    {
+      "file": "src/routes/_shell.reports.index.tsx",
+      "sha256": "1a1e6905271f73fc2fdc48eb977234893738864898b62a3c34f5b976dedc1373"
+    },
+    {
+      "file": "src/routes/_shell.reports.tsx",
+      "sha256": "1f2971e7a8d987d945be128d2562518d01d77d9d9f3ed489f87d4eec692d0323"
+    },
+    {
+      "file": "src/routes/_shell.sales-agents.index.tsx",
+      "sha256": "65ef3c892732ea6135f77ae37899917876c84f1bec26a8b38e877bb65a1b4158"
+    },
+    {
+      "file": "src/routes/_shell.sales-agents.tsx",
+      "sha256": "f0c26ea4889633345e4822efe253f2c7bbb1a2e0f6f426c9c63a37fa02c118d5"
+    },
+    {
+      "file": "src/routes/_shell.settings.index.tsx",
+      "sha256": "5e5d85347ce8cb67968bb0ca5c5e6559f4e0ef77ef66c8e12969f5222b5e693d"
+    },
+    {
+      "file": "src/routes/_shell.settings.tsx",
+      "sha256": "943f1b04496a99c8183b5ee2d67fc1efc9d2822995f868e9548da309234facbd"
+    },
+    {
+      "file": "src/routes/_shell.students.$id.tsx",
+      "sha256": "56e7bf8fd6902664e58df647a2f6e6eda4349a38fec13906701630e6eee99c4b"
+    },
+    {
+      "file": "src/routes/_shell.students.index.tsx",
+      "sha256": "8a1c4e2bb1243ab8ac053592799c7a8509c2ec230391018e5bfc1ca9ed9b23d1"
+    },
+    {
+      "file": "src/routes/_shell.students.tsx",
+      "sha256": "7256397260c4b8a68d6586627464c31150590a639f4574011215a270f23966c7"
+    },
+    {
+      "file": "src/routes/_shell.transactions.index.tsx",
+      "sha256": "724d7480cb128dd420d213f427f554aa1b64bdfb91e676f4114db5b91681f5b8"
+    },
+    {
+      "file": "src/routes/_shell.transactions.tsx",
+      "sha256": "c99fd2917038cb68ba4ccb91ede991337d8b96be7ad54d2538e1d14f6efd5924"
+    },
+    {
+      "file": "src/routes/_shell.tsx",
+      "sha256": "c0d86a4cbeeceebd9db5347363867d12ea8656588597cffd032963b3471de36a"
+    },
+    {
+      "file": "src/routes/_shell.users-roles.index.tsx",
+      "sha256": "6e31d0dd51efc4fd2b75a1abd4b1a283306495855681b975c7c7ca4e67625095"
+    },
+    {
+      "file": "src/routes/_shell.users-roles.tsx",
+      "sha256": "183428faadab7ea0dc4266efc41083d6a44b16a6cc742c750121b29656f661fd"
+    },
+    {
+      "file": "src/routes/_shell.wallets.index.tsx",
+      "sha256": "a72004ffe6144492573eda7f7175bd7b3e9bd27ca44be0b10af217e6ac5c8b9b"
+    },
+    {
+      "file": "src/routes/_shell.wallets.tsx",
+      "sha256": "ce67b3f809c42d6e7b0b3823faad9ae9fb450c56442fa47901d50f19e6d171de"
+    },
+    {
+      "file": "src/routes/admin._shell.affiliates.$id.tsx",
+      "sha256": "be39c6a79b13fe44a7fc57455589be490008bf0d1fd92d1a7091311d50f2baa4"
+    },
+    {
+      "file": "src/routes/admin._shell.affiliates.add.tsx",
+      "sha256": "1ec222ba511627e191f82c7174a2ef3c3567698a37118fc0277b934bc2f81985"
+    },
+    {
+      "file": "src/routes/admin._shell.affiliates.commission-rules.tsx",
+      "sha256": "1fa3efbe39c7e97565116e9745f4d139949a3284ceff4884f4e06e540198ea96"
+    },
+    {
+      "file": "src/routes/admin._shell.affiliates.index.tsx",
+      "sha256": "e92386f4d78b1045406c14f0f65c72ff99ec6fb1f70653a0df973d89f6eb3571"
+    },
+    {
+      "file": "src/routes/admin._shell.affiliates.materials.tsx",
+      "sha256": "f8d32958e8b0c6abeb20be93d94bc87f0c3a1865a2c9ae0ffbeedd594aefa21b"
+    },
+    {
+      "file": "src/routes/admin._shell.affiliates.performance.tsx",
+      "sha256": "08cec4a3e64a2a6efafdeccaec92b5db8096e2029b16a07110efbf2433ac88f6"
+    },
+    {
+      "file": "src/routes/admin._shell.analytics.index.tsx",
+      "sha256": "e104fe62e4b9a8c3341add678087c45f06805f2abbd8b06fdf59cc6c01faf4bf"
+    },
+    {
+      "file": "src/routes/admin._shell.announcements.$id.tsx",
+      "sha256": "b3ca19dc41865ede44696cecf77b1f0f5d0c29949d05c49505c1b138ad705320"
+    },
+    {
+      "file": "src/routes/admin._shell.announcements.create.tsx",
+      "sha256": "d1700109af27b3424287c6c94a3a605068622eabf5ec9467cef6ec80f282ffc9"
+    },
+    {
+      "file": "src/routes/admin._shell.announcements.index.tsx",
+      "sha256": "f823df84ebc4029ed46b99ab8f6656f30bcc829696c77dbf3c33a6ff5ca65d1e"
+    },
+    {
+      "file": "src/routes/admin._shell.commissions.$id.tsx",
+      "sha256": "49a595cb4cc436b304e6eba3877fde0b50ae0f1e5ee44ee6a1e754885adf7fd8"
+    },
+    {
+      "file": "src/routes/admin._shell.commissions.index.tsx",
+      "sha256": "e680807e277afc13d332922996ae14200a046bab81bb78543c85ecc5d88c46eb"
+    },
+    {
+      "file": "src/routes/admin._shell.commissions.rules.tsx",
+      "sha256": "c91f6bb4d3355c5d89d41f53a1f8e4707441f6aa115e76afbe48754b3a845b35"
+    },
+    {
+      "file": "src/routes/admin._shell.courses.$id.edit.tsx",
+      "sha256": "044464989534bdc3c33143b5adf3bea3d4ddc236d96bd72a654a76659ab5e60e"
+    },
+    {
+      "file": "src/routes/admin._shell.courses.$id.index.tsx",
+      "sha256": "e1e72d090eda1f08f7738e659c05358e79e3c2e5a0998dc934e7aa55b2b36ae5"
+    },
+    {
+      "file": "src/routes/admin._shell.courses.add.tsx",
+      "sha256": "0a82a8e930ea43eb1ddfd8b112f8acfb462352df9162eda8896ee95293a94243"
+    },
+    {
+      "file": "src/routes/admin._shell.courses.categories.tsx",
+      "sha256": "78389f5a74b3053a7a7ee018a31a07410f74bd286a845d4f572337c93271fe43"
+    },
+    {
+      "file": "src/routes/admin._shell.courses.index.tsx",
+      "sha256": "8153aaa924bd53ca31841231d446484f403328a1333d1d616756ca1ec1fa5409"
+    },
+    {
+      "file": "src/routes/admin._shell.courses.instructors.tsx",
+      "sha256": "41eb00e510553b1bdb3ac2b6e21622c3d26973355f34500283642fe76b2931c0"
+    },
+    {
+      "file": "src/routes/admin._shell.dashboard.activity.tsx",
+      "sha256": "3943d9a7aff5b9a5e25c45f56207b5218292f76441c7bea2db9302aa35178a2e"
+    },
+    {
+      "file": "src/routes/admin._shell.dashboard.index.tsx",
+      "sha256": "89d9a7ac93b249a96219a285214cc6ffec928f02e720317e0b49a6b3350bc7f7"
+    },
+    {
+      "file": "src/routes/admin._shell.dashboard.quick-actions.tsx",
+      "sha256": "20117a9265e0b59b4262dd2db977b93a68685d975e30be5fc21a239e1bc26c22"
+    },
+    {
+      "file": "src/routes/admin._shell.enrollments.$id.tsx",
+      "sha256": "6c659f7f519c5a20519fc4ffb16c49f2acb0fdfe4906cba01be90cf2c56b4346"
+    },
+    {
+      "file": "src/routes/admin._shell.enrollments.index.tsx",
+      "sha256": "c83d34f01f3455c169090739b91e5682d0c3dad2f20917c2b068a4f78df3ebcb"
+    },
+    {
+      "file": "src/routes/admin._shell.help.index.tsx",
+      "sha256": "d2efb8ab30d0270bc1017b65adfd1f7b9a7e0d697473dab2d6fab3620e44cad3"
+    },
+    {
+      "file": "src/routes/admin._shell.lms.tsx",
+      "sha256": "54a5b5d884e6d6c13ee0aea06881bbdd904c2015892cbd31ab7fedb14fddb8e4"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.index.tsx",
+      "sha256": "745212ddd3ac9863a61880841ae373af5e3f2c735e1d6b349a038e50a7f85557"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.points.activity.tsx",
+      "sha256": "19e97ba057df947b799830bd6528a71ea16c3b89c46a66092e0db8458a293249"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.points.index.tsx",
+      "sha256": "34e9612c6e6c1517230964f2ef1f8d4854c8a3b7eed7ff94d12d08fba26113e6"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.points.rules.tsx",
+      "sha256": "db651eb598ed6b02efa245e890063a37e08b8ebe07c2bafb74169411a32c86c4"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.redemptions.index.tsx",
+      "sha256": "6769c61df725632663c52c8dd7b813a80c0963b373426acc6a4171efd72ae64d"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.rewards.$id.tsx",
+      "sha256": "d51d136712f4265c89c9e2b6cb6d45b6272308095bc1bea8bf3ad3d081a1049f"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.rewards.index.tsx",
+      "sha256": "67a7aa7359b702cdcfaa444413322adc9ba9b34bf990d6594228005bec9ec3d7"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.rewards.new.tsx",
+      "sha256": "3865983526cddff43f17e81c6a5f16f3c66baf5a70c44edc524554d49746f08c"
+    },
+    {
+      "file": "src/routes/admin._shell.loyalty.rewards.rules.tsx",
+      "sha256": "7bccff4f484ed0cf78424ba3b20d7bb928af0254a815f94ede484031e9431afb"
+    },
+    {
+      "file": "src/routes/admin._shell.notifications.index.tsx",
+      "sha256": "0dd294aabfa469cb112797303adace8353796e21876b73f96b9e4050b817874a"
+    },
+    {
+      "file": "src/routes/admin._shell.orders.$id.tsx",
+      "sha256": "81c59817548bb06729aa99789dcfab59ebd373923c027776a4f6f003b1cbe34c"
+    },
+    {
+      "file": "src/routes/admin._shell.orders.index.tsx",
+      "sha256": "5bd45c8ea0f4d3e72ac136556bb214cbda4623bbab11a2a2c6a78cfca1eb9ffe"
+    },
+    {
+      "file": "src/routes/admin._shell.payouts.$id.tsx",
+      "sha256": "806d3e975d127e6144a30685758552afac281931ad399f7aa866410fc8756ccb"
+    },
+    {
+      "file": "src/routes/admin._shell.payouts.index.tsx",
+      "sha256": "2ce59400a44bfd224d557e881aa6f649cc8312e1a6343a10fe9ad555620a68de"
+    },
+    {
+      "file": "src/routes/admin._shell.payouts.settings.tsx",
+      "sha256": "c2d1d38f19046435614bb94138038eb41ba51a9b8d98523d10482ea2d5f10927"
+    },
+    {
+      "file": "src/routes/admin._shell.profile.index.tsx",
+      "sha256": "670199500e84adf64bee0d458ac329bd284f3427ccb447cd93ab98e797db06c5"
+    },
+    {
+      "file": "src/routes/admin._shell.referrals.$id.tsx",
+      "sha256": "4a6360d5366f6a00e1127f2c27d851954530d0e77399f26838c50e59fae23ef0"
+    },
+    {
+      "file": "src/routes/admin._shell.referrals.index.tsx",
+      "sha256": "7288a0e10705573b720af312bac2fd068bfa956e218eaa0024ec81d223331fa7"
+    },
+    {
+      "file": "src/routes/admin._shell.referrals.rewards.tsx",
+      "sha256": "3985b2c9f0d1ce8c7537342125cf436301576cc3e874b497ed421ceb4fb6fae4"
+    },
+    {
+      "file": "src/routes/admin._shell.reports.index.tsx",
+      "sha256": "7568084ac302c48f45af1f194cd0e638274da62d70cc552b38feefc3e1ce0111"
+    },
+    {
+      "file": "src/routes/admin._shell.sales-agents.$id.tsx",
+      "sha256": "8725bfb58c041ea3356b0c94c8b0e0742bb4f13f12621b9c2b56939728d518d6"
+    },
+    {
+      "file": "src/routes/admin._shell.sales-agents.add.tsx",
+      "sha256": "406d31166e598f374ea2ba4871f75ded7b41f9957f6ce1582e419a6606db52ed"
+    },
+    {
+      "file": "src/routes/admin._shell.sales-agents.commission.tsx",
+      "sha256": "2f8bbde679a2d40e2afd1dcfe93de4f74b4a90b06cbfb827f5bb61f22e1bfd16"
+    },
+    {
+      "file": "src/routes/admin._shell.sales-agents.index.tsx",
+      "sha256": "63cbcbb9e1c997e95ffb2e3388e418a9772a45aa5dab7ad907dc117f5bb40cb1"
+    },
+    {
+      "file": "src/routes/admin._shell.sales-agents.performance.tsx",
+      "sha256": "67879742b25fcea2316560d12eb2e71fddb43d7d65f95fce34b1f62d9d3e0be4"
+    },
+    {
+      "file": "src/routes/admin._shell.settings.index.tsx",
+      "sha256": "6df0795eff7238bd24d3d7b8c39040f651002f2165375bb0694a10008eecf328"
+    },
+    {
+      "file": "src/routes/admin._shell.students.$id.edit.tsx",
+      "sha256": "cfcb754453174fa9c1fee1d21fe3b27f6b003607983c765c4f29cfc554518053"
+    },
+    {
+      "file": "src/routes/admin._shell.students.$id.index.tsx",
+      "sha256": "b9cb69a5624b3897938b1d621d04b649e9addada8678d7cc52886d805d051037"
+    },
+    {
+      "file": "src/routes/admin._shell.students.add.tsx",
+      "sha256": "e3a7d8f838c7614e263ba4c5372f73911b09dc104568ef90976683dff97e76d0"
+    },
+    {
+      "file": "src/routes/admin._shell.students.groups.tsx",
+      "sha256": "57b4e96f314da08779cd3a2e61b36fa94876cfaf597820df5d60dfc358a31467"
+    },
+    {
+      "file": "src/routes/admin._shell.students.import.tsx",
+      "sha256": "e5a8558030e5b114015367582e0bff24050f1191549ff08e30744f20ae572dcd"
+    },
+    {
+      "file": "src/routes/admin._shell.students.index.tsx",
+      "sha256": "e4e025a277194942e501cf6620d7f55d9a8608d3d693bb8eb8e212dd03f4555c"
+    },
+    {
+      "file": "src/routes/admin._shell.support.tsx",
+      "sha256": "e2513e8a2ac415f0d5d51f0e7c50b628ff63341feda238da64e91b9fa826f4c5"
+    },
+    {
+      "file": "src/routes/admin._shell.transactions.index.tsx",
+      "sha256": "b2c94ffb0065cc7cac767d5670c98ec96958897cb565825ce3979a54b74bc555"
+    },
+    {
+      "file": "src/routes/admin._shell.tsx",
+      "sha256": "2fd97308c0167d2ce679a6d52d936ca38bce76e6b81989ca4b39aa10751d445a"
+    },
+    {
+      "file": "src/routes/admin._shell.wallets.$id.tsx",
+      "sha256": "e5b21dd32770e2402d28ce1795cfdc23244c03aacc38d28ebe36edb40a3418f6"
+    },
+    {
+      "file": "src/routes/admin._shell.wallets.index.tsx",
+      "sha256": "6e7fa3fcf0d43ade13d84b55e8177f35e8e647636b13545799149efd37fa92af"
+    },
+    {
+      "file": "src/routes/admin.login.tsx",
+      "sha256": "cb5605722198c81aff7c88a3164748666010082b749a36aeef3630bd27473b18"
+    },
+    {
+      "file": "src/routes/affiliate._shell.campaigns.$id.tsx",
+      "sha256": "aa271d4badd7329c76debb411e6d1f1ed524c80a2f86108026f4ca362ff0d32b"
+    },
+    {
+      "file": "src/routes/affiliate._shell.campaigns.index.tsx",
+      "sha256": "e382b930dab11ac7ddc37357d69c874b53df5a977b8c422347016ec8cd6c8e82"
+    },
+    {
+      "file": "src/routes/affiliate._shell.commissions.tsx",
+      "sha256": "2db0d58eb57a199e6589c320bda729c036e271c90a96d0f1f27feaad83e2c783"
+    },
+    {
+      "file": "src/routes/affiliate._shell.dashboard.tsx",
+      "sha256": "7434f533521f9644a76f6eb1489418380245c8f2decec80a64762acd4d1eb7de"
+    },
+    {
+      "file": "src/routes/affiliate._shell.help.tsx",
+      "sha256": "04704f4decf8d96a89e1a41bcdde0ab57e1beb273077a633ce901f73d910ec95"
+    },
+    {
+      "file": "src/routes/affiliate._shell.notifications.tsx",
+      "sha256": "ba25a9cd3cd76baf37df6165c19ce79476fed1f206f8ec4eef55b9410b9d2779"
+    },
+    {
+      "file": "src/routes/affiliate._shell.payouts.tsx",
+      "sha256": "91cc03427c23a5bff73f3c14ee4418fbfd386313b50a4b0632e0a774443f0937"
+    },
+    {
+      "file": "src/routes/affiliate._shell.performance.tsx",
+      "sha256": "0e0470967ee64233ee47786ec4cbdc426729a1d9510b4427bcbb7033effb85bf"
+    },
+    {
+      "file": "src/routes/affiliate._shell.profile.tsx",
+      "sha256": "10bc7ac471a098774cd2a33a12b8155b4e7e0b3c73852b3ebbe9c6d629aefda8"
+    },
+    {
+      "file": "src/routes/affiliate._shell.referral-links.tsx",
+      "sha256": "0624156e5ab0ed83c3b627b5b34ce59b7f4acdc0a72aa60ecd2b61fd183e9f98"
+    },
+    {
+      "file": "src/routes/affiliate._shell.referrals.tsx",
+      "sha256": "70e33c4139f66e51ec2856e250f2eb46a839fb0b09b225447e27cf91ecfe7689"
+    },
+    {
+      "file": "src/routes/affiliate._shell.settings.tsx",
+      "sha256": "504a37ce27e42d50b5ae408e51643dfcfb88730413aa0db3891e556846b24f1e"
+    },
+    {
+      "file": "src/routes/affiliate._shell.transactions.tsx",
+      "sha256": "9e8458e0f5cbf95adc5e524f6aab3b019c5519bc315ad56b478751078b88902d"
+    },
+    {
+      "file": "src/routes/affiliate._shell.tsx",
+      "sha256": "0de9626950b44bc159a6d83a47f61d11890c50f6195826dd6508f95448d20814"
+    },
+    {
+      "file": "src/routes/affiliate._shell.wallet.tsx",
+      "sha256": "ab4e19867281949977f9dacdbf858e5a5c7479988b08830a942648e1ce510519"
+    },
+    {
+      "file": "src/routes/affiliate.login.tsx",
+      "sha256": "fa92d640d4ae25fd52e5c5493b5e885b8a453152df8470114826daafce1fecc5"
+    },
+    {
+      "file": "src/routes/affiliate.register.tsx",
+      "sha256": "3513f481e9697a99eafa84ebeaa5060bba7b6959836db65572fc9849a9d73d13"
+    },
+    {
+      "file": "src/routes/change-password.tsx",
+      "sha256": "175f53749ea0134a863d52ed4e5a1afcb0b576e911879650ccc87f552799b70f"
+    },
+    {
+      "file": "src/routes/index.tsx",
+      "sha256": "eb8ab3a61923cd54b1839d14478e0f176a017ffed8e0dd7af9b862ddd41ab068"
+    },
+    {
+      "file": "src/routes/login.tsx",
+      "sha256": "0e98ec742a9bc69a725a9fdb8cb8db4d8bf5aa6ab5380baf1c2bd36a5d841492"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.commissions.tsx",
+      "sha256": "f98233331c507490a4328ef5404192a296b888cce0ebad410c4c05b71d5aaa3c"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.customers.$id.tsx",
+      "sha256": "7c130572e29859ab992a7b9ee7de6eefa73710064c33cbe823b8b39a19000819"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.customers.index.tsx",
+      "sha256": "39f673502bab99b688c0b1873728bb4a0e63df65c17f60570cce8d43d214ac2b"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.dashboard.tsx",
+      "sha256": "b31e7bc29f7e18206265917a745f9a3b51d80a149e396b48a896c3bd39f201a6"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.enrollments.tsx",
+      "sha256": "ed6c32a3b1ac802d135114e8ed4dc01a86ec1080d37ee7f5e85202d51eaa41d5"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.help.tsx",
+      "sha256": "ba46edbbdfc14431b13b69c88251c4114436c74f5808c435caec3a5f447f0cfe"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.leads.tsx",
+      "sha256": "ffa63f51e80f7498df069fdf503984328e8b8d3dff541abcb4fb824a8e86f388"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.notifications.tsx",
+      "sha256": "c2651f40e100e1c8f074e23c5ec0ea390277e5b3962c9917ba437c5b75b1fa23"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.orders.tsx",
+      "sha256": "75002bae78b8de726a6887bfb74db7d995369c68ced1f2506482fa55ea165ce9"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.payouts.tsx",
+      "sha256": "862b75c5c06177633bc7b5df4adb2419e693c56b05361571f6675685464b92d3"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.performance.tsx",
+      "sha256": "10b0b2f496b50ec669ae906baa6ee9119d341a53bf46f431cb432b2bc5b06a2b"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.profile.tsx",
+      "sha256": "a5b175b5e47944e285fd950b64afbffec1c3a9a8f1074f4eb8b753f80e2b7a9c"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.settings.tsx",
+      "sha256": "77ebad1e15b2bf1d4b2d4173277c11e4b0114a672f592dddeac37e467dada246"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.targets.tsx",
+      "sha256": "f778b275dbbe17c485e986992419b7dbbbbfb05ca44ab79994ce2165e0b178b1"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.transactions.tsx",
+      "sha256": "ed291eb6a5e66fcaff2eba3b9e6edcb5ccb07204e3a7a97d7f00caa583c583f5"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.tsx",
+      "sha256": "c7158e2d1289055ec2830de8c43df4281b237335cb462f966cb61ad6c57ff403"
+    },
+    {
+      "file": "src/routes/sales-agent._shell.wallet.tsx",
+      "sha256": "86c5d11cb507a2feb5e9d9278b3004a79f34cab97925c58dc724b7cd27628e10"
+    },
+    {
+      "file": "src/routes/sales-agent.login.tsx",
+      "sha256": "e2ce9c400c842d60054525c5a62cb5759bc8dbcb356dc5a384bfe54244635f01"
+    },
+    {
+      "file": "src/routes/secure-admin-login.tsx",
+      "sha256": "6fe8781f739384342b717012fbe72acc8972d8b624ea537a0c20e5a2b68e76c8"
+    },
+    {
+      "file": "src/routes/student._shell.certificates.tsx",
+      "sha256": "33beb8e24277a93bc845c364ae75e11a383c95a6d87e297a2a48778d08ec1b6a"
+    },
+    {
+      "file": "src/routes/student._shell.courses.$courseId.tsx",
+      "sha256": "1510c83a6b45a3e1135ead05aca1a859e3ccc75a65d3727477632a4f3085afab"
+    },
+    {
+      "file": "src/routes/student._shell.courses.index.tsx",
+      "sha256": "eb457302d2b15d9f46221f502c9c48b69978d603cee3bc360ce70f61200d17d8"
+    },
+    {
+      "file": "src/routes/student._shell.dashboard.tsx",
+      "sha256": "934665e0da0b04e1f3fce3be7ba717b2cd500625fb5ef4ae8657a1187e283738"
+    },
+    {
+      "file": "src/routes/student._shell.enrollments.tsx",
+      "sha256": "1401fbc317224af5c2f66f56db667e54f2575699ae627dcc74eabc36bca98dc8"
+    },
+    {
+      "file": "src/routes/student._shell.help.tsx",
+      "sha256": "a89af7c80c8c57efec32dfd0e96d25956d01cefb438d480991477dffcdce2ce6"
+    },
+    {
+      "file": "src/routes/student._shell.loyalty.tsx",
+      "sha256": "094fb072a589a0faa6569ca09e9a5c5fcafac777a06659a881ea52b2ddaf0abc"
+    },
+    {
+      "file": "src/routes/student._shell.notifications.tsx",
+      "sha256": "6f639a7c8abf0baca8cce66cd6583bc262eb0492af21ccfdddfa2436f7ad8061"
+    },
+    {
+      "file": "src/routes/student._shell.orders.tsx",
+      "sha256": "380ce80ce6edc183af14a3b37c05ad6fea4d9ac44e8fdc754e50da7e2a6f1d26"
+    },
+    {
+      "file": "src/routes/student._shell.payments.tsx",
+      "sha256": "fed8113ff40951737eb85e8c0e2d66de37bab394289b2ad9fc95882fff9975fa"
+    },
+    {
+      "file": "src/routes/student._shell.profile.tsx",
+      "sha256": "f0b9380a7e752aa8759925f5666588b1485f4abc9ba6528a04bf36cd328842f3"
+    },
+    {
+      "file": "src/routes/student._shell.referrals.tsx",
+      "sha256": "84b4e0b196de4eb7d93ae01eef1c8b5ae81b58c7907e38ef53a22a7c550b2c27"
+    },
+    {
+      "file": "src/routes/student._shell.settings.tsx",
+      "sha256": "130730577863d5d866181e93acddccc98aa3364d8a3e4b0cdc394875698a3967"
+    },
+    {
+      "file": "src/routes/student._shell.tsx",
+      "sha256": "fd999b28d2ed8e78abbb437213f0a529db0a450d34c4e7e27eadd33fe76ec22b"
+    },
+    {
+      "file": "src/routes/student.login.tsx",
+      "sha256": "634a0f0dc626c0378fbc3cd64ba0290cf1d1226ff79af71c34804c90ef4e8b18"
+    },
+    {
+      "file": "src/routes/student.register.tsx",
+      "sha256": "b460662ffd71b28595491305ccefed1e9dc05e2b0d1ec6b44a9a965811da1a0e"
+    },
+    {
+      "file": "src/server.ts",
+      "sha256": "a39d42d24aab4855981b399b33a932d25f2d6a2b0168fd26abdd1df83f0b1ba3"
+    },
+    {
+      "file": "src/services/adminDashboardApi.ts",
+      "sha256": "b2f4ef6394278112036567354249ed872bb62feff91e2aeb56348b2034f1d9b2"
+    },
+    {
+      "file": "src/services/adminProfileApi.ts",
+      "sha256": "11b2c315dddab3541fec8484e7728e51e1b320b664b2190fd809fdf4e7275d17"
+    },
+    {
+      "file": "src/services/adminSettingsApi.ts",
+      "sha256": "ef639ded04d328f2d603a789dcc58bdd3bbcb0a7e51cbbf17618f61a91ec88de"
+    },
+    {
+      "file": "src/services/adminStudentsApi.ts",
+      "sha256": "bd9ffa311cd6461692bca95f9f44f4b42eca32e3c7d2e35a1451cc054074ce99"
+    },
+    {
+      "file": "src/services/salesAgentPortalApi.ts",
+      "sha256": "adf7b53aa63f0ef001dafc1a68499543c73b7280a7e28a91f55ebfebf680290a"
+    },
+    {
+      "file": "src/start.ts",
+      "sha256": "d79d142c6c5d057acc7a140197f464ef29a2c55bb422aafe700f82b418894e74"
+    }
+  ],
+  "changedSinceImplementationBaseline": [
+    "api/app/Controllers/AnnouncementController.php",
+    "api/app/Controllers/CampaignController.php",
+    "api/app/Controllers/MaterialController.php",
+    "api/app/Controllers/MfaController.php",
+    "api/app/Services/AnnouncementService.php",
+    "api/app/Services/CampaignService.php",
+    "api/app/Services/Mail/MailOutbox.php",
+    "api/app/Services/Mail/MailTemplates.php",
+    "api/app/Services/Mail/NotificationEmailSchedule.php",
+    "api/app/Services/Mail/NotificationSchedulePolicy.php",
+    "api/app/Services/MaintenanceMode.php",
+    "api/app/Services/MaterialService.php",
+    "api/app/Services/MfaCrypto.php",
+    "api/app/Services/MfaService.php",
+    "api/database/migrations/023_announcements.sql",
+    "api/database/migrations/024_affiliate_campaigns.sql",
+    "api/database/migrations/025_marketing_materials.sql",
+    "api/database/migrations/026_user_mfa.sql",
+    "api/database/migrations/027_notification_email_events.sql",
+    "api/database/schedule-notifications.php",
+    "api/database/send-mail.php",
+    "api/lib/TwoFactorAuth/lib/Algorithm.php",
+    "api/lib/TwoFactorAuth/lib/Providers/Qr/IQRCodeProvider.php",
+    "api/lib/TwoFactorAuth/lib/Providers/Rng/CSRNGProvider.php",
+    "api/lib/TwoFactorAuth/lib/Providers/Rng/IRNGProvider.php",
+    "api/lib/TwoFactorAuth/lib/Providers/Time/ITimeProvider.php",
+    "api/lib/TwoFactorAuth/lib/Providers/Time/LocalMachineTimeProvider.php",
+    "api/lib/TwoFactorAuth/lib/TwoFactorAuth.php",
+    "api/lib/TwoFactorAuth/lib/TwoFactorAuthException.php",
+    "src/api/announcements.ts",
+    "src/api/campaigns.ts",
+    "src/api/materials.ts",
+    "src/api/mfa.ts",
+    "src/components/account/MfaSettings.tsx",
+    "src/components/affiliate/campaigns/CampaignsPage.tsx",
+    "src/components/announcements/AnnouncementsPage.tsx",
+    "src/components/auth/MaintenanceBoundary.tsx",
+    "src/components/materials/MaterialsPage.tsx",
+    "src/routes/_shell.materials.tsx",
+    "src/routes/affiliate._shell.announcements.tsx",
+    "src/routes/affiliate._shell.materials.tsx",
+    "src/routes/sales-agent._shell.announcements.tsx",
+    "src/routes/student._shell.announcements.tsx",
+    "tests/data-table-mode.test.cjs",
+    "tests/learner-certificate-authority.test.cjs",
+    "tests/learner-certificate-authority.test.php",
+    "tests/mail-hardening.test.php",
+    "tests/maintenance-policy.test.cjs",
+    "tests/maintenance-policy.test.php",
+    "tests/material-validation.test.cjs",
+    "tests/material-validation.test.php",
+    "tests/mfa-encryption.test.cjs",
+    "tests/mfa-encryption.test.php",
+    "tests/notification-preferences.test.php",
+    "tests/notification-schedule-policy.test.cjs",
+    "tests/notification-schedule-policy.test.php",
+    "tests/partner-learner-regressions.test.cjs",
+    "api/app/Middleware/AuthMiddleware.php",
+    "api/app/Models/User.php",
+    "api/app/Services/AccountService.php",
+    "api/app/Services/AffiliateService.php",
+    "api/app/Services/AuthService.php",
+    "api/app/Services/LearnerPortalService.php",
+    "api/app/Services/NotificationService.php",
+    "api/app/Services/PlatformSettingsService.php",
+    "api/bootstrap.php",
+    "api/config/app.php",
+    "api/database/seeds/DatabaseSeeder.php",
+    "api/routes/api.php",
+    "src/api/auth.ts",
+    "src/api/client.ts",
+    "src/api/settings.ts",
+    "src/components/account/AccountSecurity.tsx",
+    "src/components/admin/profile/ProfilePage.tsx",
+    "src/components/admin/profile/SecuritySection.tsx",
+    "src/components/admin/settings/NotificationSettings.tsx",
+    "src/components/auth/SecureAdminLogin.tsx",
+    "src/components/auth/common/CommonLoginForm.tsx",
+    "src/components/common/DataTable.tsx",
+    "src/components/courses/CourseForm.tsx",
+    "src/components/sales-agent/profile/ProfileSecurity.tsx",
+    "src/components/student/certificates/CertificatesPage.tsx",
+    "src/components/super-admin/settings/PlatformSettingsForms.tsx",
+    "src/config/affiliateNavigation.ts",
+    "src/config/navigation.ts",
+    "src/config/salesAgentNavigation.ts",
+    "src/config/studentNavigation.ts",
+    "src/hooks/useStudentPortal.ts",
+    "src/lib/portalAuth.ts",
+    "src/lib/superAdminAuth.ts",
+    "src/routeTree.gen.ts",
+    "src/routes/__root.tsx",
+    "src/routes/_shell.announcements.index.tsx",
+    "src/routes/_shell.settings.index.tsx",
+    "src/routes/admin._shell.affiliates.materials.tsx",
+    "src/routes/admin._shell.announcements.index.tsx",
+    "src/routes/affiliate._shell.campaigns.$id.tsx",
+    "src/routes/affiliate._shell.campaigns.index.tsx",
+    "src/services/adminProfileApi.ts",
+    "src/services/adminSettingsApi.ts"
+  ]
+}

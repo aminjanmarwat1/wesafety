@@ -1,0 +1,401 @@
+{
+  "suite": "Stage 1.3.5 portal integration",
+  "base": "http://127.0.0.1:3171",
+  "apache": "http://127.0.0.1:8181/TST-WESAFETY-INTEGRATED",
+  "ranAt": "2026-12-22T17:15:05.306Z",
+  "pass": 65,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "Super Admin signs in through the same endpoint: portal super_admin, application wesafety",
+      "result": "PASS",
+      "detail": "200 super_admin"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "admin: POST /api/auth/login {entry: common} -> 200, portal admin, application admin, own API /api/students 200",
+      "result": "PASS",
+      "detail": "200 admin [\"admin\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "support: POST /api/auth/login {entry: common} -> 200, portal admin, application admin, own API /api/students 200",
+      "result": "PASS",
+      "detail": "200 admin [\"admin\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "finance: POST /api/auth/login {entry: common} -> 200, portal admin, application admin, own API /api/payouts 200",
+      "result": "PASS",
+      "detail": "200 admin [\"admin\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "marketing: POST /api/auth/login {entry: common} -> 200, portal admin, application admin, own API /api/affiliates 200",
+      "result": "PASS",
+      "detail": "200 admin [\"admin\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "affiliate: POST /api/auth/login {entry: common} -> 200, portal affiliate, application affiliate, own API /api/affiliates/me 200",
+      "result": "PASS",
+      "detail": "200 affiliate [\"affiliate\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "agent: POST /api/auth/login {entry: common} -> 200, portal sales_agent, application sales_agent, own API /api/sales/dashboard 200",
+      "result": "PASS",
+      "detail": "200 sales_agent [\"sales_agent\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "learner: POST /api/auth/login {entry: common} -> 200, portal student, application learner, own API /api/learner/dashboard 200",
+      "result": "PASS",
+      "detail": "200 student [\"learner\"] own 200"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "every portal: HttpOnly session cookie, readable CSRF cookie, path /, SameSite, browser-session cookie without \"remember me\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "\"remember me\": the session cookie gets an expiry and the session is stored as remembered",
+      "result": "PASS",
+      "detail": "tst_session=…; expires=Thu, 21 Jan 2027 17:14:26 GMT; Max-Age=2592000; path=/; HttpOnly; SameSite=Lax"
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "the sign-in response carries no password, password hash or session token",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "One sign-in and session contract for every portal",
+      "name": "the private Super Admin entry refuses other roles (Admin -> 403, no session)",
+      "result": "PASS",
+      "detail": "status 403"
+    },
+    {
+      "section": "Session restoration (a new tab sends only the cookie)",
+      "name": "admin: GET /api/auth/me with the cookie alone -> 200, same account and portal, remember flag false",
+      "result": "PASS",
+      "detail": "200 admin"
+    },
+    {
+      "section": "Session restoration (a new tab sends only the cookie)",
+      "name": "affiliate: GET /api/auth/me with the cookie alone -> 200, same account and portal, remember flag false",
+      "result": "PASS",
+      "detail": "200 affiliate"
+    },
+    {
+      "section": "Session restoration (a new tab sends only the cookie)",
+      "name": "agent: GET /api/auth/me with the cookie alone -> 200, same account and portal, remember flag false",
+      "result": "PASS",
+      "detail": "200 sales_agent"
+    },
+    {
+      "section": "Session restoration (a new tab sends only the cookie)",
+      "name": "learner: GET /api/auth/me with the cookie alone -> 200, same account and portal, remember flag false",
+      "result": "PASS",
+      "detail": "200 student"
+    },
+    {
+      "section": "Session restoration (a new tab sends only the cookie)",
+      "name": "no cookie or an unknown token -> 401 (the restore then sends the visitor to /login)",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "Session restoration (a new tab sends only the cookie)",
+      "name": "…and an unknown token gets both cookies cleared",
+      "result": "PASS",
+      "detail": "tst_csrf=deleted; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; path=/; SameSite=Lax"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "admin: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "support: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "finance: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "marketing: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "affiliate: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "agent: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "learner: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "sa: sign-out without the CSRF token -> 419 and the session stays; with it -> 200, cookies cleared, session revoked, /me and own API 401",
+      "result": "PASS",
+      "detail": "419/200/200/revoked/401/401"
+    },
+    {
+      "section": "Sign-out (every portal)",
+      "name": "signing out an already-ended session -> 401 (the frontend counts this as signed out)",
+      "result": "PASS",
+      "detail": "status 401"
+    },
+    {
+      "section": "Expired, idle, revoked and deactivated sessions",
+      "name": "expired session: /me and own API -> 401 session_expired, cookies cleared",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "Expired, idle, revoked and deactivated sessions",
+      "name": "idle session (beyond SESSION_IDLE_MINUTES, not remembered): 401 and the session is revoked",
+      "result": "PASS",
+      "detail": "401"
+    },
+    {
+      "section": "Expired, idle, revoked and deactivated sessions",
+      "name": "revoked session (e.g. signed out elsewhere): /me and own API -> 401",
+      "result": "PASS",
+      "detail": "401/401"
+    },
+    {
+      "section": "Expired, idle, revoked and deactivated sessions",
+      "name": "account suspended while signed in: 401 account_inactive, every session revoked",
+      "result": "PASS",
+      "detail": "401 account_inactive"
+    },
+    {
+      "section": "Expired, idle, revoked and deactivated sessions",
+      "name": "a session of a suspended account -> 401",
+      "result": "PASS",
+      "detail": "401"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "support: access to admin revoked -> live session /api/students 403 application_access_denied; /me 200 with no applications (the portal explains); new sign-in 403; reset -> 200",
+      "result": "PASS",
+      "detail": "200/403/200/403/200"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "affiliate: access to affiliate revoked -> live session /api/affiliates/me 403 application_access_denied; /me 200 with no applications (the portal explains); new sign-in 403; reset -> 200",
+      "result": "PASS",
+      "detail": "200/403/200/403/200"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "agent: access to sales_agent revoked -> live session /api/sales/dashboard 403 application_access_denied; /me 200 with no applications (the portal explains); new sign-in 403; reset -> 200",
+      "result": "PASS",
+      "detail": "200/403/200/403/200"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "learner: access to learner revoked -> live session /api/learner/dashboard 403 application_access_denied; /me 200 with no applications (the portal explains); new sign-in 403; reset -> 200",
+      "result": "PASS",
+      "detail": "200/403/200/403/200"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "Customer and ISO stay not_ready (not enabled)",
+      "result": "PASS",
+      "detail": "[{\"slug\":\"customer\",\"status\":\"not_ready\"},{\"slug\":\"iso\",\"status\":\"not_ready\"}]"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "…and can't be granted to anyone (422 application_not_ready)",
+      "result": "PASS",
+      "detail": "422/422"
+    },
+    {
+      "section": "Application access: checked at sign-in and on every later request",
+      "name": "the Super Admin's WeSafety access can't be revoked (403 protected_account)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "Permissions: server-provided, changes apply on the next request",
+      "name": "Support without wallets.view -> Wallets 403 forbidden; granted -> 200 on the same session and listed by /me; revoked -> 403 again",
+      "result": "PASS",
+      "detail": "403/200/200/200/403"
+    },
+    {
+      "section": "Permissions: server-provided, changes apply on the next request",
+      "name": "permission or role values sent by the browser are ignored (Support DELETE student -> 403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "Cross-portal and Super Admin-only restrictions",
+      "name": "another portal's or the Super Admin's APIs -> 403 for every role (12 cases)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cross-portal and Super Admin-only restrictions",
+      "name": "an Admin can't grant itself Super Admin permissions (403)",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "Gateway: direct URLs without signing in",
+      "name": "gated pages, scripts and folders (12): a browser visit -> 302 /login, a script or fetch -> 401",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Gateway: direct URLs without signing in",
+      "name": "other spellings (case, trailing dot/space, encoding, ::$DATA, 8.3 short names; 14): none served",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Gateway: direct URLs without signing in",
+      "name": "React portal pages load their app shell (no data; the client guard and the API decide)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Gateway: signed in, without the application or the Super Admin role",
+      "name": "every other role: gated folders -> 403 \"no access\" page; the WeSafety shell and scripts refused",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Gateway: the Super Admin (WeSafety, Super Admin only)",
+      "name": "Super Admin: shell, scripts, gated folders and the customer plan files -> 200",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Gateway: the Super Admin (WeSafety, Super Admin only)",
+      "name": "a Super Admin with a pending password change gets neither (302 / 403)",
+      "result": "PASS",
+      "detail": "302/403"
+    },
+    {
+      "section": "Gateway: the Super Admin (WeSafety, Super Admin only)",
+      "name": "hidden files are never served, not even to the Super Admin (404)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Gateway: the Super Admin (WeSafety, Super Admin only)",
+      "name": "ISO stays a Super Admin review demo (served to the Super Admin only, status not_ready)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "WeSafety backend (audited, not built)",
+      "name": "the WeSafety shell's /api/culture/* backend does not exist (404); nothing was invented",
+      "result": "PASS",
+      "detail": "404/404"
+    },
+    {
+      "section": "WeSafety backend (audited, not built)",
+      "name": "no /api/culture route in the API",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "WeSafety backend (audited, not built)",
+      "name": "public WeSafety assets are still served (no unrelated breakage)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "Frontend wiring (static)",
+      "name": "all five portal guards ask restoreSession() before reading the local copy",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Frontend wiring (static)",
+      "name": "every portal sign-out returns the API's answer (endApiSession) instead of firing and forgetting",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Frontend wiring (static)",
+      "name": "the session sync ends the session on a 401 from its refresh and checks application access there",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Frontend wiring (static)",
+      "name": "a restore waits for a sign-out in progress and needs the CSRF cookie the API sets with the session",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Frontend wiring (static)",
+      "name": "Affiliate and Learner portals follow session changes like Admin and Sales Agent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Apache (direct file access, local/test configuration)",
+      "name": "Apache serves ordinary public WeSafety files (parity with the gateway)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Apache (direct file access, local/test configuration)",
+      "name": "Apache: shell, gated scripts, gated folders, customer plans, hidden files and the folder listing refused (25 URLs, every spelling)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Apache (direct file access, local/test configuration)",
+      "name": "Apache: NTFS stream spelling refused",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "Support's permissions are back to the starting list",
+      "result": "PASS",
+      "detail": "8/8"
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "no API response contained a session token, password hash, token hash or internal error text",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "section": "Clean-up and leak check",
+      "name": "fixtures removed",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

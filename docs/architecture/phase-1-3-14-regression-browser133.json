@@ -1,0 +1,13 @@
+{
+  "ranAt": "2026-12-22T17:21:44.401Z",
+  "base": "http://127.0.0.1:3171",
+  "pass": 0,
+  "fail": 1,
+  "results": [
+    {
+      "name": "browser flow completed",
+      "result": "FAIL",
+      "detail": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3171/admin\", waiting until \"networkidle\"\u001b[22m\n"
+    }
+  ]
+}

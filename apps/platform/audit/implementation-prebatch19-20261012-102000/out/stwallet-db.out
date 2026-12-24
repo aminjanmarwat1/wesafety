@@ -1,0 +1,79 @@
+﻿setup: WAL-00002 available 20000.00 pending 4200.00 wallets 8
+Super Admin: wallet page, real statistics and wallets
+  ✓ Available Balance = SUM from MySQL
+  ✓ Pending Balance = SUM from MySQL
+  ✓ Lifetime earned / reversed and active wallets
+  ✓ one row per affiliate wallet (first page)
+  ✓ only affiliate wallets
+  ✓ search → Kamran's wallet with the real balance
+  ✓ status filter (none on hold yet)
+Super Admin: adjust a balance (backend-computed, logged)
+  ✓ notes are required
+  ✓ credit confirmed
+  ✓ MySQL available +1,000
+  ✓ immutable manual_adjustment ledger row
+  ✓ adjustment activity-logged
+Super Admin: put on hold and release
+  ✓ wallet on hold (MySQL)
+  ✓ row shows On hold
+  ✓ hold released (MySQL)
+Super Admin: wallet detail with its ledger
+  ✓ sheet: balances and recent ledger entries
+  ✓ ledger filtered to this wallet
+Super Admin: transaction ledger filters
+  ✓ ledger KPIs from MySQL
+  ✓ type filter → the adjustment (staff see the note)
+  ✓ direction filter
+Admin: real wallet statistics and balances
+  ✓ five KPIs
+  ✓ active wallets from MySQL
+  ✓ largest balances + recent ledger
+  ✓ balances table rows
+  ✓ search → real available + pending
+  ✓ lifetime earned > 0
+Admin: transactions view
+  ✓ type chip → the adjustment
+Admin: wallet detail, restricted actions blocked
+  ✓ detail: balances, ledger check, history
+  ✓ no adjust / hold buttons for Admin
+  ✓ ledger rows
+  ✓ API refuses an Admin adjustment (403)
+  ✓ API refuses an Admin hold (403)
+  ✓ unknown wallet → not found
+Affiliate: own wallet with real balances
+  ✓ Available Balance
+  ✓ Pending Balance (the new commission in validation)
+  ✓ Lifetime Earned / Reversed / Paid (0)
+  ✓ Request Payout available; nothing reserved in payouts
+  ✓ pending commission listed
+Affiliate: real wallet transactions, no staff notes
+  ✓ ledger rows from MySQL
+  ✓ adjustment reason shown; staff notes and learner emails hidden
+  ✓ tab filter → the adjustment (+PKR 1,000, resulting balance shown)
+Affiliate: another affiliate's wallet can't be accessed
+  ✓ /api/wallet/{other} → 404
+  ✓ staff wallet API → 403
+  ✓ /wallets → redirected
+  ✓ /admin/wallets → redirected
+  ✓ /admin/wallets/WAL-00001 → redirected
+Affiliate dashboard shows the real wallet
+  ✓ View Wallet quick action: real available + pending
+  ✓ Commission Earned KPI hint shows amounts
+Sales agent: no wallet access
+  ✓ Sales agent: /api/wallet → 403
+  ✓ Sales agent: /api/affiliates/me/wallet → 403
+  ✓ Sales agent: staff wallet API → 403
+  ✓ Sales agent: /wallets → redirected
+  ✓ Sales agent: /admin/wallets → redirected
+  ✓ Sales agent: /affiliate/wallet → redirected
+Learner: no wallet access
+  ✓ Learner: /api/wallet → 403
+  ✓ Learner: /api/affiliates/me/wallet → 403
+  ✓ Learner: staff wallet API → 403
+  ✓ Learner: /wallets → redirected
+  ✓ Learner: /admin/wallets → redirected
+  ✓ Learner: /affiliate/wallet → redirected
+page errors: none
+api 5xx: none
+  ✓ no page errors / server errors
+61 passed, 0 failed

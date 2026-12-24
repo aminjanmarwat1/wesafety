@@ -1,0 +1,75 @@
+﻿PASS anonymous scheduling preferences denied
+PASS new accounts do not silently opt into digest scheduling
+PASS scheduling save requires CSRF
+PASS equal quiet-hour endpoints rejected by real API
+PASS real API persists owner scheduling and ignores forged suppression metadata
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+Error: Command failed: C:/xampp/php/php.exe C:/xampp/htdocs/nexus-tst-loyalty-main/audit/notification-schedule-db-checks.php
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at execFileSync (node:child_process:918:15)
+    at file:///C:/xampp/htdocs/nexus-tst-loyalty-main/audit/suites/apischedule.mjs:73:16
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  status: 255,
+  signal: null,
+  output: [
+    null,
+    'PASS explicit save enables scheduling\n' +
+      'PASS real notification delivery captures durable email event\n' +
+      'PASS email works independently while category in-app is off\n' +
+      'PASS digest event is not sent or immediately queued\n' +
+      'PASS source event key deduplicates repeated delivery\n' +
+      'PASS daily event waits before due cutoff\n' +
+      'PASS dry run reports due digest without persistent writes\n' +
+      'PASS daily exact due queues one digest\n' +
+      'PASS assigned event payload cleared with retained key\n' +
+      'PASS repeated missed schedules do not duplicate or send empty digests\n' +
+      'PASS digest dispatch uses injected fake transport only\n' +
+      'PASS digest renders untrusted event title as escaped text\n' +
+      'PASS weekly event eligibility is Monday at chosen PKT time\n' +
+      'PASS missed weekly schedule queues one current pending digest\n' +
+      'PASS opt-out then opt-in cannot revive old queued digest items\n' +
+      'PASS pending source events remain suppressed after opt-in resumes\n' +
+      'PASS off frequency restores immediate optional queue\n' +
+      'PASS existing immediate event cannot be recaptured into duplicate digest\n' +
+      'PASS quiet hours defer existing optional queue without consuming retry\n' +
+      'PASS quiet capture persists future eligibility\n' +
+      'PASS security email bypasses quiet and digest optional policy\n' +
+      'PASS inactive recipient scheduled event is suppressed\n' +
+      'PASS bounded aggregation reports truncation without dropping remainder\n' +
+      'PASS later invocation continues remaining eligible events\n' +
+      'PASS late producer still sends a weekly event captured eight days earlier\n',
+    ''
+  ],
+  pid: 19272,
+  stdout: 'PASS explicit save enables scheduling\n' +
+    'PASS real notification delivery captures durable email event\n' +
+    'PASS email works independently while category in-app is off\n' +
+    'PASS digest event is not sent or immediately queued\n' +
+    'PASS source event key deduplicates repeated delivery\n' +
+    'PASS daily event waits before due cutoff\n' +
+    'PASS dry run reports due digest without persistent writes\n' +
+    'PASS daily exact due queues one digest\n' +
+    'PASS assigned event payload cleared with retained key\n' +
+    'PASS repeated missed schedules do not duplicate or send empty digests\n' +
+    'PASS digest dispatch uses injected fake transport only\n' +
+    'PASS digest renders untrusted event title as escaped text\n' +
+    'PASS weekly event eligibility is Monday at chosen PKT time\n' +
+    'PASS missed weekly schedule queues one current pending digest\n' +
+    'PASS opt-out then opt-in cannot revive old queued digest items\n' +
+    'PASS pending source events remain suppressed after opt-in resumes\n' +
+    'PASS off frequency restores immediate optional queue\n' +
+    'PASS existing immediate event cannot be recaptured into duplicate digest\n' +
+    'PASS quiet hours defer existing optional queue without consuming retry\n' +
+    'PASS quiet capture persists future eligibility\n' +
+    'PASS security email bypasses quiet and digest optional policy\n' +
+    'PASS inactive recipient scheduled event is suppressed\n' +
+    'PASS bounded aggregation reports truncation without dropping remainder\n' +
+    'PASS later invocation continues remaining eligible events\n' +
+    'PASS late producer still sends a weekly event captured eight days earlier\n',
+  stderr: ''
+}
+Node.js v22.14.0

@@ -1,0 +1,36 @@
+﻿PASS anonymous scheduling preferences denied
+PASS new accounts do not silently opt into digest scheduling
+PASS scheduling save requires CSRF
+PASS equal quiet-hour endpoints rejected by real API
+PASS real API persists owner scheduling and ignores forged suppression metadata
+PASS explicit save enables scheduling
+PASS real notification delivery captures durable email event
+PASS email works independently while category in-app is off
+PASS digest event is not sent or immediately queued
+PASS source event key deduplicates repeated delivery
+PASS daily event waits before due cutoff
+PASS dry run reports due digest without persistent writes
+PASS daily exact due queues one digest
+PASS assigned event payload cleared with retained key
+PASS repeated missed schedules do not duplicate or send empty digests
+PASS digest dispatch uses injected fake transport only
+PASS digest renders untrusted event title as escaped text
+PASS weekly event eligibility is Monday at chosen PKT time
+PASS missed weekly schedule queues one current pending digest
+PASS opt-out then opt-in cannot revive old queued digest items
+PASS pending source events remain suppressed after opt-in resumes
+PASS off frequency restores immediate optional queue
+PASS existing immediate event cannot be recaptured into duplicate digest
+PASS quiet hours defer existing optional queue without consuming retry
+PASS quiet capture persists future eligibility
+PASS security email bypasses quiet and digest optional policy
+PASS inactive recipient scheduled event is suppressed
+PASS bounded aggregation reports truncation without dropping remainder
+PASS later invocation continues remaining eligible events
+PASS late producer still sends a weekly event captured eight days earlier
+PASS payloads expire seven days after due and fifteen days after capture (expired=suppressed/retention, capped=suppressed/retention)
+PASS optional category opt-out captures no new mail
+PASS security-only global mode prevents producer queue
+PASS preference mutations have real audit events
+29 passed, 0 failed
+34 passed, 0 failed

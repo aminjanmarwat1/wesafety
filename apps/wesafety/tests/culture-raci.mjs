@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {pdcaAction} from '../lib/culture-pdca.mjs';
+import {cultureIntegrityFingerprint} from '../lib/culture-integrity.mjs';
+const actor={userId:'u',email:'tst@test.com'},members=[{email:actor.email,role:'consultant',active:1},{email:'client@test.com',role:'client',active:1},{email:'review@test.com',role:'reviewer',active:1}];
+let p={id:'p',cultureEvidence:{sources:[{id:'e',title:'Interview record'}],analysisFindings:[{id:'f',version:1,status:'Approved',title:'Finding'}]},cultureWorkflow:{records:[{id:'r',kind:'programmes',title:'Programme',alignment:'Selected',sourceFindingId:'f',sourceFindingVersion:1}]}};
+const go=(operation,input={})=>p=pdcaAction(p,actor,'consultant',{programme:'r',operation,...input},members);
+go('toolkit-draft',{title:'Programme'});go('toolkit-task',{title:'Listen',tool:'listening',side:'TST',assignee:actor.email,reviewer:'review@test.com',output:'Themes',accountable:'client@test.com',consulted:['review@test.com'],informed:['client@test.com'],due:'2027-01-01'});const a=p.culturePDCA.r.tasks[0].id;
+go('toolkit-task',{title:'Trial',tool:'experiment',side:'TST',assignee:actor.email,reviewer:'review@test.com',output:'Trial',accountable:'client@test.com',dependsOn:[a],due:'2027-01-02'});const b=p.culturePDCA.r.tasks[1].id;
+assert.equal(p.culturePDCA.r.tasks[0].accountable,'client@test.com');assert.deepEqual(p.culturePDCA.r.tasks[1].dependsOn,[a]);assert.throws(()=>go('toolkit-raci',{task:a,dependsOn:[b]}),/cycle/);assert.throws(()=>go('toolkit-raci',{task:a,accountable:'outsider@test.com'}),/active/);assert.throws(()=>go('toolkit-raci',{task:a,consulted:['revoked@test.com']}),/active/);
+go('toolkit-link',{findings:['f']});assert.equal(p.cultureWorkflow.records[0].improvement.sources.length,1);
+const w=p.culturePDCA.r;w.planApproval={email:'client@test.com'};w.sourceKey=cultureIntegrityFingerprint({evidence:(await import('../lib/culture-integrity.mjs')).cultureEvidenceInputs(p),findings:p.cultureEvidence.analysisFindings,alignment:p.cultureWorkflow.alignment,programme:p.cultureWorkflow.records[0]});
+assert.throws(()=>go('task-submit',{task:b}),/prerequisite/);
+go('toolkit-session',{task:a,date:'2026-10-16',participants:'Worker team',themes:'Theme',differences:'Limit',ideas:'Trial',linkedEvidence:['e']});assert.equal(p.culturePDCA.r.tasks[0].sessions[0].linkedEvidence[0].id,'e');assert(p.culturePDCA.r.tasks[0].evidence.includes('Linked project evidence'));
+p.cultureEvidence.sources[0].title='Changed';assert.throws(()=>go('task-submit',{task:a}),/current client-approved|changed/);
+console.log('PASS RACI membership, one A, dependency cycles and prerequisites, multiple finding snapshots, evidence IDs and stale-source rejection.');

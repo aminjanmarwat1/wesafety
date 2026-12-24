@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {pdcaAction} from '../lib/culture-pdca.mjs';
+import {secureCultureProject} from '../lib/culture-governance.mjs';
+import {culturePermit} from '../lib/culture-access.mjs';
+let p={id:'p',cultureEvidence:{analysisFindings:[{id:'f',status:'Approved',version:1}]},cultureWorkflow:{records:[{id:'r',kind:'programmes',title:'Improve reporting',sourceFindingId:'f',sourceFindingVersion:1,alignment:'Selected'}]}};
+const members=[['tst@x.com','consultant'],['review@x.com','reviewer'],['owner@x.com','client'],['sponsor@x.com','client'],['worker@x.com','client']].map(([email,role])=>({email,role,active:1}));
+const go=(mail,operation,input={})=>{p=pdcaAction(p,{userId:mail,email:mail},members.find(x=>x.email===mail)?.role||'viewer',{programme:'r',operation,...input},members);};
+const tst='tst@x.com',client='owner@x.com',sponsor='sponsor@x.com',review='review@x.com',worker='worker@x.com';
+assert.throws(()=>go(client,'configure'),/Only a consultant/);
+go(tst,'configure',{consultant:tst,clientOwner:client,sponsor,reviewer:review});
+go(client,'plan',{problem:'Reporting gaps',baseline:'2 reports',target:'All observed issues reported',metric:'Matched observations and reports',due:'2027-01-01',resources:'2 hours weekly',activities:'Simplify reporting and coach teams'});go(tst,'submit-plan');assert.throws(()=>go(tst,'approve-plan',{note:'No'}),/client sponsor/);go(sponsor,'approve-plan',{note:'Resources approved'});
+go(tst,'task',{title:'Pilot reporting',side:'Client',assignee:worker,reviewer:review,due:'2027-01-01',output:'Pilot register'});const task=p.culturePDCA.r.tasks[0].id;
+assert.throws(()=>go(client,'task-update',{task,evidence:'fake'}),/assigned activity owner/);
+go(worker,'task-update',{task,progress:'Pilot done',evidence:'Register R1'});go(worker,'task-submit',{task});assert.throws(()=>go(worker,'task-review',{task,note:'Self review'}),/reviewer/);go(review,'task-return',{task,note:'Add coverage'});go(worker,'task-update',{task,evidence:'R1 with coverage'});go(worker,'task-submit',{task});go(review,'task-review',{task,note:'Verified coverage'});go(review,'check',{result:'Partly achieved',note:'Improved, but night shift missing'});assert.throws(()=>go(sponsor,'act',{decision:'Standardise',note:'Done',nextOwner:client,nextDate:'2027-02-01'}),/achieved/);go(sponsor,'act',{decision:'Adjust',note:'Include night shift',nextOwner:client,nextDate:'2027-02-01'});go(client,'new-cycle');assert.equal(p.culturePDCA.r.cycle,2);assert.equal(p.culturePDCA.r.cycles.length,1);assert.equal(p.culturePDCA.r.tasks.length,0);assert(p.culturePDCA.r.cycles[0].tasks[0].review.email===review);
+const forged=structuredClone(p);forged.culturePDCA.r.status='Approved';assert.throws(()=>secureCultureProject(p,forged,{userId:tst}),/authenticated PDCA/);
+assert.throws(()=>culturePermit({role:'member',projects:{p:'client'}},'p','edit'));
+go(tst,'submit-plan');p.cultureEvidence.analysisFindings[0].version++;assert.throws(()=>go(sponsor,'approve-plan',{note:'Approve stale'}),/current plan/);
+console.log('PASS client assignment boundaries, separate submission/review/acceptance, immutable authenticated audit, PDCA cycles and stale-source rejection.');

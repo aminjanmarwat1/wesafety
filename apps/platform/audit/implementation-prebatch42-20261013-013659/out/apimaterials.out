@@ -1,0 +1,29 @@
+﻿PASS anonymous feed denied
+PASS other recipient portal denied
+PASS affiliate cannot request draft management
+PASS affiliate cannot upload
+PASS upload requires CSRF
+PASS unsafe or mismatched file rejected
+PASS unsafe or mismatched file rejected
+PASS unsafe or mismatched file rejected
+PASS invalid uploads create no asset records
+PASS valid file creates draft metadata
+PASS draft persists
+PASS draft hidden from affiliate
+PASS draft bytes protected
+PASS authorized staff gets exact stored bytes
+PASS download is attachment with defensive headers
+PASS publication succeeds
+PASS published feed and plain description read back
+PASS published recipient gets exact bytes
+PASS other role cannot download known id
+PASS forged management flag cannot bypass publication policy
+PASS archive metadata mutation succeeds without replacing bytes
+PASS archiving withdraws recipient download
+PASS historical bytes retained for staff
+PASS unknown asset returns not found
+PASS PDF accepted as download-only attachment
+PASS real second page read back
+PASS asset mutations audited
+PASS forward migration rehearsed
+28 passed, 0 failed

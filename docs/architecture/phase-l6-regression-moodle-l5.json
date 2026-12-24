@@ -1,0 +1,390 @@
+{
+  "stage": "L5",
+  "suite": "test-moodle-enrolment-l5",
+  "db": "tst_l6_progress",
+  "ranAt": "2026-12-24T04:48:59.151Z",
+  "pass": 76,
+  "fail": 0,
+  "results": [
+    {
+      "name": "unauthenticated: every enrolment route refused (401)",
+      "result": "PASS",
+      "detail": "401,401,401,401,401,401"
+    },
+    {
+      "name": "staff Admin: every enrolment route refused (403), including the global enrolment operations list",
+      "result": "PASS",
+      "detail": "403,403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: every enrolment route refused (403), including the global enrolment operations list",
+      "result": "PASS",
+      "detail": "403,403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: the LMS synchronisation log stays refused (403)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Super Admin without the CSRF token: every change refused (419)",
+      "result": "PASS",
+      "detail": "419,419,419,419,419"
+    },
+    {
+      "name": "refused requests created nothing and sent nothing to Moodle",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "defaults: execution switch read from the server (on for the test server 8471, OFF on 8472); role not set; no requests",
+      "result": "PASS",
+      "detail": "{\"allowed\":true,\"setting\":\"LMS_ENROLMENT_EXECUTION_ALLOWED\"}"
+    },
+    {
+      "name": "defaults: all five capabilities OFF, Course enrolment not usable",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "invalid course mapping: a platform enrolment whose course has no active Moodle mapping is refused (422 not_mapped)",
+      "result": "PASS",
+      "detail": "422 This enrolment's course has no active Moodle course mapping. Map it under LMS -> Moodle courses first."
+    },
+    {
+      "name": "before any mapping exists nothing can be prepared (422)",
+      "result": "PASS",
+      "detail": "422"
+    },
+    {
+      "name": "invalid preparation input refused (missing enrolment, non-number, unknown enrolment, zero user: 422)",
+      "result": "PASS",
+      "detail": "422,422,422,422"
+    },
+    {
+      "name": "set-up: connection test, Course enrolment test + switch on, catalogue refresh, three mappings, participant visibility confirmed",
+      "result": "PASS",
+      "detail": "[true,\"Ready: every required function is available, the token is not over-privileged and the permission check passed.\",\"Moodle returned 3 courses.\",[201,201,201]]"
+    },
+    {
+      "name": "the prepare list offers only active platform enrolments of mapped courses (not the unmapped course)",
+      "result": "PASS",
+      "detail": "20"
+    },
+    {
+      "name": "valid enrolment preparation: 201, pending, operation ID course_enrolment:moodle_enrol:<hash>, order reference kept",
+      "result": "PASS",
+      "detail": "201 course_enrolment:moodle_enrol:be081f48f7fdc633decb0f96c2622ae580a0ae85"
+    },
+    {
+      "name": "preparing sends nothing to Moodle",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "duplicate operation ID: preparing the same enrolment again returns the same request (200, not created)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "duplicate operation ID: the database refuses a second row with the same operation ID",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "every scenario prepared (19 more requests), all pending",
+      "result": "PASS",
+      "detail": "{\"A\":4,\"B\":6,\"B2\":7,\"C\":8,\"D\":9,\"E\":10,\"F\":11,\"G\":12,\"H\":13,\"I\":14,\"J\":15,\"K\":16,\"L\":17,\"M\":18,\"N\":19,\"O\":20,\"P\":21,\"Q\":22,\"S\":23,\"R\":24}"
+    },
+    {
+      "name": "role not configured: blocked (role), Moodle not read",
+      "result": "PASS",
+      "detail": "{\"id\":\"role\",\"label\":\"Moodle role\",\"status\":\"fail\",\"message\":\"The Moodle role ID to assign is not set. Ask the TST LMS administrator for the Student role ID.\"}"
+    },
+    {
+      "name": "role ID: invalid values refused (422); the Super Admin sets it (who and when recorded)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unpaid order: blocked (eligibility), Moodle not read at all",
+      "result": "PASS",
+      "detail": "The order is not confirmed (status: pending)."
+    },
+    {
+      "name": "refunded order: blocked (eligibility)",
+      "result": "PASS",
+      "detail": "The order is not confirmed (status: refunded)."
+    },
+    {
+      "name": "missing Moodle user: blocked (identity); accounts are never created",
+      "result": "PASS",
+      "detail": "Moodle has no user with ID 71999 that the service account can see. The TST Platform never creates Moodle accounts: the learner must already exist in Moodle."
+    },
+    {
+      "name": "suspended Moodle account: blocked (identity), never reactivated",
+      "result": "PASS",
+      "detail": "The Moodle account is suspended. Suspended accounts are never enrolled or reactivated by the TST Platform."
+    },
+    {
+      "name": "Moodle account of someone else (email mismatch): blocked (identity)",
+      "result": "PASS",
+      "detail": "The Moodle account's email address does not match the platform learner's. Check the Moodle user ID."
+    },
+    {
+      "name": "Moodle email hidden from the service account: identity not verified, blocked",
+      "result": "PASS",
+      "detail": "Moodle did not show the account's email address to the service account, so the account could not be matched to the platform learner. The TST LMS administrator can make email addresses visible to the service account."
+    },
+    {
+      "name": "existing ACTIVE enrolment: blocked (inspection EXISTING, active)",
+      "result": "PASS",
+      "detail": "EXISTING (active): Moodle lists this user with an ACTIVE enrolment in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "existing SUSPENDED enrolment: blocked (EXISTING, not active)",
+      "result": "PASS",
+      "detail": "EXISTING (not_active): Moodle lists this user with an enrolment that is NOT active (suspended, expired, not yet started, or through a disabled enrolment method — Moodle does not say which) in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays b"
+    },
+    {
+      "name": "existing EXPIRED enrolment: blocked (EXISTING, not active)",
+      "result": "PASS",
+      "detail": "EXISTING (not_active): Moodle lists this user with an enrolment that is NOT active (suspended, expired, not yet started, or through a disabled enrolment method — Moodle does not say which) in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays b"
+    },
+    {
+      "name": "multiple enrolment records of one user: blocked (EXISTING)",
+      "result": "PASS",
+      "detail": "EXISTING (active): Moodle lists this user with an ACTIVE enrolment in this course. It must never be changed, reactivated or duplicated. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "unknown enrolment status (participants not readable): UNKNOWN blocks, never treated as NOT_FOUND",
+      "result": "PASS",
+      "detail": "UNKNOWN: The enrolment could not be verified: moodle refused for lack of permission (nopermissions). The enrolment service account must be able to view this course, its participants and their enrolments. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "participant visibility not confirmed: a user Moodle does not list is UNKNOWN, not NOT_FOUND — blocked",
+      "result": "PASS",
+      "detail": "UNKNOWN: The user is not in the participant lists, but the service account is not confirmed to see every participant. Enrolment through the TST Platform stays blocked."
+    },
+    {
+      "name": "valid request (staff-added enrolment, no order): every check passes — ready; eligibility labelled \"no order\"",
+      "result": "PASS",
+      "detail": "[{\"id\":\"manual_method\",\"label\":\"Manual enrolment method\",\"status\":\"info\",\"message\":\"Can't be read through Moodle's web services (Moodle does not list manual enrolment methods). Without an enabled manual method Moodle refuses the enrolment and nothing is applied.\",\"mandatory\":false},{\"id\":\"execution\""
+    },
+    {
+      "name": "validation never sends an enrolment",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "failed connection test: blocked (connection test, capability), nothing read from Moodle",
+      "result": "PASS",
+      "detail": "[false,\"The last connection test did not pass.\"]"
+    },
+    {
+      "name": "connection test older than 24 hours: blocked, nothing read from Moodle",
+      "result": "PASS",
+      "detail": "The last passing test is more than 24 hours old: test the connection again."
+    },
+    {
+      "name": "failed capability test (token without the enrol function): cannot be switched on; blocked, nothing read",
+      "result": "PASS",
+      "detail": "[false,422,\"Switch on the Course enrolment capability first (LMS → Moodle). It can be switched on only after its own test passes.\"]"
+    },
+    {
+      "name": "capability test passes but the token cannot read Moodle accounts: blocked (functions), nothing read",
+      "result": "PASS",
+      "detail": "The Course enrolment token cannot call core_user_get_users_by_field (according to its last test). Ask the TST LMS administrator to add it to the token's web service, then test the capability again."
+    },
+    {
+      "name": "every gate restored: ready again",
+      "result": "PASS",
+      "detail": "Every mandatory check passed."
+    },
+    {
+      "name": "LMS_INTEGRATION_ALLOWED=false: blocked (global), nothing sent",
+      "result": "PASS",
+      "detail": "LMS_INTEGRATION_ALLOWED is off: nothing can be sent to Moodle."
+    },
+    {
+      "name": "enrolment execution switch OFF: validation still works (ready) but execution is refused (409 execution_off), recorded, nothing sent",
+      "result": "PASS",
+      "detail": "409 execution_off prepared,blocked,blocked,validated,blocked,blocked,blocked,blocked,validated,blocked,validated,refused"
+    },
+    {
+      "name": "one operation at a time: while another holds the enrolment lock, validate and execute are refused (409), nothing sent",
+      "result": "PASS",
+      "detail": "409 409"
+    },
+    {
+      "name": "confirmed success: ready -> execute -> succeeded, outcome \"succeeded\"",
+      "result": "PASS",
+      "detail": "200 Enrolled in Moodle."
+    },
+    {
+      "name": "exactly one enrol request, with roleid / userid / courseid only (no dates, no suspend flag)",
+      "result": "PASS",
+      "detail": "[\"wstoken\",\"wsfunction\",\"moodlewsrestformat\",\"enrolments[0][roleid]\",\"enrolments[0][userid]\",\"enrolments[0][courseid]\"]"
+    },
+    {
+      "name": "ownership recorded after the confirmed success, tied to the operation ID, learner, enrolment and order",
+      "result": "PASS",
+      "detail": "[\"71001\",\"201\",\"99\",\"131\",\"84\",\"course_enrolment:moodle_enrol:be081f48f7fdc633decb0f96c2622ae580a0ae85\",\"owned\"]"
+    },
+    {
+      "name": "audit history: prepared, validated, submitted (after the re-validation), succeeded, ownership recorded (who and when kept)",
+      "result": "PASS",
+      "detail": "prepared,validated,submitted,succeeded,ownership_recorded"
+    },
+    {
+      "name": "duplicate successful enrolment: executing again is refused (409 already_enrolled), validation closed, preparing returns the same request; nothing sent",
+      "result": "PASS",
+      "detail": "409 already_enrolled"
+    },
+    {
+      "name": "another platform enrolment for the same Moodle user and course: blocked (duplicates: ownership + live request), Moodle not even read; execute refused, nothing sent",
+      "result": "PASS",
+      "detail": "Blocked: the TST Platform already recorded enrolling this Moodle user in this course (ownership #5); request #4 already enrolled or is enrolling this Moodle user in this course. | Not checked: a check above failed, so nothing was sent to Moodle. | 409"
+    },
+    {
+      "name": "Moodle refuses (no enabled manual method): failed, nothing applied, live pair released, ledger failed",
+      "result": "PASS",
+      "detail": "failed Moodle refused the enrolment, so nothing was applied: The Moodle course has no enabled manual enrolment method. The TST LMS administrator must add or enable one."
+    },
+    {
+      "name": "no ownership record after a failure",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle timeout after the request was sent: uncertain (never retried), live pair kept, ledger unknown, no ownership",
+      "result": "PASS",
+      "detail": "uncertain No reliable answer from Moodle after the request was sent (timeout). It may or may not have been applied: it is never retried automatically and must be reconciled first."
+    },
+    {
+      "name": "no blind retry: execute again refused (409 reconcile_first), validation closed, reconciliation refused before the delay (409 too_soon); still one request",
+      "result": "PASS",
+      "detail": "reconcile_first 409 too_soon"
+    },
+    {
+      "name": "Super Admin view: \"needs reconciliation\" lists the uncertain request with the time it may be reconciled",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "uncertain outcome reconciliation: Moodle now shows the enrolment -> reconciled_enrolled, NOT recorded as platform-created, nothing sent",
+      "result": "PASS",
+      "detail": "200 reconciled_enrolled Reconciliation: reconciled enrolled."
+    },
+    {
+      "name": "timeout, not applied: reconciliation sees no enrolment -> failed (reconciled_not_enrolled), ledger failed, live pair released",
+      "result": "PASS",
+      "detail": "uncertain reconciled_not_enrolled"
+    },
+    {
+      "name": "after reconciliation the request is validated again and sent once more: succeeded + ownership (attempt 2)",
+      "result": "PASS",
+      "detail": "succeeded attempts 2"
+    },
+    {
+      "name": "HTTP 5xx after sending: uncertain, no ownership, never retried",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle confirms but the read-back does not see an active enrolment: uncertain (Moodle confirmation recorded), no ownership yet",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reconciliation still sees nothing after a confirmation: stays uncertain (inconclusive), never marked failed",
+      "result": "PASS",
+      "detail": "inconclusive"
+    },
+    {
+      "name": "reconciliation: Moodle had confirmed and now lists it active -> succeeded + ownership",
+      "result": "PASS",
+      "detail": "succeeded"
+    },
+    {
+      "name": "an attempt that stopped mid-way is shown as stalled, never sent again, and reconciled from Moodle (not found -> failed)",
+      "result": "PASS",
+      "detail": "reconcile_first reconciled_not_enrolled"
+    },
+    {
+      "name": "executing a blocked request re-runs the checks and is refused (409 enrolment_blocked), nothing sent",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "database guards: live states need the matching live pair, other states none; one live request per Moodle user + course; known states and actions only; no site course; role ID >= 1",
+      "result": "PASS",
+      "detail": "refused,refused,refused,refused,refused,refused,refused,refused"
+    },
+    {
+      "name": "operations list: pending, blocked, confirmed successful and uncertain requests with operation ID, order reference, mapping, timestamps and history",
+      "result": "PASS",
+      "detail": "{\"pending\":0,\"blocked\":12,\"ready\":1,\"submitting\":0,\"succeeded\":3,\"failed\":2,\"uncertain\":1,\"reconciled_enrolled\":1}"
+    },
+    {
+      "name": "state filter works; an unknown filter is refused (422)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only reads and the enrol function reached the fake Moodle: no account creation, update, deletion or unenrolment",
+      "result": "PASS",
+      "detail": "core_webservice_get_site_info,core_enrol_get_users_courses,core_course_get_courses_by_field,core_user_get_users_by_field,core_enrol_get_enrolled_users,enrol_manual_enrol_users"
+    },
+    {
+      "name": "exactly 7 enrol requests in the whole suite (A, N, L, M twice, O, P), each for a verified NOT_FOUND user, none for an existing enrolment",
+      "result": "PASS",
+      "detail": "71001,71012,71010,71011,71011,71013,71014"
+    },
+    {
+      "name": "existing Moodle enrolments untouched (course 202 participants and states exactly as before)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "every platform table (orders, order lines, enrolments, learners, payments, KPI data…) unchanged: no refund, cancellation or change",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ownership only for the three confirmed successes",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "enrolment logged by request and Moodle course (validation, execution, reconciliation, refusal); audit trail written",
+      "result": "PASS",
+      "detail": "111"
+    },
+    {
+      "name": "no Moodle user ID in any log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in any response, log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no email address (platform or Moodle), Moodle name or username in any response, log or audit entry",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Moodle's debug information is not stored",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "capability switched off again: validation blocked, role cleared; all five capabilities OFF",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

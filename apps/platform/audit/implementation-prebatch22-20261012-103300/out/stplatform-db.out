@@ -1,0 +1,41 @@
+﻿1. The editable sections and what stays disabled
+  ✓ "Password Policy" section shown
+  ✓ "Session Policy" section shown
+  ✓ "Failed Sign-in Policy" section shown
+  ✓ "Registration" section shown
+  ✓ "Organization & Platform Identity" section shown
+  ✓ current values loaded from the server (10 / 8 h / 5 tries)
+  ✓ 2FA and maintenance mode stay disabled with a note
+  ✓ Save is disabled until something changes
+  ✓ says the defaults are in use
+2. Validation and Cancel
+  ✓ a 5-character minimum is refused by the server, shown on the field
+  ✓ nothing saved
+  ✓ Cancel restores the saved value
+  ✓ idle timeout longer than a 1-hour session is refused
+3. Password policy saved and enforced on the sign-up page
+  ✓ saved to MySQL: 12, no symbol required
+  ✓ the summary card shows 12+ characters
+  ✓ shows when and by whom it was saved
+  ✓ the sign-up checklist follows the new policy
+4. Sessions and sign-in policy saved
+  ✓ idle timeout 30 minutes saved
+  ✓ 8 attempts saved
+5. Registration switches close the public pages
+  ✓ learner self-registration OFF saved
+  ✓ learner sign-up page explains it's unavailable (no form)
+  ✓ partner applications still open
+  ✓ partner application page explains applications are closed
+  ✓ learner sign-up reopened
+6. Platform identity on the sign-in pages
+  ✓ an invalid support email is refused
+  ✓ identity saved
+  ✓ the sign-in page shows the new platform and organisation names
+7. Restore defaults
+  ✓ Restore defaults fills in the server's values
+  ✓ defaults saved
+8. Phone layout
+  ✓ no horizontal scrolling at 390 px
+  ✓ no page errors
+  ✓ no API 5xx responses
+32 passed, 0 failed

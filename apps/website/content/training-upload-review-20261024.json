@@ -1,0 +1,29 @@
+{
+  "updated": [
+    "food-safety-l3",
+    "hira",
+    "loto",
+    "bbs",
+    "ergo",
+    "pha",
+    "spill"
+  ],
+  "food": {
+    "chapters": 13,
+    "questions": 100,
+    "pass": 85,
+    "certificate": "TST Education",
+    "source": "User-supplied Highfield contents screenshots; assessment and TST certificate route confirmed by user",
+    "qualification": "Course completion; no Highfield RQF award claimed"
+  },
+  "otherAssessments": "TST-wide assessment policy: MCQ >=85%, Assignment >=65%, applied to existing assessment components; course-specific deadlines retained.",
+  "sources": [
+    "ABI_5011_Process_Safety_Analysis_PDF (1).pdf",
+    "Musculoskeletal health.docx",
+    "Behavior Based Safety (BBS)® EN.docx",
+    "Certificate in Control of Hazardous Energy Sources EN.docx",
+    "Certificate in Hazard Identification and Risk Assessment ® EN.docx",
+    "ABI12110-CERTIFICATE-IN-SPILL-RESPONSE-AND-MANAGEMENTver2 (1).pdf"
+  ],
+  "awarding": "All seven supplied courses are TST-issued and remain in Training."
+}

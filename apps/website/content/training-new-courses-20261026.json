@@ -1,0 +1,85 @@
+{
+  "created": "2026-10-26",
+  "issuer": "TST Education",
+  "courses": [
+    {
+      "id": "ppe",
+      "title": "Certificate in Personal Protection Equipment ®",
+      "topic": "Operational safety",
+      "desc": "Build a risk-based programme for selecting, using and managing personal protective equipment.",
+      "audience": "HSE personnel, supervisors, procurement teams and employees responsible for PPE selection and use.",
+      "outcomes": [
+        "Identify task hazards and define appropriate PPE needs.",
+        "Review PPE selection, compatibility, use and maintenance arrangements.",
+        "Prepare a PPE matrix and an implementation action plan."
+      ],
+      "days": 1,
+      "image": "training-hsw-managers-photo"
+    },
+    {
+      "id": "equipment-rcfa",
+      "title": "Certificate in Equipment Root Cause Failure Analysis ®",
+      "topic": "Operational safety",
+      "desc": "Investigate equipment failures using evidence, structured analysis and verified corrective actions.",
+      "audience": "Maintenance, reliability, operations, engineering and HSE personnel.",
+      "outcomes": [
+        "Define an equipment-failure problem and gather reliable evidence.",
+        "Distinguish failure mechanisms, contributing factors and root causes.",
+        "Develop corrective actions and verify improvement in reliability."
+      ],
+      "days": 3,
+      "image": "training-opex-process-photo"
+    },
+    {
+      "id": "fmea",
+      "title": "Certificate in Failure Modes and Effect Analysis ®",
+      "topic": "Risk & systems",
+      "desc": "Use a structured FMEA to anticipate failures, prioritise risks and strengthen design or process controls.",
+      "audience": "Quality, reliability, engineering, maintenance, production and HSE professionals.",
+      "outcomes": [
+        "Define FMEA scope, functions and failure chains.",
+        "Evaluate effects, causes and existing prevention and detection controls.",
+        "Prioritise actions and maintain an evidence-based FMEA worksheet."
+      ],
+      "days": 2,
+      "image": "training-pha-photo"
+    },
+    {
+      "id": "emergency-explosion",
+      "title": "Certificate in Emergency Management and Explosion Prevention",
+      "topic": "Process & project safety",
+      "desc": "Connect fire and explosion risk prevention with coordinated emergency planning, communication and exercises.",
+      "audience": "Emergency coordinators, operations managers, supervisors and HSE personnel.",
+      "outcomes": [
+        "Recognise fire and explosion scenarios and prevention priorities.",
+        "Define emergency roles, communication and evacuation arrangements.",
+        "Prepare and review a scenario-based emergency exercise."
+      ],
+      "days": 2,
+      "image": "training-fire-photo"
+    },
+    {
+      "id": "industrial-explosives",
+      "title": "Certificate in Industrial Explosive Material Safety ®",
+      "topic": "Operational safety",
+      "desc": "Develop awareness of industrial-explosives hazards, governance, authorised responsibilities and emergency preparedness.",
+      "audience": "Managers, supervisors, HSE personnel and staff assigned to oversight of authorised industrial-explosives activities.",
+      "outcomes": [
+        "Recognise industrial-explosives hazards and limits of authorised roles.",
+        "Review governance, access control, records and safety-assurance arrangements.",
+        "Prepare an emergency-notification and compliance-evidence improvement plan."
+      ],
+      "days": 2,
+      "image": "training-psm-photo"
+    }
+  ],
+  "referenceGuidance": [
+    "https://www.osha.gov/personal-protective-equipment",
+    "https://asq.org/training/failure-mode-and-effects-analysis--fmea---a-hands-on-guide-to-the-fundamentals-vfmea",
+    "https://asq.org/specialized-credentials/root-cause-analysis",
+    "https://www.hse.gov.uk/fireandexplosion/",
+    "https://www.hse.gov.uk/explosives/"
+  ],
+  "sourceStatus": "TST-developed curriculum; references guide topic selection only, with no external accreditation claim.",
+  "fees": "Quotation pending"
+}

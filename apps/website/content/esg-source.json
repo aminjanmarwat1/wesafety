@@ -1,0 +1,35 @@
+{
+  "course": "global-96",
+  "source": "TCGI_ESG-Diploma-Brochure.pdf",
+  "publisher": "The Corporate Governance Institute",
+  "pages": 21,
+  "modules": 10,
+  "topics": 121,
+  "conflicts": [
+    "Page 4: three assessments; page 7: two assessments"
+  ],
+  "credits": "20, framework not specified",
+  "commercialTerms": "Existing TST fees unchanged",
+  "officialSource": "https://www.thecorporategovernanceinstitute.com/esg-diploma-course/",
+  "checked": "2026-10-23",
+  "currentFacts": {
+    "contactHours": "30+",
+    "accessMonths": 6,
+    "assessments": 2,
+    "questionsPerAssessment": 75,
+    "minutesPerAssessment": 90,
+    "issuer": "The Corporate Governance Institute",
+    "accreditation": "Birkbeck, University of London; FHEQ Level 5"
+  },
+  "curriculumBasis": "Detailed topics preserved from user-supplied brochure; current delivery and award facts checked against official page.",
+  "userConfirmedAwardRoute": {
+    "date": "2026-10-23",
+    "issuer": "CPD",
+    "scope": "All four CPD courses; remove other provider or university award claims"
+  },
+  "userConfirmedAssessment": {
+    "date": "2026-10-23",
+    "method": "Assignment",
+    "passRule": "Score >65% for each assignment"
+  }
+}

@@ -1,0 +1,68 @@
+﻿Super Admin: All Enrollments from MySQL
+  ✓ KPI: 79 enrollments
+  ✓ server pagination (10 rows)
+  ✓ real enrollment numbers, no mock records
+Super Admin: search, filters, pagination (server-side)
+  ✓ search "Muhammad Ali"
+  ✓ status filter → completed
+  ✓ course filter
+  ✓ page 2
+Super Admin: create enrollment (MySQL)
+  ✓ client validation
+  ✓ success toast
+  ✓ row in MySQL
+Super Admin: dossier
+  ✓ dossier shows the MySQL record
+Super Admin: Active tab — progress, extend, suspend, resume, complete
+  ✓ active KPI from MySQL
+  ✓ stage filter (server progress range)
+  ✓ progress + notes saved
+  ✓ planned completion stored
+  ✓ suspended in MySQL
+  ✓ resumed
+  ✓ completed (100%, no fake certificate)
+Super Admin: cancel, then re-enroll from the Cancelled tab
+  ✓ reason required
+  ✓ cancelled with reason
+  ✓ reason shown in the Cancelled tab
+  ✓ reactivated in MySQL
+  ✓ Completed tab counts the new graduate
+Super Admin: export CSV (real rows)
+  ✓ CSV contains real enrollments
+Admin: enrollments list from MySQL
+  ✓ KPIs from MySQL
+  ✓ 10 rows
+  ✓ search by enrollment number
+  ✓ status filter in URL
+  ✓ course filter by id (in the URL)
+  ✓ error state
+Admin: create enrollment (duplicate protection, MySQL)
+  ✓ already-enrolled warning (from the API's current courses)
+  ✓ pending enrollment with start date saved
+Admin: detail page, edit, activate, suspend, resume, complete
+  ✓ detail from MySQL
+  ✓ progress locked while pending
+  ✓ edit saved
+  ✓ activated
+  ✓ progress saved
+  ✓ suspended
+  ✓ resumed
+  ✓ completed
+  ✓ activity from user_activity_logs
+  ✓ completed: no cancel action
+Admin: cancel from the list with a reason
+  ✓ reason required
+  ✓ cancelled in MySQL
+Student → Enroll goes through the Enrollment module
+  ✓ saved + logged by the Enrollment service
+  ✓ student's enrollments refreshed (count +1)
+  ✓ duplicate shown with the API's message
+Admin: permissions hide controls; API still enforces
+  ✓ no Create button without enrollments.create
+  ✓ row menu shows only allowed actions
+Responsive: both enrollment pages at 390px
+  ✓ sa: no horizontal page overflow
+  ✓ admin: no horizontal page overflow
+  ✓ no page errors
+  ✓ no 5xx API responses
+53 passed, 0 failed

@@ -1,0 +1,52 @@
+TST EDUCATION — FICTIONAL WORKFLOW EXAMPLE
+Not an actual company record or site visit.
+
+TST · Document review · sample
+Assessor: TST consultant · sample
+Date: 2026-10-15
+Scope: SYNTHETIC · safety arrangements and training operations
+Reporting period:  — 
+Activity: Review policy, competence records and safety meeting actions
+Sample: Policy POL-01 rev 2, competence matrix CM-01 rev 1 and meeting minutes SM-09
+
+FW26-DOC · Section 1 · EC-7-Q1
+Question: Do roles, responsibilities and resources support the stated safety commitments?
+SYNTHETIC: POL-01 rev 2 defines director, supervisor and worker responsibilities, resources and stop-work authority. The current controlled copy is accessible in the sample training-room folder.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-DOC · Section 2 · EC-7-Q2
+Question: Are procedures current, accessible and consistent with actual work?
+SYNTHETIC: PROC-02 rev 3 matches the sample equipment setup; an old printed rev 1 remains in the store and must be withdrawn. Document availability alone does not prove consistent application.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-DOC · Section 3 · EC-8-Q1
+Question: Does the record demonstrate competence in practice, beyond course attendance?
+SYNTHETIC: CM-01 rev 1 includes an observed practical check as well as attendance. Three trainers have signed competence checks; one assistant still requires supervised practice.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-DOC · Section 4 · EC-8-Q2
+Question: Are competence gaps identified and followed up?
+SYNTHETIC: The competence-gap log names an owner and due date for the assistant. Follow-up evidence has not yet established independent competence.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-DOC · Section 5 · EC-9-Q1
+Question: Do records show workforce concerns and decisions with accountable owners?
+SYNTHETIC: SM-09 minutes record worker concerns, decisions, owners and deadlines. One concern about reporting feedback remains open and must be compared with worker interviews.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.
+
+FW26-DOC · Section 6 · EC-9-Q2
+Question: Is there evidence that lessons reached affected people and changed practice?
+SYNTHETIC: A learning bulletin and attendance sheet are available. The later workplace sample shows one missed check; effectiveness is partly demonstrated, not organisation-wide.
+
+Sampling / contrary evidence:
+SYNTHETIC: one training centre and one shift. Compare with worker/supervisor interviews and the other evidence techniques. No actual people, events or observations are asserted.

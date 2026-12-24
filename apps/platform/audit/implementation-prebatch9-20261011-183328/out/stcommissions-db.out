@@ -1,0 +1,49 @@
+﻿setup pending: COM-000018 COM-000019 COM-000020 COM-000021
+Super Admin ledger: KPIs, rows, filters, pagination
+  ✓ all seven KPIs present
+  ✓ pending count from MySQL in header button
+  ✓ first page rows
+  ✓ server pagination
+  ✓ status filter → 4 pending
+  ✓ search by order number
+  ✓ affiliate filter
+Super Admin: audit trail, approve, cancel
+  ✓ calculation from the order item + scheduled validation end
+  ✓ approve toast
+  ✓ approved early in MySQL
+  ✓ cancelled with reason
+  ✓ appears in the Cancelled tab
+  ✓ restored to pending
+Super Admin: commission rules
+  ✓ policies + seeded rules
+  ✓ rule created toast
+  ✓ rule in MySQL
+  ✓ rule made inactive
+  ✓ rule tester shows the server's winner
+Super Admin dashboard commission chart
+  ✓ live commission chart on the dashboard
+Admin commissions list + detail with permission-based controls
+  ✓ ?status=pending (sidebar link)
+  ✓ admin may approve but not void (no commissions.reverse)
+  ✓ detail: calculation + rule snapshot + validation
+  ✓ no void button for Admin
+  ✓ admin approval saved
+Admin rules page is read-only by default
+  ✓ rules visible, no Create rule button
+  ✓ affiliate commission rules page uses real settings
+Affiliate commissions: only own, tabs, drawer
+  ✓ own commissions only
+  ✓ another affiliate's commission isn't listed
+  ✓ pending tab
+  ✓ drawer: basis, rate, stepper, no emails
+  ✓ another affiliate's commission id → not found
+Affiliate performance + dashboard show real commission
+  ✓ performance: real commission figures
+  ✓ dashboard commission KPI
+Affiliate can't open staff commission pages
+  ✓ /commissions → redirected
+  ✓ /admin/commissions → redirected
+page errors: none
+api 5xx: none
+  ✓ no page errors / server errors
+36 passed, 0 failed

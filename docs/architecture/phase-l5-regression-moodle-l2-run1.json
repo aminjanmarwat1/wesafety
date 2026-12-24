@@ -1,0 +1,60 @@
+{
+  "stage": "L2",
+  "suite": "test-moodle-connection-l2",
+  "db": "tst_l5_enrolment",
+  "ranAt": "2026-12-23T21:43:29.000Z",
+  "pass": 6,
+  "fail": 4,
+  "results": [
+    {
+      "name": "unauthenticated: every Moodle route refused (401)",
+      "result": "PASS",
+      "detail": "401,401,401,401,401"
+    },
+    {
+      "name": "staff Admin: every Moodle route refused (403), including connection and capability tests",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Sales Agent: every Moodle route refused (403), including connection and capability tests",
+      "result": "PASS",
+      "detail": "403,403,403,403,403"
+    },
+    {
+      "name": "Super Admin without the CSRF token: connection save and both tests refused (419)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "none of the refused requests reached Moodle",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "valid token: connection test passes; all 8 checks pass",
+      "result": "FAIL",
+      "detail": "[[\"reachable\",\"fail\"],[\"webservices\",\"skip\"],[\"token\",\"skip\"],[\"account\",\"skip\"],[\"identity\",\"skip\"],[\"version\",\"skip\"],[\"site_url\",\"skip\"],[\"functions\",\"skip\"]]"
+    },
+    {
+      "name": "request: POST, form-encoded, token only in the body, no query string",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "status connected; token state \"valid\" (the token itself is never returned)",
+      "result": "FAIL",
+      "detail": ""
+    },
+    {
+      "name": "service account identity shown: ws_platform, Moodle user id 101, not a site administrator",
+      "result": "FAIL",
+      "detail": "null"
+    },
+    {
+      "name": "suite ran to completion",
+      "result": "FAIL",
+      "detail": "TypeError: Cannot read properties of null (reading 'startsWith')\n    at C:\\xampp\\htdocs\\TST-WESAFETY-INTEGRATED\\scripts\\test-moodle-connection-l2.cjs:212:96\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    }
+  ]
+}

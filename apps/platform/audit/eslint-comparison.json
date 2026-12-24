@@ -1,0 +1,60 @@
+[
+  {
+    "file": "src/routes/_shell.dashboard.index.tsx",
+    "headErrors": 0,
+    "currentErrors": 0,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": []
+  },
+  {
+    "file": "src/routes/_shell.enrollments.index.tsx",
+    "headErrors": 41,
+    "currentErrors": 40,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": [
+      "prettier/prettier"
+    ]
+  },
+  {
+    "file": "src/components/activity/ActivityFilters.tsx",
+    "headErrors": 0,
+    "currentErrors": 0,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": []
+  },
+  {
+    "file": "src/components/common/StatCard.tsx",
+    "headErrors": 0,
+    "currentErrors": 0,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": []
+  },
+  {
+    "file": "src/components/admin/dashboard/AdminKpiCard.tsx",
+    "headErrors": 0,
+    "currentErrors": 0,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": []
+  },
+  {
+    "file": "src/components/student/dashboard/StudentDashboardPage.tsx",
+    "headErrors": 0,
+    "currentErrors": 0,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": []
+  },
+  {
+    "file": "src/components/affiliate/dashboard/AffiliateDashboardPage.tsx",
+    "headErrors": 0,
+    "currentErrors": 0,
+    "headWarnings": 0,
+    "currentWarnings": 0,
+    "currentRules": []
+  }
+]

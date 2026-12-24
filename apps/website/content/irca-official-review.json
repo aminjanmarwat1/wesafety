@@ -1,0 +1,48 @@
+{
+  "checked": "2026-10-22",
+  "courses": [
+    {
+      "id": "global-41",
+      "oldTitle": "CQI & IRCA ISO 45001 : 2018 Occupational, Health & Safety Lead Auditor",
+      "title": "CQI & IRCA ISO 45001:2018 Occupational Health and Safety Management System Lead Auditor",
+      "reference": "PR357",
+      "source": "https://www.quality.org/training/ISO-45001-lead-auditor-OHSMS-course"
+    },
+    {
+      "id": "global-42",
+      "oldTitle": "CQI & IRCA ISO 14001: 2015 Environmental Management System Lead Auditor",
+      "title": "CQI & IRCA ISO 14001:2026 Environmental Management System Lead Auditor",
+      "reference": "PR376",
+      "source": "https://www.quality.org/content/iso-140012026-lead-auditor-environmental-management-systems"
+    },
+    {
+      "id": "global-43",
+      "oldTitle": "CQI & IRCA ISO 9001:2015 Quality Management System Lead Auditor",
+      "title": "CQI & IRCA ISO 9001:2026 Quality Management System Lead Auditor",
+      "reference": "PR381",
+      "source": "https://www.quality.org/training/qms-auditor-lead-auditor-course"
+    },
+    {
+      "id": "global-44",
+      "oldTitle": "CQI & IRCA ISO 22000:2018 Food Safety Management System Lead Auditor",
+      "title": "CQI & IRCA ISO 22000:2018 Food Safety Management System Lead Auditor",
+      "reference": "PR359",
+      "source": "https://www.quality.org/training/ISO-22000-lead-auditor-FSMS-course"
+    },
+    {
+      "id": "global-45",
+      "oldTitle": "CQI & IRCA ISO/IEC27001:2022 Infomation Security Management System Lead Auditor",
+      "title": "CQI & IRCA ISO/IEC 27001:2022 Information Security Management System Lead Auditor",
+      "reference": "PR373",
+      "source": "https://www.quality.org/training/​​​​ISMS-Auditor-Lead-Auditor-course"
+    }
+  ],
+  "notes": [
+    "Five existing IDs retained; prices unchanged.",
+    "ISO 14001:2026 PR376 and ISO 9001:2026 PR381 verified in CQI official programme/register.",
+    "Training certificate and IRCA personnel certification differentiated.",
+    "No Exemplar-specific competency units, Master grades or application portal copied into IRCA.",
+    "Old course URLs preserved as redirects.",
+    "Some official pages return 403 on open; indexed official source text and live ATP register used; exact exam format requires intake confirmation."
+  ]
+}

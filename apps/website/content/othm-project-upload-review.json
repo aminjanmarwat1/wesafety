@@ -1,0 +1,38 @@
+{
+  "checked": "2026-10-22",
+  "source": "User supplied OTHM Level7 Project Management specification May2025",
+  "qualification": "603/5638/8",
+  "unitData": [
+    [
+      "F/618/0223",
+      30,
+      120,
+      300
+    ],
+    [
+      "R/618/0226",
+      30,
+      120,
+      300
+    ],
+    [
+      "H/618/0229",
+      20,
+      80,
+      200
+    ],
+    [
+      "K/618/0233",
+      20,
+      80,
+      200
+    ],
+    [
+      "A/618/0236",
+      20,
+      80,
+      200
+    ]
+  ],
+  "duplicateEnvironmentalFile": "Same SHA256 as environmental specification already processed; no duplicate created"
+}

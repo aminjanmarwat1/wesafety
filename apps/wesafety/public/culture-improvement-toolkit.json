@@ -1,0 +1,441 @@
+{
+  "version": "2026-10-17",
+  "tools": {
+    "workshop": {
+      "name": "Alignment workshop",
+      "prepare": "Review the linked findings, invite decision makers and worker representatives, and circulate the purpose.",
+      "steps": [
+        "Present evidence and invite alternative explanations.",
+        "Agree the priority, desired change and resources.",
+        "Record decisions, unresolved concerns and accountable owners."
+      ],
+      "questions": [
+        "Which finding matters most in daily work?",
+        "What must change, for whom, and what support is required?"
+      ],
+      "output": "Agreed priorities, decisions, resource commitments and actions.",
+      "fields": [
+        [
+          "discussion",
+          "Discussion and alternative views"
+        ],
+        [
+          "decisions",
+          "Agreed decisions and unresolved concerns"
+        ]
+      ]
+    },
+    "walk": {
+      "name": "Safety walk & conversation",
+      "prepare": "Choose a work area and relevant finding. Agree the visit with the team and protect participant identities.",
+      "steps": [
+        "Ask workers to describe the job and its constraints.",
+        "Observe how the leader listens, asks questions and responds.",
+        "Agree commitments and check back with the people affected."
+      ],
+      "questions": [
+        "What makes this job difficult to do safely?",
+        "What happens when you raise a concern?",
+        "What support would make the biggest difference?"
+      ],
+      "output": "Observed conditions, worker perspectives, leadership feedback and commitments.",
+      "fields": [
+        [
+          "conditions",
+          "Work conditions and constraints observed"
+        ],
+        [
+          "dialogue",
+          "Worker perspectives \u2014 anonymised where appropriate"
+        ],
+        [
+          "response",
+          "Leadership response and coaching feedback"
+        ]
+      ]
+    },
+    "governance": {
+      "name": "Responsibility & escalation review",
+      "prepare": "Bring current responsibilities, meeting decisions and examples of unresolved issues.",
+      "steps": [
+        "Trace a real issue from identification to decision.",
+        "Agree who acts, who decides and when to escalate.",
+        "Test the arrangement with a scenario and record gaps."
+      ],
+      "questions": [
+        "Who can authorise the resources?",
+        "What happens when an issue exceeds the owner\u2019s authority?"
+      ],
+      "output": "Responsibilities, decision rights, escalation triggers and tested actions.",
+      "fields": [
+        [
+          "responsibilities",
+          "Responsibilities and decision rights"
+        ],
+        [
+          "escalation",
+          "Escalation triggers, route and response expectations"
+        ],
+        [
+          "scenario",
+          "Scenario tested and remaining gaps"
+        ]
+      ]
+    },
+    "work": {
+      "name": "Work-as-done review",
+      "prepare": "Select a task and obtain the current procedure. Include the people who perform the work.",
+      "steps": [
+        "Observe the task without interrupting safe work.",
+        "Compare actual practice with the procedure.",
+        "Investigate constraints and co-design a feasible change."
+      ],
+      "questions": [
+        "Where does actual work differ from the procedure, and why?",
+        "Which conditions make the expected method difficult?"
+      ],
+      "output": "Observed gaps, contributing conditions and a proposed trial.",
+      "fields": [
+        [
+          "expected",
+          "Expected method / procedure reference"
+        ],
+        [
+          "actual",
+          "Actual work observed"
+        ],
+        [
+          "constraints",
+          "Constraints and reasons for differences"
+        ],
+        [
+          "proposal",
+          "Proposed change and trial conditions"
+        ]
+      ]
+    },
+    "coaching": {
+      "name": "Practical coaching",
+      "prepare": "Agree one observable skill or behaviour and the work situation in which it will be practised.",
+      "steps": [
+        "Agree the goal and explore current practice.",
+        "Observe or rehearse the work and give specific feedback.",
+        "Agree the next practice opportunity and follow-up."
+      ],
+      "questions": [
+        "What will effective practice look like?",
+        "What support or conditions are needed to apply it?"
+      ],
+      "output": "Observed practice, feedback and a follow-up commitment.",
+      "fields": [
+        [
+          "goal",
+          "Observable goal and success criteria"
+        ],
+        [
+          "practice",
+          "Practice observed and feedback"
+        ],
+        [
+          "commitment",
+          "Next practice commitment and support"
+        ]
+      ]
+    },
+    "listening": {
+      "name": "Team listening & learning session",
+      "prepare": "Invite a representative group, explain how notes will be used and agree confidentiality boundaries.",
+      "steps": [
+        "Invite examples of normal work and difficulties.",
+        "Explore different perspectives without attributing blame.",
+        "Agree themes, ideas and issues needing further verification."
+      ],
+      "questions": [
+        "What helps this team work safely?",
+        "What makes speaking up or asking for help difficult?"
+      ],
+      "output": "Anonymised themes, competing explanations and improvement ideas.",
+      "fields": [
+        [
+          "themes",
+          "Themes and examples \u2014 anonymised"
+        ],
+        [
+          "differences",
+          "Different perspectives and limitations"
+        ],
+        [
+          "ideas",
+          "Ideas selected and reasons"
+        ]
+      ]
+    },
+    "experiment": {
+      "name": "Improvement trial",
+      "prepare": "Define a small trial, its scope, required controls and a baseline before starting.",
+      "steps": [
+        "Record the proposed change and expected effect.",
+        "Run the agreed trial and collect observations.",
+        "Compare results, unintended effects and participant feedback."
+      ],
+      "questions": [
+        "What evidence would support or challenge this solution?",
+        "What changed besides the intervention?"
+      ],
+      "output": "Trial results, limitations and a recommendation to adjust, expand or stop.",
+      "fields": [
+        [
+          "hypothesis",
+          "Proposed change and expected effect"
+        ],
+        [
+          "baseline",
+          "Trial baseline and method"
+        ],
+        [
+          "results",
+          "Observed trial results and unintended effects"
+        ],
+        [
+          "decision",
+          "Recommended next step and rationale"
+        ]
+      ]
+    },
+    "feedback": {
+      "name": "Reporting & feedback review",
+      "prepare": "Select report references with appropriate access; avoid copying unnecessary personal information.",
+      "steps": [
+        "Trace receipt, acknowledgement, action and closure.",
+        "Check the experience of the person raising the issue.",
+        "Agree changes to response ownership and feedback."
+      ],
+      "questions": [
+        "Did the reporter know what happened?",
+        "Was the underlying concern resolved?"
+      ],
+      "output": "Traceable response gaps and feedback improvements.",
+      "fields": [
+        [
+          "trace",
+          "Report references and response journey"
+        ],
+        [
+          "experience",
+          "Reporter experience \u2014 anonymised"
+        ],
+        [
+          "changes",
+          "Required changes to response and feedback"
+        ]
+      ]
+    },
+    "review": {
+      "name": "Effectiveness & handover review",
+      "prepare": "Bring baseline, targets, activity evidence and follow-up observations. Invite the client owner.",
+      "steps": [
+        "Compare results using the agreed method.",
+        "Triangulate observations, interviews and available measures.",
+        "Record limits and agree adjustment, monitoring or handover."
+      ],
+      "questions": [
+        "What changed in actual work or management practice?",
+        "What evidence is missing and who will sustain the change?"
+      ],
+      "output": "Evidence-based conclusion, limitations, owner and next review date.",
+      "fields": [
+        [
+          "baseline",
+          "Baseline and target"
+        ],
+        [
+          "actual",
+          "Actual result, measurement date and source"
+        ],
+        [
+          "interpretation",
+          "Interpretation and limitations"
+        ],
+        [
+          "handover",
+          "Next actions, accountable owner and review date"
+        ]
+      ]
+    }
+  },
+  "programmes": [
+    {
+      "id": "leadership",
+      "pillar": "A1",
+      "title": "Safety Leadership in Practice",
+      "purpose": "Improve how leaders listen, respond and deliver safety commitments.",
+      "tasks": [
+        {
+          "tool": "workshop",
+          "title": "Alignment workshop",
+          "output": "Agreed priorities, decisions, resource commitments and actions."
+        },
+        {
+          "tool": "walk",
+          "title": "Safety walk & conversation",
+          "output": "Observed conditions, worker perspectives, leadership feedback and commitments."
+        },
+        {
+          "tool": "coaching",
+          "title": "Practical coaching",
+          "output": "Observed practice, feedback and a follow-up commitment."
+        },
+        {
+          "tool": "review",
+          "title": "Effectiveness & handover review",
+          "output": "Evidence-based conclusion, limitations, owner and next review date."
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "pillar": "A2",
+      "title": "Safety Accountability & Governance",
+      "purpose": "Clarify responsibilities, escalation and the quality of management decisions.",
+      "tasks": [
+        {
+          "tool": "workshop",
+          "title": "Alignment workshop",
+          "output": "Agreed priorities, decisions, resource commitments and actions."
+        },
+        {
+          "tool": "governance",
+          "title": "Responsibility & escalation review",
+          "output": "Responsibilities, decision rights, escalation triggers and tested actions."
+        },
+        {
+          "tool": "experiment",
+          "title": "Improvement trial",
+          "output": "Trial results, limitations and a recommendation to adjust, expand or stop."
+        },
+        {
+          "tool": "review",
+          "title": "Effectiveness & handover review",
+          "output": "Evidence-based conclusion, limitations, owner and next review date."
+        }
+      ]
+    },
+    {
+      "id": "safe-work",
+      "pillar": "A3",
+      "title": "Safe Work Improvement",
+      "purpose": "Make safe work methods practical by addressing work conditions and system constraints.",
+      "tasks": [
+        {
+          "tool": "work",
+          "title": "Work-as-done review",
+          "output": "Observed gaps, contributing conditions and a proposed trial."
+        },
+        {
+          "tool": "workshop",
+          "title": "Alignment workshop",
+          "output": "Agreed priorities, decisions, resource commitments and actions."
+        },
+        {
+          "tool": "experiment",
+          "title": "Improvement trial",
+          "output": "Trial results, limitations and a recommendation to adjust, expand or stop."
+        },
+        {
+          "tool": "review",
+          "title": "Effectiveness & handover review",
+          "output": "Evidence-based conclusion, limitations, owner and next review date."
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "pillar": "A4",
+      "title": "Supervisor Capability & Team Learning",
+      "purpose": "Develop observable supervisory practice and translate learning into work changes.",
+      "tasks": [
+        {
+          "tool": "listening",
+          "title": "Team listening & learning session",
+          "output": "Anonymised themes, competing explanations and improvement ideas."
+        },
+        {
+          "tool": "coaching",
+          "title": "Practical coaching",
+          "output": "Observed practice, feedback and a follow-up commitment."
+        },
+        {
+          "tool": "experiment",
+          "title": "Improvement trial",
+          "output": "Trial results, limitations and a recommendation to adjust, expand or stop."
+        },
+        {
+          "tool": "review",
+          "title": "Effectiveness & handover review",
+          "output": "Evidence-based conclusion, limitations, owner and next review date."
+        }
+      ]
+    },
+    {
+      "id": "teamwork",
+      "pillar": "A5",
+      "title": "Employee-led Safety Improvement",
+      "purpose": "Enable workers and teams to influence and test improvements.",
+      "tasks": [
+        {
+          "tool": "listening",
+          "title": "Team listening & learning session",
+          "output": "Anonymised themes, competing explanations and improvement ideas."
+        },
+        {
+          "tool": "workshop",
+          "title": "Alignment workshop",
+          "output": "Agreed priorities, decisions, resource commitments and actions."
+        },
+        {
+          "tool": "experiment",
+          "title": "Improvement trial",
+          "output": "Trial results, limitations and a recommendation to adjust, expand or stop."
+        },
+        {
+          "tool": "review",
+          "title": "Effectiveness & handover review",
+          "output": "Evidence-based conclusion, limitations, owner and next review date."
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "pillar": "A6",
+      "title": "Speak Up, Respond & Learn",
+      "purpose": "Reduce barriers to raising concerns and improve the response and feedback loop.",
+      "tasks": [
+        {
+          "tool": "listening",
+          "title": "Team listening & learning session",
+          "output": "Anonymised themes, competing explanations and improvement ideas."
+        },
+        {
+          "tool": "feedback",
+          "title": "Reporting & feedback review",
+          "output": "Traceable response gaps and feedback improvements."
+        },
+        {
+          "tool": "coaching",
+          "title": "Practical coaching",
+          "output": "Observed practice, feedback and a follow-up commitment."
+        },
+        {
+          "tool": "experiment",
+          "title": "Improvement trial",
+          "output": "Trial results, limitations and a recommendation to adjust, expand or stop."
+        },
+        {
+          "tool": "review",
+          "title": "Effectiveness & handover review",
+          "output": "Evidence-based conclusion, limitations, owner and next review date."
+        }
+      ]
+    }
+  ]
+}

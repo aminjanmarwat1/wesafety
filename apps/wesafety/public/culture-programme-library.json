@@ -1,0 +1,561 @@
+[
+  {
+    "id": "L-01",
+    "theme": "Leadership Commitment",
+    "title": "Leadership commitment and decision workshop",
+    "levels": [
+      "C"
+    ],
+    "domains": [
+      "values",
+      "attitudes",
+      "beliefs"
+    ],
+    "gap": "Safety commitments weaken when production or commercial pressure increases.",
+    "objective": "Translate leadership commitments into observable decisions, responsibilities and resource allocation.",
+    "duration": "Executive workshop; follow-up decision review agreed with sponsor",
+    "steps": [
+      "Review baseline findings and actual examples where HSE conflicted with output or deadlines.",
+      "Discuss decision scenarios involving a failed critical control, deferred maintenance and worker concerns.",
+      "Agree what leaders will do, who has decision authority and when concerns must be escalated.",
+      "Record a leadership commitment charter and choose measures for subsequent verification."
+    ],
+    "outputs": [
+      "Leadership behaviour charter",
+      "Decision and escalation matrix",
+      "Resource commitments and review dates"
+    ],
+    "indicators": [
+      "Decisions sampled that explicitly consider significant HSE risk / decisions sampled",
+      "Commitments implemented by agreed date / commitments due"
+    ],
+    "verify": [
+      "Review actual decisions after the workshop, not only signed statements.",
+      "Interview workers and supervisors about whether leadership responses changed.",
+      "Record contrary evidence and unresolved resource constraints."
+    ]
+  },
+  {
+    "id": "L-02",
+    "theme": "Leadership Commitment",
+    "title": "Leadership safety tours and workforce dialogue",
+    "levels": [
+      "C",
+      "B"
+    ],
+    "domains": [
+      "individual",
+      "attitudes",
+      "beliefs"
+    ],
+    "gap": "Leadership visits focus on inspection scores rather than understanding work and closing worker concerns.",
+    "objective": "Develop visible leadership that listens, follows site rules and resolves barriers to safe work.",
+    "duration": "Practical preparation plus facilitated site tour; repeat cadence set in Align",
+    "steps": [
+      "Select work areas based on significant risks and baseline concerns.",
+      "Prepare open questions about actual work, difficult controls and reporting experiences.",
+      "Conduct the tour with worker participation; avoid using it as a disciplinary exercise.",
+      "Assign owners to raised issues and communicate outcomes back to affected teams."
+    ],
+    "outputs": [
+      "Safety-tour conversation guide",
+      "Issue and feedback register",
+      "Leadership-tour schedule"
+    ],
+    "indicators": [
+      "Raised concerns receiving feedback / concerns due for feedback",
+      "Issues verified resolved / issues reported as resolved"
+    ],
+    "verify": [
+      "Observe a later tour and assess listening and follow-through.",
+      "Trace selected concerns from reporting to verified resolution.",
+      "Ask workers whether they received understandable feedback."
+    ]
+  },
+  {
+    "id": "L-03",
+    "theme": "Leadership Commitment",
+    "title": "Integrating HSE into management reviews",
+    "levels": [
+      "C",
+      "B"
+    ],
+    "domains": [
+      "values",
+      "group",
+      "knowledge"
+    ],
+    "gap": "HSE is discussed only after incidents or as a standalone departmental item.",
+    "objective": "Embed substantive HSE consideration into recurring management decisions.",
+    "duration": "Management-meeting redesign and facilitated first review",
+    "steps": [
+      "Identify where risk and HSE issues should appear in existing management meetings.",
+      "Agree a concise pack covering critical controls, exposures, unresolved findings and worker concerns.",
+      "Review conflicting targets and resource needs with accountable operational managers.",
+      "Record decisions, owners, deadlines and checks on effectiveness."
+    ],
+    "outputs": [
+      "Management-review agenda",
+      "Decision register",
+      "Balanced leading and lagging indicator pack"
+    ],
+    "indicators": [
+      "Decisions with accountable owner and due date / decisions recorded",
+      "Overdue critical actions reviewed and resolved"
+    ],
+    "verify": [
+      "Review several subsequent meeting records.",
+      "Verify that agreed decisions were implemented at the work location.",
+      "Do not treat a standing agenda heading as evidence of effective discussion."
+    ]
+  },
+  {
+    "id": "C-01",
+    "theme": "Role-based Competence",
+    "title": "Senior leadership HSE accountability programme",
+    "levels": [
+      "C"
+    ],
+    "domains": [
+      "knowledge",
+      "legal",
+      "values"
+    ],
+    "gap": "Senior leaders delegate HSE without understanding their role in governance and assurance.",
+    "objective": "Develop capability to question assurance, make informed decisions and assign accountability.",
+    "duration": "Scenario-based executive learning and follow-up review",
+    "steps": [
+      "Map leadership responsibilities to the organisation and applicable requirements.",
+      "Use scenarios on risk acceptance, organisational change, contractor interfaces and occupational health.",
+      "Practise challenging favourable reports with weak data or incomplete control evidence.",
+      "Assess decisions using a role-specific rubric and agree development actions."
+    ],
+    "outputs": [
+      "Leadership responsibility matrix",
+      "Scenario assessment rubric",
+      "Individual development commitments"
+    ],
+    "indicators": [
+      "Participants demonstrating required decisions / participants assessed",
+      "Leadership assurance questions acted on"
+    ],
+    "verify": [
+      "Review real management decisions and follow-up actions.",
+      "Confirm technical and legal content against applicable requirements before delivery.",
+      "Training attendance alone does not establish competence."
+    ]
+  },
+  {
+    "id": "C-02",
+    "theme": "Role-based Competence",
+    "title": "Managers and supervisors: planning and controlling work",
+    "levels": [
+      "B"
+    ],
+    "domains": [
+      "knowledge",
+      "individual",
+      "group",
+      "legal"
+    ],
+    "gap": "Work planning does not reliably verify controls, changing conditions or contractor coordination.",
+    "objective": "Develop practical supervision of high-risk and changing work.",
+    "duration": "Workshop, task-planning practice and observed field assessment",
+    "steps": [
+      "Select relevant tasks and establish required control checks with operational specialists.",
+      "Practise briefings, isolation interfaces, changed conditions and stop-work escalation.",
+      "Use teach-back to confirm worker understanding and identify language or literacy barriers.",
+      "Observe task planning and work-start checks; record competence gaps and corrective coaching."
+    ],
+    "outputs": [
+      "Task-planning and briefing guide",
+      "Critical-control verification checklist",
+      "Observed-assessment records"
+    ],
+    "indicators": [
+      "Correct control verification / task starts sampled",
+      "Competence criteria demonstrated / applicable criteria assessed"
+    ],
+    "verify": [
+      "Repeat observations across shifts and different supervisors.",
+      "Check that improved paperwork matches actual controls.",
+      "Address missing equipment or resources rather than attributing all gaps to behaviour."
+    ]
+  },
+  {
+    "id": "C-03",
+    "theme": "Role-based Competence",
+    "title": "Workers: task competence and teach-back",
+    "levels": [
+      "A"
+    ],
+    "domains": [
+      "knowledge",
+      "individual",
+      "legal"
+    ],
+    "gap": "Workers know general rules but cannot explain or demonstrate controls for their own tasks.",
+    "objective": "Ensure workers can recognise relevant hazards, use controls and seek help when conditions change.",
+    "duration": "Task-based small-group practice and supervised demonstration",
+    "steps": [
+      "Choose actual tasks and review significant injury and long-term health hazards.",
+      "Demonstrate controls and protective equipment limitations using task-relevant materials.",
+      "Ask each worker to explain and demonstrate key controls without relying on memorised slogans.",
+      "Record assessment results and provide supervised retraining where needed."
+    ],
+    "outputs": [
+      "Task-specific learning materials",
+      "Teach-back checklist",
+      "Competence and retraining record"
+    ],
+    "indicators": [
+      "Workers demonstrating essential controls / workers assessed",
+      "Outstanding competence gaps resolved before relevant assignment"
+    ],
+    "verify": [
+      "Observe subsequent normal work without relying only on a test score.",
+      "Confirm that necessary tools and controls are available.",
+      "Adapt language and learning format to the workforce."
+    ]
+  },
+  {
+    "id": "M-01",
+    "theme": "HSE Communication",
+    "title": "Communication needs and channel design",
+    "levels": [
+      "C",
+      "B",
+      "A"
+    ],
+    "domains": [
+      "knowledge",
+      "group",
+      "attitudes"
+    ],
+    "gap": "Messages are distributed without checking reach, relevance or understanding.",
+    "objective": "Build a two-way communication plan suited to roles, shifts and work conditions.",
+    "duration": "Communication workshop and pilot campaign",
+    "steps": [
+      "Identify audience needs, languages, literacy, access and shift patterns.",
+      "Select verbal, written and graphic channels appropriate to the message and risk.",
+      "Assign message owners, update controls and a feedback route.",
+      "Pilot the communication and assess understanding before wider use."
+    ],
+    "outputs": [
+      "Audience-channel matrix",
+      "Communication calendar",
+      "Message approval and feedback process"
+    ],
+    "indicators": [
+      "Intended recipients reached / recipients targeted",
+      "Recipients demonstrating understanding / recipients sampled"
+    ],
+    "verify": [
+      "Interview recipients and observe application at work.",
+      "Compare reach and understanding across shifts.",
+      "Replace ineffective media rather than counting material distributed."
+    ]
+  },
+  {
+    "id": "M-02",
+    "theme": "HSE Communication",
+    "title": "Effective toolbox talks and team briefings",
+    "levels": [
+      "B",
+      "A"
+    ],
+    "domains": [
+      "knowledge",
+      "group",
+      "individual"
+    ],
+    "gap": "Briefings are one-way readings unrelated to the task or changed conditions.",
+    "objective": "Develop short task-relevant conversations that confirm understanding and surface concerns.",
+    "duration": "Facilitator coaching and observed briefing practice",
+    "steps": [
+      "Select a real task, changed condition or recent near miss.",
+      "Use a short structure: hazard, control, roles, changes and questions.",
+      "Invite worker examples and use teach-back to test essential understanding.",
+      "Record unresolved questions and provide feedback on action taken."
+    ],
+    "outputs": [
+      "Toolbox-talk guide",
+      "Task-relevant briefing examples",
+      "Feedback and follow-up record"
+    ],
+    "indicators": [
+      "Briefings meeting agreed quality criteria / briefings observed",
+      "Unresolved briefing issues closed with feedback"
+    ],
+    "verify": [
+      "Observe briefings on different shifts.",
+      "Check whether workers can explain the controls immediately afterwards.",
+      "Link briefing quality to work-start observations."
+    ]
+  },
+  {
+    "id": "M-03",
+    "theme": "HSE Communication",
+    "title": "Visual media, handbooks and message effectiveness",
+    "levels": [
+      "B",
+      "A"
+    ],
+    "domains": [
+      "knowledge",
+      "attitudes",
+      "individual"
+    ],
+    "gap": "Posters, videos and handbooks exist but are not usable at the point of work.",
+    "objective": "Create accessible materials that support specific safe decisions.",
+    "duration": "Content-design session and workforce usability test",
+    "steps": [
+      "Select priority messages from confirmed gaps.",
+      "Choose images, short text or demonstrations suitable for the audience and work location.",
+      "Test comprehension with representative users and correct ambiguous wording or visuals.",
+      "Assign version ownership and remove outdated or conflicting materials."
+    ],
+    "outputs": [
+      "Tested poster/video/handbook prototypes",
+      "User comprehension notes",
+      "Content version and replacement register"
+    ],
+    "indicators": [
+      "Users correctly interpreting the intended action / users sampled",
+      "Outdated materials removed / outdated materials identified"
+    ],
+    "verify": [
+      "Verify recognition and correct action under realistic conditions.",
+      "Check availability and consistency at the point of use.",
+      "Do not infer effectiveness from poster counts or video views."
+    ]
+  },
+  {
+    "id": "P-01",
+    "theme": "Worker Consultation & Participation",
+    "title": "Worker consultation and representative forums",
+    "levels": [
+      "C",
+      "B",
+      "A"
+    ],
+    "domains": [
+      "group",
+      "beliefs",
+      "attitudes"
+    ],
+    "gap": "Workers are informed of decisions but have little opportunity to influence them.",
+    "objective": "Establish meaningful participation with representative coverage and a visible response process.",
+    "duration": "Facilitated design session and first consultation forum",
+    "steps": [
+      "Agree direct and representative participation routes with the workforce.",
+      "Check representation of shifts, temporary staff and relevant contractor interfaces.",
+      "Define how suggestions, disagreements and confidentiality concerns are handled.",
+      "Run a forum on a real work issue and communicate the resulting decisions."
+    ],
+    "outputs": [
+      "Consultation procedure",
+      "Representation and coverage map",
+      "Consultation decision and feedback record"
+    ],
+    "indicators": [
+      "Relevant groups represented / groups identified",
+      "Suggestions with communicated decisions / suggestions reviewed"
+    ],
+    "verify": [
+      "Ask workers whether their input influenced decisions.",
+      "Trace selected suggestions through decision and implementation.",
+      "Monitor barriers or fear of adverse treatment."
+    ]
+  },
+  {
+    "id": "P-02",
+    "theme": "Worker Consultation & Participation",
+    "title": "Worker involvement in change and risk reviews",
+    "levels": [
+      "B",
+      "A",
+      "C"
+    ],
+    "domains": [
+      "group",
+      "knowledge",
+      "values"
+    ],
+    "gap": "Operational changes are assessed without input from those who perform the work.",
+    "objective": "Use workforce experience in risk reviews before changes are implemented.",
+    "duration": "Facilitated review of a planned operational change",
+    "steps": [
+      "Select a change to equipment, methods, hours or work organisation.",
+      "Invite affected workers and competent specialists to describe actual work and likely effects.",
+      "Review control adequacy, task interfaces and unresolved concerns.",
+      "Record decisions and verify controls and communication before implementation."
+    ],
+    "outputs": [
+      "Participative change-review checklist",
+      "Worker input and decision record",
+      "Pre-implementation verification record"
+    ],
+    "indicators": [
+      "Applicable changes involving affected workers / changes reviewed",
+      "Unresolved significant concerns addressed before implementation"
+    ],
+    "verify": [
+      "Review the changed work after implementation.",
+      "Check whether identified concerns were adequately resolved.",
+      "Legal requirements must be checked for the specific change and jurisdiction."
+    ]
+  },
+  {
+    "id": "P-03",
+    "theme": "Worker Consultation & Participation",
+    "title": "Reporting trust and feedback-loop improvement",
+    "levels": [
+      "C",
+      "B",
+      "A"
+    ],
+    "domains": [
+      "beliefs",
+      "attitudes",
+      "group"
+    ],
+    "gap": "People expect blame or no response when reporting concerns and near misses.",
+    "objective": "Make reporting accessible, fair and visibly useful.",
+    "duration": "Reporting-process review, role-play and pilot follow-up",
+    "steps": [
+      "Map current reporting routes and interview users about practical and trust barriers.",
+      "Practise constructive responses to errors, near misses and uncertain information.",
+      "Agree ownership, internal response targets and escalation for serious concerns.",
+      "Pilot a feedback register and communicate examples of improvement without identifying reporters."
+    ],
+    "outputs": [
+      "Reporting and feedback workflow",
+      "Supervisor response guide",
+      "Concern-to-action tracking register"
+    ],
+    "indicators": [
+      "Reports receiving feedback / reports due for feedback",
+      "Resolution effectiveness confirmed / closures sampled"
+    ],
+    "verify": [
+      "Trace reporting cases and interview reporters where consent and confidentiality permit.",
+      "Use Pulse to explore trust alongside case evidence.",
+      "An increase in reporting can reflect improved trust; do not automatically treat it as deterioration."
+    ]
+  },
+  {
+    "id": "H-01",
+    "theme": "HSE Committee Effectiveness",
+    "title": "Committee structure and terms of reference",
+    "levels": [
+      "C",
+      "B",
+      "A"
+    ],
+    "domains": [
+      "group",
+      "values",
+      "legal"
+    ],
+    "gap": "The committee exists on paper but lacks balanced representation or authority.",
+    "objective": "Establish a workable committee with clear purpose, roles and decision interfaces.",
+    "duration": "Committee-design workshop and charter agreement",
+    "steps": [
+      "Review existing arrangements and applicable requirements with competent advisers.",
+      "Agree management and worker representation and invite specialists when relevant.",
+      "Define chairing, authority, escalation and relationships with operational management.",
+      "Agree terms of reference, meeting cadence and communication responsibilities."
+    ],
+    "outputs": [
+      "Committee terms of reference",
+      "Membership and representation matrix",
+      "Escalation and decision-authority map"
+    ],
+    "indicators": [
+      "Relevant groups represented",
+      "Committee decisions receiving operational ownership"
+    ],
+    "verify": [
+      "Check actual participation rather than membership lists alone.",
+      "Review whether issues reach people with decision authority.",
+      "Do not assume the same statutory committee requirements apply to every enterprise."
+    ]
+  },
+  {
+    "id": "H-02",
+    "theme": "HSE Committee Effectiveness",
+    "title": "Effective meetings, minutes and action tracking",
+    "levels": [
+      "B",
+      "C",
+      "A"
+    ],
+    "domains": [
+      "group",
+      "individual",
+      "knowledge"
+    ],
+    "gap": "Meetings record discussion but do not lead to clear decisions or follow-up.",
+    "objective": "Develop disciplined committee meetings that resolve significant issues.",
+    "duration": "Facilitated meeting and follow-up coaching",
+    "steps": [
+      "Prepare an agenda using incident trends, assessments, worker reports and unresolved actions.",
+      "Allow sufficient discussion of causes, options and responsibilities.",
+      "Record decisions, action owners, target dates and escalation needs.",
+      "Publish appropriate minutes and report progress to the workforce."
+    ],
+    "outputs": [
+      "Meeting agenda and minutes templates",
+      "Committee action register",
+      "Workforce feedback summary"
+    ],
+    "indicators": [
+      "Actions with owner and target date / actions agreed",
+      "Overdue actions escalated and resolved"
+    ],
+    "verify": [
+      "Review subsequent meeting cycles and action outcomes.",
+      "Ask worker representatives whether feedback reaches their teams.",
+      "Protect sensitive personal information in published minutes."
+    ]
+  },
+  {
+    "id": "H-03",
+    "theme": "HSE Committee Effectiveness",
+    "title": "Committee performance and intervention review",
+    "levels": [
+      "C",
+      "B",
+      "A"
+    ],
+    "domains": [
+      "group",
+      "beliefs",
+      "values"
+    ],
+    "gap": "Committee effectiveness is judged by meeting frequency rather than improvement.",
+    "objective": "Evaluate the committee through decisions, participation and verified outcomes.",
+    "duration": "Periodic review workshop using programme evidence",
+    "steps": [
+      "Review progress against agreed priorities and leading indicators.",
+      "Examine training effectiveness, communication quality and control findings.",
+      "Compare worker experience with committee records and identify unresolved barriers.",
+      "Agree changes to representation, operating practices or escalation and assign follow-up."
+    ],
+    "outputs": [
+      "Committee effectiveness review",
+      "Updated priorities and improvement actions",
+      "Next-cycle review schedule"
+    ],
+    "indicators": [
+      "Verified outcomes from committee actions",
+      "Worker awareness of committee decisions and feedback"
+    ],
+    "verify": [
+      "Use independent sampling of action effectiveness.",
+      "Combine workforce feedback, meeting evidence and observation.",
+      "Retain weak results and contrary evidence in the review report."
+    ]
+  }
+]

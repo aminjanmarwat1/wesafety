@@ -1,0 +1,495 @@
+{
+  "date": "2026-10-10",
+  "branch": "main",
+  "head": "654725a5df9393cfcef7e4c37a3efdddaf2fb781",
+  "commits": [
+    "654725a Make Super Admin platform settings editable",
+    "d2db795 Remove unused Lovable editor metadata folder",
+    "2ac01a1 Update README.md",
+    "0abcc64 Initial production-ready TST Education platform"
+  ],
+  "stagedDiff": "",
+  "trackedDiff": "15\t0\tapi/.env.example\n66\t4\tapi/README.md\n14\t0\tapi/app/Controllers/AuthController.php\n3\t2\tapi/app/Services/AccountService.php\n13\t0\tapi/app/Services/Lms/LmsException.php\n12\t3\tapi/app/Services/Lms/LmsHttp.php\n12\t2\tapi/app/Services/Lms/LmsProvider.php\n2\t1\tapi/app/Services/Lms/MockLmsProvider.php\n78\t15\tapi/app/Services/LmsIntegrationService.php\n27\t4\tapi/app/Services/NotificationService.php\n2\t0\tapi/app/Services/PlatformSettingsService.php\n8\t0\tapi/bootstrap.php\n19\t0\tapi/config/app.php\n15\t4\tapi/database/migrate.php\n16\t0\tapi/database/seeds/DatabaseSeeder.php\n44\t4\tapi/deploy/README.md\n3\t1\tapi/deploy/crontab.txt\n1\t0\tapi/deploy/register-windows-tasks.ps1\n11\t0\tapi/routes/api.php\n1\t0\tpackage.json\n12\t0\tsrc/api/auth.ts\n5\t2\tsrc/api/lms.ts\n2\t0\tsrc/api/settings.ts\n0\t1\tsrc/components/activity/ActivityFilters.tsx\n11\t3\tsrc/components/admin/dashboard/AdminKpiCard.tsx\n21\t4\tsrc/components/admin/lms/LmsIntegrationPage.tsx\n21\t6\tsrc/components/admin/lms/LmsSyncCard.tsx\n10\t0\tsrc/components/admin/lms/lmsMeta.ts\n9\t22\tsrc/components/admin/settings/NotificationSettings.tsx\n1\t1\tsrc/components/admin/students/StudentForm.tsx\n4\t4\tsrc/components/affiliate/dashboard/AffiliateDashboardPage.tsx\n24\t12\tsrc/components/auth/SecureAdminLogin.tsx\n3\t35\tsrc/components/auth/common/CommonLoginForm.tsx\n8\t2\tsrc/components/auth/student/StudentRegisterForm.tsx\n12\t4\tsrc/components/common/StatCard.tsx\n1\t1\tsrc/components/student/StudentShell.tsx\n5\t1\tsrc/components/student/dashboard/StudentDashboardPage.tsx\n1\t1\tsrc/components/students/StudentForm.tsx\n1\t1\tsrc/components/super-admin/team/MemberFormSheet.tsx\n2\t1\tsrc/hooks/useLms.ts\n2\t2\tsrc/lib/studentAuth.ts\n21\t0\tsrc/routeTree.gen.ts\n24\t153\tsrc/routes/_shell.affiliates.index.tsx\n20\t12\tsrc/routes/_shell.dashboard.index.tsx\n8\t15\tsrc/routes/_shell.enrollments.index.tsx\n9\t3\tsrc/routes/_shell.settings.index.tsx",
+  "files": [
+    {
+      "status": " M",
+      "file": "api/.env.example",
+      "sha256": "9d39123ab169893e61fa41df9119e185716311acdc9e54ccf6bc93dffdf60c03"
+    },
+    {
+      "status": " M",
+      "file": "api/README.md",
+      "sha256": "6b054ac751f93e1be025576d76fafb1802ae68de5bbd613a98078a58515b0875"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Controllers/AuthController.php",
+      "sha256": "ea50b2dfb013b755077570d267cce09317c84d5ad806e9f6a9fc781901509c1f"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/AccountService.php",
+      "sha256": "98dee4edb56af2d0a0238a67d1a98664759f341cc8d6c25b91f46b3b2b08a08e"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/Lms/LmsException.php",
+      "sha256": "d4512925d956b477e6a6271bbf1ee8582d6733eccba21d1e8750f2c2ff931031"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/Lms/LmsHttp.php",
+      "sha256": "5d417f86d74f1f1eb4d55502fe54d6c5834bbc6e5f8fafceeb0652510dcff475"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/Lms/LmsProvider.php",
+      "sha256": "3865df6e361af58aab5bc5b41a539896a785c6173de17774c557f2875273721e"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/Lms/MockLmsProvider.php",
+      "sha256": "b7a2b4bf09c8f1d81da686eb35f54f10e1b83705148deb2c2e453d260de18197"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/LmsIntegrationService.php",
+      "sha256": "d9e8152d2c597f79d9e288827d4e043c16b107dca4e82735fbba23765b8639bb"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/NotificationService.php",
+      "sha256": "f226fa4b5e3be36d3b108e5cea7dae4c4f5bf241f2f4f4bd4ca54ae1a2edafdd"
+    },
+    {
+      "status": " M",
+      "file": "api/app/Services/PlatformSettingsService.php",
+      "sha256": "0acc9dd60f294c2c531fef307fcc2dcee2bef21eb51625dc2f23f9626d3d7fce"
+    },
+    {
+      "status": " M",
+      "file": "api/bootstrap.php",
+      "sha256": "599857279ff4f26e227fbe14e599eb2f6f271bd2c62341cbecd6887b2cc55bd6"
+    },
+    {
+      "status": " M",
+      "file": "api/config/app.php",
+      "sha256": "d3f49b12db7abbaec2ebcb868036b21e7e82085008d2f95a695d1c4fed23628d"
+    },
+    {
+      "status": " M",
+      "file": "api/database/migrate.php",
+      "sha256": "fd2536421c0591a4f6c88003be89f0ef27bfe4d864eb517a10a0d818d9e7e846"
+    },
+    {
+      "status": " M",
+      "file": "api/database/seeds/DatabaseSeeder.php",
+      "sha256": "eeb1347052986d604257fccddc21223eacd70c9ac964a4663bc3bf25e924e5de"
+    },
+    {
+      "status": " M",
+      "file": "api/deploy/README.md",
+      "sha256": "ba9b61a78d2964197a2b3f9367d89587832046557168439b71c9cd46fb527fe1"
+    },
+    {
+      "status": " M",
+      "file": "api/deploy/crontab.txt",
+      "sha256": "a7ed362e955ab57c4728d58bcb64e717ad2d3594bb0acc704071e580ffe29cd1"
+    },
+    {
+      "status": " M",
+      "file": "api/deploy/register-windows-tasks.ps1",
+      "sha256": "da90dc5c74edd3286a855fc368e1064134409e3546250abdd89a940250378c56"
+    },
+    {
+      "status": " M",
+      "file": "api/routes/api.php",
+      "sha256": "4f34e2ef16f38cb3c0c7a86d88c04a4fa7a9dffbc7e2da450dcaa0a854b9fcfc"
+    },
+    {
+      "status": " M",
+      "file": "package.json",
+      "sha256": "917a066ebb14fbf00d6174e2ef4546a375ebbc13966bd6ca5ec590a61a1dd8fe"
+    },
+    {
+      "status": " M",
+      "file": "src/api/auth.ts",
+      "sha256": "da5f06cfc0f484f07aa3f2c05a6e5ed08ddd2a1f79310c78dadc56a844cf536c"
+    },
+    {
+      "status": " M",
+      "file": "src/api/lms.ts",
+      "sha256": "629252c0182290bae5934c5a072e5e4de67f56d875382b09fc5fea9944c2694f"
+    },
+    {
+      "status": " M",
+      "file": "src/api/settings.ts",
+      "sha256": "b3c4b5e6cde7087723c887d2fda04aca3a8266a9f13f812f15ba6c1de1d9a114"
+    },
+    {
+      "status": " M",
+      "file": "src/components/activity/ActivityFilters.tsx",
+      "sha256": "3b884ee8fc7b5cddc8b5b129b242a93a50eab8791e058f09a83f795d6ae3629e"
+    },
+    {
+      "status": " M",
+      "file": "src/components/admin/dashboard/AdminKpiCard.tsx",
+      "sha256": "952efc1cd1f93bf287babaae35365052820c516f21f71ef1816d13e3d5e9d2d4"
+    },
+    {
+      "status": " M",
+      "file": "src/components/admin/lms/LmsIntegrationPage.tsx",
+      "sha256": "c28923a0b79f02deb2f1c85d84ef94051496467ca9f743d321ca580151dbee87"
+    },
+    {
+      "status": " M",
+      "file": "src/components/admin/lms/LmsSyncCard.tsx",
+      "sha256": "51eab95d057523f85d86f8cdfe832b67c4f7713c35c7c0cc61de04bc59887294"
+    },
+    {
+      "status": " M",
+      "file": "src/components/admin/lms/lmsMeta.ts",
+      "sha256": "3c355aca37d8753aed8cea44cc6f7d38198d318e90bb05a9175eb7fb6717292f"
+    },
+    {
+      "status": " M",
+      "file": "src/components/admin/settings/NotificationSettings.tsx",
+      "sha256": "ad977e2767ed4f780f86f2eb006e479a6da2d71adf259215905b96bf5c66c909"
+    },
+    {
+      "status": " M",
+      "file": "src/components/admin/students/StudentForm.tsx",
+      "sha256": "b368de881092bcdb62f8836165e3014fe2ecbe550f11f99e2979983e39777d31"
+    },
+    {
+      "status": " M",
+      "file": "src/components/affiliate/dashboard/AffiliateDashboardPage.tsx",
+      "sha256": "134e32de3053c2bae1e9202ac4c7302ffe128ddb3ff4aaf3b56f5011be85cff8"
+    },
+    {
+      "status": " M",
+      "file": "src/components/auth/SecureAdminLogin.tsx",
+      "sha256": "6ec113635765a05fbf424a2a020030283ec18e1effc1e6e8dc13698cc7e4104b"
+    },
+    {
+      "status": " M",
+      "file": "src/components/auth/common/CommonLoginForm.tsx",
+      "sha256": "7750b0193d029700a28f84ae66730f8125f797c2cff8b76f2b9ca84311f18cad"
+    },
+    {
+      "status": " M",
+      "file": "src/components/auth/student/StudentRegisterForm.tsx",
+      "sha256": "3f918255420b19645563f0658794cdfac0f7699957ba77d2aa138a806703639c"
+    },
+    {
+      "status": " M",
+      "file": "src/components/common/StatCard.tsx",
+      "sha256": "931b3349b1bd24871dc0af9231199473b3a59e3b9a3914126636bf02e9c55644"
+    },
+    {
+      "status": " M",
+      "file": "src/components/student/StudentShell.tsx",
+      "sha256": "18326c3f1476198a53aab65c456dcd60ff9f2c910620e12fb19b18409a5bec7c"
+    },
+    {
+      "status": " M",
+      "file": "src/components/student/dashboard/StudentDashboardPage.tsx",
+      "sha256": "d851026928ed99c1467c2d9d4e2e3235ae207cc25432f64405a975aa2e0ee490"
+    },
+    {
+      "status": " M",
+      "file": "src/components/students/StudentForm.tsx",
+      "sha256": "eee626f29468ab77e5ae91ec03a216c3c1657f807a9407a6e16f036024b53d2f"
+    },
+    {
+      "status": " M",
+      "file": "src/components/super-admin/team/MemberFormSheet.tsx",
+      "sha256": "4e328e3e38f0d7e820586c3eddd6cd4d2b745720e542ca538902429b33bf3e9f"
+    },
+    {
+      "status": " M",
+      "file": "src/hooks/useLms.ts",
+      "sha256": "0b8b240ef4e07f11a3e0814d3d3327a730d749a9dd0a1cf6ffbf84c029a6f7d3"
+    },
+    {
+      "status": " M",
+      "file": "src/lib/studentAuth.ts",
+      "sha256": "cd140ac55832c324fc9803fe309d21098b4b3e818ce6c6598818f35ac8d20337"
+    },
+    {
+      "status": " M",
+      "file": "src/routeTree.gen.ts",
+      "sha256": "cfc6151c3261f24ce88d0e9eb6c25572b22bac4c9f1cfe403d6551fb88c0fb7d"
+    },
+    {
+      "status": " M",
+      "file": "src/routes/_shell.affiliates.index.tsx",
+      "sha256": "b963b8829d3447d638dc9838d05da61a542f8a8674fb76509f95f70d43097adb"
+    },
+    {
+      "status": " M",
+      "file": "src/routes/_shell.dashboard.index.tsx",
+      "sha256": "0e245855c6305fb97adeb1e9f716c0c4ef6bec4fd30607a888035a16ba63affb"
+    },
+    {
+      "status": " M",
+      "file": "src/routes/_shell.enrollments.index.tsx",
+      "sha256": "7107f2178d43e618573183f5782ecd883c21cd676b7470d77193870f796d7864"
+    },
+    {
+      "status": " M",
+      "file": "src/routes/_shell.settings.index.tsx",
+      "sha256": "93e8c4d9761f5fa99682a10fe3c8880c5ca9f6ed5985174ccbafeb531dd749c3"
+    },
+    {
+      "status": "??",
+      "file": "DASHBOARD_STATIC_AUDIT_REPORT.md",
+      "sha256": "cabc582d8c6b4f7341bf5cd63c645576d7abee8cbe118c40271a55be0812691d"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Controllers/MailController.php",
+      "sha256": "d418dcd9097d24adacf2da1ad639f730d4af183a77c6685c7572136b48c2b374"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Helpers/FreshResetGuard.php",
+      "sha256": "2e30b2d953df8f2195acc2cfbd9bb55186b1ceccb4fe49d1bf7fb42650f64cac"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/EmailNotifier.php",
+      "sha256": "b185f07c217b1d37bbdcbfe5a1938bbeed190794f035de553319b4964c07a0a8"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/MailCrypto.php",
+      "sha256": "8477c56304c0d318bb0f4c741858d8144001c97b99847d487263939f147fcc3e"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/MailOutbox.php",
+      "sha256": "00b76025885216b01bfc68b9965895799568940c09081f12484fa6d0130ea1d9"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/MailSettingsService.php",
+      "sha256": "9def4c2dd6c3f4beaf381f744cd425441ddb384a6a18488b37c19c9ce9990739"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/MailTemplates.php",
+      "sha256": "2331a83855389e061cd9583aabd4f532e9aa36327c5421d9ceb7e008bff6aa97"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/MailTransport.php",
+      "sha256": "456227c919f6572bd84da1998087f6f69207c0f09666bd7e5d97b51ecbafe721"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/SmtpTransport.php",
+      "sha256": "228c18749335afb31a65c888620423a130355d9978d38dc37fc24460dc49a4eb"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/Mail/TrackedSmtp.php",
+      "sha256": "ba87959e914da8cdc61207b62badb32b4ab455e320b68ce7986c64d3b0332656"
+    },
+    {
+      "status": "??",
+      "file": "api/app/Services/PasswordResetService.php",
+      "sha256": "b33064560f42878a8d66ac958f0808964931f303fccca377ecba6c1c3e8fac06"
+    },
+    {
+      "status": "??",
+      "file": "api/database/audit-readonly.php",
+      "sha256": "dfe2b39719fca001a8105efac9cccf1cf0c2ae1bdab2ee91ce9cde100eff3336"
+    },
+    {
+      "status": "??",
+      "file": "api/database/mail-readiness.php",
+      "sha256": "f381a64b311a2148e0353f86ea7cec7bca71e940daff9ecec49d6ee78964d4e4"
+    },
+    {
+      "status": "??",
+      "file": "api/database/migrations/021_mail.sql",
+      "sha256": "4c8263284b3d13629580ce346795bc849a1eff9eaba42b76e8e82bde0962fc33"
+    },
+    {
+      "status": "??",
+      "file": "api/database/migrations/022_lms_unknown_status.sql",
+      "sha256": "cd091c557b901112d35b92bba29133cea61537bc2abe3e7fc81a923673b532db"
+    },
+    {
+      "status": "??",
+      "file": "api/database/send-mail.php",
+      "sha256": "00d02166ec61955e0309e31441a1ccd09affedc21ec2b03c9e8e9ba3011f7b79"
+    },
+    {
+      "status": "??",
+      "file": "api/lib/PHPMailer/LICENSE",
+      "sha256": "510ccb0ba9b0a9bf99343901040a8ec42f92310704203d2068cea815cbbabb8f"
+    },
+    {
+      "status": "??",
+      "file": "api/lib/PHPMailer/README.md",
+      "sha256": "1daa5dee99bb821308749e7cfec92055878e477675f8a6ba13e9ea33b4aa707c"
+    },
+    {
+      "status": "??",
+      "file": "api/lib/PHPMailer/src/Exception.php",
+      "sha256": "eeee4055f266e8370208f8cb6102f5fbf9085a1655ac2b89762ba6123289d580"
+    },
+    {
+      "status": "??",
+      "file": "api/lib/PHPMailer/src/PHPMailer.php",
+      "sha256": "d2c9d0a0b06d00d472a6d238b4dcdd2d5fc9fac66ec73405db5a7a12d5e551c2"
+    },
+    {
+      "status": "??",
+      "file": "api/lib/PHPMailer/src/SMTP.php",
+      "sha256": "7b9d165c897518947bfcfb6436544c0b28cbf6b59ce4e32e1799b8e3b89bd421"
+    },
+    {
+      "status": "??",
+      "file": "audit/AUDIT_FIXES_AND_PRODUCTION_REVIEW.md",
+      "sha256": "ad03ff39e7576317ea70b4a1d8dc99b6ab3ab101d6fef279107a634bd8a7833e"
+    },
+    {
+      "status": "??",
+      "file": "audit/LMS_INTEGRATION_AUDIT.md",
+      "sha256": "8937a22cff8408b544b363236c0f4e6d6f1782618483feba3460ca8550eaa8ec"
+    },
+    {
+      "status": "??",
+      "file": "audit/MAIL_HARDENING_REPORT.md",
+      "sha256": "053b05dfa539c68480b0ffcd7553bd319dc702c941e34d01ff4ed0d0534a5f1e"
+    },
+    {
+      "status": "??",
+      "file": "audit/PRODUCTION_INITIALIZATION.md",
+      "sha256": "235da7dc1929f4f377aa5c9a9a68fa3b494ebbf4dc445cfa6b63b89f1fa01ba9"
+    },
+    {
+      "status": "??",
+      "file": "audit/RELEASE_READINESS_REVIEW.md",
+      "sha256": "13e8c0447cc5c02831f6f87b14fa1bbab147dac199ba082b677412c672e2f1a9"
+    },
+    {
+      "status": "??",
+      "file": "audit/STAGING_GATE.md",
+      "sha256": "22e4917a16d223b066084f376dc058c859dc3ed0fb4d4d1de6b90bdb7091747c"
+    },
+    {
+      "status": "??",
+      "file": "audit/application-inventory.cjs",
+      "sha256": "dc769e4d4d4be862d4a1342ec16f01d0eba58e487ae74731e28b4fec8c6d4a19"
+    },
+    {
+      "status": "??",
+      "file": "audit/database-records.json",
+      "sha256": "1a4a51c4472ece38ae93fb670196719049440179d92cc759456164157d853b5c"
+    },
+    {
+      "status": "??",
+      "file": "audit/eslint-comparison.json",
+      "sha256": "67afee329539ad114d53bc8233abdbe883d7dbb3075b5af961747180f24b20f4"
+    },
+    {
+      "status": "??",
+      "file": "audit/mail-eslint.json",
+      "sha256": "177739e9ee57421599470d6aec89e1354a05fc04445e6988e7da30c1534d0c7d"
+    },
+    {
+      "status": "??",
+      "file": "src/api/mail.ts",
+      "sha256": "500aba4fd3d40d1dd2f6476435b85f8271987e116d2a957c4a82170eaa15ae6b"
+    },
+    {
+      "status": "??",
+      "file": "src/components/auth/ForgotPasswordDialog.tsx",
+      "sha256": "02b3d61d27c01478d24d960fc49f5a7cb292cc664ed5adfd4517eefcd7b3550e"
+    },
+    {
+      "status": "??",
+      "file": "src/components/auth/ResetPasswordPage.tsx",
+      "sha256": "ea6c3d556ec9c38df6d1fc4a93b1dba6aae77fc0384fdfcd5897fb509fb210de"
+    },
+    {
+      "status": "??",
+      "file": "src/components/super-admin/settings/MailSettingsPanel.tsx",
+      "sha256": "47de3f4ffb01c96b074d176d67cd90e89371fcb467de6c768f48e3cb3e122a37"
+    },
+    {
+      "status": "??",
+      "file": "src/hooks/useMail.ts",
+      "sha256": "f276533b9868cd2e14057b8c04d2cab84347c53e26a360b04a23e0337e33f662"
+    },
+    {
+      "status": "??",
+      "file": "src/routes/reset-password.tsx",
+      "sha256": "074c0ec7c6142fa51662e37ba42a2adc2c7f057029c3e20431b97dc96115e08d"
+    },
+    {
+      "status": "??",
+      "file": "tests/compare-eslint.cjs",
+      "sha256": "011f1986987eccc1f129406a840d0e44f63529f0ab8f6deb886bfba9524773fc"
+    },
+    {
+      "status": "??",
+      "file": "tests/dashboard-regressions.test.cjs",
+      "sha256": "6c6c32fea257398bbb942531bd4a4efde1757680d748736baa000be384afedba"
+    },
+    {
+      "status": "??",
+      "file": "tests/fresh-reset-guard.test.cjs",
+      "sha256": "e8543c1bc671f9c6e3de5668ffefbf9f049cbe1b1fb9dd14ea827f16bbe4f815"
+    },
+    {
+      "status": "??",
+      "file": "tests/fresh-reset-guard.test.php",
+      "sha256": "f7329361fe21dab71d0e8a1ec4b879e4f0db1de65f797bcd540c9607eb07a039"
+    },
+    {
+      "status": "??",
+      "file": "tests/lms-http-fixture.php",
+      "sha256": "2f91062384bc081d4d40e7fbea9239f15f62538adbc4af73b9db9ac1f2ef7fbd"
+    },
+    {
+      "status": "??",
+      "file": "tests/lms-http.test.cjs",
+      "sha256": "3761c4dd0b057f6f89958b726a75339b95038908dd84c6c8c5e77c3101722f04"
+    },
+    {
+      "status": "??",
+      "file": "tests/lms-reconcile.test.cjs",
+      "sha256": "4952b4307492b29bd14e1651cbb2b45142daac96f2c767aaca84f735053f76b5"
+    },
+    {
+      "status": "??",
+      "file": "tests/lms-reconcile.test.php",
+      "sha256": "c11ff5b009d65650e2a699b5961f2fae583426f013bc711ba5295b4c97299db4"
+    },
+    {
+      "status": "??",
+      "file": "tests/mail-hardening.test.php",
+      "sha256": "77442eacd947673e83cdb8a5541a7b238c7cd01d36b3d97f806acae781c7a1d5"
+    },
+    {
+      "status": "??",
+      "file": "tests/mail-smtp.test.cjs",
+      "sha256": "79f049141e12880a45a2c2b49d31faf6a67f889b23e9a2761f3a676bb163dc3e"
+    },
+    {
+      "status": "??",
+      "file": "tests/production-seeder.test.php",
+      "sha256": "bce2267768265de2f7fc1f9a76a134fde58c2a926bfa08e3501c4591eecbf19c"
+    },
+    {
+      "status": "??",
+      "file": "tests/smtp-fixture.php",
+      "sha256": "f17dcdf4661195b024abc9412014ead98dc9a1dc4e73305ce740752d1cee20c5"
+    }
+  ]
+}

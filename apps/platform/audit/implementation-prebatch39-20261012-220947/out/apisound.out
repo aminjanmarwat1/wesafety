@@ -1,0 +1,17 @@
+﻿PASS anonymous notification cursor denied
+PASS new staff account has sound off without consent marker
+PASS sound consent requires CSRF
+PASS non-boolean sound value rejected
+PASS real API saves explicit owner sound consent and ignores forged user target
+PASS sound consent survives reload
+PASS summary exposes server-time cursor fields
+PASS explicitly saved sound preference is effective
+PASS historical unsupported sound value cannot turn audio on
+PASS all read: no unread cursor
+PASS another account's delivery does not move this owner's cursor
+PASS new unread delivery is newer than the watched baseline
+PASS re-marking an older row unread is not newer than the baseline
+PASS a deleted unread row is excluded from the cursor
+7 passed, 0 failed
+PASS sound opt-out persists
+15 passed, 0 failed

@@ -1,0 +1,51 @@
+﻿Super Admin: All Courses from the database
+  ✓ KPI: 13 courses, 12 active
+  ✓ first page: 10 rows
+  ✓ server pagination footer
+  ✓ codes + categories from MySQL
+Super Admin: search, filters, sort, pagination (server-side)
+  ✓ search 'IOSH' → 2
+  ✓ status filter → draft course
+  ✓ category filter → 2 technology courses
+  ✓ sort by price asc (cheapest first)
+  ✓ page 2 (3 rows)
+Super Admin: add course (validation, then MySQL)
+  ✓ client validation
+  ✓ duplicate code rejected by the API, shown on the field
+  ✓ success toast
+  ✓ row in MySQL (code, status, duration, price/sale, commission)
+  ✓ back on the list, KPI updated
+Super Admin: edit course (protected code, saved to MySQL)
+  ✓ code shown but not editable
+  ✓ duration loaded from MySQL
+  ✓ update toast
+  ✓ updated in MySQL, other fields kept
+Super Admin: deactivate / activate / archive, delete safety
+  ✓ deactivated in MySQL
+  ✓ activated again
+  ✓ course with enrollments can't be deleted
+  ✓ still in MySQL
+  ✓ archived, enrollments kept
+Super Admin: categories tab (MySQL)
+  ✓ 6 categories from MySQL
+  ✓ duplicate category name rejected
+  ✓ category created in MySQL
+  ✓ category renamed
+  ✓ category deleted, its 3 courses moved
+Super Admin: instructors tab (MySQL)
+  ✓ instructors from MySQL
+  ✓ instructor created in MySQL
+  ✓ assigned instructor can't be removed
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+page.waitForURL: Timeout 30000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "**/admin/**" until "load"
+============================================================
+    at manager (C:\Users\Amin Jan Marwat\AppData\Local\Temp\claude\c--xampp-htdocs-nexus-tst-loyalty-main\d404e7c7-a4fe-49ce-835c-788e25169f83\scratchpad\drive\stcourses-db.mjs:62:76)
+    at async file:///C:/Users/Amin%20Jan%20Marwat/AppData/Local/Temp/claude/c--xampp-htdocs-nexus-tst-loyalty-main/d404e7c7-a4fe-49ce-835c-788e25169f83/scratchpad/drive/stcourses-db.mjs:198:30 {
+  log: [],
+  name: 'TimeoutError'
+}
+Node.js v22.14.0

@@ -1,0 +1,170 @@
+{
+  "suite": "Stage L5 Moodle enrolments browser test",
+  "base": "http://127.0.0.1:3447",
+  "executionSwitch": "on (throwaway stack)",
+  "ranAt": "2026-12-23T21:30:39.842Z",
+  "passed": 31,
+  "failed": 1,
+  "results": [
+    {
+      "name": "set-up through the platform API: connection, Course enrolment switched on after its test, catalogue, mapping, visibility (throwaway DB only)",
+      "result": "PASS",
+      "detail": "200,200,200,200,200,201,200"
+    },
+    {
+      "name": "Super Admin LMS page has a separate \"Moodle enrolments\" tab next to \"Moodle\" and \"Moodle courses\"",
+      "result": "PASS",
+      "detail": "Connection,Course mapping,Enrollment sync,Sync log,Moodle,Moodle courses,Moodle enrolments"
+    },
+    {
+      "name": "banner: execution ON is shown (read from the server), with the never-retried statement",
+      "result": "PASS",
+      "detail": "Enrolment execution: ON\nLMS traffic allowed\nCourse enrolment: ready\nConnection test: recent pass\nRole ID not set\n\nThe server allows real enrolment requests. Each is sent once, only after every check passes again, and never retried automatically. Moodle accounts are never created; existing enrolments"
+    },
+    {
+      "name": "banner: LMS traffic allowed, Course enrolment ready, recent connection test, role not set; no account or enrolment changes promised",
+      "result": "PASS",
+      "detail": "Enrolment execution: ON\nLMS traffic allowed\nCourse enrolment: ready\nConnection test: recent pass\nRole ID not set\n\nThe server allows real enrolment requests. Each is sent once, only after every check passes again, and never retried automatically. Moodle accounts are never created; existing enrolments"
+    },
+    {
+      "name": "no control on the screen can change the execution switch",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "role ID: an invalid value is refused in the form with the reason under the field",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "role ID 5 saved by the Super Admin (who and when shown)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "the enrolment list offers the active platform enrolments of the mapped course, with learner, course, Moodle course and order",
+      "result": "PASS",
+      "detail": "Choose a platform enrolment… | L5UIENR-S3 · L5 UI Learner S3 (L5UI-S3) · L5UI-1 → Moodle 201 · L5UIORD-S3 (paid) | L5UIENR-S2 · L5 UI Learner S2 (L5UI-S2) · L5UI-1 → Moodle 201 · L5UIORD-S2 (unpaid) | L5UIENR-S1 · L5 UI Learner S1 (L5UI-S1) · L5UI-1 → Moodle 201 · L5UIORD-S1 (paid)"
+    },
+    {
+      "name": "preparing without choices is refused in the form",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "three requests prepared: rows show \"Pending validation\", the operation ID and the order; nothing sent to Moodle",
+      "result": "PASS",
+      "detail": "[201,201,201]"
+    },
+    {
+      "name": "preparing the same enrolment again returns the same request (same operation ID)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "valid requests: every check passed — \"Ready\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unpaid order: \"Blocked\" with the reason in the row",
+      "result": "PASS",
+      "detail": "49\ncourse_enrolment:moodle_enrol:fa5f3faf8710e5e6dccbced44dd812f11a381836\n\tL5 UI Learner S2 (L5UI-S2)\nL5UIENR-S2 · active\n\tL5UIORD-S2\tL5UI-1 → Moodle 201\nmapping #9 (active)\n\t71502\t\nBlocked\nPlatform learner, enrolment and order: The order is not confirmed (status: pending).\n\t24 Dec 2026, 02:30\t\nVali"
+    },
+    {
+      "name": "details: every mandatory check listed as PASS (including the verified NOT_FOUND inspection); audit history with who and when",
+      "result": "PASS",
+      "detail": "PASS · LMS integration (server switch): LMS_INTEGRATION_ALLOWED is on.\nPASS · Course enrolment capability: Switched on, with a passing capability test less than 24 hours old.\nPASS · Moodle connection test: Passed less than 24 hours ago.\nPASS · Moodle functions: The token passed its test with every f"
+    },
+    {
+      "name": "Send to Moodle asks for confirmation, naming the request, Moodle course and user, and the no-retry rule",
+      "result": "PASS",
+      "detail": "Send this enrolment to Moodle?\nRequest #48: L5 UI Learner S1 → Moodle course 201 (Moodle user 71501). The server checks everything again first and sends one request. It is never retried automatically; an uncertain outcome must be reconciled.\nCancel\nSend one enrolment request"
+    },
+    {
+      "name": "confirmed success: row shows \"Enrolled (confirmed)\"; exactly one enrol request with roleid/userid/courseid only",
+      "result": "PASS",
+      "detail": "48\ncourse_enrolment:moodle_enrol:1bc3730141e62fbb0c8b857fd9fe1c83777af117\n\tL5 UI Learner S1 (L5UI-S1)\nL5UIENR-S1 · active\n\tL5UIORD-S1\tL5UI-1 → Moodle 201\nmapping #9 (active)\n\t71501\t\nEnrolled (confirme"
+    },
+    {
+      "name": "details: ownership recorded after the confirmed success; history shows submitted, succeeded, ownership recorded",
+      "result": "PASS",
+      "detail": "AUDIT HISTORY\n24 Dec 2026, 02:29 · prepared → Pending validation · Sec Test sa_071991\nPrepared. Nothing was sent to Moodle.\n24 Dec 2026, 02:30 · validated → Ready · Sec Test sa_071991\nEvery mandatory check passed.\n24 Dec 2026, 02:30 · submitted → Sending · Sec Test sa_071991\nClaimed; sending one enr"
+    },
+    {
+      "name": "a confirmed request offers no Validate or Send button",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "timeout after sending: row shows \"Uncertain: reconcile\", a Reconcile button and the earliest time; no Send button (never retried)",
+      "result": "FAIL",
+      "detail": "50\ncourse_enrolment:moodle_enrol:f211b4f1671b5a506ed38420da9277b9d7c04b86\n\tL5 UI Learner S3 (L5UI-S3)\nL5UIENR-S3 · active\n\tL5UIORD-S3\tL5UI-1 → Moodle 201\nmapping #9 (active)\n\t71503\t\nUncertain: reconcile\nNo reliable answer from Moodle after the request was sent (timeout). It may or may not have been "
+    },
+    {
+      "name": "filter \"Needs reconciliation\" shows only the uncertain request",
+      "result": "PASS",
+      "detail": "1"
+    },
+    {
+      "name": "reconciled from the screen: \"Enrolled (origin unconfirmed)\", not recorded as platform-created; still one request for that learner",
+      "result": "PASS",
+      "detail": "50\ncourse_enrolment:moodle_enrol:f211b4f1671b5a506ed38420da9277b9d7c04b86\n\tL5 UI Learner S3 (L5UI-S3)\nL5UIENR-S3 · active\n\tL5UIORD-S3\tL5UI-1 → Moodle 201\nmapping #9 (active)\n\t71503\t\nEnrolled (origin u"
+    },
+    {
+      "name": "filter \"Blocked\" shows only the blocked request",
+      "result": "PASS",
+      "detail": "1"
+    },
+    {
+      "name": "the Course enrolment capability row says enrolment happens only through the server switch (L4 wording kept)",
+      "result": "PASS",
+      "detail": "Course enrolment\n\nMoodle course catalogue, course mapping checks and read-only enrolment inspection (Stage L4), and controlled enrolment of eligible learners who already exist in Moodle (Stage L5): sent only while the separate server enrolment execution switch is on (off by default) and after every "
+    },
+    {
+      "name": "no learner email, Moodle name, Moodle username or service-account detail in the page or any Moodle API response",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no token in the page or any Moodle API response",
+      "result": "PASS",
+      "detail": "responses=36"
+    },
+    {
+      "name": "the browser never sent a request to Moodle (all Moodle traffic is server-side)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no account, unenrolment or other write function reached the fake Moodle",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "platform orders and enrolments unchanged (no refund, cancellation or change)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sales Agent signs in to the sales-agent portal",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3447/sales-agent/dashboard"
+    },
+    {
+      "name": "Sales Agent opening /lms gets no Moodle enrolments tab or operations screen",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:3447/sales-agent/dashboard"
+    },
+    {
+      "name": "Sales Agent session: enrolment operations, prepare, execute, reconcile, settings and the LMS log all refused (403)",
+      "result": "PASS",
+      "detail": "403,403,403,403,403,403"
+    },
+    {
+      "name": "all five capabilities OFF at the end",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

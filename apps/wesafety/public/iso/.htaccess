@@ -1,0 +1,5 @@
+# TST Platform, Stage 1.3.5: /iso is served only through the authenticating gateway
+# (apps/website/local-server.cjs locally), which checks application access with the PHP API.
+# Never directly by Apache. Local/test protection; production needs the same rule in its server
+# configuration (see docs/architecture/PHASE_1_3_5_IMPLEMENTATION_REPORT.md).
+Require all denied

@@ -1,0 +1,13 @@
+﻿PASS genuine empty management state
+PASS UI draft and uploaded file persist
+PASS draft hidden and affiliate has no publisher control
+PASS UI publish persists
+PASS description cannot inject image markup
+PASS affiliate mobile layout does not overflow
+PASS real browser download matches uploaded bytes
+PASS search empty state
+PASS failed feed is not empty success
+PASS retry restores persisted resources
+PASS UI archive persists and withdraws recipient visibility
+PASS no runtime page errors
+12 passed, 0 failed

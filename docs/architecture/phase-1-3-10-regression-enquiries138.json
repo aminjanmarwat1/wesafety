@@ -1,0 +1,779 @@
+{
+  "suite": "Stage 1.3.8 public enquiry foundation",
+  "run": "38e387",
+  "date": "2026-12-21T00:16:52.861Z",
+  "database": "tst_enq_p1310",
+  "pass": 128,
+  "fail": 0,
+  "total": 128,
+  "results": [
+    {
+      "section": "A. Availability and configuration (fails closed)",
+      "name": "disabled by default: 503 enquiries_unavailable, nothing stored, Turnstile not called",
+      "result": "PASS",
+      "detail": "503 {\"success\":false,\"message\":\"Online enquiries are not available right now. Please contact us by phone or email.\",\"code\":\""
+    },
+    {
+      "section": "A. Availability and configuration (fails closed)",
+      "name": "enabled but Turnstile not configured: 503, nothing stored",
+      "result": "PASS",
+      "detail": "503"
+    },
+    {
+      "section": "A. Availability and configuration (fails closed)",
+      "name": "enabled with a short hash key: 503 (never stores with a weak key)",
+      "result": "PASS",
+      "detail": "503"
+    },
+    {
+      "section": "A. Availability and configuration (fails closed)",
+      "name": "APP_ENV=production ignores TURNSTILE_VERIFY_URL: the fake is never called and nothing is stored",
+      "result": "PASS",
+      "detail": "up after 639 ms, status 503 verification_unavailable, fake calls +0"
+    },
+    {
+      "section": "A. Availability and configuration (fails closed)",
+      "name": "our secret refused by siteverify: 503 verification_unavailable (not blamed on the visitor), nothing stored",
+      "result": "PASS",
+      "detail": "503 verification_unavailable"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "valid Vietnam enquiry -> 202 with the generic message and no data",
+      "result": "PASS",
+      "detail": "202 {\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "exactly one row, status new, unassigned (no agent, no lead)",
+      "result": "PASS",
+      "detail": "{\"n\":1,\"status\":\"new\"}"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "market vn, default currency VND, language as sent (en), type contact, source website, page path",
+      "result": "PASS",
+      "detail": "[\"vn\",\"VND\",\"en\",\"/en/contact/\"]"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "explicit consent stored with its time (UTC, now) and the privacy-notice version",
+      "result": "PASS",
+      "detail": "2026-12-21 00:16:06 / 2026-12-test"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "marketing consent separate: absent means no (0, no time)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "no raw IP stored: ip_hash is a 64-hex HMAC, the IP appears in no column",
+      "result": "PASS",
+      "detail": "d434a8c81b66dcc1ab7c9556f5e4d8316fabe2bc711d22b812c7ab86c50594c8"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "response reveals nothing stored (no id, number, email or name)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "Turnstile verified on the server: one siteverify call with our secret, the token and the idempotency key",
+      "result": "PASS",
+      "detail": "{\"path\":\"/siteverify\",\"method\":\"POST\",\"contentType\":\"application/x-www-form-urlencoded\",\"secretOk\":true,\"response\":\"ok-4cd40609-0d74-4665-9f49-4f98d16d9ae6\",\"remoteip\":\"198.18.0.6\",\"idempotency_key\":\"83d5217d-ee45-4266-9e4b-b06b5e82e7ed\"}"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "client IP sent to Cloudflare is the right-most X-Forwarded-For address, not the forged left-most",
+      "result": "PASS",
+      "detail": "198.18.0.6 (expected 198.18.0.6)"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "no sales lead created by a submission",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "Pakistan quotation -> 202: PKR, English by default, marketing consent stored with its own time",
+      "result": "PASS",
+      "detail": "[202,\"PKR\",\"en\",1]"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "per-form details: only whitelisted keys kept (seats, format); others dropped",
+      "result": "PASS",
+      "detail": "{\"format\":\"Online\",\"seats\":12}"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "Vietnam enquiry may ask for USD prices",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "the widget's default field name (cf-turnstile-response) is accepted",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "public responses carry the strict headers (nosniff, no-store, CSP none)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "B. Valid enquiries are stored unassigned, with consent and market",
+      "name": "there is no public way to read enquiries (GET /api/public/enquiries is not a route)",
+      "result": "PASS",
+      "detail": "405"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "missing token -> 403, nothing stored, Cloudflare not called",
+      "result": "PASS",
+      "detail": "403 verification_failed, called false"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "invalid token -> 403 verification_failed",
+      "result": "PASS",
+      "detail": "403 verification_failed, called true"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "token solved on another hostname -> 403",
+      "result": "PASS",
+      "detail": "403 verification_failed, called true"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "token issued for another action -> 403",
+      "result": "PASS",
+      "detail": "403 verification_failed, called true"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "token over 2048 characters -> 403 without calling Cloudflare",
+      "result": "PASS",
+      "detail": "403 verification_failed, called false"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "token as an object -> 403 without calling Cloudflare",
+      "result": "PASS",
+      "detail": "403 verification_failed, called false"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "Cloudflare answers HTTP 500 -> 503 verification_unavailable",
+      "result": "PASS",
+      "detail": "503 verification_unavailable, called true"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "Cloudflare answers non-JSON -> 503",
+      "result": "PASS",
+      "detail": "503 verification_unavailable, called true"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "Cloudflare internal-error -> 503",
+      "result": "PASS",
+      "detail": "503 verification_unavailable, called true"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "Cloudflare too slow -> 503 after the 2 s timeout (does not hang), nothing stored",
+      "result": "PASS",
+      "detail": "503 in 2045 ms"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "503 answers say when to retry (Retry-After)",
+      "result": "PASS",
+      "detail": "60"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "a token can be used once: reuse for another enquiry -> 403, only the first stored",
+      "result": "PASS",
+      "detail": "202/403"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "a retried request (same token and submission id) -> 202 again, still ONE row, no new Cloudflare call",
+      "result": "PASS",
+      "detail": "202, rows 1"
+    },
+    {
+      "section": "C. Cloudflare Turnstile (server-side, fails closed)",
+      "name": "the failure answer is generic (no Cloudflare error codes, no secret)",
+      "result": "PASS",
+      "detail": "{\"success\":false,\"message\":\"We couldn't confirm the security check. Please complete it again and resend.\",\"code\":\"verification_failed\"}"
+    },
+    {
+      "section": "D. Honeypot",
+      "name": "filled honeypot -> the SAME 202 answer as a real enquiry",
+      "result": "PASS",
+      "detail": "202 {\"success\":true,\"message\":\"Thank you. We have received your enquiry and will reply soon.\",\"data\":null}"
+    },
+    {
+      "section": "D. Honeypot",
+      "name": "…and nothing is stored, and Cloudflare is not called",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "D. Honeypot",
+      "name": "honeypot with invalid fields still gets 202 (no validation hints for bots)",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "D. Honeypot",
+      "name": "an empty honeypot field is normal (real visitors) -> stored",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "consent missing -> 422 (consent), nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"consent\":\"Please agree to the privacy notice so we can answer your enquiry.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "consent \"true\" as text -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"consent\":\"Please agree to the privacy notice so we can answer your enquiry.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "market missing -> 422 (no Pakistan default), nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"market\":\"Choose a valid market.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "VND market asking for PKR -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"currency\":\"Choose a currency offered for this market.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "markup in the name -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"full_name\":\"Enter your name without links or special symbols.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "invalid email -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"email\":\"Enter a valid email address.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "no email and no phone -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"email\":\"Enter an email address or a phone number so we can reply.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "message over 2000 characters -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"message\":\"Keep the message under 2000 characters.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "unknown enquiry type -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"enquiry_type\":\"Choose the type of enquiry.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "off-site page reference -> 422, nothing stored, Turnstile not spent",
+      "result": "PASS",
+      "detail": "422 {\"source_page\":\"The page reference is invalid.\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "error answers never echo the submitted value",
+      "result": "PASS",
+      "detail": "{\"success\":false,\"message\":\"Please check the highlighted fields.\",\"errors\":{\"full_name\":\"Enter your name without links or special symbols.\"},\"code\":\"validation_failed\"}"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "invisible/control characters removed, names on one line, message line breaks kept",
+      "result": "PASS",
+      "detail": "[\"Nguyễn Văn An\",\"Hello there\\n\\nSecond line\",\"ACME Safety Ltd\"]"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "fields the website must not set are ignored (status, agent, lead, consent version, hashes, consent time)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "form-encoded body -> 415 (JSON only)",
+      "result": "PASS",
+      "detail": "415"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "broken JSON -> 400",
+      "result": "PASS",
+      "detail": "400"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "a JSON array instead of an object -> 400",
+      "result": "PASS",
+      "detail": "400"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "body over ENQUIRY_MAX_BODY_BYTES (4096) -> 413 before it is read, nothing stored",
+      "result": "PASS",
+      "detail": "413"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "chunked body over the limit (no Content-Length) -> 413 while reading, nothing stored",
+      "result": "PASS",
+      "detail": "413 payload_too_large"
+    },
+    {
+      "section": "E. Validation, sanitising, size limit and safe errors",
+      "name": "a normal-size enquiry (about 1.7 KB) is accepted",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "per-IP limit: 6 attempts per hour counted (even invalid ones), the 7th -> 429",
+      "result": "PASS",
+      "detail": "422,422,422,422,422,422 then 429"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "429 says when to retry (Retry-After within the hour)",
+      "result": "PASS",
+      "detail": "3600"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "429 answer is generic",
+      "result": "PASS",
+      "detail": "{\"success\":false,\"message\":\"Too many enquiries have been sent from your network. Please try again later.\",\"code\":\"too_many_requests\"}"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "a forged left-most X-Forwarded-For does not escape the limit (right-most untrusted address is used)",
+      "result": "PASS",
+      "detail": "429"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "another client IP is not affected",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "rate-limit keys are HMACs (no IP or email stored in enquiry_rate_events)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "peer not in TRUSTED_PROXY: X-Forwarded-For ignored, so changing it per request does not reset the limit",
+      "result": "PASS",
+      "detail": "422,422,422,429"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "failed security checks do not use up a contact's allowance (no lock-out of someone else's email)",
+      "result": "PASS",
+      "detail": "403,403,403,403 / 202,202,202"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "per-contact limit: 3 new enquiries per email per day, the 4th -> 429, 3 stored",
+      "result": "PASS",
+      "detail": "429, rows 3"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "a duplicate of an already stored enquiry still gets the normal 202 (duplicates never count)",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "site-wide hourly ceiling reached -> 429, nothing stored",
+      "result": "PASS",
+      "detail": "429"
+    },
+    {
+      "section": "F. Rate limits and client IP handling (TRUSTED_PROXY)",
+      "name": "through the website gateway (same origin): 202, and a client-sent X-Forwarded-For is not trusted",
+      "result": "PASS",
+      "detail": "202, remoteip 127.0.0.1"
+    },
+    {
+      "section": "G. Duplicate submissions and concurrent requests",
+      "name": "same contact and content again (new token and id) -> same 202, ONE row, duplicate count 1",
+      "result": "PASS",
+      "detail": "202/202 rows 1 dup 1"
+    },
+    {
+      "section": "G. Duplicate submissions and concurrent requests",
+      "name": "same contact with a different message is a new enquiry",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "G. Duplicate submissions and concurrent requests",
+      "name": "8 identical submissions at once, across 4 PHP processes -> all 202, exactly ONE row, duplicate count 7",
+      "result": "PASS",
+      "detail": "202,202,202,202,202,202,202,202 rows 1 dup 7"
+    },
+    {
+      "section": "G. Duplicate submissions and concurrent requests",
+      "name": "6 requests with the same submission id at once -> all 202, exactly ONE stored (unique key)",
+      "result": "PASS",
+      "detail": "202,202,202,202,202,202 rows 1"
+    },
+    {
+      "section": "G. Duplicate submissions and concurrent requests",
+      "name": "8 different enquiries at once -> 8 rows (no lost or merged writes)",
+      "result": "PASS",
+      "detail": "202,202,202,202,202,202,202,202"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "fixture Super Admin signs in",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "staff, agent, affiliate and learner test accounts sign in",
+      "result": "PASS",
+      "detail": "{\"admin\":200,\"support\":200,\"finance\":200,\"marketing\":200,\"affiliate\":200,\"agent\":200,\"student\":201}"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "anonymous visitor -> 401 on list, detail and assign",
+      "result": "PASS",
+      "detail": "401/401/401"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "admin: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "support: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "finance: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "marketing: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "agent: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "affiliate: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "student: denied (403) on list, detail, assign and status; no enquiry data in the answers",
+      "result": "PASS",
+      "detail": "403/403/403/403"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "the enquiry is untouched by the denied attempts",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "enquiries.view cannot be granted to the Admin role (422 permission_not_applicable)",
+      "result": "PASS",
+      "detail": "422 permission_not_applicable"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "even a grant written straight into the database gives Admin nothing (still 403, not in their permissions)",
+      "result": "PASS",
+      "detail": "403 "
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "Super Admin: unassigned inbox lists the new enquiry (status new, no agent)",
+      "result": "PASS",
+      "detail": "200 26"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "inbox counts by status are returned",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "staff view never includes the IP hash, fingerprint or submission id",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "Super Admin: detail shows the message, consent record and market",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "market filter works (Pakistan only)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "unknown or malformed enquiry id -> 404",
+      "result": "PASS",
+      "detail": "404/404"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "assign without the CSRF token -> 419, nothing changes",
+      "result": "PASS",
+      "detail": "419"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "assign needs exactly one of agent / lead, and a real agent (422)",
+      "result": "PASS",
+      "detail": "422/422/422"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "an inactive sales agent cannot receive enquiries (422)",
+      "result": "PASS",
+      "detail": "422"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "Super Admin assigns to a sales agent -> 200, enquiry assigned with lead, agent, assigner and time",
+      "result": "PASS",
+      "detail": "200 {\"success\":true,\"message\":\"Enquiry assigned successfully.\",\"data\":{\"id\":\"5bc19b11-b506-4746-8f68-16b4daa7a688\",\"number\":\"ENQ-00027\",\"type\":\"contact\",\"typeLabel\""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "exactly ONE sales lead created: source Website, for that agent, status new, expected value 0 (no currency guess)",
+      "result": "PASS",
+      "detail": "{\"source\":\"Website\",\"agent\":88,\"status\":\"new\",\"value\":\"0.00\"}"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "the lead notes reference the enquiry and carry its context, not hashes or IPs",
+      "result": "PASS",
+      "detail": "Website enquiry ENQ-00027 · Contact / general enquiry · Vietnam, prices in VND · Organisation: Safety Co · Course: IOSH Managing Safely.\nStage 1.3.8 test messag"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "lead activity \"assigned\" and an audit entry (enquiries.assigned) are written",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "the lead appears in the agent's existing Sales portal list (existing workflow unchanged)",
+      "result": "PASS",
+      "detail": "200"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "assigning again -> 409 already_assigned, no second lead",
+      "result": "PASS",
+      "detail": "409"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "detail of a repeat enquiry lists the contact's other enquiry and open lead",
+      "result": "PASS",
+      "detail": "[{\"number\":\"LD-00001\",\"status\":\"new\",\"agent\":{\"name\":\"Sec Test agent\",\"code\":\"AGT-0088\"},\"createdAt\":\"2026-12-21T00:16:34Z\"}]"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "assigning a repeat contact to an agent -> 409 existing_lead (no duplicate lead), naming the lead to link",
+      "result": "PASS",
+      "detail": "409 {\"success\":false,\"message\":\"This contact already has an open lead. Link the enquiry to it instead of creating another lead.\",\"errors\":{\"lead\":\"Link to LD-00001\"},\"code\":\"existing_lead\"}"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "linking an enquiry to another contact's lead -> 422",
+      "result": "PASS",
+      "detail": "422"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "linking to the existing open lead -> 200, same lead, no new lead, activity appended",
+      "result": "PASS",
+      "detail": "200 {\"success\":true,\"message\":\"Enquiry assigned successfully.\",\"data\":{\"id\":\"57782e2a-c4e1-420c-97eb-0a88bf18d4b7\",\"number\":\"ENQ-00028\",\"type\":\"contact\",\"typeLabel\""
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "status: close, reopen, mark as spam (and refuses spam straight from closed, or \"assigned\" by hand)",
+      "result": "PASS",
+      "detail": "200/422/200/200/422"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "a spam enquiry must be reopened before it can be assigned (409)",
+      "result": "PASS",
+      "detail": "409"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "an assigned enquiry cannot be closed here (followed up on its lead) -> 409",
+      "result": "PASS",
+      "detail": "409"
+    },
+    {
+      "section": "H. Super Admin inbox, assignment and access denial",
+      "name": "status changes are audited (enquiries.status)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "dry run counts what would change and changes nothing",
+      "result": "PASS",
+      "detail": "{\n    \"dry_run\": true,\n    \"retention_days\": 365,\n    \"spam_retention_days\": 30,\n    \"spam_deleted\": 1,\n    \"unlinked_deleted\": 1,\n    \"linked_anonymised\": 1,\n    \"rate_events_deleted\": 1\n}\n"
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "the job prints counts only, never personal data",
+      "result": "PASS",
+      "detail": "{\n    \"dry_run\": false,\n    \"retention_days\": 365,\n    \"spam_retention_days\": 30,\n    \"spam_deleted\": 1,\n    \"unlinked_deleted\": 1,\n    \"linked_anonymised\": 1,\n    \"rate_events_deleted\": 1\n}\n"
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "spam older than 30 days deleted; spam of 10 days kept",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "unassigned enquiry older than 365 days deleted; 100-day-old and new ones kept",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "assigned enquiry older than 365 days anonymised: personal fields and hashes removed, lead link, type, market and consent record kept",
+      "result": "PASS",
+      "detail": "{\"id\":27,\"uuid\":\"5bc19b11-b506-4746-8f68-16b4daa7a688\",\"submission_id\":null,\"enquiry_type\":\"contact\",\"market\":\"vn\",\"currency\":\"VND\",\"language\":\"en\",\"source\":\"website\",\"source_page\":null,\"full_name\":null,\"email\":null,\"phone\":null,\"phone_key\":null,\"organisation\":null,\"country\":null,\"course_interest\":n"
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "the sales lead itself is not touched (the CRM keeps its copy)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "rate-limit events older than 2 days deleted, recent kept",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "I. Retention policy (purge-enquiries.php)",
+      "name": "an anonymised enquiry still opens for the Super Admin (marked anonymised) and can no longer be changed",
+      "result": "PASS",
+      "detail": "200/409"
+    },
+    {
+      "section": "J. Cross-origin rules for the public endpoint",
+      "name": "preflight from the website origin -> 204, origin allowed, POST only, NO credentials",
+      "result": "PASS",
+      "detail": "[204,\"https://www.tst.test\",null,\"POST, OPTIONS\"]"
+    },
+    {
+      "section": "J. Cross-origin rules for the public endpoint",
+      "name": "enquiry from the website origin -> 202 with that origin allowed and no credentials header",
+      "result": "PASS",
+      "detail": "202"
+    },
+    {
+      "section": "J. Cross-origin rules for the public endpoint",
+      "name": "enquiry from any other origin -> 403, nothing stored",
+      "result": "PASS",
+      "detail": "403"
+    },
+    {
+      "section": "J. Cross-origin rules for the public endpoint",
+      "name": "the website origin opens nothing else (login 403, staff inbox preflight 403)",
+      "result": "PASS",
+      "detail": "403/403"
+    },
+    {
+      "section": "J. Cross-origin rules for the public endpoint",
+      "name": "the platform origin keeps its credentialed CORS unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "K. No emails, notifications or leaked secrets",
+      "name": "no email queued (mail_outbox unchanged)",
+      "result": "PASS",
+      "detail": "0 -> 0"
+    },
+    {
+      "section": "K. No emails, notifications or leaked secrets",
+      "name": "no notification about enquiries created",
+      "result": "PASS",
+      "detail": "0 enquiry notification(s); all notifications 0 -> 14"
+    },
+    {
+      "section": "K. No emails, notifications or leaked secrets",
+      "name": "the API error log written during the suite contains no secret, token or visitor email",
+      "result": "PASS",
+      "detail": "0 leak(s); 1012 bytes appended"
+    },
+    {
+      "section": "K. No emails, notifications or leaked secrets",
+      "name": "configuration problems are logged by setting NAME only",
+      "result": "PASS",
+      "detail": "[21-Dec-2026 00:16:02 UTC] Public enquiries are enabled but not configured; missing or invalid: TURNSTILE_SECRET_KEY, TURNSTILE_ALLOWED_HOSTNAMES\r | [21-Dec-2026 00:16:03 UTC] Public enquiries are enabled but not configured; missing or invalid: ENQUIRY_HASH_KEY\r | [21-Dec-2026 00:16:05 UTC] Turnstile verification unavailable (http-400); enquiry not stored.\r"
+    }
+  ]
+}

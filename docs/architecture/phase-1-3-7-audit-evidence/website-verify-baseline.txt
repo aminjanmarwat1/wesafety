@@ -1,0 +1,14 @@
+Website self-checks (apps/website/verify*.cjs|mjs), run 2026-12-20 on the unchanged build: 10 of 14 pass.
+verify-consulting-apps.cjs: PASS: all 23 consulting programmes have mapped apps, native illustrative charts, VI/EN tablet sections and visual enlargement controls; 8 de
+verify-consulting-narratives.cjs: PASS: bilingual CSR and Zero Incident narratives, source links, subject coverage, implementation journeys and correctly bounded claims.
+verify-experiences.cjs: PASS: 2 hotspot lessons and quiz gates; unique game scoring and restart; animation play/pause/scene advance; supplied video attribution and 
+verify-i18n.cjs: AssertionError: expects hreflang="en" links on the preview host for every route; at least one route lacks it
+verify-iso-programmes.cjs: PASS: five distinct ISO scopes, current edition labels, VI/EN content, PDCA models and independent certification journey without audit-star 
+verify-oe-programmes.cjs: PASS: all three source-specific scopes, element counts, section scores/totals, wellbeing RAG distinction, bilingual models and legacy redire
+verify-programme-depth.cjs: PASS: eight bilingual marketing programmes; all scope sections have concrete delivery methods and outputs; individual benefits and scenarios
+verify-registration.cjs: TypeError: document.getElementById is not a function (the test stub predates the current NEBOSH script)
+verify-risk-legal.cjs: PASS: app-derived VI/EN scopes; 5×5 scoring, pending-action behaviour, 100-item compliance totals, denominator rules and chart rendering.
+verify-seo.cjs: AssertionError: expected values to be strictly equal: 252 !== 144 (a page/route count the check expects; the site has grown)
+verify-supply-programmes.cjs: PASS: seven distinct VI/EN programmes, official references, service boundaries, delivery routes, catalogue links and five correctly labelled
+verify.cjs: ReferenceError: coPhoneFields is not defined (contact page renders before course-checkout.js defines it; same defect seen in the browser)
+verify-platform.mjs: PASS: server-only platform adapter validates HTTPS and IDs, uses POST credentials and suppresses upstream secrets.

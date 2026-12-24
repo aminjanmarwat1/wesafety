@@ -1,0 +1,989 @@
+{
+    "generated": "2026-10-12T20:42:01+00:00",
+    "source": "DatabaseSeeder run with APP_ENV=testing on a fresh disposable database (guarded runner)",
+    "matchRule": "A record is confirmed demo only when every listed key of one entry matches; a partial match needs review.",
+    "users": [
+        {
+            "email": "affiliate@tstpartner.com",
+            "name": "Kamran Ali",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "ahmed.khan@tstpartner.com",
+            "name": "Ahmed Khan",
+            "jobTitle": "Admin Manager",
+            "role": "admin"
+        },
+        {
+            "email": "ali.akhtar3@example.com",
+            "name": "Ali Akhtar",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "ali.latif23@example.com",
+            "name": "Ali Latif",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "amina.f@medicare.pk",
+            "name": "Amina Farooq",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "areeba.rehman16@example.com",
+            "name": "Areeba Rehman",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "asad.mirza@tstpartner.com",
+            "name": "Asad Mirza",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "ayesha.javed20@example.com",
+            "name": "Ayesha Javed",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "ayesha.noor@tstpartner.com",
+            "name": "Ayesha Noor",
+            "jobTitle": "Marketing Lead",
+            "role": "marketing"
+        },
+        {
+            "email": "ayesha.siddiqui0@example.com",
+            "name": "Ayesha Siddiqui",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "bilal.ahmed@tstpartner.com",
+            "name": "Bilal Ahmed",
+            "jobTitle": "Finance Officer",
+            "role": "finance"
+        },
+        {
+            "email": "bilal.k@peshawartech.edu",
+            "name": "Bilal Khan",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "bilal@bilalmedia.pk",
+            "name": "Bilal Media House",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "danish.akhtar@tstpartner.com",
+            "name": "Danish Akhtar",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "danish.q@indusmotors.pk",
+            "name": "Danish Qureshi",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "fahad.iqbal@tstpartner.com",
+            "name": "Fahad Iqbal",
+            "jobTitle": "Senior Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "faisal.raza9@example.com",
+            "name": "Faisal Raza",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "faisal.shah29@example.com",
+            "name": "Faisal Shah",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "fatima.noor@example.com",
+            "name": "Fatima Noor",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "fatima.sheikh@example.com",
+            "name": "Fatima Sheikh",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "hamid.traders@example.com",
+            "name": "Hamid Traders",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "hamza.raza@tstpartner.com",
+            "name": "Hamza Raza",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "hamza.tariq@oilgas.org",
+            "name": "Hamza Tariq",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "hassan.anwar25@example.com",
+            "name": "Hassan Anwar",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "hassan.javed5@example.com",
+            "name": "Hassan Javed",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "hello@zaraconsulting.pk",
+            "name": "Zara Consulting",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "hina.anwar10@example.com",
+            "name": "Hina Anwar",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "hina.malik@tstpartner.com",
+            "name": "Hina Malik",
+            "jobTitle": "Support Specialist",
+            "role": "support"
+        },
+        {
+            "email": "hina.siddiqui30@example.com",
+            "name": "Hina Siddiqui",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "hira.m@creativehub.com",
+            "name": "Hira Mansoor",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "hira.saleem@tstpartner.com",
+            "name": "Hira Saleem",
+            "jobTitle": "Support Specialist",
+            "role": "support"
+        },
+        {
+            "email": "imran.aslam27@example.com",
+            "name": "Imran Aslam",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "imran.haider@tstpartner.com",
+            "name": "Imran Haider",
+            "jobTitle": "Payouts Analyst",
+            "role": "finance"
+        },
+        {
+            "email": "imran.iqbal7@example.com",
+            "name": "Imran Iqbal",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "iqra.aslam12@example.com",
+            "name": "Iqra Aslam",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "iqra.hussain@tstpartner.com",
+            "name": "Iqra Hussain",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "iqra.qadri32@example.com",
+            "name": "Iqra Qadri",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "junaid.qadri17@example.com",
+            "name": "Junaid Qadri",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "kamran.akram@textilepk.org",
+            "name": "Kamran Akram",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "kashif.mehmood@tstpartner.com",
+            "name": "Kashif Mehmood",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "komal.akhtar18@example.com",
+            "name": "Komal Akhtar",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "laiba.kamran@tstpartner.com",
+            "name": "Laiba Kamran",
+            "jobTitle": "Social Media Executive",
+            "role": "marketing"
+        },
+        {
+            "email": "m.ali@example.com",
+            "name": "Muhammad Ali",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "manager@tstpartner.com",
+            "name": "Nadia Hussain",
+            "jobTitle": "Platform Manager",
+            "role": "admin"
+        },
+        {
+            "email": "mariam.siddiqui@tstpartner.com",
+            "name": "Mariam Siddiqui",
+            "jobTitle": "Support Lead",
+            "role": "support"
+        },
+        {
+            "email": "maryam.iqbal22@example.com",
+            "name": "Maryam Iqbal",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "maryam.qadri2@example.com",
+            "name": "Maryam Qadri",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "mehwish.abbas@tstpartner.com",
+            "name": "Mehwish Abbas",
+            "jobTitle": "Training Coordinator",
+            "role": "admin"
+        },
+        {
+            "email": "mehwish.shah14@example.com",
+            "name": "Mehwish Shah",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "nadia.rahman@example.com",
+            "name": "Nadia Rahman",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "nimra.aslam@tstpartner.com",
+            "name": "Nimra Aslam",
+            "jobTitle": "Support Specialist",
+            "role": "support"
+        },
+        {
+            "email": "noor.chaudhry26@example.com",
+            "name": "Noor Chaudhry",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "noor.mirza6@example.com",
+            "name": "Noor Mirza",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "omar.farooq@tstpartner.com",
+            "name": "Omar Farooq",
+            "jobTitle": "Operations Manager",
+            "role": "admin"
+        },
+        {
+            "email": "omer.sheikh@qatarpetro.qa",
+            "name": "Omer Sheikh",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "partners@safetyfirst.pk",
+            "name": "Safety First Academy",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "pending@tstpartner.com",
+            "name": "Saad Rehman",
+            "jobTitle": null,
+            "role": "affiliate"
+        },
+        {
+            "email": "rabia.butt28@example.com",
+            "name": "Rabia Butt",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "rabia.latif8@example.com",
+            "name": "Rabia Latif",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "rabia.tariq@tstpartner.com",
+            "name": "Rabia Tariq",
+            "jobTitle": "Affiliate Manager",
+            "role": "marketing"
+        },
+        {
+            "email": "saad.chaudhry11@example.com",
+            "name": "Saad Chaudhry",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "saad.rehman31@example.com",
+            "name": "Saad Rehman",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "sales@example.com",
+            "name": "Ali Raza",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "sana.hussain4@example.com",
+            "name": "Sana Hussain",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "sana.javed@tstpartner.com",
+            "name": "Sana Javed",
+            "jobTitle": "Content Specialist",
+            "role": "marketing"
+        },
+        {
+            "email": "sana.raza24@example.com",
+            "name": "Sana Raza",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "sara.ahmed@healthsafe.ae",
+            "name": "Sara Ahmed",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "sara.ali@tstpartner.com",
+            "name": "Sara Ali",
+            "jobTitle": "Sales Manager",
+            "role": "admin"
+        },
+        {
+            "email": "shahid.hussain19@example.com",
+            "name": "Shahid Hussain",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "shoaib.anwar@tstpartner.com",
+            "name": "Shoaib Anwar",
+            "jobTitle": "Finance Intern",
+            "role": "finance"
+        },
+        {
+            "email": "student@example.com",
+            "name": "Muhammad Hassan",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "talha.butt13@example.com",
+            "name": "Talha Butt",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "usman.mirza21@example.com",
+            "name": "Usman Mirza",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "usman.rehman1@example.com",
+            "name": "Usman Rehman",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "usman.shah@tstpartner.com",
+            "name": "Usman Shah",
+            "jobTitle": "Sales Agent",
+            "role": "sales_agent"
+        },
+        {
+            "email": "waleed.siddiqui15@example.com",
+            "name": "Waleed Siddiqui",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "waqas.butt@tstpartner.com",
+            "name": "Waqas Butt",
+            "jobTitle": "Support Specialist",
+            "role": "support"
+        },
+        {
+            "email": "z.malik@contractor.pk",
+            "name": "Zeeshan Malik",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "zainab.b@multanenergy.com",
+            "name": "Zainab Bokhari",
+            "jobTitle": null,
+            "role": "student"
+        },
+        {
+            "email": "zainab.qureshi@tstpartner.com",
+            "name": "Zainab Qureshi",
+            "jobTitle": "Accounts Executive",
+            "role": "finance"
+        }
+    ],
+    "students": [
+        {
+            "code": "STU-10245",
+            "email": "m.ali@example.com",
+            "name": "Muhammad Ali"
+        },
+        {
+            "code": "STU-10246",
+            "email": "fatima.noor@example.com",
+            "name": "Fatima Noor"
+        },
+        {
+            "code": "STU-10247",
+            "email": "z.malik@contractor.pk",
+            "name": "Zeeshan Malik"
+        },
+        {
+            "code": "STU-10248",
+            "email": "hamza.tariq@oilgas.org",
+            "name": "Hamza Tariq"
+        },
+        {
+            "code": "STU-10249",
+            "email": "sara.ahmed@healthsafe.ae",
+            "name": "Sara Ahmed"
+        },
+        {
+            "code": "STU-10250",
+            "email": "bilal.k@peshawartech.edu",
+            "name": "Bilal Khan"
+        },
+        {
+            "code": "STU-10251",
+            "email": "amina.f@medicare.pk",
+            "name": "Amina Farooq"
+        },
+        {
+            "code": "STU-10252",
+            "email": "omer.sheikh@qatarpetro.qa",
+            "name": "Omer Sheikh"
+        },
+        {
+            "code": "STU-10253",
+            "email": "zainab.b@multanenergy.com",
+            "name": "Zainab Bokhari"
+        },
+        {
+            "code": "STU-10254",
+            "email": "danish.q@indusmotors.pk",
+            "name": "Danish Qureshi"
+        },
+        {
+            "code": "STU-10255",
+            "email": "hira.m@creativehub.com",
+            "name": "Hira Mansoor"
+        },
+        {
+            "code": "STU-10256",
+            "email": "kamran.akram@textilepk.org",
+            "name": "Kamran Akram"
+        },
+        {
+            "code": "STU-10300",
+            "email": "ayesha.siddiqui0@example.com",
+            "name": "Ayesha Siddiqui"
+        },
+        {
+            "code": "STU-10301",
+            "email": "usman.rehman1@example.com",
+            "name": "Usman Rehman"
+        },
+        {
+            "code": "STU-10302",
+            "email": "maryam.qadri2@example.com",
+            "name": "Maryam Qadri"
+        },
+        {
+            "code": "STU-10303",
+            "email": "ali.akhtar3@example.com",
+            "name": "Ali Akhtar"
+        },
+        {
+            "code": "STU-10304",
+            "email": "sana.hussain4@example.com",
+            "name": "Sana Hussain"
+        },
+        {
+            "code": "STU-10305",
+            "email": "hassan.javed5@example.com",
+            "name": "Hassan Javed"
+        },
+        {
+            "code": "STU-10306",
+            "email": "noor.mirza6@example.com",
+            "name": "Noor Mirza"
+        },
+        {
+            "code": "STU-10307",
+            "email": "imran.iqbal7@example.com",
+            "name": "Imran Iqbal"
+        },
+        {
+            "code": "STU-10308",
+            "email": "rabia.latif8@example.com",
+            "name": "Rabia Latif"
+        },
+        {
+            "code": "STU-10309",
+            "email": "faisal.raza9@example.com",
+            "name": "Faisal Raza"
+        },
+        {
+            "code": "STU-10310",
+            "email": "hina.anwar10@example.com",
+            "name": "Hina Anwar"
+        },
+        {
+            "code": "STU-10311",
+            "email": "saad.chaudhry11@example.com",
+            "name": "Saad Chaudhry"
+        },
+        {
+            "code": "STU-10312",
+            "email": "iqra.aslam12@example.com",
+            "name": "Iqra Aslam"
+        },
+        {
+            "code": "STU-10313",
+            "email": "talha.butt13@example.com",
+            "name": "Talha Butt"
+        },
+        {
+            "code": "STU-10314",
+            "email": "mehwish.shah14@example.com",
+            "name": "Mehwish Shah"
+        },
+        {
+            "code": "STU-10315",
+            "email": "waleed.siddiqui15@example.com",
+            "name": "Waleed Siddiqui"
+        },
+        {
+            "code": "STU-10316",
+            "email": "areeba.rehman16@example.com",
+            "name": "Areeba Rehman"
+        },
+        {
+            "code": "STU-10317",
+            "email": "junaid.qadri17@example.com",
+            "name": "Junaid Qadri"
+        },
+        {
+            "code": "STU-10318",
+            "email": "komal.akhtar18@example.com",
+            "name": "Komal Akhtar"
+        },
+        {
+            "code": "STU-10319",
+            "email": "shahid.hussain19@example.com",
+            "name": "Shahid Hussain"
+        },
+        {
+            "code": "STU-10320",
+            "email": "ayesha.javed20@example.com",
+            "name": "Ayesha Javed"
+        },
+        {
+            "code": "STU-10321",
+            "email": "usman.mirza21@example.com",
+            "name": "Usman Mirza"
+        },
+        {
+            "code": "STU-10322",
+            "email": "maryam.iqbal22@example.com",
+            "name": "Maryam Iqbal"
+        },
+        {
+            "code": "STU-10323",
+            "email": "ali.latif23@example.com",
+            "name": "Ali Latif"
+        },
+        {
+            "code": "STU-10324",
+            "email": "sana.raza24@example.com",
+            "name": "Sana Raza"
+        },
+        {
+            "code": "STU-10325",
+            "email": "hassan.anwar25@example.com",
+            "name": "Hassan Anwar"
+        },
+        {
+            "code": "STU-10326",
+            "email": "noor.chaudhry26@example.com",
+            "name": "Noor Chaudhry"
+        },
+        {
+            "code": "STU-10327",
+            "email": "imran.aslam27@example.com",
+            "name": "Imran Aslam"
+        },
+        {
+            "code": "STU-10328",
+            "email": "rabia.butt28@example.com",
+            "name": "Rabia Butt"
+        },
+        {
+            "code": "STU-10329",
+            "email": "faisal.shah29@example.com",
+            "name": "Faisal Shah"
+        },
+        {
+            "code": "STU-10330",
+            "email": "hina.siddiqui30@example.com",
+            "name": "Hina Siddiqui"
+        },
+        {
+            "code": "STU-10331",
+            "email": "saad.rehman31@example.com",
+            "name": "Saad Rehman"
+        },
+        {
+            "code": "STU-10332",
+            "email": "iqra.qadri32@example.com",
+            "name": "Iqra Qadri"
+        },
+        {
+            "code": "STU-10482",
+            "email": "student@example.com",
+            "name": "Muhammad Hassan"
+        }
+    ],
+    "courses": [
+        {
+            "code": "digital-marketing",
+            "title": "Digital Marketing Mastery"
+        },
+        {
+            "code": "fire-safety",
+            "title": "Fire Safety & Emergency Management"
+        },
+        {
+            "code": "first-aid",
+            "title": "First Aid at Work (Level 3)"
+        },
+        {
+            "code": "fullstack",
+            "title": "Full Stack Web Development"
+        },
+        {
+            "code": "graphic-design",
+            "title": "Graphic Design Pro"
+        },
+        {
+            "code": "iosh-ms",
+            "title": "IOSH Managing Safely"
+        },
+        {
+            "code": "iosh-ws",
+            "title": "IOSH Working Safely"
+        },
+        {
+            "code": "iso-14001",
+            "title": "ISO 14001 Environmental Management Systems"
+        },
+        {
+            "code": "iso-45001",
+            "title": "ISO 45001 Lead Auditor"
+        },
+        {
+            "code": "nebosh-igc",
+            "title": "NEBOSH International General Certificate"
+        },
+        {
+            "code": "nebosh-psm",
+            "title": "NEBOSH HSE Certificate in Process Safety Management"
+        },
+        {
+            "code": "othm-l6",
+            "title": "OTHM Level 6 Diploma in OHS"
+        },
+        {
+            "code": "python-ds",
+            "title": "Python for Data Science & AI"
+        }
+    ],
+    "course_instructors": [
+        {
+            "email": "asad.rehman@tstpartner.com",
+            "name": "Engr. Asad Rehman"
+        },
+        {
+            "email": "farah.naz@tstpartner.com",
+            "name": "Dr. Farah Naz"
+        },
+        {
+            "email": "hina.baig@tstpartner.com",
+            "name": "Hina Baig"
+        },
+        {
+            "email": "javed.iqbal@tstpartner.com",
+            "name": "Capt. (R) Javed Iqbal"
+        },
+        {
+            "email": "saima.qadir@tstpartner.com",
+            "name": "Saima Qadir"
+        },
+        {
+            "email": "usama.siddiqui@tstpartner.com",
+            "name": "Usama Siddiqui"
+        },
+        {
+            "email": "zeeshan.ali@tstpartner.com",
+            "name": "Zeeshan Ali"
+        }
+    ],
+    "course_categories": [
+        {
+            "slug": "business-management",
+            "name": "Business & Management"
+        },
+        {
+            "slug": "design-marketing",
+            "name": "Design & Marketing"
+        },
+        {
+            "slug": "environment-quality",
+            "name": "Environment & Quality"
+        },
+        {
+            "slug": "first-aid-emergency",
+            "name": "First Aid & Emergency"
+        },
+        {
+            "slug": "health-safety",
+            "name": "Health & Safety"
+        },
+        {
+            "slug": "technology",
+            "name": "Technology"
+        }
+    ],
+    "student_groups": [
+        {
+            "code": "GRP-1001",
+            "name": "Corporate Safety Batch"
+        },
+        {
+            "code": "GRP-1002",
+            "name": "September 2026 Intake"
+        },
+        {
+            "code": "GRP-1003",
+            "name": "International Students"
+        },
+        {
+            "code": "GRP-1004",
+            "name": "Corporate Partners"
+        },
+        {
+            "code": "GRP-1005",
+            "name": "Online Learners"
+        },
+        {
+            "code": "GRP-1006",
+            "name": "October 2026 Intake"
+        },
+        {
+            "code": "GRP-1007",
+            "name": "Weekend Batch"
+        },
+        {
+            "code": "GRP-1008",
+            "name": "Engro Fertilizers — Corporate"
+        },
+        {
+            "code": "GRP-1009",
+            "name": "International Learners"
+        }
+    ],
+    "affiliates": [
+        {
+            "code": "BILAL55",
+            "email": "bilal@bilalmedia.pk"
+        },
+        {
+            "code": "FATIMA88",
+            "email": "fatima.sheikh@example.com"
+        },
+        {
+            "code": "HAMID07",
+            "email": "hamid.traders@example.com"
+        },
+        {
+            "code": "KAMRAN31",
+            "email": "affiliate@tstpartner.com"
+        },
+        {
+            "code": "NADIA42",
+            "email": "nadia.rahman@example.com"
+        },
+        {
+            "code": "SAAD26",
+            "email": "pending@tstpartner.com"
+        },
+        {
+            "code": "SAFE18",
+            "email": "partners@safetyfirst.pk"
+        },
+        {
+            "code": "ZARA19",
+            "email": "hello@zaraconsulting.pk"
+        }
+    ],
+    "commission_rules": [
+        {
+            "name": "Agency partners — Design & Marketing courses",
+            "rateType": "percent",
+            "rate": "13.00",
+            "notes": "Agencies running creative-skills campaigns."
+        },
+        {
+            "name": "First Aid flat referral fee",
+            "rateType": "fixed",
+            "rate": "1500.00",
+            "notes": "Flat fee so low-priced first aid courses are worth promoting."
+        },
+        {
+            "name": "NEBOSH IGC launch bonus",
+            "rateType": "percent",
+            "rate": "13.00",
+            "notes": "Starts with the next intake."
+        },
+        {
+            "name": "Safety First Academy — IOSH Managing Safely deal",
+            "rateType": "percent",
+            "rate": "14.00",
+            "notes": "Negotiated rate for their IOSH cohorts."
+        },
+        {
+            "name": "Summer 2025 affiliate promo",
+            "rateType": "percent",
+            "rate": "15.00",
+            "notes": "Ended — kept for reference."
+        }
+    ],
+    "loyalty_rewards": [
+        {
+            "name": "1:1 tutor session",
+            "slug": "1-1-tutor-session",
+            "points": 1200,
+            "category": "session"
+        },
+        {
+            "name": "10% off your next course",
+            "slug": "10-off-your-next-course",
+            "points": 800,
+            "category": "discount"
+        },
+        {
+            "name": "Career coaching call",
+            "slug": "career-coaching-call",
+            "points": 900,
+            "category": "session"
+        },
+        {
+            "name": "Exam fee discount",
+            "slug": "exam-fee-discount",
+            "points": 1000,
+            "category": "exam"
+        },
+        {
+            "name": "Free short course",
+            "slug": "free-short-course",
+            "points": 3000,
+            "category": "course"
+        },
+        {
+            "name": "Mock exam pack",
+            "slug": "mock-exam-pack",
+            "points": 650,
+            "category": "exam"
+        },
+        {
+            "name": "PKR 1,000 course voucher",
+            "slug": "pkr-1-000-course-voucher",
+            "points": 300,
+            "category": "discount"
+        },
+        {
+            "name": "Printed study guide",
+            "slug": "printed-study-guide",
+            "points": 450,
+            "category": "materials"
+        },
+        {
+            "name": "TST branded hoodie",
+            "slug": "tst-branded-hoodie",
+            "points": 1500,
+            "category": "merchandise"
+        }
+    ]
+}
